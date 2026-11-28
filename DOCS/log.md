@@ -58,6 +58,10 @@ the research guide distinguishes those findings from local engineering choices.
 - Local Chromium installation was unavailable because the browser download was
   blocked by the execution environment. GitHub CI is configured to run Chromium
   inspection separately and retain its actual reports and screenshots.
+- Published the complete repository and verified the remote Git tree matches the
+  locally staged tree. The final local suite passed 46 tests. GitHub triggered CI,
+  but an account-level hosted-runner restriction prevented every job from starting.
+  Browser inspection remains unperformed; see `docs/verification.md` for scope.
 
 ### Remaining scope
 

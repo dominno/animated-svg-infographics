@@ -208,6 +208,10 @@ serve different purposes. See [CONTRIBUTING.md](CONTRIBUTING.md),
 [AGENTS.md](AGENTS.md), and the
 [task evaluation cases](.claude/skills/animated-svg-infographics/assets/evaluations.json).
 
+The [initial verification record](docs/verification.md) documents the 46 passing
+local tests, installation trial, static rendering review, and the runner restriction
+that prevented the initial GitHub browser job from starting.
+
 ## References and license
 
 This is an original implementation inspired by the animation workflow in
