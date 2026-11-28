@@ -1,13 +1,17 @@
+![Animated example: stages appear, connections are drawn, and flow moves through a review workflow with a correction loop](docs/images/process-animation.gif)
+
 # Animated SVG Infographics
+
+Looping GIF preview of the included review workflow: stages appear, connections
+are drawn, and flow follows the review and correction paths.
+[Static overview](docs/images/process.svg) · [Animated SVG](docs/examples/process/animated.svg)
 
 An installable agent skill for creating small, readable SVG infographics, with an
 offline Python renderer and a controlled HTML player. Describe a process,
 architecture, or comparison; the agent turns the brief into editable scene data,
 builds the outputs, and reports what was actually verified.
 
-![Static preview of a request moving through planning, implementation, review, and readiness, with a changes loop](docs/images/process.svg)
-
-The preview is a static SVG. To try playback, clone the repository and open
+To use playback controls, clone the repository and open
 [the example HTML player](docs/examples/process/index.html) locally in your browser.
 GitHub's file view displays the source; this repository does not require a hosted
 demo service.
@@ -193,7 +197,7 @@ quality improvement for animated infographics.
 
 The current runtime produces SVG and HTML. Video/GIF export, narration, arbitrary
 SVG import, external icon retrieval, and multi-scene video composition are outside
-its implemented scope.
+its implemented scope. The GIF above is a separately rendered documentation preview.
 
 ## Development
 
