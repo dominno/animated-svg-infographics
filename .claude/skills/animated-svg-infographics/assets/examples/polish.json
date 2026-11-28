@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "title": "Od zgłoszenia do zatwierdzonego rozwiązania",
+  "description": "Przykładowy proces z polskimi znakami, dłuższymi etykietami i powrotem do poprawy rozwiązania po przeglądzie.",
+  "layout": "process",
+  "theme": "light",
+  "width": 1120,
+  "height": 640,
+  "duration": 4.5,
+  "language": "pl",
+  "nodes": [
+    {"id": "zgloszenie", "label": "Zgłoszenie klienta", "detail": "Zapisz oczekiwany rezultat i kryteria odbioru.", "evidence": "illustrative"},
+    {"id": "przygotowanie", "label": "Przygotowanie rozwiązania", "detail": "Wprowadź zmianę i sprawdź jej zachowanie.", "evidence": "illustrative"},
+    {"id": "przeglad", "label": "Niezależny przegląd", "detail": "Zweryfikuj działanie, czytelność i zgodność z opisem.", "evidence": "illustrative"},
+    {"id": "przekazanie", "label": "Gotowe do przekazania", "detail": "Udostępnij sprawdzone rozwiązanie i potrzebne wskazówki.", "evidence": "illustrative"}
+  ],
+  "edges": [
+    {"id": "zgloszenie-przygotowanie", "from": "zgloszenie", "to": "przygotowanie"},
+    {"id": "przygotowanie-przeglad", "from": "przygotowanie", "to": "przeglad"},
+    {"id": "przeglad-przekazanie", "from": "przeglad", "to": "przekazanie", "label": "Akceptacja"},
+    {"id": "przeglad-przygotowanie", "from": "przeglad", "to": "przygotowanie", "label": "Do poprawy"}
+  ],
+  "sources": []
+}

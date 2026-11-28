@@ -1,0 +1,4 @@
+interface:
+  display_name: "Animated SVG Infographics"
+  short_description: "Build SVG infographics with evidence and visual checks"
+  default_prompt: "Use $animated-svg-infographics to turn my brief into a clear animated SVG infographic and a complete static fallback."

@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "title": "Choose how to share the explanation",
+  "description": "An illustrative comparison of three delivery formats. The options are peers rather than sequential stages.",
+  "layout": "comparison",
+  "theme": "dark",
+  "width": 1120,
+  "height": 640,
+  "duration": 4,
+  "language": "en",
+  "nodes": [
+    {"id": "static", "label": "Static SVG", "detail": "A complete vector overview for reading without motion.", "evidence": "illustrative"},
+    {"id": "animated", "label": "Animated SVG", "detail": "A finite CSS animation in a standalone vector file.", "evidence": "illustrative"},
+    {"id": "interactive", "label": "Interactive HTML", "detail": "An opt-in player with pause, seeking, and a compact layout.", "evidence": "illustrative"}
+  ],
+  "edges": [],
+  "sources": []
+}

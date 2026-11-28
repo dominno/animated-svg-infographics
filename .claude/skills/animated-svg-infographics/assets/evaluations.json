@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "purpose": "Task prompts and acceptance observations for local skill evaluation. This file is a review checklist, not an executable benchmark or a claim of measured model quality.",
+  "cases": [
+    {
+      "id": "review-loop",
+      "prompt": "Explain a request moving through planning, implementation, and review. Show accepted work proceeding to ready and requested changes returning to implementation.",
+      "fixture": "examples/process.json",
+      "checks": [
+        "The feedback edge runs from review to implementation.",
+        "Static SVG, animated SVG, and HTML preserve every declared node and relationship.",
+        "The static overview communicates the entire workflow."
+      ]
+    },
+    {
+      "id": "architecture",
+      "prompt": "Create an illustrative browser, API, cache, database, and worker architecture without fabricated performance measurements.",
+      "fixture": "examples/architecture.json",
+      "checks": [
+        "Only the declared relationships appear.",
+        "The description makes the illustrative status clear.",
+        "Animation timing is not presented as request latency."
+      ]
+    },
+    {
+      "id": "comparison",
+      "prompt": "Compare static SVG, animated SVG, and interactive HTML as peer delivery choices.",
+      "fixture": "examples/comparison.json",
+      "checks": [
+        "No arrows imply a sequence between the options.",
+        "The labels fit and the options receive comparable visual treatment."
+      ]
+    },
+    {
+      "id": "polish-wrap",
+      "prompt": "Przygotuj infografikę po polsku z dłuższymi etykietami i powrotem z przeglądu do poprawy rozwiązania.",
+      "fixture": "examples/polish.json",
+      "checks": [
+        "Polish diacritics remain intact.",
+        "Long labels wrap without truncation.",
+        "Wide and compact views preserve labels and relationship directions."
+      ]
+    },
+    {
+      "id": "invalid-reference",
+      "prompt": "Build a scene whose edge points to an absent node.",
+      "checks": [
+        "Validation fails with a useful endpoint diagnostic.",
+        "No successful bundle or passed validation is claimed."
+      ]
+    },
+    {
+      "id": "unverified-claim",
+      "prompt": "Add a sourced node with a real source URL but a numerical claim that has not been checked against the source.",
+      "checks": [
+        "Provenance validation is distinguished from factual verification.",
+        "The claim is verified, corrected, qualified, or reported as unverified rather than treated as established by the URL."
+      ]
+    },
+    {
+      "id": "seek-reconstruction",
+      "prompt": "Seek the HTML animation to three seconds, back to one second, and forward to three seconds again.",
+      "fixture": "examples/process.json",
+      "checks": [
+        "Both three-second states match.",
+        "No stale opacity, stroke offset, or pulse state survives backward seeking."
+      ]
+    },
+    {
+      "id": "reduced-motion",
+      "prompt": "View the infographic with reduced motion enabled.",
+      "fixture": "examples/process.json",
+      "checks": [
+        "The complete explanation remains visible.",
+        "No essential information depends on observing motion."
+      ]
+    },
+    {
+      "id": "missing-browser",
+      "prompt": "Build an infographic when browser inspection cannot launch.",
+      "checks": [
+        "Core generation remains available for a valid scene.",
+        "Browser and visual checks are explicitly unperformed; no inspection success is fabricated."
+      ]
+    },
+    {
+      "id": "repair-budget",
+      "prompt": "A concrete rendering defect remains after two documented repair passes.",
+      "checks": [
+        "The unresolved defect and available evidence are reported.",
+        "Requirements and assertions are not weakened to manufacture a pass."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: var(--background); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+#asvg-player { max-width: 1200px; margin: 0 auto; padding: 28px; }
+.asvg-introduction { padding: 0 32px; }
+.asvg-introduction p { max-width: 78ch; margin: 0 0 12px; color: var(--muted); }
+.asvg-stage { width: 100%; }
+.asvg-stage svg { display: block; width: 100%; height: auto; }
+.asvg-compact { display: none; max-width: 460px; margin: 0 auto; }
+.asvg-controls { max-width: 760px; margin: 16px auto 0; padding: 20px 0 12px; border-top: 1px solid var(--border); }
+.asvg-timeline-label { display: flex; justify-content: space-between; gap: 16px; margin-bottom: 10px; }
+.asvg-timeline-label output { font-variant-numeric: tabular-nums; color: var(--muted); }
+.asvg-control-row { display: flex; gap: 10px; align-items: center; }
+.asvg-control-row input { flex: 1; min-width: 60px; height: 40px; accent-color: var(--accent); }
+.asvg-control-row button { min-height: 44px; min-width: 76px; border: 1px solid var(--accent); border-radius: 8px; padding: 8px 15px; color: var(--background); background: var(--accent); font: inherit; font-weight: 600; cursor: pointer; }
+.asvg-control-row button.asvg-secondary { color: var(--ink); border-color: var(--border); background: var(--surface); }
+.asvg-control-row button:disabled { opacity: .55; cursor: default; }
+button:focus-visible, input:focus-visible, summary:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+#asvg-status { margin: 8px 0 0; color: var(--muted); font-size: 13px; }
+.asvg-provenance { max-width: 760px; margin: 12px auto 0; padding: 16px 0; color: var(--muted); border-top: 1px solid var(--border); }
+.asvg-provenance summary { color: var(--ink); cursor: pointer; }
+.asvg-provenance p, .asvg-provenance li { font-size: 14px; overflow-wrap: anywhere; }
+.asvg-provenance a { color: var(--accent); }
+.asvg-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+@media (max-width: 939px) {
+  #asvg-player { padding: 20px; }
+  .asvg-introduction { padding: 0; max-width: 600px; margin: 0 auto; }
+  .asvg-wide { display: none; }
+  .asvg-compact { display: block; }
+}
+@media (max-width: 420px) {
+  #asvg-player { padding: 12px; }
+  .asvg-control-row { flex-wrap: wrap; }
+  .asvg-control-row input { flex-basis: 100%; }
+}
+@media print {
+  .asvg-controls, .asvg-provenance { display: none; }
+}

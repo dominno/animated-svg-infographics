@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>From request to reviewed work</title>
+<style>:root{--background:#f7f9fd;--surface:#ffffff;--ink:#17253e;--muted:#53637b;--line:#7c8da7;--border:#cbd5e4;--accent:#2856cf;--soft:#e8eefc}
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: var(--background); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+#asvg-player { max-width: 1200px; margin: 0 auto; padding: 28px; }
+.asvg-introduction { padding: 0 32px; }
+.asvg-introduction p { max-width: 78ch; margin: 0 0 12px; color: var(--muted); }
+.asvg-stage { width: 100%; }
+.asvg-stage svg { display: block; width: 100%; height: auto; }
+.asvg-compact { display: none; max-width: 460px; margin: 0 auto; }
+.asvg-controls { max-width: 760px; margin: 16px auto 0; padding: 20px 0 12px; border-top: 1px solid var(--border); }
+.asvg-timeline-label { display: flex; justify-content: space-between; gap: 16px; margin-bottom: 10px; }
+.asvg-timeline-label output { font-variant-numeric: tabular-nums; color: var(--muted); }
+.asvg-control-row { display: flex; gap: 10px; align-items: center; }
+.asvg-control-row input { flex: 1; min-width: 60px; height: 40px; accent-color: var(--accent); }
+.asvg-control-row button { min-height: 44px; min-width: 76px; border: 1px solid var(--accent); border-radius: 8px; padding: 8px 15px; color: var(--background); background: var(--accent); font: inherit; font-weight: 600; cursor: pointer; }
+.asvg-control-row button.asvg-secondary { color: var(--ink); border-color: var(--border); background: var(--surface); }
+.asvg-control-row button:disabled { opacity: .55; cursor: default; }
+button:focus-visible, input:focus-visible, summary:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+#asvg-status { margin: 8px 0 0; color: var(--muted); font-size: 13px; }
+.asvg-provenance { max-width: 760px; margin: 12px auto 0; padding: 16px 0; color: var(--muted); border-top: 1px solid var(--border); }
+.asvg-provenance summary { color: var(--ink); cursor: pointer; }
+.asvg-provenance p, .asvg-provenance li { font-size: 14px; overflow-wrap: anywhere; }
+.asvg-provenance a { color: var(--accent); }
+.asvg-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+@media (max-width: 939px) {
+  #asvg-player { padding: 20px; }
+  .asvg-introduction { padding: 0; max-width: 600px; margin: 0 auto; }
+  .asvg-wide { display: none; }
+  .asvg-compact { display: block; }
+}
+@media (max-width: 420px) {
+  #asvg-player { padding: 12px; }
+  .asvg-control-row { flex-wrap: wrap; }
+  .asvg-control-row input { flex-basis: 100%; }
+}
+@media print {
+  .asvg-controls, .asvg-provenance { display: none; }
+}
+</style>
+</head>
+<body>
+<main id="asvg-player">
+  <header class="asvg-introduction">
+    <h1 class="asvg-sr-only">From request to reviewed work</h1>
+    <p>An illustrative workflow in which review can return an implementation for changes before it is ready.</p>
+  </header>
+  <section class="asvg-stage" aria-label="Animated diagram">
+    <div class="asvg-wide"><svg xmlns="http://www.w3.org/2000/svg" id="wide-root" class="asvg-svg" viewBox="0 0 1120 640" width="1120" height="640" role="img" aria-labelledby="wide-title wide-desc" data-asvg-variant="wide">
+<title id="wide-title">From request to reviewed work</title>
+<desc id="wide-desc">An illustrative workflow in which review can return an implementation for changes before it is ready.</desc>
+<metadata>{&quot;description&quot;: &quot;An illustrative workflow in which review can return an implementation for changes before it is ready.&quot;, &quot;duration&quot;: 4.0, &quot;edges&quot;: [{&quot;from_id&quot;: &quot;request&quot;, &quot;id&quot;: &quot;request-plan&quot;, &quot;label&quot;: &quot;&quot;, &quot;to_id&quot;: &quot;plan&quot;}, {&quot;from_id&quot;: &quot;plan&quot;, &quot;id&quot;: &quot;plan-build&quot;, &quot;label&quot;: &quot;&quot;, &quot;to_id&quot;: &quot;build&quot;}, {&quot;from_id&quot;: &quot;build&quot;, &quot;id&quot;: &quot;build-review&quot;, &quot;label&quot;: &quot;&quot;, &quot;to_id&quot;: &quot;review&quot;}, {&quot;from_id&quot;: &quot;review&quot;, &quot;id&quot;: &quot;review-ready&quot;, &quot;label&quot;: &quot;Accepted&quot;, &quot;to_id&quot;: &quot;ready&quot;}, {&quot;from_id&quot;: &quot;review&quot;, &quot;id&quot;: &quot;review-build&quot;, &quot;label&quot;: &quot;Changes&quot;, &quot;to_id&quot;: &quot;build&quot;}], &quot;height&quot;: 640, &quot;language&quot;: &quot;en&quot;, &quot;layout&quot;: &quot;process&quot;, &quot;nodes&quot;: [{&quot;detail&quot;: &quot;Describe the expected outcome.&quot;, &quot;evidence&quot;: &quot;illustrative&quot;, &quot;id&quot;: &quot;request&quot;, &quot;label&quot;: &quot;Request&quot;, &quot;source_ids&quot;: []}, {&quot;detail&quot;: &quot;Choose a small, testable change.&quot;, &quot;evidence&quot;: &quot;illustrative&quot;, &quot;id&quot;: &quot;plan&quot;, &quot;label&quot;: &quot;Plan&quot;, &quot;source_ids&quot;: []}, {&quot;detail&quot;: &quot;Create the change and check its behavior.&quot;, &quot;evidence&quot;: &quot;illustrative&quot;, &quot;id&quot;: &quot;build&quot;, &quot;label&quot;: &quot;Implement&quot;, &quot;source_ids&quot;: []}, {&quot;detail&quot;: &quot;Compare the result with the acceptance criteria.&quot;, &quot;evidence&quot;: &quot;illustrative&quot;, &quot;id&quot;: &quot;review&quot;, &quot;label&quot;: &quot;Review&quot;, &quot;source_ids&quot;: []}, {&quot;detail&quot;: &quot;Share the reviewed result.&quot;, &quot;evidence&quot;: &quot;illustrative&quot;, &quot;id&quot;: &quot;ready&quot;, &quot;label&quot;: &quot;Ready&quot;, &quot;source_ids&quot;: []}], &quot;sources&quot;: [], &quot;theme&quot;: &quot;light&quot;, &quot;title&quot;: &quot;From request to reviewed work&quot;, &quot;width&quot;: 1120}</metadata>
+<style>
+#wide-root{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;color:#17253e}
+#wide-root .asvg-background{fill:#f7f9fd}
+#wide-root text{fill:#17253e}
+#wide-root .asvg-title{font-size:28px;font-weight:650;letter-spacing:-0.5px}
+#wide-root .asvg-eyebrow{font-size:10px;font-weight:600;letter-spacing:1.6px;fill:#53637b}
+#wide-root .asvg-header-rule{stroke:#cbd5e4;stroke-width:1}
+#wide-root .asvg-node-box{fill:#ffffff;stroke:#cbd5e4;stroke-width:1.5}
+#wide-root .asvg-label{font-size:18px;font-weight:600}
+#wide-root .asvg-detail{font-size:14px;fill:#53637b}
+#wide-root .asvg-edge{fill:none;stroke:#7c8da7;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0}
+#wide-root .asvg-arrow{fill:#7c8da7}
+#wide-root .asvg-edge-label{font-size:13px;font-weight:500;fill:#53637b;stroke:#f7f9fd;stroke-width:5;stroke-linejoin:round;paint-order:stroke}
+#wide-root .asvg-pulse{fill:#2856cf;stroke:#ffffff;stroke-width:2;opacity:0}
+</style>
+<rect class="asvg-background" width="1120" height="640"/>
+<text class="asvg-eyebrow" x="32" y="20">PROCESS / SVG INFOGRAPHIC</text>
+<text class="asvg-title"><tspan x="32" y="48">From request to reviewed work</tspan></text>
+<path class="asvg-header-rule" d="M32 72H1088"/>
+<g id="wide-connections">
+<path id="wide-edge-request-plan" class="asvg-edge" data-motion-target="edge-request-plan" pathLength="1" d="M296 201 L392 201"/>
+<polygon id="wide-head-request-plan" class="asvg-arrow" data-arrow-for="edge-request-plan" points="392,201 383,205 383,197"/>
+<path id="wide-edge-plan-build" class="asvg-edge" data-motion-target="edge-plan-build" pathLength="1" d="M656 201 L752 201"/>
+<polygon id="wide-head-plan-build" class="asvg-arrow" data-arrow-for="edge-plan-build" points="752,201 743,205 743,197"/>
+<path id="wide-edge-build-review" class="asvg-edge" data-motion-target="edge-build-review" pathLength="1" d="M884 257 L884 281 L1042 281 L1042 321 L164 321 L164 345"/>
+<polygon id="wide-head-build-review" class="asvg-arrow" data-arrow-for="edge-build-review" points="164,345 160,336 168,336"/>
+<path id="wide-edge-review-ready" class="asvg-edge" data-motion-target="edge-review-ready" pathLength="1" d="M296 401 L392 401"/>
+<polygon id="wide-head-review-ready" class="asvg-arrow" data-arrow-for="edge-review-ready" points="392,401 383,405 383,397"/>
+<text id="wide-edge-label-review-ready" class="asvg-edge-label" data-edge-label-for="edge-review-ready" x="344" y="393" text-anchor="middle">Accepted</text>
+<path id="wide-edge-review-build" class="asvg-edge" data-motion-target="edge-review-build" pathLength="1" d="M164 457 L164 487 L1050 487 L1050 115 L884 115 L884 145"/>
+<polygon id="wide-head-review-build" class="asvg-arrow" data-arrow-for="edge-review-build" points="884,145 880,136 888,136"/>
+<text id="wide-edge-label-review-build" class="asvg-edge-label" data-edge-label-for="edge-review-build" x="607" y="479" text-anchor="middle">Changes</text>
+</g>
+<g id="wide-nodes">
+<g id="wide-node-request" class="asvg-node" data-node-id="request" data-motion-target="node-request" aria-label="Request: Describe the expected outcome.">
+<rect data-node-box="" class="asvg-node-box" x="32" y="145" width="264" height="112" rx="12"/>
+<text class="asvg-label" data-node-text=""><tspan x="52" y="183">Request</tspan></text>
+<text class="asvg-detail" data-node-text=""><tspan x="52" y="217">Describe the expected</tspan><tspan x="52" y="237">outcome.</tspan></text>
+</g>
+<g id="wide-node-plan" class="asvg-node" data-node-id="plan" data-motion-target="node-plan" aria-label="Plan: Choose a small, testable change.">
+<rect data-node-box="" class="asvg-node-box" x="392" y="145" width="264" height="112" rx="12"/>
+<text class="asvg-label" data-node-text=""><tspan x="412" y="183">Plan</tspan></text>
+<text class="asvg-detail" data-node-text=""><tspan x="412" y="217">Choose a small, testable</tspan><tspan x="412" y="237">change.</tspan></text>
+</g>
+<g id="wide-node-build" class="asvg-node" data-node-id="build" data-motion-target="node-build" aria-label="Implement: Create the change and check its behavior.">
+<rect data-node-box="" class="asvg-node-box" x="752" y="145" width="264" height="112" rx="12"/>
+<text class="asvg-label" data-node-text=""><tspan x="772" y="183">Implement</tspan></text>
+<text class="asvg-detail" data-node-text=""><tspan x="772" y="217">Create the change and</tspan><tspan x="772" y="237">check its behavior.</tspan></text>
+</g>
+<g id="wide-node-review" class="asvg-node" data-node-id="review" data-motion-target="node-review" aria-label="Review: Compare the result with the acceptance criteria.">
+<rect data-node-box="" class="asvg-node-box" x="32" y="345" width="264" height="112" rx="12"/>
+<text class="asvg-label" data-node-text=""><tspan x="52" y="383">Review</tspan></text>
+<text class="asvg-detail" data-node-text=""><tspan x="52" y="417">Compare the result with the</tspan><tspan x="52" y="437">acceptance criteria.</tspan></text>
+</g>
+<g id="wide-node-ready" class="asvg-node" data-node-id="ready" data-motion-target="node-ready" aria-label="Ready: Share the reviewed result.">
+<rect data-node-box="" class="asvg-node-box" x="392" y="345" width="264" height="112" rx="12"/>
+<text class="asvg-label" data-node-text=""><tspan x="412" y="383">Ready</tspan></text>
+<text class="asvg-detail" data-node-text=""><tspan x="412" y="417">Share the reviewed result.</tspan></text>
+</g>
+</g>
+<circle id="wide-pulse-request-plan" class="asvg-pulse" data-motion-target="pulse-request-plan" data-path-target="edge-request-plan" cx="0" cy="0" r="5" opacity="0" aria-hidden="true"/>
+<circle id="wide-pulse-plan-build" class="asvg-pulse" data-motion-target="pulse-plan-build" data-path-target="edge-plan-build" cx="0" cy="0" r="5" opacity="0" aria-hidden="true"/>
+<circle id="wide-pulse-build-review" class="asvg-pulse" data-motion-target="pulse-build-review" data-path-target="edge-build-review" cx="0" cy="0" r="5" opacity="0" aria-hidden="true"/>
+<circle id="wide-pulse-review-ready" class="asvg-pulse" data-motion-target="pulse-review-ready" data-path-target="edge-review-ready" cx="0" cy="0" r="5" opacity="0" aria-hidden="true"/>
+<circle id="wide-pulse-review-build" class="asvg-pulse" data-motion-target="pulse-review-build" data-path-target="edge-review-build" cx="0" cy="0" r="5" opacity="0" aria-hidden="true"/>
+</svg>
+</div>
+    <div class="asvg-compact"><svg xmlns="http://www.w3.org/2000/svg" id="compact-root" class="asvg-svg" viewBox="0 0 360 1211" width="360" height="1211" role="img" aria-labelledby="compact-title compact-desc" data-asvg-variant="compact">
+<title id="compact-title">From request to reviewed work</title>
+<desc id="compact-desc">An illustrative workflow in which review can return an implementation for changes before it is ready.</desc>
+<metadata>{&quot;description&quot;: &quot;An illustrative workflow in which review can return an implementation for changes before it is ready.&quot;, &quot;duration&quot;: 4.0, &quot;edges&quot;: [{&quot;from_id&quot;: &quot;request&quot;, &quot;id&quot;: &quot;request-plan&quot;, &quot;label&quot;: &quot;&quot;, &quot;to_id&quot;: &quot;plan&quot;}, {&quot;from_id&quot;: &quot;plan&quot;, &quot;id&quot;: &quot;plan-build&quot;, &quot;label&quot;: &quot;&quot;, &quot;to_id&quot;: &quot;build&quot;}, {&quot;from_id&quot;: &quot;build&quot;, &quot;id&quot;: &quot;build-review&quot;, &quot;label&quot;: &quot;&quot;, &quot;to_id&quot;: &quot;review&quot;}, {&quot;from_id&quot;: &quot;review&quot;, &quot;id&quot;: &quot;review-ready&quot;, &quot;label&quot;: &quot;Accepted&quot;, &quot;to_id&quot;: &quot;ready&quot;}, {&quot;from_id&quot;: &quot;review&quot;, &quot;id&quot;: &quot;review-build&quot;, &quot;label&quot;: &quot;Changes&quot;, &quot;to_id&quot;: &quot;build&quot;}], &quot;height&quot;: 640, &quot;language&quot;: &quot;en&quot;, &quot;layout&quot;: &quot;process&quot;, &quot;nodes&quot;: [{&quot;detail&quot;: &quot;Describe the expected outcome.&quot;, &quot;evidence&quot;: &quot;illustrative&quot;, &quot;id&quot;: &quot;request&quot;, &quot;label&quot;: &quot;Request&quot;, &quot;source_ids&quot;: []}, {&quot;detail&quot;: &quot;Choose a small, testable change.&quot;, &quot;evidence&quot;: &quot;illustrative&quot;, &quot;id&quot;: &quot;plan&quot;, &quot;label&quot;: &quot;Plan&quot;, &quot;source_ids&quot;: []}, {&quot;detail&quot;: &quot;Create the change and check its behavior.&quot;, &quot;evidence&quot;: &quot;illustrative&quot;, &quot;id&quot;: &quot;build&quot;, &quot;label&quot;: &quot;Implement&quot;, &quot;source_ids&quot;: []}, {&quot;detail&quot;: &quot;Compare the result with the acceptance criteria.&quot;, &quot;evidence&quot;: &quot;illustrative&quot;, &quot;id&quot;: &quot;review&quot;, &quot;label&quot;: &quot;Review&quot;, &quot;source_ids&quot;: []}, {&quot;detail&quot;: &quot;Share the reviewed result.&quot;, &quot;evidence&quot;: &quot;illustrative&quot;, &quot;id&quot;: &quot;ready&quot;, &quot;label&quot;: &quot;Ready&quot;, &quot;source_ids&quot;: []}], &quot;sources&quot;: [], &quot;theme&quot;: &quot;light&quot;, &quot;title&quot;: &quot;From request to reviewed work&quot;, &quot;width&quot;: 1120}</metadata>
+<style>
+#compact-root{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;color:#17253e}
+#compact-root .asvg-background{fill:#f7f9fd}
+#compact-root text{fill:#17253e}
+#compact-root .asvg-title{font-size:28px;font-weight:650;letter-spacing:-0.5px}
+#compact-root .asvg-eyebrow{font-size:10px;font-weight:600;letter-spacing:1.6px;fill:#53637b}
+#compact-root .asvg-header-rule{stroke:#cbd5e4;stroke-width:1}
+#compact-root .asvg-node-box{fill:#ffffff;stroke:#cbd5e4;stroke-width:1.5}
+#compact-root .asvg-label{font-size:18px;font-weight:600}
+#compact-root .asvg-detail{font-size:14px;fill:#53637b}
+#compact-root .asvg-edge{fill:none;stroke:#7c8da7;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0}
+#compact-root .asvg-arrow{fill:#7c8da7}
+#compact-root .asvg-edge-label{font-size:13px;font-weight:500;fill:#53637b;stroke:#f7f9fd;stroke-width:5;stroke-linejoin:round;paint-order:stroke}
+#compact-root .asvg-pulse{fill:#2856cf;stroke:#ffffff;stroke-width:2;opacity:0}
+</style>
+<rect class="asvg-background" width="360" height="1211"/>
+<text class="asvg-eyebrow" x="32" y="20">PROCESS / SVG INFOGRAPHIC</text>
+<text class="asvg-title"><tspan x="32" y="48">From request to</tspan><tspan x="32" y="82">reviewed work</tspan></text>
+<path class="asvg-header-rule" d="M32 106H328"/>
+<g id="compact-connections">
+<path id="compact-edge-request-plan" class="asvg-edge" data-motion-target="edge-request-plan" pathLength="1" d="M144 291 L144 379"/>
+<polygon id="compact-head-request-plan" class="asvg-arrow" data-arrow-for="edge-request-plan" points="144,379 140,370 148,370"/>
+<path id="compact-edge-plan-build" class="asvg-edge" data-motion-target="edge-plan-build" pathLength="1" d="M144 491 L144 579"/>
+<polygon id="compact-head-plan-build" class="asvg-arrow" data-arrow-for="edge-plan-build" points="144,579 140,570 148,570"/>
+<path id="compact-edge-build-review" class="asvg-edge" data-motion-target="edge-build-review" pathLength="1" d="M144 691 L144 779"/>
+<polygon id="compact-head-build-review" class="asvg-arrow" data-arrow-for="edge-build-review" points="144,779 140,770 148,770"/>
+<path id="compact-edge-review-ready" class="asvg-edge" data-motion-target="edge-review-ready" pathLength="1" d="M144 891 L144 979"/>
+<polygon id="compact-head-review-ready" class="asvg-arrow" data-arrow-for="edge-review-ready" points="144,979 140,970 148,970"/>
+<text id="compact-edge-label-review-ready" class="asvg-edge-label" data-edge-label-for="edge-review-ready" x="192.96" y="939" text-anchor="middle">Accepted</text>
+<path id="compact-edge-review-build" class="asvg-edge" data-motion-target="edge-review-build" pathLength="1" d="M144 891 L144 921 L298 921 L298 549 L144 549 L144 579"/>
+<polygon id="compact-head-review-build" class="asvg-arrow" data-arrow-for="edge-review-build" points="144,579 140,570 148,570"/>
+<text id="compact-edge-label-review-build" class="asvg-edge-label" data-edge-label-for="edge-review-build" x="221" y="913" text-anchor="middle">Changes</text>
+</g>
+<g id="compact-nodes">
+<g id="compact-node-request" class="asvg-node" data-node-id="request" data-motion-target="node-request" aria-label="Request: Describe the expected outcome.">
+<rect data-node-box="" class="asvg-node-box" x="24" y="179" width="240" height="112" rx="12"/>
+<text class="asvg-label" data-node-text=""><tspan x="44" y="217">Request</tspan></text>
+<text class="asvg-detail" data-node-text=""><tspan x="44" y="251">Describe the expected</tspan><tspan x="44" y="271">outcome.</tspan></text>
+</g>
+<g id="compact-node-plan" class="asvg-node" data-node-id="plan" data-motion-target="node-plan" aria-label="Plan: Choose a small, testable change.">
+<rect data-node-box="" class="asvg-node-box" x="24" y="379" width="240" height="112" rx="12"/>
+<text class="asvg-label" data-node-text=""><tspan x="44" y="417">Plan</tspan></text>
+<text class="asvg-detail" data-node-text=""><tspan x="44" y="451">Choose a small, testable</tspan><tspan x="44" y="471">change.</tspan></text>
+</g>
+<g id="compact-node-build" class="asvg-node" data-node-id="build" data-motion-target="node-build" aria-label="Implement: Create the change and check its behavior.">
+<rect data-node-box="" class="asvg-node-box" x="24" y="579" width="240" height="112" rx="12"/>
+<text class="asvg-label" data-node-text=""><tspan x="44" y="617">Implement</tspan></text>
+<text class="asvg-detail" data-node-text=""><tspan x="44" y="651">Create the change and</tspan><tspan x="44" y="671">check its behavior.</tspan></text>
+</g>
+<g id="compact-node-review" class="asvg-node" data-node-id="review" data-motion-target="node-review" aria-label="Review: Compare the result with the acceptance criteria.">
+<rect data-node-box="" class="asvg-node-box" x="24" y="779" width="240" height="112" rx="12"/>
+<text class="asvg-label" data-node-text=""><tspan x="44" y="817">Review</tspan></text>
+<text class="asvg-detail" data-node-text=""><tspan x="44" y="851">Compare the result with</tspan><tspan x="44" y="871">the acceptance criteria.</tspan></text>
+</g>
+<g id="compact-node-ready" class="asvg-node" data-node-id="ready" data-motion-target="node-ready" aria-label="Ready: Share the reviewed result.">
+<rect data-node-box="" class="asvg-node-box" x="24" y="979" width="240" height="112" rx="12"/>
+<text class="asvg-label" data-node-text=""><tspan x="44" y="1017">Ready</tspan></text>
+<text class="asvg-detail" data-node-text=""><tspan x="44" y="1051">Share the reviewed</tspan><tspan x="44" y="1071">result.</tspan></text>
+</g>
+</g>
+<circle id="compact-pulse-request-plan" class="asvg-pulse" data-motion-target="pulse-request-plan" data-path-target="edge-request-plan" cx="0" cy="0" r="5" opacity="0" aria-hidden="true"/>
+<circle id="compact-pulse-plan-build" class="asvg-pulse" data-motion-target="pulse-plan-build" data-path-target="edge-plan-build" cx="0" cy="0" r="5" opacity="0" aria-hidden="true"/>
+<circle id="compact-pulse-build-review" class="asvg-pulse" data-motion-target="pulse-build-review" data-path-target="edge-build-review" cx="0" cy="0" r="5" opacity="0" aria-hidden="true"/>
+<circle id="compact-pulse-review-ready" class="asvg-pulse" data-motion-target="pulse-review-ready" data-path-target="edge-review-ready" cx="0" cy="0" r="5" opacity="0" aria-hidden="true"/>
+<circle id="compact-pulse-review-build" class="asvg-pulse" data-motion-target="pulse-review-build" data-path-target="edge-review-build" cx="0" cy="0" r="5" opacity="0" aria-hidden="true"/>
+</svg>
+</div>
+  </section>
+  <section class="asvg-controls" aria-label="Playback controls">
+    <div class="asvg-timeline-label">
+      <label for="asvg-timeline">Timeline</label>
+      <output id="asvg-time" for="asvg-timeline">4.0 / 4.0 s</output>
+    </div>
+    <div class="asvg-control-row">
+      <button id="asvg-play" type="button" aria-label="Play animation from beginning">Play</button>
+      <button id="asvg-overview" type="button" class="asvg-secondary">Overview</button>
+      <input id="asvg-timeline" type="range" min="0" max="4.0" step="0.01"
+             value="4.0" aria-label="Timeline, seconds">
+    </div>
+    <p id="asvg-status" role="status" aria-live="polite">Complete overview</p>
+  </section>
+  <details class="asvg-provenance">
+    <summary>Content status and sources</summary>
+    <p>These references come from the brief. Source support and factual accuracy require a separate review.</p>
+    <ul><li><strong>Request</strong>: Illustrative</li><li><strong>Plan</strong>: Illustrative</li><li><strong>Implement</strong>: Illustrative</li><li><strong>Review</strong>: Illustrative</li><li><strong>Ready</strong>: Illustrative</li></ul>
+    <p>No external sources were supplied.</p>
+  </details>
+  <noscript><p>The complete diagram is visible. Playback requires JavaScript.</p></noscript>
+</main>
+<script id="asvg-data" type="application/json">{"durationSeconds":4.0,"language":"en","ui":{"diagram":"Animated diagram","controls":"Playback controls","timeline":"Timeline","timelineAria":"Timeline, seconds","play":"Play","pause":"Pause","overview":"Overview","playFromStart":"Play animation from beginning","playAnimation":"Play animation","pauseAnimation":"Pause animation","complete":"Complete overview","paused":"Paused","playing":"Playing","reducedMotion":"Reduced motion: use the timeline or overview.","timeAria":"{time} of {duration} seconds","invalidTime":"Timeline time must be a finite number of seconds","provenance":"Content status and sources","provenanceNote":"These references come from the brief. Source support and factual accuracy require a separate review.","noSources":"No external sources were supplied.","noScript":"The complete diagram is visible. Playback requires JavaScript.","infographic":"SVG INFOGRAPHIC","layouts":{"process":"PROCESS","architecture":"ARCHITECTURE","comparison":"COMPARISON"},"evidence":{"illustrative":"Illustrative","user-provided":"User-provided","sourced":"Source references supplied"}},"beats":[{"target":"node-request","effect":"reveal","start":0.0,"duration":0.256},{"target":"node-plan","effect":"reveal","start":0.256,"duration":0.256},{"target":"node-build","effect":"reveal","start":0.512,"duration":0.256},{"target":"node-review","effect":"reveal","start":0.768,"duration":0.256},{"target":"node-ready","effect":"reveal","start":1.024,"duration":0.256},{"target":"edge-request-plan","effect":"draw","start":1.4,"duration":0.36},{"target":"edge-plan-build","effect":"draw","start":1.512,"duration":0.36},{"target":"edge-build-review","effect":"draw","start":1.6239999999999999,"duration":0.36},{"target":"edge-review-ready","effect":"draw","start":1.736,"duration":0.36},{"target":"edge-review-build","effect":"draw","start":1.8479999999999999,"duration":0.36},{"target":"pulse-request-plan","effect":"flow","start":2.4,"duration":0.20800000000000002},{"target":"pulse-plan-build","effect":"flow","start":2.608,"duration":0.20800000000000002},{"target":"pulse-build-review","effect":"flow","start":2.816,"duration":0.20800000000000002},{"target":"pulse-review-ready","effect":"flow","start":3.024,"duration":0.20800000000000002},{"target":"pulse-review-build","effect":"flow","start":3.232,"duration":0.20800000000000002}]}</script>
+<script>/* One state function owns all visible motion. The playback clock is an adapter. */
+(() => {
+  "use strict";
+  const root = document.getElementById("asvg-player");
+  const specification = JSON.parse(document.getElementById("asvg-data").textContent);
+  const ui = specification.ui;
+  const duration = specification.durationSeconds;
+  const formatSeconds = number => number.toLocaleString(specification.language, {
+    minimumFractionDigits: 1, maximumFractionDigits: 1
+  });
+  const playButton = document.getElementById("asvg-play");
+  const overviewButton = document.getElementById("asvg-overview");
+  const slider = document.getElementById("asvg-timeline");
+  const clock = document.getElementById("asvg-time");
+  const status = document.getElementById("asvg-status");
+  const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const targets = new Map();
+  for (const element of root.querySelectorAll("[data-motion-target]")) {
+    const key = element.dataset.motionTarget;
+    if (!targets.has(key)) targets.set(key, []);
+    targets.get(key).push(element);
+  }
+  const arrows = Array.from(root.querySelectorAll("[data-arrow-for]"));
+  const labels = Array.from(root.querySelectorAll("[data-edge-label-for]"));
+  const pulsePaths = new Map();
+  for (const pulse of root.querySelectorAll("[data-path-target]")) {
+    const local = pulse.closest("svg");
+    const path = local.querySelector(`[data-motion-target="${pulse.dataset.pathTarget}"]`);
+    pulsePaths.set(pulse, {path, length: path.getTotalLength()});
+  }
+  let time = duration;
+  let playing = false;
+  let animationFrame = 0;
+  let origin = 0;
+  const clamp = number => Math.max(0, Math.min(1, number));
+  const progress = (t, beat) => clamp((t - beat.start) / beat.duration);
+  const smooth = number => number * number * (3 - 2 * number);
+
+  function applyAt(seconds) {
+    if (typeof seconds !== "number" || !Number.isFinite(seconds)) {
+      throw new TypeError(ui.invalidTime);
+    }
+    time = Math.max(0, Math.min(duration, seconds));
+    // Restore every property we own before deriving the requested state.
+    for (const [key, elements] of targets) {
+      for (const element of elements) {
+        element.style.opacity = key.startsWith("pulse-") ? "0" : "1";
+        element.style.transform = "none";
+        if (key.startsWith("edge-")) element.style.strokeDashoffset = "0";
+        if (key.startsWith("pulse-")) {
+          element.setAttribute("cx", "0");
+          element.setAttribute("cy", "0");
+        }
+      }
+    }
+    arrows.forEach(element => { element.style.opacity = "1"; });
+    labels.forEach(element => { element.style.opacity = "1"; });
+    for (const beat of specification.beats) {
+      const p = progress(time, beat);
+      for (const element of targets.get(beat.target) || []) {
+        if (beat.effect === "reveal") {
+          const eased = 1 - (1 - p) ** 3;
+          element.style.opacity = String(eased);
+          element.style.transform = `translateY(${8 * (1 - eased)}px)`;
+        } else if (beat.effect === "draw") {
+          element.style.strokeDashoffset = String(1 - smooth(p));
+        } else if (beat.effect === "flow" && p > 0 && p < 1) {
+          const geometry = pulsePaths.get(element);
+          if (geometry) {
+            const point = geometry.path.getPointAtLength(geometry.length * p);
+            element.setAttribute("cx", String(point.x));
+            element.setAttribute("cy", String(point.y));
+            element.style.opacity = "1";
+          }
+        }
+      }
+      if (beat.effect === "draw") {
+        const alpha = String(clamp((time - beat.start - beat.duration) / .12));
+        arrows.filter(element => element.dataset.arrowFor === beat.target)
+          .forEach(element => { element.style.opacity = alpha; });
+        labels.filter(element => element.dataset.edgeLabelFor === beat.target)
+          .forEach(element => { element.style.opacity = alpha; });
+      }
+    }
+    slider.value = String(time);
+    const current = formatSeconds(time), total = formatSeconds(duration);
+    slider.setAttribute("aria-valuetext", ui.timeAria.replace("{time}", current).replace("{duration}", total));
+    clock.textContent = `${current} / ${total} s`;
+  }
+
+  function pause() {
+    playing = false;
+    cancelAnimationFrame(animationFrame);
+    playButton.textContent = ui.play;
+    playButton.setAttribute("aria-label", time >= duration ? ui.playFromStart : ui.playAnimation);
+    status.textContent = preference.matches ? ui.reducedMotion :
+      time >= duration ? ui.complete : ui.paused;
+  }
+
+  function renderAt(seconds) {
+    pause();
+    applyAt(seconds);
+    status.textContent = preference.matches ? ui.reducedMotion :
+      time >= duration ? ui.complete : ui.paused;
+  }
+
+  function showStatic() {
+    renderAt(duration);
+  }
+
+  function tick(now) {
+    if (!playing) return;
+    applyAt((now - origin) / 1000);
+    if (time >= duration) pause();
+    else animationFrame = requestAnimationFrame(tick);
+  }
+
+  function play() {
+    if (preference.matches) {
+      showStatic();
+      return;
+    }
+    if (playing) return;
+    if (time >= duration) applyAt(0);
+    origin = performance.now() - time * 1000;
+    playing = true;
+    playButton.textContent = ui.pause;
+    playButton.setAttribute("aria-label", ui.pauseAnimation);
+    status.textContent = ui.playing;
+    animationFrame = requestAnimationFrame(tick);
+  }
+
+  function preferenceChanged() {
+    if (preference.matches) showStatic();
+    else pause();
+    playButton.disabled = preference.matches;
+  }
+
+  playButton.addEventListener("click", () => playing ? pause() : play());
+  overviewButton.addEventListener("click", showStatic);
+  slider.addEventListener("input", () => renderAt(Number(slider.value)));
+  preference.addEventListener("change", preferenceChanged);
+  window.addEventListener("beforeprint", showStatic);
+  document.addEventListener("visibilitychange", () => { if (document.hidden) pause(); });
+  window.infographic = Object.freeze({durationSeconds: duration, renderAt, showStatic, play, pause,
+    getTime: () => time, isPlaying: () => playing});
+  showStatic();
+  preferenceChanged();
+})();
+</script>
+</body>
+</html>

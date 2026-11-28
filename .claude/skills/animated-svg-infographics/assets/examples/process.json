@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "title": "From request to reviewed work",
+  "description": "An illustrative workflow in which review can return an implementation for changes before it is ready.",
+  "layout": "process",
+  "theme": "light",
+  "width": 1120,
+  "height": 640,
+  "duration": 4,
+  "language": "en",
+  "nodes": [
+    {"id": "request", "label": "Request", "detail": "Describe the expected outcome.", "evidence": "illustrative"},
+    {"id": "plan", "label": "Plan", "detail": "Choose a small, testable change.", "evidence": "illustrative"},
+    {"id": "build", "label": "Implement", "detail": "Create the change and check its behavior.", "evidence": "illustrative"},
+    {"id": "review", "label": "Review", "detail": "Compare the result with the acceptance criteria.", "evidence": "illustrative"},
+    {"id": "ready", "label": "Ready", "detail": "Share the reviewed result.", "evidence": "illustrative"}
+  ],
+  "edges": [
+    {"id": "request-plan", "from": "request", "to": "plan"},
+    {"id": "plan-build", "from": "plan", "to": "build"},
+    {"id": "build-review", "from": "build", "to": "review"},
+    {"id": "review-ready", "from": "review", "to": "ready", "label": "Accepted"},
+    {"id": "review-build", "from": "review", "to": "build", "label": "Changes"}
+  ],
+  "sources": []
+}

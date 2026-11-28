@@ -1,0 +1,54 @@
+{
+  "browser": {
+    "reason": "Run asvg.py inspect index.html --out qa",
+    "status": "not_run"
+  },
+  "factual_support": {
+    "nodes": [
+      {
+        "id": "request",
+        "source_ids": [],
+        "status": "illustrative"
+      },
+      {
+        "id": "plan",
+        "source_ids": [],
+        "status": "illustrative"
+      },
+      {
+        "id": "build",
+        "source_ids": [],
+        "status": "illustrative"
+      },
+      {
+        "id": "review",
+        "source_ids": [],
+        "status": "illustrative"
+      },
+      {
+        "id": "ready",
+        "source_ids": [],
+        "status": "illustrative"
+      }
+    ],
+    "reason": "Source references are validated structurally; their support is not verified automatically",
+    "status": "not_verified"
+  },
+  "format_version": 1,
+  "generator": "animated-svg-infographics",
+  "structural": {
+    "checks": [
+      "scene schema",
+      "graph references",
+      "layout constraints",
+      "SVG XML",
+      "unique SVG IDs",
+      "portable SVG content"
+    ],
+    "status": "passed"
+  },
+  "visual_review": {
+    "reason": "Inspect actual rendered frames",
+    "status": "not_run"
+  }
+}

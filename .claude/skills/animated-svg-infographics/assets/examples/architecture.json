@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "title": "Illustrative application architecture",
+  "description": "A browser sends requests to an API. The API uses a cache, a database, and a worker for background work.",
+  "layout": "architecture",
+  "theme": "blueprint",
+  "width": 1120,
+  "height": 640,
+  "duration": 4,
+  "language": "en",
+  "nodes": [
+    {"id": "browser", "label": "Browser", "detail": "Shows the interface and sends requests.", "evidence": "illustrative"},
+    {"id": "api", "label": "API", "detail": "Validates requests and coordinates data access.", "evidence": "illustrative"},
+    {"id": "cache", "label": "Cache", "detail": "Keeps reusable responses.", "evidence": "illustrative"},
+    {"id": "database", "label": "Database", "detail": "Stores durable records.", "evidence": "illustrative"},
+    {"id": "worker", "label": "Worker", "detail": "Performs background tasks.", "evidence": "illustrative"}
+  ],
+  "edges": [
+    {"id": "browser-api", "from": "browser", "to": "api", "label": "Request"},
+    {"id": "api-cache", "from": "api", "to": "cache", "label": "Lookup"},
+    {"id": "api-database", "from": "api", "to": "database", "label": "Read/write"},
+    {"id": "api-worker", "from": "api", "to": "worker", "label": "Task"},
+    {"id": "worker-database", "from": "worker", "to": "database", "label": "Result"}
+  ],
+  "sources": []
+}

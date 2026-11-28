@@ -1,0 +1,40 @@
+{
+  "artifacts": [
+    {
+      "bytes": 12521,
+      "path": "animated.svg",
+      "sha256": "a22e3fa6a6870f649a439dfe4f09c959c18bb5bf3d26b0f5431c2b39ab9f2960"
+    },
+    {
+      "bytes": 31532,
+      "path": "index.html",
+      "sha256": "e71a56ab7f1c44148bb568373c359193b545b5c472f9c0efcbf422a299cd177a"
+    },
+    {
+      "bytes": 1564,
+      "path": "scene.json",
+      "sha256": "26a3ef17ea7b9ead316817911be66db91d3a1e92d44aa6deafbeeaa78f31262f"
+    },
+    {
+      "bytes": 9102,
+      "path": "static.svg",
+      "sha256": "e13401fb7e6fddbe6a08ba880f844156827d3fa482abd031b74cdf1e64061492"
+    },
+    {
+      "bytes": 1166,
+      "path": "validation.json",
+      "sha256": "d9613dbe1e8d3dae8e13b9fd584b72fd6d5784fc4cdf1d717e0f1561aa4b30f3"
+    }
+  ],
+  "canvas": {
+    "height": 640,
+    "width": 1120
+  },
+  "duration_seconds": 4.0,
+  "format_version": 1,
+  "generator": "animated-svg-infographics",
+  "layout": "process",
+  "scene_sha256": "26a3ef17ea7b9ead316817911be66db91d3a1e92d44aa6deafbeeaa78f31262f",
+  "title": "From request to reviewed work",
+  "version": "0.1.0"
+}

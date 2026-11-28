@@ -1,0 +1,66 @@
+# Output compatibility and verification
+
+## Choose the correct artifact
+
+| Artifact | Capability | Verification boundary |
+| --- | --- | --- |
+| `static.svg` | Complete vector overview; no timeline. | Check the intended viewer's SVG/font behavior. |
+| `animated.svg` | Standalone SVG with embedded CSS, no JavaScript, finite animation. | Check the actual image embedding or preview destination. |
+| `index.html` | Inline SVG, controls, seeking, compact layout, reduced-motion handling. | Requires a browser document context with JavaScript enabled. |
+| `scene.json` | Editable source data. | Validate before rebuilding. |
+| `manifest.json`, `validation.json` | Build records and structural validation. | These do not imply that visual inspection occurred. |
+
+The runtime does not export MP4, GIF, narration, or transparent video. It does not
+import arbitrary SVG or fetch external icon packs. Do not offer those as completed
+features.
+
+## SVG image contexts
+
+SVG shown through `<img>` or CSS image properties has restrictions: JavaScript is
+disabled and external resources are restricted. A self-contained CSS animation
+avoids a dependency on a scripting context, but support in a particular preview,
+converter, or browser embedding must still be checked. See
+[MDN: SVG as an image](https://developer.mozilla.org/en-US/docs/Web/SVG/Guides/SVG_as_an_image).
+
+Do not embed the HTML player's script in a README and expect it to execute.
+GitHub sanitizes rendered Markdown HTML, including scripts. A reliable documentation
+pattern is a static SVG linked to the HTML player. Referenced SVG images use a
+different processing context, so test their animation separately. See
+[GitHub markup processing](https://github.com/github/markup#github-markup).
+
+## Motion and accessibility
+
+Retain a readable complete state when `prefers-reduced-motion: reduce` is active.
+The portable animation is finite and at most five seconds; the HTML player starts
+with an overview and supplies user controls. Reduced-motion support is distinct
+from general keyboard and label accessibility.
+
+Check the actual output rather than inferring compliance from a CSS rule. Background
+tabs, embedded previews, and host policies can alter playback. These artifacts
+are not accompanied by a claim of complete WCAG conformance.
+
+Sources: [MDN reduced motion](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion),
+[W3C understanding Pause, Stop, Hide](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide).
+
+## Three distinct review statuses
+
+1. **Structural validation:** JSON fields, IDs, references, and supported content
+   satisfy the runtime's rules.
+2. **Browser inspection:** the browser loaded and measured the output and exercised
+   supported interactions. Read its report to know which checks actually ran.
+3. **Visual review:** a person or image-capable agent opened the rendered frames and
+   assessed clarity, labels, arrows, and the narrative.
+
+Keep these statuses separate in delivery notes. A missing browser means browser
+checks were unavailable; a saved screenshot that nobody inspected is not visual
+approval. Source-provenance validation is not independent factual verification.
+
+## Focused verification procedure
+
+Open the static overview and selected transition/final frames. Verify the same
+labels and relationships exist across outputs. Exercise HTML play and pause, seek
+3 → 1 → 3 seconds, and compare the repeated 3-second state. Inspect compact width
+and reduced motion. Record concrete errors with an element ID or evidence path.
+
+Use the optional `inspect` CLI for supported browser checks. If dependencies are
+missing, retain the generated bundle and report which checks remain unperformed.
