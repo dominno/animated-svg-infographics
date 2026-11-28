@@ -34,11 +34,6 @@ intended destination; see the [compatibility guide](.claude/skills/animated-svg-
 
 ## Install the skill
 
-The repository is private. Installation requires an account with access to
-`dominno/animated-svg-infographics` and Git authentication configured for that
-account. The [Skills CLI installation reference](https://github.com/vercel-labs/skills/blob/main/docs/commands.md#private-repositories)
-describes private-repository authentication and supported source formats.
-
 From the project where your coding agent will work:
 
 ```sh
@@ -71,7 +66,7 @@ work; the renderer does not call an LLM or retrieve factual sources.
 
 ## Run directly
 
-You can use the renderer without an agent. From an authenticated checkout:
+You can use the renderer without an agent. From a local checkout:
 
 ```sh
 git clone https://github.com/dominno/animated-svg-infographics.git

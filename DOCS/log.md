@@ -85,3 +85,11 @@ and its evidence artifact for the remote verification outcome.
   accent survives GIF quantization and the decoded durations sum to 6.4 seconds.
 - All 46 existing tests passed; `git diff --check` passed. Runtime behavior and
   its existing browser-verification status remain unchanged.
+
+## 2026-11-28 — README installation wording
+
+- Simplified the installation section and removed repository access prerequisites
+  from the README at the user's request.
+- Kept the installation commands and animated preview intact.
+- Verified the edited text, ran the existing test suite, and checked the diff
+  before publishing this documentation-only change.
