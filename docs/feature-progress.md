@@ -23,3 +23,19 @@ Release gates remain: real Chromium inspection of all delivered outputs, real ho
 ## Architecture invariant
 
 Any new storyboard belongs to the domain. New format exports live in optional adapters, not the core or the application. Keep one canonical SVG and HTML rendering pipeline, a thin CLI, existing small ports, and testable pure layout and timeline functions. Do not duplicate the installed skill under `.agents`.
+
+
+## Third-round hardening (2026-11-29)
+
+Implemented: pre-execution HTML re-render trust check for GIF, bounded frame
+memory, browser script-error handling, validation of decoded GIF timing and
+frame count, a truthful architecture role map, and regression tests against
+forged manifest hashes. No changes were made to domain models, ports,
+layout, or timeline in this iteration.
+
+Still open: full Chromium inspection of shipped examples, complete CI execution,
+visual inspection of SVG documentation images, a confidential vulnerability
+reporting channel, and a public release. The current SVG documentation
+illustrations are built by a **separate documentation generator** (not the
+installed skill). Migrating them to a canonical scene-based pipeline is
+future work requiring evidence-preserving layout decisions.

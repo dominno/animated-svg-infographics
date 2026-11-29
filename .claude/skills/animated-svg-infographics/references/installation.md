@@ -162,3 +162,15 @@ deterministic structural record.
 The inspector checks browser behavior and records evidence; a visual review
 requires opening the frames. See [compatibility](compatibility.md). Core generation
 works offline, source URLs are never fetched, and no API key is needed.
+
+
+### Exported GIF trust boundary
+
+Use `asvg.py export OUT/index.html --format gif --out preview.gif` only with
+a **complete generated bundle**, including its `scene.json` and
+`manifest.json`. The current renderer re-creates the HTML from the scene
+and verifies byte equality; this intentionally rejects old or edited player
+HTML. Rebuild the scene after upgrading the skill. The exporter does not
+accept arbitrary HTML pages and does not provide a secure sandbox for them.
+GIF conversion is an optional dependency; ordinary SVG generation requires
+only the standard library.

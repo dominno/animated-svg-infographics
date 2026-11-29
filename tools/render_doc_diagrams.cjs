@@ -7,7 +7,8 @@ const root=path.resolve(__dirname,"..");
 function escapeXml(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&apos;");}
 function renderDocSvg(d){
  const cardHeight=118, step=144, top=176, end=top+d.cards.length*step+12, h=Math.max(500,end+80),w=800;
- const compare=d.kind==="comparison";
+ const compare=d.kind!=="flow";
+ const roles=d.kind==="roles";
  let out=[`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-labelledby="title description">`,
  `<title id="title">${escapeXml(d.title)}</title><desc id="description">${escapeXml(d.subtitle)}. ${d.cards.map((n,i)=>`${i+1}: ${n[0]}. ${n[1]}`).join(". ")}</desc>`,
  `<rect width="${w}" height="${h}" fill="#f8fafc"/>`,
@@ -29,13 +30,13 @@ function renderDocSvg(d){
   const y=top+i*step;
   const [name,detail]=d.cards[i];
   out.push(`<g>`, `<rect x="54" y="${y}" width="692" height="${cardHeight}" rx="18" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>`,
-  `<rect x="54" y="${y}" width="8" height="${cardHeight}" rx="3" fill="${i===0?"#2563eb":i===d.cards.length-1?"#16a34a":"#7c3aed"}"/>`,
+  `<rect x="54" y="${y}" width="8" height="${cardHeight}" rx="3" fill="${roles?"#2563eb":i===0?"#2563eb":i===d.cards.length-1?"#16a34a":"#7c3aed"}"/>`,
   `<circle cx="97" cy="${y+39}" r="22" fill="#dbeafe"/><text x="97" y="${y+46}" text-anchor="middle" fill="#1e40af" font-family="system-ui,sans-serif" font-size="20" font-weight="700">${String(i+1).padStart(2,"0")}</text>`,
   `<text x="137" y="${y+43}" fill="#0f172a" font-family="system-ui,sans-serif" font-size="25" font-weight="700">${escapeXml(name)}</text>`,
   `<text x="137" y="${y+82}" fill="#475569" font-family="system-ui,sans-serif" font-size="17">${escapeXml(detail)}</text>`,
   `</g>`);
  }
- out.push(`<text x="54" y="${h-38}" fill="#64748b" font-size="15" font-family="system-ui,sans-serif">${compare?"Cards represent related outputs, not execution stages.":"Arrows show explanation order, not measured execution time."}</text>`, `</svg>\n`);
+ out.push(`<text x="54" y="${h-38}" fill="#64748b" font-size="15" font-family="system-ui,sans-serif">${roles?"Roles are not a pipeline. For dependency arrows, see docs/architecture.md.":compare?"Cards represent related outputs, not execution stages.":"Arrows show explanation order, not measured execution time."}</text>`, `</svg>\n`);
  return out.join("\n");
 }
 const models=JSON.parse(fs.readFileSync(path.join(root,"docs/diagrams/models.json"),"utf8"));

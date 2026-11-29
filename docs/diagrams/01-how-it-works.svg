@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="1420" viewBox="0 0 800 1420" role="img" aria-labelledby="title description">
-<title id="title">HOW THE SKILL WORKS</title><desc id="description">From a natural-language request to a verified SVG infographic. 1: Brief. Audience, purpose, labels, and evidence. 2: AI agent + SKILL.md. Turn the brief into an explicit storyboard. 3: scene.json. Editable nodes, edges, source references. 4: Validation. Schema, graph, text and responsive fit. 5: Core layout + timeline. Deterministic geometry and animation beats. 6: Renderer adapters. Standalone SVG and responsive HTML. 7: Quality checks. Structural, browser and visual statuses. 8: Deliver. Files, editable scene, validation and caveats</desc>
+<title id="title">HOW THE SKILL WORKS</title><desc id="description">From a natural-language request to a reviewable SVG infographic. 1: Brief. Audience, purpose, labels, and evidence. 2: AI agent + SKILL.md. Turn the brief into an explicit storyboard. 3: scene.json. Editable nodes, edges, source references. 4: Validation. Schema, graph, text and responsive fit. 5: Core layout + timeline. Deterministic geometry and animation beats. 6: Renderer adapters. Standalone SVG and responsive HTML. 7: Quality checks. Structural, browser and visual statuses. 8: Deliver. Files, editable scene, validation and caveats</desc>
 <rect width="800" height="1420" fill="#f8fafc"/>
 <rect x="0" y="0" width="800" height="12" fill="#2563eb"/>
 <text x="54" y="69" fill="#2563eb" font-size="15" font-weight="700" letter-spacing="3.3" font-family="system-ui,sans-serif">ANIMATED SVG INFOGRAPHICS</text>
 <text x="54" y="118" fill="#0f172a" font-size="33" font-weight="800" font-family="system-ui,sans-serif">HOW THE SKILL WORKS</text>
-<text x="54" y="154" fill="#475569" font-size="18" font-family="system-ui,sans-serif">From a natural-language request to a verified SVG infographic</text>
+<text x="54" y="154" fill="#475569" font-size="18" font-family="system-ui,sans-serif">From a natural-language request to a reviewable SVG infographic</text>
 <g fill="none" stroke="#64748b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
 <path d="M400 300 V313"/><path d="m391 303 9 10 9 -10"/>
 <path d="M400 444 V457"/><path d="m391 447 9 10 9 -10"/>

@@ -8,29 +8,85 @@ from __future__ import annotations
 from hashlib import sha256
 from io import BytesIO
 from pathlib import Path
+import json
 import math
 import os
 import shutil
 import tempfile
 
+from ..core.contracts import FORMAT_VERSION, GENERATOR
+from ..core.layout import layout_scene
 from ..core.models import SceneError
+from ..core.timeline import build_timeline
+from ..core.validation import parse_scene
+from .html import HtmlRenderer
+
+_MAX_HTML_BYTES = 8_000_000
+_MAX_MANIFEST_BYTES = 100_000
+_MAX_SCENE_BYTES = 1_000_000
+_MAX_TOTAL_FRAME_PIXELS = 80_000_000
+
+
+def _read_bounded(path: Path, limit: int) -> bytes:
+    if path.is_symlink() or not path.is_file() or path.stat().st_size > limit:
+        raise SceneError("GIF export requires a regular generated file within size limits: " + path.name)
+    return path.read_bytes()
+
+
+def _trusted_html(html: Path) -> bytes:
+    """Verify identities and actual rendered content; hashes alone are not authorization."""
+    if html.name != "index.html":
+        raise SceneError("GIF export requires generated index.html inside its bundle directory")
+    html_bytes = _read_bounded(html, _MAX_HTML_BYTES)
+    scene_bytes = _read_bounded(html.parent / "scene.json", _MAX_SCENE_BYTES)
+    manifest_bytes = _read_bounded(html.parent / "manifest.json", _MAX_MANIFEST_BYTES)
+    try:
+        manifest = json.loads(manifest_bytes)
+        if (type(manifest["format_version"]) is not int
+                or manifest["format_version"] != FORMAT_VERSION
+                or manifest["generator"] != GENERATOR):
+            raise SceneError("GIF export requires a recognized generated bundle manifest")
+        artifacts = manifest["artifacts"]
+        if (not isinstance(artifacts, list)
+                or len({item["path"] for item in artifacts}) != len(artifacts)):
+            raise SceneError("GIF bundle manifest contains duplicate artifact names")
+        by_name = {item["path"]: item for item in artifacts}
+        for name, content in (("index.html", html_bytes), ("scene.json", scene_bytes)):
+            record = by_name[name]
+            if (record["sha256"] != sha256(content).hexdigest()
+                    or type(record["bytes"]) is not int
+                    or record["bytes"] != len(content)):
+                raise SceneError("GIF bundle artifact hash/size mismatch: " + name)
+        if manifest["scene_sha256"] != sha256(scene_bytes).hexdigest():
+            raise SceneError("GIF bundle scene hash mismatch")
+        scene = parse_scene(json.loads(scene_bytes))
+        composition = layout_scene(scene)
+        layout_scene(scene, compact=True)
+        rendered = HtmlRenderer().render(composition, build_timeline(composition)).encode("utf-8")
+    except SceneError:
+        raise
+    except (ValueError, KeyError, TypeError, UnicodeError, IndexError, AttributeError) as exc:
+        raise SceneError("GIF export requires an intact generated scene and manifest") from exc
+    if rendered != html_bytes:
+        raise SceneError("HTML does not match the installed trusted player; rebuild the bundle")
+    return html_bytes
 
 
 def export_gif(html: Path, destination: Path, fps: int = 12, hold_seconds: float = 0.8,
                overwrite: bool = False) -> dict:
-    if not isinstance(fps, int) or isinstance(fps, bool) or not 1 <= fps <= 30:
+    if type(fps) is not int or not 1 <= fps <= 30:
         raise SceneError("GIF fps must be an integer from 1 to 30")
-    if not math.isfinite(hold_seconds) or not 0 <= hold_seconds <= 5:
+    if (isinstance(hold_seconds, bool) or not isinstance(hold_seconds, (int, float))
+            or not math.isfinite(hold_seconds) or not 0 <= hold_seconds <= 5):
         raise SceneError("GIF hold must be a number from 0 to 5 seconds")
-    if not html.is_file():
-        raise SceneError("Generated HTML player does not exist: " + str(html))
-    html_bytes = html.read_bytes()
-    if b'id="asvg-player"' not in html_bytes or b'id="asvg-data"' not in html_bytes:
-        raise SceneError("GIF export accepts only generated asvg HTML player files")
+    if destination.suffix.lower() != ".gif":
+        raise SceneError("GIF destination must end with .gif")
     if destination.exists() and not overwrite:
         raise SceneError("GIF output already exists; pass --force to replace it")
     if destination.resolve() == html.resolve():
         raise SceneError("GIF destination cannot be the HTML input")
+    # Preflight without importing optional browser dependencies or executing JS.
+    html_bytes = _trusted_html(html)
     try:
         from PIL import Image
         from playwright.sync_api import sync_playwright
@@ -49,24 +105,34 @@ def export_gif(html: Path, destination: Path, fps: int = 12, hold_seconds: float
             try:
                 page = browser.new_page(viewport={"width": 1440, "height": 1100},
                                         device_scale_factor=1)
-                page.route("**/*", lambda route: route.continue_()
-                           if route.request.url.startswith(("file:", "data:")) else route.abort())
-                # set_content works even in restricted environments that block
-                # file/data navigations, and generated HTML is fully self-contained.
+                # A verified bundle is self-contained; no external request is needed.
+                page.route("**/*", lambda route: route.abort())
+                errors = []
+                page.on("pageerror", lambda exc: errors.append(str(exc)))
                 page.set_content(html_bytes.decode("utf-8"), wait_until="load")
                 page.evaluate("document.fonts.ready")
+                if errors:
+                    raise SceneError("GIF player JavaScript failed: " + errors[0])
                 duration = page.evaluate("window.infographic && window.infographic.durationSeconds")
-                if not isinstance(duration, (int, float)) or not math.isfinite(duration) or not 0 < duration <= 600:
+                if (isinstance(duration, bool) or not isinstance(duration, (int, float))
+                        or not math.isfinite(duration) or not 0 < duration <= 5):
                     raise SceneError("HTML player has no valid finite timeline")
                 svg = page.locator(".asvg-wide svg")
                 if svg.count() != 1 or not svg.is_visible():
                     raise SceneError("Expected one visible wide asvg SVG in the generated player")
+                dimensions = svg.bounding_box()
+                if not dimensions or dimensions["width"] <= 0 or dimensions["height"] <= 0:
+                    raise SceneError("GIF scene has invalid SVG dimensions")
                 count = max(2, int(math.ceil(duration * fps)) + 1)
+                if count * math.ceil(dimensions["width"]) * math.ceil(dimensions["height"]) > _MAX_TOTAL_FRAME_PIXELS:
+                    raise SceneError("GIF exceeds safe frame memory budget; reduce fps or canvas size")
                 for index in range(count):
                     seconds = min(duration, index / fps)
                     page.evaluate("seconds => window.infographic.renderAt(seconds)", seconds)
                     with Image.open(BytesIO(svg.screenshot(animations="disabled"))) as image:
                         frames.append(image.convert("RGB"))
+                if errors:
+                    raise SceneError("GIF player JavaScript failed: " + errors[0])
             finally:
                 browser.close()
     except SceneError:
@@ -89,6 +155,16 @@ def export_gif(html: Path, destination: Path, fps: int = 12, hold_seconds: float
     try:
         indexed[0].save(tempname, format="GIF", save_all=True, append_images=indexed[1:],
                         duration=durations, loop=0, disposal=2, optimize=True)
+        with Image.open(tempname) as decoded:
+            if decoded.format != "GIF" or decoded.n_frames < 2 or decoded.size != frames[0].size:
+                raise SceneError("GIF encoding produced an invalid or static preview")
+            encoded_frames = decoded.n_frames
+            actual_duration = 0
+            for index in range(decoded.n_frames):
+                decoded.seek(index)
+                actual_duration += decoded.info.get("duration", 0)
+        if abs(actual_duration - sum(durations)) > 20:
+            raise SceneError("GIF timing changed unexpectedly during encoding")
         os.replace(tempname, destination)
     finally:
         if os.path.exists(tempname):
@@ -96,5 +172,6 @@ def export_gif(html: Path, destination: Path, fps: int = 12, hold_seconds: float
     result = destination.read_bytes()
     return {"status": "exported", "format": "gif", "file": str(destination.resolve()),
             "source_sha256": sha256(html_bytes).hexdigest(), "sha256": sha256(result).hexdigest(),
-            "bytes": len(result), "sampled_frames": len(frames), "duration_ms": sum(durations),
+            "bytes": len(result), "sampled_frames": len(frames), "encoded_frames": encoded_frames,
+            "duration_ms": actual_duration, "width": frames[0].width, "height": frames[0].height,
             "browser": "chromium", "visual_review": "not_run"}

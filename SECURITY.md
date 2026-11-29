@@ -44,3 +44,13 @@ for rendering limits.
 
 Before announcing a supported public release, the maintainer should verify a
 working confidential report channel and record the real browser/CI outcome.
+
+
+## Optional GIF export
+
+The export adapter does not treat arbitrary HTML containing player element
+IDs as trusted. Before starting Chromium, it verifies the generated bundle's
+manifest and scene identities and re-renders the HTML with the installed
+renderer. Modified or incompatible HTML is rejected. External requests
+remain blocked during export. This does not make arbitrary third-party
+HTML safe to open, and hashes alone are not a security signature.

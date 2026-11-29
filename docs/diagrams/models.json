@@ -1,7 +1,7 @@
 {
   "01-how-it-works": {
     "title": "HOW THE SKILL WORKS",
-    "subtitle": "From a natural-language request to a verified SVG infographic",
+    "subtitle": "From a natural-language request to a reviewable SVG infographic",
     "kind": "flow",
     "cards": [
       [
@@ -40,8 +40,8 @@
   },
   "02-hexagonal-architecture": {
     "title": "HEXAGONAL ARCHITECTURE",
-    "subtitle": "One domain model, dependency direction toward a pure core",
-    "kind": "flow",
+    "subtitle": "Responsibilities, not stages; see the dependency graph in architecture.md",
+    "kind": "roles",
     "cards": [
       [
         "CLI (composition root)",

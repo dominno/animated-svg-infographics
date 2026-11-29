@@ -1,10 +1,25 @@
 # Versions, source snapshots, and releases
 
-The current implementation identifies itself as **0.3.0**. Scene format and bundle
+The current implementation identifies itself as **0.3.1**. Scene format and bundle
 format remain **1**; they are separate contracts from the generator version.
 A version string in source is not evidence that a GitHub Release, tag, or successful
 CI run exists. Consult the actual [releases](https://github.com/dominno/animated-svg-infographics/releases)
 and [verification record](verification.md).
+
+## 0.3.1 — development security and documentation hardening
+
+- GIF export now requires the original generated `index.html`, `scene.json`,
+  and `manifest.json`, with valid content hashes and byte-for-byte regeneration
+  by the installed renderer **before** running Chromium.
+- Export checks actual decoded GIF timing/frame counts, blocks external
+  requests, detects JavaScript errors, and limits aggregate frame pixels.
+- The SVG architecture overview no longer suggests an incorrect execution
+  chain; precise dependency arrows remain in the Mermaid graph.
+- Added regressions for a modified player with a forged matching manifest hash,
+  a missing manifest, malformed export paths, and role-map semantics.
+- These are development changes, not a signed release or proof of full CI.
+  See [third critical review](council-round-3.md) and
+  [verification](verification.md).
 
 ## 0.3.0 — development source, not a tagged release
 

@@ -1,4 +1,5 @@
 """Documentation illustrations, optional GIF boundaries, and manual player stepping."""
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -34,6 +35,14 @@ class DocumentationSvgTests(unittest.TestCase):
                     self.assertIn(title, desc)
                     self.assertIn(detail, desc)
 
+    def test_hexagonal_guide_is_a_role_map_not_a_fake_execution_chain(self):
+        models = json.loads((ROOT / "docs/diagrams/models.json").read_text(encoding="utf-8"))
+        self.assertEqual(models["02-hexagonal-architecture"]["kind"], "roles")
+        root = ET.parse(ROOT / "docs/diagrams/02-hexagonal-architecture.svg").getroot()
+        namespace = {"s": "http://www.w3.org/2000/svg"}
+        self.assertFalse(root.findall(".//s:path", namespace))
+        self.assertIn("Roles are not a pipeline", " ".join(root.itertext()))
+
     @unittest.skipUnless(shutil.which("node"), "Node.js required for developer SVG regeneration")
     def test_diagram_generation_is_reproducible(self):
         result = subprocess.run(["node", str(ROOT / "tools/render_doc_diagrams.cjs"), "--check"],
@@ -54,6 +63,57 @@ class GifExportBoundaryTests(unittest.TestCase):
                     export_gif(html, output, **kwargs)
             with self.assertRaises(SceneError):
                 export_gif(folder / "missing.html", output)
+
+
+    def test_tampered_player_rejected_even_with_forged_manifest_hash(self):
+        from animated_svg.adapters.filesystem import FileArtifactStore
+        from animated_svg.adapters.svg import SvgRenderer
+        from animated_svg.application.build import build_bundle
+        scene = json.loads((SKILL / "assets/examples/process.json").read_text(encoding="utf-8"))
+        with tempfile.TemporaryDirectory() as work:
+            root = Path(work)
+            bundle = root / "bundle"
+            build_bundle(scene, bundle,
+                         {"static.svg": SvgRenderer(),
+                          "animated.svg": SvgRenderer(animated=True),
+                          "index.html": HtmlRenderer()}, FileArtifactStore())
+            html = bundle / "index.html"
+            manifest_path = bundle / "manifest.json"
+            original = html.read_bytes()
+            # This passes the old two-marker guard, and the attacker also updates
+            # the untrusted manifest hash. Only trusted regeneration detects it.
+            altered = original.replace(b"window.infographic = Object.freeze(",
+                                       b"window.untrustedCode = true; window.infographic = Object.freeze(", 1)
+            self.assertNotEqual(altered, original)
+            self.assertIn(b'id="asvg-player"', altered)
+            self.assertIn(b'id="asvg-data"', altered)
+            html.write_bytes(altered)
+            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+            entry = next(item for item in manifest["artifacts"] if item["path"] == "index.html")
+            entry["sha256"] = hashlib.sha256(altered).hexdigest()
+            entry["bytes"] = len(altered)
+            manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+            output = root / "not-created.gif"
+            with self.assertRaisesRegex(SceneError, "does not match the installed trusted player"):
+                export_gif(html, output)
+            self.assertFalse(output.exists())
+
+            # The manifest is required, not just two HTML marker IDs.
+            html.write_bytes(original)
+            manifest_path.unlink()
+            with self.assertRaisesRegex(SceneError, "manifest.json"):
+                export_gif(html, output)
+            self.assertFalse(output.exists())
+
+    def test_file_name_and_output_extension_are_explicit(self):
+        with tempfile.TemporaryDirectory() as work:
+            root = Path(work)
+            html = root / "index.html"
+            html.write_text("<html></html>", encoding="utf-8")
+            with self.assertRaisesRegex(SceneError, "end with .gif"):
+                export_gif(html, root / "preview.html")
+            with self.assertRaisesRegex(SceneError, "manifest.json"):
+                export_gif(html, root / "preview.gif")
 
 
 class StepPlayerTests(unittest.TestCase):
@@ -92,6 +152,13 @@ class GifExportBrowserTests(unittest.TestCase):
             with Image.open(dest / "preview.gif") as image:
                 self.assertEqual(image.format, "GIF")
                 self.assertGreater(image.n_frames, 3)
+                self.assertEqual(report["encoded_frames"], image.n_frames)
+                self.assertEqual((report["width"], report["height"]), image.size)
+                actual_duration = 0
+                for index in range(image.n_frames):
+                    image.seek(index)
+                    actual_duration += image.info.get("duration", 0)
+                self.assertEqual(actual_duration, report["duration_ms"])
 
 
 if __name__ == "__main__":

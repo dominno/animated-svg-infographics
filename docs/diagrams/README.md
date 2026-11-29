@@ -12,10 +12,10 @@ The documentation generator is a small, isolated developer utility, **not** an a
 | Diagram | Explains |
 | --- | --- |
 | [01 — How it works](01-how-it-works.svg) | Prompt, agent, editable scene, core, output and verification |
-| [02 — Hexagonal architecture](02-hexagonal-architecture.svg) | Composition root, application, ports, core and adapters |
+| [02 — Hexagonal architecture](02-hexagonal-architecture.svg) | Role map (no implied sequence); [precise dependency arrows](../architecture.md) |
 | [03 — Output formats](03-output-formats.svg) | SVG, HTML, and evidence records as peers |
 | [04 — Animation timeline](04-animation-timeline.svg) | Reveal, draw, flow, overview and seeking |
 | [05 — Quality assurance](05-quality-assurance.svg) | Independent checks, repair loop and truthful statuses |
 | [06 — First infographic](06-first-infographic.svg) | Install, author, validate, build, review, share |
 
-**Reading notes:** The architecture diagram is an introduction to responsibilities, not a UML dependency diagram; use [architecture.md](../architecture.md) for precise dependency directions. The three delivery outputs are peers. In the QA diagram, the orange return line denotes an optional repair iteration. Browser and visual results remain `not_run` until performed. The underlying [build verification record](../verification.md) explains the current status.
+**Reading notes:** The architecture diagram intentionally has no connecting arrows: it is a role map, not an execution sequence or a UML dependency diagram; use [architecture.md](../architecture.md) for precise dependency directions. The three delivery outputs are peers. In the QA diagram, the orange return line denotes an optional repair iteration. Browser and visual results remain `not_run` until performed. The underlying [build verification record](../verification.md) explains the current status.

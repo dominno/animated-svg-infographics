@@ -218,10 +218,16 @@ python3 -m playwright install chromium
 python3 "$ASVG_SKILL_DIR/scripts/asvg.py" export out/process/index.html --format gif --out out/process.gif --fps 12 --hold 0.8
 ```
 
-This export samples the production player's time positions, adds a final reading
-hold, and reports hashes and the actual browser status. Use `--force` for intentional
-replacement. Use `ASVG_CHROMIUM_EXECUTABLE` to point to a system Chromium.
-The export is not a browser quality certificate; inspect the resulting GIF.
+This export samples the production player's time positions and adds a final
+reading hold. It requires the **original generated bundle**: `index.html`,
+`scene.json`, and `manifest.json` must be together and match the current
+installed renderer. Arbitrary or manually edited HTML is rejected **before
+Chromium launches**; rebuild using `asvg.py build` after updating the skill.
+Maximum animation and aggregate frame sizes are bounded to prevent excessive
+memory consumption. The report includes actual decoded GIF timing, size,
+encoded and sampled frame counts, and SHA-256 identities. Use `--force` for
+intentional replacement and `ASVG_CHROMIUM_EXECUTABLE` for system Chromium.
+A GIF export is not browser/visual certification; inspect the result.
 
 ## Architecture and research
 
