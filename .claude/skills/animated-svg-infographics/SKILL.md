@@ -39,7 +39,10 @@ bento dashboards, many moving particles, multiple independent chart/card
 animations or a visual composition similar to an editorial infographic.
 
 For Scene v2 read [bento authoring](references/bento-v2.md) and start from
-`assets/examples/bento.json`. Its version-2 input defines 1–12 bounded
+`assets/examples/bento.json`. For an advanced *slow, smooth* infographic,
+prefer `assets/examples/bento-showcase.json`: its 12-second narrative uses
+deliberate overlapping motion, longer particle reveals, and incremental
+counter updates. Preserve the static complete overview. Its version-2 input defines 1–12 bounded
 panels and explicit `animations` (target, effect, absolute start/duration).
 Preserve exact user-supplied values, declare fictional/demo numbers as
 illustrative, and do not infer factual numbers from a screenshot.
@@ -52,7 +55,10 @@ panel-level opacity effects (`fade`, `rise`, `pulse`) are rejected
 rather than silently ignoring authored animation instructions.
 
 V2 outputs use the same six-file bundle and `asvg.py validate/build/inspect`
-commands as v1. The standalone animated SVG uses CSS-only motion, while the
+commands as v1. When preparing a README animation, sample the actual
+HTML player at roughly 16–20 frames/second rather than stretching
+10 discrete frames across several seconds. Retain a calm final hold,
+a readable motion-free fallback, and source-linked preview evidence. The standalone animated SVG uses CSS-only motion, while the
 HTML player seeks those exact CSS animations. Verify at mobile (390 px)
 and wide sizes and report real browser results separately. The optional
 GIF export accepts only a complete trusted generated bundle; use

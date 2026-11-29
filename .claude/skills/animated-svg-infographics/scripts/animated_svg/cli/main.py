@@ -55,7 +55,7 @@ def parser() -> argparse.ArgumentParser:
     result.add_argument("--version", action="version", version=__version__)
     commands = result.add_subparsers(dest="command", required=True)
     init = commands.add_parser("init", help="Copy an editable scene example")
-    init.add_argument("--template", choices=["process", "architecture", "comparison", "polish", "bento", "trend"], default="process")
+    init.add_argument("--template", choices=["process", "architecture", "comparison", "polish", "bento", "trend", "bento-showcase"], default="process")
     init.add_argument("--output", type=Path, required=True)
     validate = commands.add_parser("validate", help="Validate scene, references, and layout")
     validate.add_argument("scene", type=Path)
@@ -87,7 +87,7 @@ def main(argv=None) -> int:
             example = SKILL_DIR / "assets" / "examples" / (args.template + ".json")
             content = example.read_text(encoding="utf-8")
             data = json.loads(content)
-            parse_v2(data) if args.template in ("bento", "trend") else parse_scene(data)
+            parse_v2(data) if args.template in ("bento", "trend", "bento-showcase") else parse_scene(data)
             args.output.parent.mkdir(parents=True, exist_ok=True)
             with args.output.open("x", encoding="utf-8", newline="\n") as stream:
                 stream.write(content)

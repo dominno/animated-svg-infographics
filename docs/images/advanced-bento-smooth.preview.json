@@ -1,0 +1,16 @@
+{
+  "bytes": 1347012,
+  "decoded_duration_ms": 14870,
+  "encoded_frames": 200,
+  "fps_target": 18,
+  "gif_sha256": "2e94e2ff8c54e921ed958aede6034be10b15676a6bbb44a8ff9a37f9325f18af",
+  "height": 446,
+  "hold_seconds": 1.8,
+  "initial_hold_seconds": 0.4,
+  "loop_transition_frames": 11,
+  "sampled_frames": 217,
+  "source_duration_seconds": 12,
+  "source_html_sha256": "0668a7f9e016620a1b623f31476e8eadaf5a85440af81c081ce2cfb1a5cc74e3",
+  "visual_review": "not_run",
+  "width": 720
+}

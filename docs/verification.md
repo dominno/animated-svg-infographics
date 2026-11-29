@@ -1,5 +1,17 @@
 # Verification record
 
+## 0.6.1 smooth README showcase (2026-11-30)
+
+The current advanced first-README GIF is generated from a dedicated
+12-second [Scene v2 showcase](examples/bento-showcase/). It contains
+200 decoded GIF frames at an 18 FPS sampling target and a 14.87-second
+loop; the output is about 1.35 MB. The fully editable scene, script-free
+SVG, HTML player, static fallback and SHA-256 preview report are committed.
+See [focused verification](verification-0.6.1.md) for precise evidence,
+including 20 local v2 tests with real Chromium enabled. This does
+**not** establish completion of the full hosted release matrix.
+
+
 ## Fifth council follow-up — 2026-11-29
 
 The post-review implementation snapshot is

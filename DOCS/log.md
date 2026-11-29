@@ -280,3 +280,25 @@ and its evidence artifact for the remote verification outcome.
 - Hosted GitHub Actions run 46322506077 failed without executing any steps
   in checked Chromium, Python 3.10 or installer jobs; no full-matrix pass.
   Pinned the immutable source commit in the release guide.
+
+
+## 2026-11-30 — Calm 0.6.1 README showcase
+
+- Replaced the previous ten-frame first README preview with a **separate**
+  version-2 illustrative `bento-showcase` scene and deterministic
+  source-linked browser sampling. The original bento fixture is retained.
+- Twelve seconds of deliberately paced overlapping animation, with 36
+  count-up states and longer per-particle reveal durations; the existing
+  Core/Renderer/ArtifactStore architecture is unchanged.
+- 720×446 GIF sampled at 18 target FPS from real HTML/CSS animation states.
+  217 sampled positions, 200 encoded frames, 14,870ms loop including a
+  400ms opening hold, 1800ms poster hold and short crossfade. Actual
+  file: 1,347,012 bytes, optimized shared 96-color palette and GIF disposal=1.
+- Added exact SHA-256 preview report, checked-in static/animated SVG,
+  interactive HTML and editable Scene v2 source with integrity manifest.
+  The preview tool delegates its input trust check to the existing GIF
+  adapter; it does not duplicate animation interpolation.
+- Focused local v2: 20/20 tests passed with optional real Chromium enabled.
+  Separate Scene v2 inspector passed wide 1520px and compact 390px.
+  Full v1/v2 hosted CI and external-host/assistive-technology checks are
+  release gates and are not claimed as passed.

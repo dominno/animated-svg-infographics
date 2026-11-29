@@ -1,0 +1,629 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="bento-root" class="asvg-bento-svg" data-asvg-v2="bento" lang="en" xml:lang="en" role="img" aria-labelledby="bento-title bento-desc" width="1440" height="892" viewBox="0 0 1440 892">
+<title id="bento-title">Developer Ecosystem in Motion</title>
+<desc id="bento-desc">A calm, twelve-second seven-panel introduction to an illustrative developer ecosystem. All figures are fictional.</desc>
+<style>#bento-root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+#bento-root text{font-family:inherit}
+#bento-root .v2-link{fill:none;stroke-width:.7;opacity:.6}</style>
+<rect width="1440" height="892" fill="#efece6"/>
+<text font-size="38" font-weight="800" fill="#292721"><tspan x="26" y="47">Developer Ecosystem in Motion</tspan></text>
+<text font-size="17" font-weight="400" fill="#736d63"><tspan x="26" y="79">A calm, twelve-second seven-panel introduction to an illustrative developer ecosystem. All figures are fictional.</tspan></text>
+<text x="1422" y="25" text-anchor="end" font-size="11" fill="#736d63">SCENE V2 · BENTO</text>
+<g transform="translate(26 130)"><g id="bento-network" class="v2-panel" data-panel-id="network" data-panel-type="network">
+<rect x="0.75" y="0.75" width="918.5" height="454.5" rx="13" fill="#fbfaf6" stroke="#332f2a" stroke-width="1.6"/>
+<rect x="0" y="0" width="920" height="4" rx="2" fill="#9e7fad"/>
+<text font-size="15" font-weight="750" fill="#292721"><tspan x="16" y="29">01 Ecosystem • connected components</tspan></text>
+<path d="M13 44 H907" stroke="#d8d2c8" stroke-width="1"/>
+<g transform="translate(16 54)">
+<path id="bento-network-link-0" class="v2-link" pathLength="1" d="M278.12 148.61 L634.29 214.07" stroke="#d8d2c8"/>
+<path id="bento-network-link-1" class="v2-link" pathLength="1" d="M695.47 207.73 L692.7 158.96" stroke="#d8d2c8"/>
+<path id="bento-network-link-2" class="v2-link" pathLength="1" d="M501.32 161.93 L391.09 171.8" stroke="#d8d2c8"/>
+<path id="bento-network-link-3" class="v2-link" pathLength="1" d="M391.09 171.8 L651.96 125.06" stroke="#d8d2c8"/>
+<path id="bento-network-link-4" class="v2-link" pathLength="1" d="M358.9 302.64 L534.29 204.99" stroke="#d8d2c8"/>
+<path id="bento-network-link-5" class="v2-link" pathLength="1" d="M694.21 136.08 L429.25 78.41" stroke="#d8d2c8"/>
+<path id="bento-network-link-6" class="v2-link" pathLength="1" d="M209.07 212.72 L212.88 183.89" stroke="#d8d2c8"/>
+<path id="bento-network-link-7" class="v2-link" pathLength="1" d="M389.82 112.75 L648.28 196.68" stroke="#d8d2c8"/>
+<path id="bento-network-link-8" class="v2-link" pathLength="1" d="M648.28 196.68 L530.93 176.82" stroke="#d8d2c8"/>
+<path id="bento-network-link-9" class="v2-link" pathLength="1" d="M227.04 156.15 L388.26 161.38" stroke="#d8d2c8"/>
+<path id="bento-network-link-10" class="v2-link" pathLength="1" d="M329.7 164.8 L659.41 276.83" stroke="#d8d2c8"/>
+<path id="bento-network-link-11" class="v2-link" pathLength="1" d="M640.49 255.36 L429.25 78.41" stroke="#d8d2c8"/>
+<path id="bento-network-link-12" class="v2-link" pathLength="1" d="M563.56 132.89 L546.75 173.78" stroke="#d8d2c8"/>
+<path id="bento-network-link-13" class="v2-link" pathLength="1" d="M203.06 146.16 L583.25 211.09" stroke="#d8d2c8"/>
+<path id="bento-network-link-14" class="v2-link" pathLength="1" d="M607.35 179.13 L538.91 287.1" stroke="#d8d2c8"/>
+<path id="bento-network-link-15" class="v2-link" pathLength="1" d="M609.5 210.82 L494.61 228.68" stroke="#d8d2c8"/>
+<path id="bento-network-link-16" class="v2-link" pathLength="1" d="M623.94 216.5 L517.37 156.59" stroke="#d8d2c8"/>
+<path id="bento-network-link-17" class="v2-link" pathLength="1" d="M523.78 150.11 L652.3 267.99" stroke="#d8d2c8"/>
+<path id="bento-network-link-18" class="v2-link" pathLength="1" d="M652.95 185.32 L716.65 152.76" stroke="#d8d2c8"/>
+<path id="bento-network-link-19" class="v2-link" pathLength="1" d="M638.79 225.13 L322.68 211.13" stroke="#d8d2c8"/>
+<path id="bento-network-link-20" class="v2-link" pathLength="1" d="M510.63 170.67 L533.02 159.39" stroke="#d8d2c8"/>
+<path id="bento-network-link-21" class="v2-link" pathLength="1" d="M509.3 271.45 L638.79 225.13" stroke="#d8d2c8"/>
+<path id="bento-network-link-22" class="v2-link" pathLength="1" d="M652.95 185.32 L212.88 183.89" stroke="#d8d2c8"/>
+<path id="bento-network-link-23" class="v2-link" pathLength="1" d="M336.87 203.35 L366.42 274.15" stroke="#d8d2c8"/>
+<path id="bento-network-link-24" class="v2-link" pathLength="1" d="M339.52 119.39 L375.34 228.23" stroke="#d8d2c8"/>
+<path id="bento-network-link-25" class="v2-link" pathLength="1" d="M592.29 223.35 L694.81 164.16" stroke="#d8d2c8"/>
+<path id="bento-network-link-26" class="v2-link" pathLength="1" d="M517.37 156.59 L433.99 256.35" stroke="#d8d2c8"/>
+<path id="bento-network-link-27" class="v2-link" pathLength="1" d="M325.01 170.57 L369.45 194.53" stroke="#d8d2c8"/>
+<path id="bento-network-link-28" class="v2-link" pathLength="1" d="M617.7 151.49 L551.55 94.42" stroke="#d8d2c8"/>
+<path id="bento-network-link-29" class="v2-link" pathLength="1" d="M533.02 159.39 L517.32 155.37" stroke="#d8d2c8"/>
+<path id="bento-network-link-30" class="v2-link" pathLength="1" d="M298.36 119.12 L665.6 143.78" stroke="#d8d2c8"/>
+<path id="bento-network-link-31" class="v2-link" pathLength="1" d="M429.66 256.86 L659.41 276.83" stroke="#d8d2c8"/>
+<path id="bento-network-link-32" class="v2-link" pathLength="1" d="M494.3 259.17 L625.07 129.46" stroke="#d8d2c8"/>
+<path id="bento-network-link-33" class="v2-link" pathLength="1" d="M288.81 181.23 L609.5 210.82" stroke="#d8d2c8"/>
+<path id="bento-network-link-34" class="v2-link" pathLength="1" d="M565.11 157.37 L492.26 226.54" stroke="#d8d2c8"/>
+<path id="bento-network-link-35" class="v2-link" pathLength="1" d="M718.84 190.52 L393.62 245.69" stroke="#d8d2c8"/>
+<path id="bento-network-link-36" class="v2-link" pathLength="1" d="M412.17 279.72 L294.05 239.1" stroke="#d8d2c8"/>
+<path id="bento-network-link-37" class="v2-link" pathLength="1" d="M341.44 192.98 L638.79 225.13" stroke="#d8d2c8"/>
+<path id="bento-network-link-38" class="v2-link" pathLength="1" d="M617.7 151.49 L294.04 210.52" stroke="#d8d2c8"/>
+<path id="bento-network-link-39" class="v2-link" pathLength="1" d="M313.44 267.38 L557.37 125.43" stroke="#d8d2c8"/>
+<path id="bento-network-link-40" class="v2-link" pathLength="1" d="M289.99 261.65 L631.94 241.31" stroke="#d8d2c8"/>
+<path id="bento-network-link-41" class="v2-link" pathLength="1" d="M566.67 285.01 L539.65 262.7" stroke="#d8d2c8"/>
+<path id="bento-network-link-42" class="v2-link" pathLength="1" d="M469.7 134.84 L574.47 266.65" stroke="#d8d2c8"/>
+<path id="bento-network-link-43" class="v2-link" pathLength="1" d="M522.21 207.57 L415.1 88.07" stroke="#d8d2c8"/>
+<path id="bento-network-link-44" class="v2-link" pathLength="1" d="M319.35 151.16 L654.31 230.98" stroke="#d8d2c8"/>
+<path id="bento-network-link-45" class="v2-link" pathLength="1" d="M294.04 210.52 L294.05 239.1" stroke="#d8d2c8"/>
+<path id="bento-network-link-46" class="v2-link" pathLength="1" d="M547.12 212.17 L598.88 221.38" stroke="#d8d2c8"/>
+<path id="bento-network-link-47" class="v2-link" pathLength="1" d="M462.69 240.22 L640.49 255.36" stroke="#d8d2c8"/>
+<path id="bento-network-link-48" class="v2-link" pathLength="1" d="M557.37 125.43 L533.02 159.39" stroke="#d8d2c8"/>
+<path id="bento-network-link-49" class="v2-link" pathLength="1" d="M625.47 183.51 L371.99 198.98" stroke="#d8d2c8"/>
+<path id="bento-network-link-50" class="v2-link" pathLength="1" d="M556.13 192.98 L369.45 194.53" stroke="#d8d2c8"/>
+<path id="bento-network-link-51" class="v2-link" pathLength="1" d="M530.93 176.82 L427.69 275.69" stroke="#d8d2c8"/>
+<path id="bento-network-link-52" class="v2-link" pathLength="1" d="M676.07 141.55 L414.6 252.63" stroke="#d8d2c8"/>
+<path id="bento-network-link-53" class="v2-link" pathLength="1" d="M412.17 279.72 L695.47 207.73" stroke="#d8d2c8"/>
+<path id="bento-network-link-54" class="v2-link" pathLength="1" d="M648.28 196.68 L393.38 72.09" stroke="#d8d2c8"/>
+<path id="bento-network-link-55" class="v2-link" pathLength="1" d="M520.79 291.97 L566.67 285.01" stroke="#d8d2c8"/>
+<path id="bento-network-link-56" class="v2-link" pathLength="1" d="M658.99 131.97 L270.49 167.36" stroke="#d8d2c8"/>
+<path id="bento-network-link-57" class="v2-link" pathLength="1" d="M648.28 196.68 L692.7 158.96" stroke="#d8d2c8"/>
+<path id="bento-network-link-58" class="v2-link" pathLength="1" d="M592.29 223.35 L497.53 296.75" stroke="#d8d2c8"/>
+<path id="bento-network-link-59" class="v2-link" pathLength="1" d="M607.58 150.47 L724.28 169.87" stroke="#d8d2c8"/>
+<path id="bento-network-link-60" class="v2-link" pathLength="1" d="M565.76 106.52 L375.34 228.23" stroke="#d8d2c8"/>
+<path id="bento-network-link-61" class="v2-link" pathLength="1" d="M482.56 170.4 L480.47 282.23" stroke="#d8d2c8"/>
+<path id="bento-network-link-62" class="v2-link" pathLength="1" d="M574.47 266.65 L557.11 281.61" stroke="#d8d2c8"/>
+<path id="bento-network-link-63" class="v2-link" pathLength="1" d="M582.1 203.38 L523.14 189.71" stroke="#d8d2c8"/>
+<path id="bento-network-link-64" class="v2-link" pathLength="1" d="M694.21 136.08 L433.99 256.35" stroke="#d8d2c8"/>
+<path id="bento-network-link-65" class="v2-link" pathLength="1" d="M494.3 259.17 L640.49 255.36" stroke="#d8d2c8"/>
+<path id="bento-network-link-66" class="v2-link" pathLength="1" d="M599.9 142.17 L652.3 267.99" stroke="#d8d2c8"/>
+<path id="bento-network-link-67" class="v2-link" pathLength="1" d="M630.65 213.54 L665.6 143.78" stroke="#d8d2c8"/>
+<path id="bento-network-link-68" class="v2-link" pathLength="1" d="M363.1 160.75 L380.94 135.51" stroke="#d8d2c8"/>
+<path id="bento-network-link-69" class="v2-link" pathLength="1" d="M546.29 157.54 L341.44 192.98" stroke="#d8d2c8"/>
+<path id="bento-network-link-70" class="v2-link" pathLength="1" d="M509.3 271.45 L379.86 107.97" stroke="#d8d2c8"/>
+<path id="bento-network-link-71" class="v2-link" pathLength="1" d="M429.66 256.86 L545.67 175.99" stroke="#d8d2c8"/>
+<path id="bento-network-link-72" class="v2-link" pathLength="1" d="M288.81 181.23 L592.29 223.35" stroke="#d8d2c8"/>
+<path id="bento-network-link-73" class="v2-link" pathLength="1" d="M579.16 195.63 L429.25 78.41" stroke="#d8d2c8"/>
+<path id="bento-network-link-74" class="v2-link" pathLength="1" d="M665.6 143.78 L379.86 107.97" stroke="#d8d2c8"/>
+<path id="bento-network-link-75" class="v2-link" pathLength="1" d="M658.99 131.97 L352.36 101.46" stroke="#d8d2c8"/>
+<path id="bento-network-link-76" class="v2-link" pathLength="1" d="M539.65 262.7 L504.49 198.89" stroke="#d8d2c8"/>
+<path id="bento-network-link-77" class="v2-link" pathLength="1" d="M687.47 155.03 L365.36 279.21" stroke="#d8d2c8"/>
+<path id="bento-network-link-78" class="v2-link" pathLength="1" d="M572.19 288.47 L607.35 179.13" stroke="#d8d2c8"/>
+<path id="bento-network-link-79" class="v2-link" pathLength="1" d="M267.81 180.7 L285.32 212.71" stroke="#d8d2c8"/>
+<path id="bento-network-link-80" class="v2-link" pathLength="1" d="M393.38 72.09 L526.79 300.66" stroke="#d8d2c8"/>
+<path id="bento-network-link-81" class="v2-link" pathLength="1" d="M556.51 254.23 L294.04 210.52" stroke="#d8d2c8"/>
+<path id="bento-network-link-82" class="v2-link" pathLength="1" d="M528.5 160.75 L539.18 175.58" stroke="#d8d2c8"/>
+<path id="bento-network-link-83" class="v2-link" pathLength="1" d="M517.32 155.37 L604.18 166.21" stroke="#d8d2c8"/>
+<path id="bento-network-link-84" class="v2-link" pathLength="1" d="M369.45 194.53 L275.44 210.24" stroke="#d8d2c8"/>
+<path id="bento-network-link-85" class="v2-link" pathLength="1" d="M654.31 230.98 L429.7 270.41" stroke="#d8d2c8"/>
+<path id="bento-network-link-86" class="v2-link" pathLength="1" d="M313.44 267.38 L334.39 212.59" stroke="#d8d2c8"/>
+<path id="bento-network-link-87" class="v2-link" pathLength="1" d="M539.18 175.58 L469.7 134.84" stroke="#d8d2c8"/>
+<path id="bento-network-link-88" class="v2-link" pathLength="1" d="M305.68 221.34 L436.36 280.04" stroke="#d8d2c8"/>
+<path id="bento-network-link-89" class="v2-link" pathLength="1" d="M638.79 225.13 L497.53 296.75" stroke="#d8d2c8"/>
+<path id="bento-network-link-90" class="v2-link" pathLength="1" d="M248.88 243.34 L667.17 196.92" stroke="#d8d2c8"/>
+<path id="bento-network-link-91" class="v2-link" pathLength="1" d="M319.35 151.16 L466.36 169.02" stroke="#d8d2c8"/>
+<path id="bento-network-link-92" class="v2-link" pathLength="1" d="M498.56 167.57 L676.07 141.55" stroke="#d8d2c8"/>
+<path id="bento-network-link-93" class="v2-link" pathLength="1" d="M573.7 228.67 L634.29 214.07" stroke="#d8d2c8"/>
+<path id="bento-network-link-94" class="v2-link" pathLength="1" d="M490.43 295.66 L648.28 196.68" stroke="#d8d2c8"/>
+<path id="bento-network-link-95" class="v2-link" pathLength="1" d="M310.67 166.33 L371.99 198.98" stroke="#d8d2c8"/>
+<path id="bento-network-link-96" class="v2-link" pathLength="1" d="M442.83 274.48 L297.45 212.66" stroke="#d8d2c8"/>
+<path id="bento-network-link-97" class="v2-link" pathLength="1" d="M173.9 166.9 L630.65 213.54" stroke="#d8d2c8"/>
+<path id="bento-network-link-98" class="v2-link" pathLength="1" d="M522.21 207.57 L248.64 150.75" stroke="#d8d2c8"/>
+<path id="bento-network-link-99" class="v2-link" pathLength="1" d="M227.08 204.38 L571.16 221.34" stroke="#d8d2c8"/>
+<path id="bento-network-link-100" class="v2-link" pathLength="1" d="M415.1 88.07 L667.17 196.92" stroke="#d8d2c8"/>
+<path id="bento-network-link-101" class="v2-link" pathLength="1" d="M676.07 141.55 L504.49 198.89" stroke="#d8d2c8"/>
+<path id="bento-network-link-102" class="v2-link" pathLength="1" d="M546.29 157.54 L626.13 238.36" stroke="#d8d2c8"/>
+<path id="bento-network-link-103" class="v2-link" pathLength="1" d="M310.67 166.33 L579.16 195.63" stroke="#d8d2c8"/>
+<path id="bento-network-link-104" class="v2-link" pathLength="1" d="M533.51 260.54 L625.07 129.46" stroke="#d8d2c8"/>
+<path id="bento-network-link-105" class="v2-link" pathLength="1" d="M717.79 152.9 L294.05 239.1" stroke="#d8d2c8"/>
+<path id="bento-network-link-106" class="v2-link" pathLength="1" d="M490.43 295.66 L501.32 161.93" stroke="#d8d2c8"/>
+<path id="bento-network-link-107" class="v2-link" pathLength="1" d="M511.06 303.12 L209.07 212.72" stroke="#d8d2c8"/>
+<path id="bento-network-link-108" class="v2-link" pathLength="1" d="M551.55 94.42 L599.9 142.17" stroke="#d8d2c8"/>
+<path id="bento-network-link-109" class="v2-link" pathLength="1" d="M652.95 185.32 L365.36 279.21" stroke="#d8d2c8"/>
+<path id="bento-network-link-110" class="v2-link" pathLength="1" d="M369.45 194.53 L617.7 151.49" stroke="#d8d2c8"/>
+<path id="bento-network-link-111" class="v2-link" pathLength="1" d="M270.49 167.36 L313.44 267.38" stroke="#d8d2c8"/>
+<path id="bento-network-link-112" class="v2-link" pathLength="1" d="M640.49 255.36 L220.54 149.56" stroke="#d8d2c8"/>
+<path id="bento-network-link-113" class="v2-link" pathLength="1" d="M297.45 212.66 L388.26 161.38" stroke="#d8d2c8"/>
+<path id="bento-network-link-114" class="v2-link" pathLength="1" d="M246.93 279.03 L492.26 226.54" stroke="#d8d2c8"/>
+<path id="bento-network-link-115" class="v2-link" pathLength="1" d="M557.37 125.43 L275.44 210.24" stroke="#d8d2c8"/>
+<path id="bento-network-link-116" class="v2-link" pathLength="1" d="M329.03 286.82 L540.8 206.15" stroke="#d8d2c8"/>
+<path id="bento-network-link-117" class="v2-link" pathLength="1" d="M381.11 171.42 L507.53 189.64" stroke="#d8d2c8"/>
+<path id="bento-network-link-118" class="v2-link" pathLength="1" d="M389.82 112.75 L505.41 295.08" stroke="#d8d2c8"/>
+<path id="bento-network-link-119" class="v2-link" pathLength="1" d="M339.52 159.81 L659.41 276.83" stroke="#d8d2c8"/>
+<path id="bento-network-link-120" class="v2-link" pathLength="1" d="M530.93 176.82 L227.08 204.38" stroke="#d8d2c8"/>
+<path id="bento-network-link-121" class="v2-link" pathLength="1" d="M578.38 289.6 L415.1 88.07" stroke="#d8d2c8"/>
+<path id="bento-network-link-122" class="v2-link" pathLength="1" d="M602.09 161.58 L517.32 155.37" stroke="#d8d2c8"/>
+<path id="bento-network-link-123" class="v2-link" pathLength="1" d="M278.12 148.61 L469.7 134.84" stroke="#d8d2c8"/>
+<path id="bento-network-link-124" class="v2-link" pathLength="1" d="M481.91 137.01 L298.36 119.12" stroke="#d8d2c8"/>
+<path id="bento-network-link-125" class="v2-link" pathLength="1" d="M602.09 161.58 L442.96 95.32" stroke="#d8d2c8"/>
+<path id="bento-network-link-126" class="v2-link" pathLength="1" d="M227.04 156.15 L369.45 194.53" stroke="#d8d2c8"/>
+<path id="bento-network-link-127" class="v2-link" pathLength="1" d="M289.99 261.65 L412.17 279.72" stroke="#d8d2c8"/>
+<path id="bento-network-link-128" class="v2-link" pathLength="1" d="M199.37 160.81 L356.18 194.56" stroke="#d8d2c8"/>
+<path id="bento-network-link-129" class="v2-link" pathLength="1" d="M651.29 175.34 L222.31 242.01" stroke="#d8d2c8"/>
+<path id="bento-network-link-130" class="v2-link" pathLength="1" d="M388.26 161.38 L466.36 169.02" stroke="#d8d2c8"/>
+<path id="bento-network-link-131" class="v2-link" pathLength="1" d="M517.32 155.37 L692.7 158.96" stroke="#d8d2c8"/>
+<path id="bento-network-link-132" class="v2-link" pathLength="1" d="M414.6 252.63 L609.5 210.82" stroke="#d8d2c8"/>
+<path id="bento-network-link-133" class="v2-link" pathLength="1" d="M482.56 170.4 L517.32 155.37" stroke="#d8d2c8"/>
+<path id="bento-network-link-134" class="v2-link" pathLength="1" d="M380.94 135.51 L412.97 123.32" stroke="#d8d2c8"/>
+<path id="bento-network-link-135" class="v2-link" pathLength="1" d="M267.81 180.7 L371.99 198.98" stroke="#d8d2c8"/>
+<path id="bento-network-link-136" class="v2-link" pathLength="1" d="M724.28 169.87 L329.79 114.14" stroke="#d8d2c8"/>
+<path id="bento-network-link-137" class="v2-link" pathLength="1" d="M556.51 254.23 L275.44 210.24" stroke="#d8d2c8"/>
+<path id="bento-network-link-138" class="v2-link" pathLength="1" d="M429.66 256.86 L651.96 125.06" stroke="#d8d2c8"/>
+<path id="bento-network-link-139" class="v2-link" pathLength="1" d="M462.69 240.22 L616.39 274.78" stroke="#d8d2c8"/>
+<path id="bento-network-link-140" class="v2-link" pathLength="1" d="M556.51 254.23 L659.41 276.83" stroke="#d8d2c8"/>
+<path id="bento-network-link-141" class="v2-link" pathLength="1" d="M329.83 261.22 L517.37 156.59" stroke="#d8d2c8"/>
+<path id="bento-network-link-142" class="v2-link" pathLength="1" d="M380.94 135.51 L665.6 143.78" stroke="#d8d2c8"/>
+<path id="bento-network-link-143" class="v2-link" pathLength="1" d="M517.37 156.59 L285.32 212.71" stroke="#d8d2c8"/>
+<path id="bento-network-link-144" class="v2-link" pathLength="1" d="M598.88 221.38 L309.76 143.52" stroke="#d8d2c8"/>
+<path id="bento-network-link-145" class="v2-link" pathLength="1" d="M329.83 261.22 L365.36 279.21" stroke="#d8d2c8"/>
+<path id="bento-network-link-146" class="v2-link" pathLength="1" d="M553.32 177.66 L480.14 226.64" stroke="#d8d2c8"/>
+<path id="bento-network-link-147" class="v2-link" pathLength="1" d="M560.06 171.42 L462.69 240.22" stroke="#d8d2c8"/>
+<path id="bento-network-link-148" class="v2-link" pathLength="1" d="M569.02 171.25 L325.01 170.57" stroke="#d8d2c8"/>
+<path id="bento-network-link-149" class="v2-link" pathLength="1" d="M275.44 210.24 L429.7 270.41" stroke="#d8d2c8"/>
+<path id="bento-network-link-150" class="v2-link" pathLength="1" d="M648.28 196.68 L469.7 134.84" stroke="#d8d2c8"/>
+<path id="bento-network-link-151" class="v2-link" pathLength="1" d="M572.19 288.47 L357 234.73" stroke="#d8d2c8"/>
+<path id="bento-network-link-152" class="v2-link" pathLength="1" d="M585.1 217.73 L227.04 156.15" stroke="#d8d2c8"/>
+<path id="bento-network-link-153" class="v2-link" pathLength="1" d="M458.53 82.54 L469.7 134.84" stroke="#d8d2c8"/>
+<path id="bento-network-link-154" class="v2-link" pathLength="1" d="M533.02 159.39 L607.58 150.47" stroke="#d8d2c8"/>
+<path id="bento-network-link-155" class="v2-link" pathLength="1" d="M501.32 161.93 L707.09 206.84" stroke="#d8d2c8"/>
+<path id="bento-network-link-156" class="v2-link" pathLength="1" d="M517.37 156.59 L522.21 207.57" stroke="#d8d2c8"/>
+<path id="bento-network-link-157" class="v2-link" pathLength="1" d="M253.2 145.96 L572.19 288.47" stroke="#d8d2c8"/>
+<path id="bento-network-link-158" class="v2-link" pathLength="1" d="M267.81 180.7 L557.11 281.61" stroke="#d8d2c8"/>
+<path id="bento-network-link-159" class="v2-link" pathLength="1" d="M573.7 228.67 L505.41 295.08" stroke="#d8d2c8"/>
+<path id="bento-network-link-160" class="v2-link" pathLength="1" d="M270.49 167.36 L545.67 175.99" stroke="#d8d2c8"/>
+<path id="bento-network-link-161" class="v2-link" pathLength="1" d="M341.44 192.98 L528.5 160.75" stroke="#d8d2c8"/>
+<path id="bento-network-link-162" class="v2-link" pathLength="1" d="M505.41 295.08 L199.37 160.81" stroke="#d8d2c8"/>
+<path id="bento-network-link-163" class="v2-link" pathLength="1" d="M336.87 203.35 L598.88 221.38" stroke="#d8d2c8"/>
+<path id="bento-network-link-164" class="v2-link" pathLength="1" d="M546.75 173.78 L724.28 169.87" stroke="#d8d2c8"/>
+<path id="bento-network-link-165" class="v2-link" pathLength="1" d="M259.44 216.23 L609.5 210.82" stroke="#d8d2c8"/>
+<path id="bento-network-link-166" class="v2-link" pathLength="1" d="M574.47 266.65 L583.25 211.09" stroke="#d8d2c8"/>
+<path id="bento-network-link-167" class="v2-link" pathLength="1" d="M599.1 220.43 L724.28 169.87" stroke="#d8d2c8"/>
+<path id="bento-network-link-168" class="v2-link" pathLength="1" d="M494.61 228.68 L270.49 167.36" stroke="#d8d2c8"/>
+<path id="bento-network-link-169" class="v2-link" pathLength="1" d="M572.19 288.47 L375.34 228.23" stroke="#d8d2c8"/>
+<path id="bento-network-link-170" class="v2-link" pathLength="1" d="M389.82 112.75 L523.78 150.11" stroke="#d8d2c8"/>
+<path id="bento-network-link-171" class="v2-link" pathLength="1" d="M259.44 216.23 L203.06 146.16" stroke="#d8d2c8"/>
+<path id="bento-network-link-172" class="v2-link" pathLength="1" d="M604.18 166.21 L534.29 204.99" stroke="#d8d2c8"/>
+<path id="bento-network-link-173" class="v2-link" pathLength="1" d="M298.36 119.12 L538.91 287.1" stroke="#d8d2c8"/>
+<path id="bento-network-link-174" class="v2-link" pathLength="1" d="M288.81 181.23 L598.88 221.38" stroke="#d8d2c8"/>
+<path id="bento-network-link-175" class="v2-link" pathLength="1" d="M565.76 106.52 L526.79 300.66" stroke="#d8d2c8"/>
+<path id="bento-network-link-176" class="v2-link" pathLength="1" d="M203.06 146.16 L582.1 203.38" stroke="#d8d2c8"/>
+<path id="bento-network-link-177" class="v2-link" pathLength="1" d="M309.76 143.52 L517.37 156.59" stroke="#d8d2c8"/>
+<path id="bento-network-link-178" class="v2-link" pathLength="1" d="M273.43 300.62 L339.52 159.81" stroke="#d8d2c8"/>
+<path id="bento-network-link-179" class="v2-link" pathLength="1" d="M267.81 180.7 L259.44 216.23" stroke="#d8d2c8"/>
+<path id="bento-network-link-180" class="v2-link" pathLength="1" d="M690.4 129.88 L257.24 217.09" stroke="#d8d2c8"/>
+<path id="bento-network-link-181" class="v2-link" pathLength="1" d="M576.21 163.67 L505.41 295.08" stroke="#d8d2c8"/>
+<path id="bento-network-link-182" class="v2-link" pathLength="1" d="M358.9 302.64 L329.7 164.8" stroke="#d8d2c8"/>
+<path id="bento-network-link-183" class="v2-link" pathLength="1" d="M564.7 152.53 L546.75 173.78" stroke="#d8d2c8"/>
+<path id="bento-network-link-184" class="v2-link" pathLength="1" d="M305.68 221.34 L667.17 196.92" stroke="#d8d2c8"/>
+<path id="bento-network-link-185" class="v2-link" pathLength="1" d="M597.59 190.47 L412.97 123.32" stroke="#d8d2c8"/>
+<path id="bento-network-link-186" class="v2-link" pathLength="1" d="M638.79 225.13 L599.9 142.17" stroke="#d8d2c8"/>
+<path id="bento-network-link-187" class="v2-link" pathLength="1" d="M227.08 204.38 L528.5 160.75" stroke="#d8d2c8"/>
+<path id="bento-network-link-188" class="v2-link" pathLength="1" d="M490.43 295.66 L658.99 131.97" stroke="#d8d2c8"/>
+<path id="bento-network-link-189" class="v2-link" pathLength="1" d="M294.05 239.1 L546.75 173.78" stroke="#d8d2c8"/>
+<path id="bento-network-link-190" class="v2-link" pathLength="1" d="M510.63 170.67 L535.29 200.45" stroke="#d8d2c8"/>
+<path id="bento-network-link-191" class="v2-link" pathLength="1" d="M651.29 175.34 L199.37 160.81" stroke="#d8d2c8"/>
+<path id="bento-network-link-192" class="v2-link" pathLength="1" d="M565.76 106.52 L414.6 252.63" stroke="#d8d2c8"/>
+<path id="bento-network-link-193" class="v2-link" pathLength="1" d="M694.81 164.16 L576.21 163.67" stroke="#d8d2c8"/>
+<path id="bento-network-link-194" class="v2-link" pathLength="1" d="M259.44 216.23 L528.5 160.75" stroke="#d8d2c8"/>
+<path id="bento-network-link-195" class="v2-link" pathLength="1" d="M469.7 134.84 L511.06 303.12" stroke="#d8d2c8"/>
+<path id="bento-network-link-196" class="v2-link" pathLength="1" d="M415.1 88.07 L285.32 212.71" stroke="#d8d2c8"/>
+<path id="bento-network-link-197" class="v2-link" pathLength="1" d="M578.38 289.6 L320.47 212.9" stroke="#d8d2c8"/>
+<path id="bento-network-link-198" class="v2-link" pathLength="1" d="M618.65 122.27 L638.79 225.13" stroke="#d8d2c8"/>
+<path id="bento-network-link-199" class="v2-link" pathLength="1" d="M259.44 216.23 L546.75 173.78" stroke="#d8d2c8"/>
+<path id="bento-network-link-200" class="v2-link" pathLength="1" d="M490.43 295.66 L363.1 160.75" stroke="#d8d2c8"/>
+<path id="bento-network-link-201" class="v2-link" pathLength="1" d="M248.64 150.75 L652.3 267.99" stroke="#d8d2c8"/>
+<path id="bento-network-link-202" class="v2-link" pathLength="1" d="M557.11 281.61 L458.53 82.54" stroke="#d8d2c8"/>
+<path id="bento-network-link-203" class="v2-link" pathLength="1" d="M494.3 259.17 L462.69 240.22" stroke="#d8d2c8"/>
+<path id="bento-network-link-204" class="v2-link" pathLength="1" d="M429.7 270.41 L501.32 161.93" stroke="#d8d2c8"/>
+<path id="bento-network-link-205" class="v2-link" pathLength="1" d="M371.99 198.98 L520.79 291.97" stroke="#d8d2c8"/>
+<path id="bento-network-link-206" class="v2-link" pathLength="1" d="M427.69 275.69 L325.01 170.57" stroke="#d8d2c8"/>
+<path id="bento-network-link-207" class="v2-link" pathLength="1" d="M690.4 129.88 L310.67 166.33" stroke="#d8d2c8"/>
+<path id="bento-network-link-208" class="v2-link" pathLength="1" d="M373.8 259.23 L609.5 210.82" stroke="#d8d2c8"/>
+<path id="bento-network-link-209" class="v2-link" pathLength="1" d="M400.7 160.1 L393.38 72.09" stroke="#d8d2c8"/>
+<path id="bento-network-link-210" class="v2-link" pathLength="1" d="M690.4 129.88 L592.29 223.35" stroke="#d8d2c8"/>
+<path id="bento-network-link-211" class="v2-link" pathLength="1" d="M640.49 255.36 L556.51 254.23" stroke="#d8d2c8"/>
+<path id="bento-network-link-212" class="v2-link" pathLength="1" d="M391.09 171.8 L325.01 170.57" stroke="#d8d2c8"/>
+<path id="bento-network-link-213" class="v2-link" pathLength="1" d="M498.56 167.57 L545.67 175.99" stroke="#d8d2c8"/>
+<path id="bento-network-link-214" class="v2-link" pathLength="1" d="M510.63 170.67 L276.35 288.81" stroke="#d8d2c8"/>
+<path id="bento-network-link-215" class="v2-link" pathLength="1" d="M696.77 134.05 L358.9 302.64" stroke="#d8d2c8"/>
+<path id="bento-network-link-216" class="v2-link" pathLength="1" d="M651.29 175.34 L209.07 212.72" stroke="#d8d2c8"/>
+<path id="bento-network-link-217" class="v2-link" pathLength="1" d="M556.13 192.98 L173.9 166.9" stroke="#d8d2c8"/>
+<path id="bento-network-link-218" class="v2-link" pathLength="1" d="M530.93 176.82 L505.41 295.08" stroke="#d8d2c8"/>
+<path id="bento-network-link-219" class="v2-link" pathLength="1" d="M556.51 254.23 L690.4 129.88" stroke="#d8d2c8"/>
+<path id="bento-network-link-220" class="v2-link" pathLength="1" d="M510.63 170.67 L638.79 225.13" stroke="#d8d2c8"/>
+<path id="bento-network-link-221" class="v2-link" pathLength="1" d="M307.54 255.34 L538.91 287.1" stroke="#d8d2c8"/>
+<path id="bento-network-link-222" class="v2-link" pathLength="1" d="M222.31 242.01 L203.06 146.16" stroke="#d8d2c8"/>
+<path id="bento-network-link-223" class="v2-link" pathLength="1" d="M393.38 72.09 L634.29 214.07" stroke="#d8d2c8"/>
+<path id="bento-network-link-224" class="v2-link" pathLength="1" d="M567.84 242.66 L319.35 151.16" stroke="#d8d2c8"/>
+<path id="bento-network-link-225" class="v2-link" pathLength="1" d="M313.44 267.38 L563.56 132.89" stroke="#d8d2c8"/>
+<path id="bento-network-link-226" class="v2-link" pathLength="1" d="M389.82 112.75 L523.78 150.11" stroke="#d8d2c8"/>
+<path id="bento-network-link-227" class="v2-link" pathLength="1" d="M534.29 204.99 L507.53 189.64" stroke="#d8d2c8"/>
+<path id="bento-network-link-228" class="v2-link" pathLength="1" d="M604.18 166.21 L209.07 212.72" stroke="#d8d2c8"/>
+<path id="bento-network-link-229" class="v2-link" pathLength="1" d="M566.67 285.01 L494.3 259.17" stroke="#d8d2c8"/>
+<path id="bento-network-link-230" class="v2-link" pathLength="1" d="M551.55 94.42 L429.66 256.86" stroke="#d8d2c8"/>
+<path id="bento-network-link-231" class="v2-link" pathLength="1" d="M442.83 274.48 L363.86 133.57" stroke="#d8d2c8"/>
+<path id="bento-network-link-232" class="v2-link" pathLength="1" d="M511.06 303.12 L413.03 89.62" stroke="#d8d2c8"/>
+<path id="bento-network-link-233" class="v2-link" pathLength="1" d="M391.96 100.59 L442.96 95.32" stroke="#d8d2c8"/>
+<path id="bento-network-link-234" class="v2-link" pathLength="1" d="M357 234.73 L442.83 274.48" stroke="#d8d2c8"/>
+<path id="bento-network-link-235" class="v2-link" pathLength="1" d="M676.07 141.55 L551.55 94.42" stroke="#d8d2c8"/>
+<path id="bento-network-link-236" class="v2-link" pathLength="1" d="M604.18 166.21 L427.78 244.75" stroke="#d8d2c8"/>
+<path id="bento-network-link-237" class="v2-link" pathLength="1" d="M510.63 170.67 L366.42 274.15" stroke="#d8d2c8"/>
+<path id="bento-network-link-238" class="v2-link" pathLength="1" d="M300.82 200.86 L535.29 200.45" stroke="#d8d2c8"/>
+<path id="bento-network-link-239" class="v2-link" pathLength="1" d="M565.11 157.37 L248.88 243.34" stroke="#d8d2c8"/>
+<path id="bento-network-link-240" class="v2-link" pathLength="1" d="M267.81 180.7 L429.7 270.41" stroke="#d8d2c8"/>
+<path id="bento-network-link-241" class="v2-link" pathLength="1" d="M560.06 171.42 L696.93 174.62" stroke="#d8d2c8"/>
+<path id="bento-network-link-242" class="v2-link" pathLength="1" d="M494.61 228.68 L597.59 190.47" stroke="#d8d2c8"/>
+<path id="bento-network-link-243" class="v2-link" pathLength="1" d="M248.64 150.75 L545.67 175.99" stroke="#d8d2c8"/>
+<path id="bento-network-link-244" class="v2-link" pathLength="1" d="M523.14 189.71 L329.79 114.14" stroke="#d8d2c8"/>
+<path id="bento-network-link-245" class="v2-link" pathLength="1" d="M412.97 123.32 L393.38 72.09" stroke="#d8d2c8"/>
+<path id="bento-network-link-246" class="v2-link" pathLength="1" d="M363.86 133.57 L625.47 183.51" stroke="#d8d2c8"/>
+<path id="bento-network-link-247" class="v2-link" pathLength="1" d="M585.1 217.73 L694.81 164.16" stroke="#d8d2c8"/>
+<path id="bento-network-link-248" class="v2-link" pathLength="1" d="M676.07 141.55 L695.47 207.73" stroke="#d8d2c8"/>
+<path id="bento-network-link-249" class="v2-link" pathLength="1" d="M573.7 228.67 L676.07 141.55" stroke="#d8d2c8"/>
+<path id="bento-network-link-250" class="v2-link" pathLength="1" d="M246.93 279.03 L300.82 200.86" stroke="#d8d2c8"/>
+<path id="bento-network-link-251" class="v2-link" pathLength="1" d="M517.32 155.37 L585.1 217.73" stroke="#d8d2c8"/>
+<path id="bento-network-link-252" class="v2-link" pathLength="1" d="M319.35 151.16 L414.6 252.63" stroke="#d8d2c8"/>
+<path id="bento-network-link-253" class="v2-link" pathLength="1" d="M602.09 161.58 L533.02 159.39" stroke="#d8d2c8"/>
+<path id="bento-network-link-254" class="v2-link" pathLength="1" d="M582.1 203.38 L341.44 192.98" stroke="#d8d2c8"/>
+<path id="bento-network-link-255" class="v2-link" pathLength="1" d="M567.84 242.66 L339.52 159.81" stroke="#d8d2c8"/>
+<path id="bento-network-link-256" class="v2-link" pathLength="1" d="M248.88 243.34 L270.49 167.36" stroke="#d8d2c8"/>
+<path id="bento-network-link-257" class="v2-link" pathLength="1" d="M429.66 256.86 L654.31 230.98" stroke="#d8d2c8"/>
+<path id="bento-network-link-258" class="v2-link" pathLength="1" d="M724.28 169.87 L538.59 305.58" stroke="#d8d2c8"/>
+<path id="bento-network-link-259" class="v2-link" pathLength="1" d="M563.56 132.89 L300.82 200.86" stroke="#d8d2c8"/>
+<path id="bento-network-link-260" class="v2-link" pathLength="1" d="M209.07 212.72 L433.99 256.35" stroke="#d8d2c8"/>
+<path id="bento-network-link-261" class="v2-link" pathLength="1" d="M539.18 175.58 L601.91 302.59" stroke="#d8d2c8"/>
+<path id="bento-network-link-262" class="v2-link" pathLength="1" d="M310.67 166.33 L538.59 305.58" stroke="#d8d2c8"/>
+<path id="bento-network-link-263" class="v2-link" pathLength="1" d="M654.31 230.98 L542.5 282.29" stroke="#d8d2c8"/>
+<path id="bento-network-link-264" class="v2-link" pathLength="1" d="M363.86 133.57 L651.96 125.06" stroke="#d8d2c8"/>
+<path id="bento-network-link-265" class="v2-link" pathLength="1" d="M379.86 107.97 L648.28 196.68" stroke="#d8d2c8"/>
+<path id="bento-network-link-266" class="v2-link" pathLength="1" d="M429.7 270.41 L220.96 161.73" stroke="#d8d2c8"/>
+<path id="bento-network-link-267" class="v2-link" pathLength="1" d="M534.29 204.99 L574.47 266.65" stroke="#d8d2c8"/>
+<path id="bento-network-link-268" class="v2-link" pathLength="1" d="M325.01 170.57 L363.1 160.75" stroke="#d8d2c8"/>
+<path id="bento-network-link-269" class="v2-link" pathLength="1" d="M227.04 156.15 L517.32 155.37" stroke="#d8d2c8"/>
+<path id="bento-network-link-270" class="v2-link" pathLength="1" d="M336.87 203.35 L294.04 210.52" stroke="#d8d2c8"/>
+<path id="bento-network-link-271" class="v2-link" pathLength="1" d="M553.32 177.66 L564.7 152.53" stroke="#d8d2c8"/>
+<path id="bento-network-link-272" class="v2-link" pathLength="1" d="M542.5 282.29 L442.83 274.48" stroke="#d8d2c8"/>
+<path id="bento-network-link-273" class="v2-link" pathLength="1" d="M248.64 150.75 L556.51 254.23" stroke="#d8d2c8"/>
+<path id="bento-network-link-274" class="v2-link" pathLength="1" d="M270.49 167.36 L640.49 255.36" stroke="#d8d2c8"/>
+<path id="bento-network-link-275" class="v2-link" pathLength="1" d="M173.9 166.9 L227.08 204.38" stroke="#d8d2c8"/>
+<path id="bento-network-link-276" class="v2-link" pathLength="1" d="M480.47 282.23 L597.59 190.47" stroke="#d8d2c8"/>
+<path id="bento-network-link-277" class="v2-link" pathLength="1" d="M567.84 242.66 L718.84 190.52" stroke="#d8d2c8"/>
+<path id="bento-network-link-278" class="v2-link" pathLength="1" d="M658.99 131.97 L199.37 160.81" stroke="#d8d2c8"/>
+<path id="bento-network-link-279" class="v2-link" pathLength="1" d="M583.25 211.09 L212.88 183.89" stroke="#d8d2c8"/>
+<path id="bento-network-link-280" class="v2-link" pathLength="1" d="M469.7 134.84 L667.17 196.92" stroke="#d8d2c8"/>
+<path id="bento-network-link-281" class="v2-link" pathLength="1" d="M556.13 192.98 L498.56 167.57" stroke="#d8d2c8"/>
+<path id="bento-network-link-282" class="v2-link" pathLength="1" d="M248.88 243.34 L389.82 112.75" stroke="#d8d2c8"/>
+<path id="bento-network-link-283" class="v2-link" pathLength="1" d="M366.42 274.15 L638.79 225.13" stroke="#d8d2c8"/>
+<path id="bento-network-link-284" class="v2-link" pathLength="1" d="M509.3 271.45 L492.26 226.54" stroke="#d8d2c8"/>
+<path id="bento-network-link-285" class="v2-link" pathLength="1" d="M371.99 198.98 L696.77 134.05" stroke="#d8d2c8"/>
+<path id="bento-network-link-286" class="v2-link" pathLength="1" d="M634.29 214.07 L665.6 143.78" stroke="#d8d2c8"/>
+<path id="bento-network-link-287" class="v2-link" pathLength="1" d="M507.53 189.64 L576.21 163.67" stroke="#d8d2c8"/>
+<path id="bento-network-link-288" class="v2-link" pathLength="1" d="M505.41 295.08 L371.99 198.98" stroke="#d8d2c8"/>
+<path id="bento-network-link-289" class="v2-link" pathLength="1" d="M692.7 158.96 L690.4 129.88" stroke="#d8d2c8"/>
+<path id="bento-network-link-290" class="v2-link" pathLength="1" d="M267.81 180.7 L373.8 259.23" stroke="#d8d2c8"/>
+<path id="bento-network-link-291" class="v2-link" pathLength="1" d="M546.75 173.78 L694.21 136.08" stroke="#d8d2c8"/>
+<path id="bento-network-link-292" class="v2-link" pathLength="1" d="M334.39 212.59 L209.07 212.72" stroke="#d8d2c8"/>
+<path id="bento-network-link-293" class="v2-link" pathLength="1" d="M257.24 217.09 L533.51 260.54" stroke="#d8d2c8"/>
+<path id="bento-network-link-294" class="v2-link" pathLength="1" d="M363.1 160.75 L505.41 295.08" stroke="#d8d2c8"/>
+<path id="bento-network-link-295" class="v2-link" pathLength="1" d="M298.36 119.12 L505.41 295.08" stroke="#d8d2c8"/>
+<path id="bento-network-link-296" class="v2-link" pathLength="1" d="M609.5 210.82 L252.67 162.49" stroke="#d8d2c8"/>
+<path id="bento-network-link-297" class="v2-link" pathLength="1" d="M696.93 174.62 L336.87 203.35" stroke="#d8d2c8"/>
+<path id="bento-network-link-298" class="v2-link" pathLength="1" d="M609.5 210.82 L305.68 221.34" stroke="#d8d2c8"/>
+<path id="bento-network-link-299" class="v2-link" pathLength="1" d="M298.36 119.12 L466.36 169.02" stroke="#d8d2c8"/>
+<circle id="bento-network-particle-0" class="v2-particle" cx="363.1" cy="160.75" r="3.5" fill="#c87450"/>
+<circle id="bento-network-particle-1" class="v2-particle" cx="339.52" cy="119.39" r="2.2" fill="#c87450"/>
+<circle id="bento-network-particle-2" class="v2-particle" cx="415.1" cy="88.07" r="2.2" fill="#c87450"/>
+<circle id="bento-network-particle-3" class="v2-particle" cx="391.96" cy="100.59" r="2.2" fill="#c87450"/>
+<circle id="bento-network-particle-4" class="v2-particle" cx="565.76" cy="106.52" r="2.2" fill="#c87450"/>
+<circle id="bento-network-particle-5" class="v2-particle" cx="501.32" cy="161.93" r="2.2" fill="#c87450"/>
+<circle id="bento-network-particle-6" class="v2-particle" cx="557.37" cy="125.43" r="2.2" fill="#c87450"/>
+<circle id="bento-network-particle-7" class="v2-particle" cx="481.91" cy="137.01" r="3.5" fill="#c87450"/>
+<circle id="bento-network-particle-8" class="v2-particle" cx="329.79" cy="114.14" r="2.2" fill="#c87450"/>
+<circle id="bento-network-particle-9" class="v2-particle" cx="368.65" cy="75.46" r="2.2" fill="#c87450"/>
+<circle id="bento-network-particle-10" class="v2-particle" cx="429.25" cy="78.41" r="2.2" fill="#c87450"/>
+<circle id="bento-network-particle-11" class="v2-particle" cx="517.32" cy="155.37" r="2.2" fill="#c87450"/>
+<circle id="bento-network-particle-12" class="v2-particle" cx="412.97" cy="123.32" r="2.2" fill="#c87450"/>
+<circle id="bento-network-particle-13" class="v2-particle" cx="482.56" cy="170.4" r="2.2" fill="#c87450"/>
+<circle id="bento-network-particle-14" class="v2-particle" cx="352.36" cy="101.46" r="3.5" fill="#c87450"/>
+<circle id="bento-network-particle-15" class="v2-particle" cx="393.38" cy="72.09" r="2.2" fill="#c87450"/>
+<circle id="bento-network-particle-16" class="v2-particle" cx="442.96" cy="95.32" r="2.2" fill="#c87450"/>
+<circle id="bento-network-particle-17" class="v2-particle" cx="458.53" cy="82.54" r="2.2" fill="#c87450"/>
+<circle id="bento-network-particle-18" class="v2-particle" cx="363.86" cy="133.57" r="2.2" fill="#c87450"/>
+<circle id="bento-network-particle-19" class="v2-particle" cx="413.03" cy="89.62" r="2.2" fill="#c87450"/>
+<circle id="bento-network-particle-20" class="v2-particle" cx="466.36" cy="169.02" r="2.2" fill="#c87450"/>
+<circle id="bento-network-particle-21" class="v2-particle" cx="523.78" cy="150.11" r="3.5" fill="#c87450"/>
+<circle id="bento-network-particle-22" class="v2-particle" cx="347.54" cy="132.78" r="2.2" fill="#c87450"/>
+<circle id="bento-network-particle-23" class="v2-particle" cx="379.86" cy="107.97" r="2.2" fill="#c87450"/>
+<circle id="bento-network-particle-24" class="v2-particle" cx="400.7" cy="160.1" r="2.2" fill="#c87450"/>
+<circle id="bento-network-particle-25" class="v2-particle" cx="469.7" cy="134.84" r="2.2" fill="#c87450"/>
+<circle id="bento-network-particle-26" class="v2-particle" cx="380.94" cy="135.51" r="2.2" fill="#c87450"/>
+<circle id="bento-network-particle-27" class="v2-particle" cx="517.15" cy="125.26" r="2.2" fill="#c87450"/>
+<circle id="bento-network-particle-28" class="v2-particle" cx="551.55" cy="94.42" r="3.5" fill="#c87450"/>
+<circle id="bento-network-particle-29" class="v2-particle" cx="389.82" cy="112.75" r="2.2" fill="#c87450"/>
+<circle id="bento-network-particle-30" class="v2-particle" cx="630.65" cy="213.54" r="2.2" fill="#618994"/>
+<circle id="bento-network-particle-31" class="v2-particle" cx="658.99" cy="131.97" r="2.2" fill="#618994"/>
+<circle id="bento-network-particle-32" class="v2-particle" cx="696.93" cy="174.62" r="2.2" fill="#618994"/>
+<circle id="bento-network-particle-33" class="v2-particle" cx="634.29" cy="214.07" r="2.2" fill="#618994"/>
+<circle id="bento-network-particle-34" class="v2-particle" cx="530.93" cy="176.82" r="2.2" fill="#618994"/>
+<circle id="bento-network-particle-35" class="v2-particle" cx="592.29" cy="223.35" r="3.5" fill="#618994"/>
+<circle id="bento-network-particle-36" class="v2-particle" cx="657.32" cy="197.71" r="2.2" fill="#618994"/>
+<circle id="bento-network-particle-37" class="v2-particle" cx="724.28" cy="169.87" r="2.2" fill="#618994"/>
+<circle id="bento-network-particle-38" class="v2-particle" cx="678.79" cy="163.93" r="2.2" fill="#618994"/>
+<circle id="bento-network-particle-39" class="v2-particle" cx="607.58" cy="150.47" r="2.2" fill="#618994"/>
+<circle id="bento-network-particle-40" class="v2-particle" cx="539.18" cy="175.58" r="2.2" fill="#618994"/>
+<circle id="bento-network-particle-41" class="v2-particle" cx="694.81" cy="164.16" r="2.2" fill="#618994"/>
+<circle id="bento-network-particle-42" class="v2-particle" cx="716.65" cy="152.76" r="3.5" fill="#618994"/>
+<circle id="bento-network-particle-43" class="v2-particle" cx="510.63" cy="170.67" r="2.2" fill="#618994"/>
+<circle id="bento-network-particle-44" class="v2-particle" cx="625.47" cy="183.51" r="2.2" fill="#618994"/>
+<circle id="bento-network-particle-45" class="v2-particle" cx="687.47" cy="155.03" r="2.2" fill="#618994"/>
+<circle id="bento-network-particle-46" class="v2-particle" cx="607.35" cy="179.13" r="2.2" fill="#618994"/>
+<circle id="bento-network-particle-47" class="v2-particle" cx="504.49" cy="198.89" r="2.2" fill="#618994"/>
+<circle id="bento-network-particle-48" class="v2-particle" cx="717.79" cy="152.9" r="2.2" fill="#618994"/>
+<circle id="bento-network-particle-49" class="v2-particle" cx="528.5" cy="160.75" r="3.5" fill="#618994"/>
+<circle id="bento-network-particle-50" class="v2-particle" cx="546.75" cy="173.78" r="2.2" fill="#618994"/>
+<circle id="bento-network-particle-51" class="v2-particle" cx="560.06" cy="171.42" r="2.2" fill="#618994"/>
+<circle id="bento-network-particle-52" class="v2-particle" cx="648.28" cy="196.68" r="2.2" fill="#618994"/>
+<circle id="bento-network-particle-53" class="v2-particle" cx="707.09" cy="206.84" r="2.2" fill="#618994"/>
+<circle id="bento-network-particle-54" class="v2-particle" cx="546.29" cy="157.54" r="2.2" fill="#618994"/>
+<circle id="bento-network-particle-55" class="v2-particle" cx="604.18" cy="166.21" r="2.2" fill="#618994"/>
+<circle id="bento-network-particle-56" class="v2-particle" cx="652.95" cy="185.32" r="3.5" fill="#618994"/>
+<circle id="bento-network-particle-57" class="v2-particle" cx="599.1" cy="220.43" r="2.2" fill="#618994"/>
+<circle id="bento-network-particle-58" class="v2-particle" cx="694.21" cy="136.08" r="2.2" fill="#618994"/>
+<circle id="bento-network-particle-59" class="v2-particle" cx="599.9" cy="142.17" r="2.2" fill="#618994"/>
+<circle id="bento-network-particle-60" class="v2-particle" cx="618.65" cy="122.27" r="2.2" fill="#618994"/>
+<circle id="bento-network-particle-61" class="v2-particle" cx="563.56" cy="132.89" r="2.2" fill="#618994"/>
+<circle id="bento-network-particle-62" class="v2-particle" cx="690.4" cy="129.88" r="2.2" fill="#618994"/>
+<circle id="bento-network-particle-63" class="v2-particle" cx="587.9" cy="130.61" r="3.5" fill="#618994"/>
+<circle id="bento-network-particle-64" class="v2-particle" cx="617.7" cy="151.49" r="2.2" fill="#618994"/>
+<circle id="bento-network-particle-65" class="v2-particle" cx="597.59" cy="190.47" r="2.2" fill="#618994"/>
+<circle id="bento-network-particle-66" class="v2-particle" cx="692.7" cy="158.96" r="2.2" fill="#618994"/>
+<circle id="bento-network-particle-67" class="v2-particle" cx="533.02" cy="159.39" r="2.2" fill="#618994"/>
+<circle id="bento-network-particle-68" class="v2-particle" cx="517.37" cy="156.59" r="2.2" fill="#618994"/>
+<circle id="bento-network-particle-69" class="v2-particle" cx="676.07" cy="141.55" r="2.2" fill="#618994"/>
+<circle id="bento-network-particle-70" class="v2-particle" cx="498.56" cy="167.57" r="3.5" fill="#618994"/>
+<circle id="bento-network-particle-71" class="v2-particle" cx="565.11" cy="157.37" r="2.2" fill="#618994"/>
+<circle id="bento-network-particle-72" class="v2-particle" cx="553.32" cy="177.66" r="2.2" fill="#618994"/>
+<circle id="bento-network-particle-73" class="v2-particle" cx="534.29" cy="204.99" r="2.2" fill="#618994"/>
+<circle id="bento-network-particle-74" class="v2-particle" cx="535.29" cy="200.45" r="2.2" fill="#618994"/>
+<circle id="bento-network-particle-75" class="v2-particle" cx="579.16" cy="195.63" r="2.2" fill="#618994"/>
+<circle id="bento-network-particle-76" class="v2-particle" cx="651.96" cy="125.06" r="2.2" fill="#618994"/>
+<circle id="bento-network-particle-77" class="v2-particle" cx="522.21" cy="207.57" r="3.5" fill="#618994"/>
+<circle id="bento-network-particle-78" class="v2-particle" cx="602.09" cy="161.58" r="2.2" fill="#618994"/>
+<circle id="bento-network-particle-79" class="v2-particle" cx="569.02" cy="171.25" r="2.2" fill="#618994"/>
+<circle id="bento-network-particle-80" class="v2-particle" cx="585.1" cy="217.73" r="2.2" fill="#618994"/>
+<circle id="bento-network-particle-81" class="v2-particle" cx="523.14" cy="189.71" r="2.2" fill="#618994"/>
+<circle id="bento-network-particle-82" class="v2-particle" cx="651.29" cy="175.34" r="2.2" fill="#618994"/>
+<circle id="bento-network-particle-83" class="v2-particle" cx="507.53" cy="189.64" r="2.2" fill="#618994"/>
+<circle id="bento-network-particle-84" class="v2-particle" cx="625.07" cy="129.46" r="3.5" fill="#618994"/>
+<circle id="bento-network-particle-85" class="v2-particle" cx="556.13" cy="192.98" r="2.2" fill="#618994"/>
+<circle id="bento-network-particle-86" class="v2-particle" cx="571.16" cy="221.34" r="2.2" fill="#618994"/>
+<circle id="bento-network-particle-87" class="v2-particle" cx="576.21" cy="163.67" r="2.2" fill="#618994"/>
+<circle id="bento-network-particle-88" class="v2-particle" cx="718.84" cy="190.52" r="2.2" fill="#618994"/>
+<circle id="bento-network-particle-89" class="v2-particle" cx="555.31" cy="148.42" r="2.2" fill="#618994"/>
+<circle id="bento-network-particle-90" class="v2-particle" cx="695.47" cy="207.73" r="2.2" fill="#618994"/>
+<circle id="bento-network-particle-91" class="v2-particle" cx="545.67" cy="175.99" r="3.5" fill="#618994"/>
+<circle id="bento-network-particle-92" class="v2-particle" cx="696.77" cy="134.05" r="2.2" fill="#618994"/>
+<circle id="bento-network-particle-93" class="v2-particle" cx="665.6" cy="143.78" r="2.2" fill="#618994"/>
+<circle id="bento-network-particle-94" class="v2-particle" cx="667.17" cy="196.92" r="2.2" fill="#618994"/>
+<circle id="bento-network-particle-95" class="v2-particle" cx="598.88" cy="221.38" r="2.2" fill="#618994"/>
+<circle id="bento-network-particle-96" class="v2-particle" cx="582.1" cy="203.38" r="2.2" fill="#618994"/>
+<circle id="bento-network-particle-97" class="v2-particle" cx="564.7" cy="152.53" r="2.2" fill="#618994"/>
+<circle id="bento-network-particle-98" class="v2-particle" cx="540.8" cy="206.15" r="3.5" fill="#9ba66e"/>
+<circle id="bento-network-particle-99" class="v2-particle" cx="572.19" cy="288.47" r="2.2" fill="#9ba66e"/>
+<circle id="bento-network-particle-100" class="v2-particle" cx="626.13" cy="238.36" r="2.2" fill="#9ba66e"/>
+<circle id="bento-network-particle-101" class="v2-particle" cx="623.94" cy="216.5" r="2.2" fill="#9ba66e"/>
+<circle id="bento-network-particle-102" class="v2-particle" cx="494.3" cy="259.17" r="2.2" fill="#9ba66e"/>
+<circle id="bento-network-particle-103" class="v2-particle" cx="659.41" cy="276.83" r="2.2" fill="#9ba66e"/>
+<circle id="bento-network-particle-104" class="v2-particle" cx="601.91" cy="302.59" r="2.2" fill="#9ba66e"/>
+<circle id="bento-network-particle-105" class="v2-particle" cx="442.83" cy="274.48" r="3.5" fill="#9ba66e"/>
+<circle id="bento-network-particle-106" class="v2-particle" cx="520.79" cy="291.97" r="2.2" fill="#9ba66e"/>
+<circle id="bento-network-particle-107" class="v2-particle" cx="509.3" cy="271.45" r="2.2" fill="#9ba66e"/>
+<circle id="bento-network-particle-108" class="v2-particle" cx="557.11" cy="281.61" r="2.2" fill="#9ba66e"/>
+<circle id="bento-network-particle-109" class="v2-particle" cx="497.53" cy="296.75" r="2.2" fill="#9ba66e"/>
+<circle id="bento-network-particle-110" class="v2-particle" cx="566.67" cy="285.01" r="2.2" fill="#9ba66e"/>
+<circle id="bento-network-particle-111" class="v2-particle" cx="542.5" cy="282.29" r="2.2" fill="#9ba66e"/>
+<circle id="bento-network-particle-112" class="v2-particle" cx="654.31" cy="230.98" r="3.5" fill="#9ba66e"/>
+<circle id="bento-network-particle-113" class="v2-particle" cx="538.91" cy="287.1" r="2.2" fill="#9ba66e"/>
+<circle id="bento-network-particle-114" class="v2-particle" cx="533.51" cy="260.54" r="2.2" fill="#9ba66e"/>
+<circle id="bento-network-particle-115" class="v2-particle" cx="494.61" cy="228.68" r="2.2" fill="#9ba66e"/>
+<circle id="bento-network-particle-116" class="v2-particle" cx="574.47" cy="266.65" r="2.2" fill="#9ba66e"/>
+<circle id="bento-network-particle-117" class="v2-particle" cx="609.5" cy="210.82" r="2.2" fill="#9ba66e"/>
+<circle id="bento-network-particle-118" class="v2-particle" cx="652.3" cy="267.99" r="2.2" fill="#9ba66e"/>
+<circle id="bento-network-particle-119" class="v2-particle" cx="547.12" cy="212.17" r="3.5" fill="#9ba66e"/>
+<circle id="bento-network-particle-120" class="v2-particle" cx="472.08" cy="271.2" r="2.2" fill="#9ba66e"/>
+<circle id="bento-network-particle-121" class="v2-particle" cx="539.65" cy="262.7" r="2.2" fill="#9ba66e"/>
+<circle id="bento-network-particle-122" class="v2-particle" cx="640.49" cy="255.36" r="2.2" fill="#9ba66e"/>
+<circle id="bento-network-particle-123" class="v2-particle" cx="492.26" cy="226.54" r="2.2" fill="#9ba66e"/>
+<circle id="bento-network-particle-124" class="v2-particle" cx="429.66" cy="256.86" r="2.2" fill="#9ba66e"/>
+<circle id="bento-network-particle-125" class="v2-particle" cx="554.34" cy="239.51" r="2.2" fill="#9ba66e"/>
+<circle id="bento-network-particle-126" class="v2-particle" cx="631.94" cy="241.31" r="3.5" fill="#9ba66e"/>
+<circle id="bento-network-particle-127" class="v2-particle" cx="616.39" cy="274.78" r="2.2" fill="#9ba66e"/>
+<circle id="bento-network-particle-128" class="v2-particle" cx="511.06" cy="303.12" r="2.2" fill="#9ba66e"/>
+<circle id="bento-network-particle-129" class="v2-particle" cx="583.25" cy="211.09" r="2.2" fill="#9ba66e"/>
+<circle id="bento-network-particle-130" class="v2-particle" cx="526.79" cy="300.66" r="2.2" fill="#9ba66e"/>
+<circle id="bento-network-particle-131" class="v2-particle" cx="578.38" cy="289.6" r="2.2" fill="#9ba66e"/>
+<circle id="bento-network-particle-132" class="v2-particle" cx="538.59" cy="305.58" r="2.2" fill="#9ba66e"/>
+<circle id="bento-network-particle-133" class="v2-particle" cx="556.51" cy="254.23" r="3.5" fill="#9ba66e"/>
+<circle id="bento-network-particle-134" class="v2-particle" cx="480.14" cy="226.64" r="2.2" fill="#9ba66e"/>
+<circle id="bento-network-particle-135" class="v2-particle" cx="480.47" cy="282.23" r="2.2" fill="#9ba66e"/>
+<circle id="bento-network-particle-136" class="v2-particle" cx="505.41" cy="295.08" r="2.2" fill="#9ba66e"/>
+<circle id="bento-network-particle-137" class="v2-particle" cx="436.36" cy="280.04" r="2.2" fill="#9ba66e"/>
+<circle id="bento-network-particle-138" class="v2-particle" cx="638.79" cy="225.13" r="2.2" fill="#9ba66e"/>
+<circle id="bento-network-particle-139" class="v2-particle" cx="567.84" cy="242.66" r="2.2" fill="#9ba66e"/>
+<circle id="bento-network-particle-140" class="v2-particle" cx="573.7" cy="228.67" r="3.5" fill="#9ba66e"/>
+<circle id="bento-network-particle-141" class="v2-particle" cx="490.43" cy="295.66" r="2.2" fill="#9ba66e"/>
+<circle id="bento-network-particle-142" class="v2-particle" cx="365.36" cy="279.21" r="2.2" fill="#d8a53d"/>
+<circle id="bento-network-particle-143" class="v2-particle" cx="427.78" cy="244.75" r="2.2" fill="#d8a53d"/>
+<circle id="bento-network-particle-144" class="v2-particle" cx="393.62" cy="245.69" r="2.2" fill="#d8a53d"/>
+<circle id="bento-network-particle-145" class="v2-particle" cx="462.69" cy="240.22" r="2.2" fill="#d8a53d"/>
+<circle id="bento-network-particle-146" class="v2-particle" cx="366.42" cy="274.15" r="2.2" fill="#d8a53d"/>
+<circle id="bento-network-particle-147" class="v2-particle" cx="415.72" cy="254.14" r="3.5" fill="#d8a53d"/>
+<circle id="bento-network-particle-148" class="v2-particle" cx="329.83" cy="261.22" r="2.2" fill="#d8a53d"/>
+<circle id="bento-network-particle-149" class="v2-particle" cx="313.44" cy="267.38" r="2.2" fill="#d8a53d"/>
+<circle id="bento-network-particle-150" class="v2-particle" cx="246.93" cy="279.03" r="2.2" fill="#d8a53d"/>
+<circle id="bento-network-particle-151" class="v2-particle" cx="427.69" cy="275.69" r="2.2" fill="#d8a53d"/>
+<circle id="bento-network-particle-152" class="v2-particle" cx="358.9" cy="302.64" r="2.2" fill="#d8a53d"/>
+<circle id="bento-network-particle-153" class="v2-particle" cx="429.7" cy="270.41" r="2.2" fill="#d8a53d"/>
+<circle id="bento-network-particle-154" class="v2-particle" cx="285.32" cy="212.71" r="3.5" fill="#d8a53d"/>
+<circle id="bento-network-particle-155" class="v2-particle" cx="320.47" cy="212.9" r="2.2" fill="#d8a53d"/>
+<circle id="bento-network-particle-156" class="v2-particle" cx="373.8" cy="259.23" r="2.2" fill="#d8a53d"/>
+<circle id="bento-network-particle-157" class="v2-particle" cx="338.07" cy="260.86" r="2.2" fill="#d8a53d"/>
+<circle id="bento-network-particle-158" class="v2-particle" cx="329.03" cy="286.82" r="2.2" fill="#d8a53d"/>
+<circle id="bento-network-particle-159" class="v2-particle" cx="307.54" cy="255.34" r="2.2" fill="#d8a53d"/>
+<circle id="bento-network-particle-160" class="v2-particle" cx="276.35" cy="288.81" r="2.2" fill="#d8a53d"/>
+<circle id="bento-network-particle-161" class="v2-particle" cx="375.34" cy="228.23" r="3.5" fill="#d8a53d"/>
+<circle id="bento-network-particle-162" class="v2-particle" cx="273.43" cy="300.62" r="2.2" fill="#d8a53d"/>
+<circle id="bento-network-particle-163" class="v2-particle" cx="248.88" cy="243.34" r="2.2" fill="#d8a53d"/>
+<circle id="bento-network-particle-164" class="v2-particle" cx="412.17" cy="279.72" r="2.2" fill="#d8a53d"/>
+<circle id="bento-network-particle-165" class="v2-particle" cx="289.99" cy="261.65" r="2.2" fill="#d8a53d"/>
+<circle id="bento-network-particle-166" class="v2-particle" cx="433.99" cy="256.35" r="2.2" fill="#d8a53d"/>
+<circle id="bento-network-particle-167" class="v2-particle" cx="357" cy="234.73" r="2.2" fill="#d8a53d"/>
+<circle id="bento-network-particle-168" class="v2-particle" cx="416.66" cy="293.69" r="3.5" fill="#d8a53d"/>
+<circle id="bento-network-particle-169" class="v2-particle" cx="336.87" cy="203.35" r="2.2" fill="#d8a53d"/>
+<circle id="bento-network-particle-170" class="v2-particle" cx="455.67" cy="234.33" r="2.2" fill="#d8a53d"/>
+<circle id="bento-network-particle-171" class="v2-particle" cx="294.05" cy="239.1" r="2.2" fill="#d8a53d"/>
+<circle id="bento-network-particle-172" class="v2-particle" cx="222.31" cy="242.01" r="2.2" fill="#d8a53d"/>
+<circle id="bento-network-particle-173" class="v2-particle" cx="414.6" cy="252.63" r="2.2" fill="#d8a53d"/>
+<circle id="bento-network-particle-174" class="v2-particle" cx="173.9" cy="166.9" r="2.2" fill="#9e7fad"/>
+<circle id="bento-network-particle-175" class="v2-particle" cx="220.96" cy="161.73" r="3.5" fill="#9e7fad"/>
+<circle id="bento-network-particle-176" class="v2-particle" cx="341.44" cy="192.98" r="2.2" fill="#9e7fad"/>
+<circle id="bento-network-particle-177" class="v2-particle" cx="339.52" cy="159.81" r="2.2" fill="#9e7fad"/>
+<circle id="bento-network-particle-178" class="v2-particle" cx="278.12" cy="148.61" r="2.2" fill="#9e7fad"/>
+<circle id="bento-network-particle-179" class="v2-particle" cx="252.67" cy="162.49" r="2.2" fill="#9e7fad"/>
+<circle id="bento-network-particle-180" class="v2-particle" cx="334.39" cy="212.59" r="2.2" fill="#9e7fad"/>
+<circle id="bento-network-particle-181" class="v2-particle" cx="369.45" cy="194.53" r="2.2" fill="#9e7fad"/>
+<circle id="bento-network-particle-182" class="v2-particle" cx="294.04" cy="210.52" r="3.5" fill="#9e7fad"/>
+<circle id="bento-network-particle-183" class="v2-particle" cx="258.16" cy="204.51" r="2.2" fill="#9e7fad"/>
+<circle id="bento-network-particle-184" class="v2-particle" cx="381.11" cy="171.42" r="2.2" fill="#9e7fad"/>
+<circle id="bento-network-particle-185" class="v2-particle" cx="275.44" cy="210.24" r="2.2" fill="#9e7fad"/>
+<circle id="bento-network-particle-186" class="v2-particle" cx="371.99" cy="198.98" r="2.2" fill="#9e7fad"/>
+<circle id="bento-network-particle-187" class="v2-particle" cx="288.81" cy="181.23" r="2.2" fill="#9e7fad"/>
+<circle id="bento-network-particle-188" class="v2-particle" cx="319.35" cy="151.16" r="2.2" fill="#9e7fad"/>
+<circle id="bento-network-particle-189" class="v2-particle" cx="305.68" cy="221.34" r="3.5" fill="#9e7fad"/>
+<circle id="bento-network-particle-190" class="v2-particle" cx="322.68" cy="211.13" r="2.2" fill="#9e7fad"/>
+<circle id="bento-network-particle-191" class="v2-particle" cx="227.08" cy="204.38" r="2.2" fill="#9e7fad"/>
+<circle id="bento-network-particle-192" class="v2-particle" cx="329.7" cy="164.8" r="2.2" fill="#9e7fad"/>
+<circle id="bento-network-particle-193" class="v2-particle" cx="227.04" cy="156.15" r="2.2" fill="#9e7fad"/>
+<circle id="bento-network-particle-194" class="v2-particle" cx="391.09" cy="171.8" r="2.2" fill="#9e7fad"/>
+<circle id="bento-network-particle-195" class="v2-particle" cx="310.67" cy="166.33" r="2.2" fill="#9e7fad"/>
+<circle id="bento-network-particle-196" class="v2-particle" cx="309.76" cy="143.52" r="3.5" fill="#9e7fad"/>
+<circle id="bento-network-particle-197" class="v2-particle" cx="212.88" cy="183.89" r="2.2" fill="#9e7fad"/>
+<circle id="bento-network-particle-198" class="v2-particle" cx="259.44" cy="216.23" r="2.2" fill="#9e7fad"/>
+<circle id="bento-network-particle-199" class="v2-particle" cx="388.26" cy="161.38" r="2.2" fill="#9e7fad"/>
+<circle id="bento-network-particle-200" class="v2-particle" cx="257.24" cy="217.09" r="2.2" fill="#9e7fad"/>
+<circle id="bento-network-particle-201" class="v2-particle" cx="270.49" cy="167.36" r="2.2" fill="#9e7fad"/>
+<circle id="bento-network-particle-202" class="v2-particle" cx="298.36" cy="119.12" r="2.2" fill="#9e7fad"/>
+<circle id="bento-network-particle-203" class="v2-particle" cx="356.18" cy="194.56" r="3.5" fill="#9e7fad"/>
+<circle id="bento-network-particle-204" class="v2-particle" cx="203.06" cy="146.16" r="2.2" fill="#9e7fad"/>
+<circle id="bento-network-particle-205" class="v2-particle" cx="248.64" cy="150.75" r="2.2" fill="#9e7fad"/>
+<circle id="bento-network-particle-206" class="v2-particle" cx="209.07" cy="212.72" r="2.2" fill="#9e7fad"/>
+<circle id="bento-network-particle-207" class="v2-particle" cx="267.81" cy="180.7" r="2.2" fill="#9e7fad"/>
+<circle id="bento-network-particle-208" class="v2-particle" cx="325.01" cy="170.57" r="2.2" fill="#9e7fad"/>
+<circle id="bento-network-particle-209" class="v2-particle" cx="220.54" cy="149.56" r="2.2" fill="#9e7fad"/>
+<circle id="bento-network-particle-210" class="v2-particle" cx="253.2" cy="145.96" r="3.5" fill="#9e7fad"/>
+<circle id="bento-network-particle-211" class="v2-particle" cx="199.37" cy="160.81" r="2.2" fill="#9e7fad"/>
+<circle id="bento-network-particle-212" class="v2-particle" cx="300.82" cy="200.86" r="2.2" fill="#9e7fad"/>
+<circle id="bento-network-particle-213" class="v2-particle" cx="297.45" cy="212.66" r="2.2" fill="#9e7fad"/>
+</g>
+<text x="906" y="444" text-anchor="end" font-size="11" fill="#736d63">214 particles · 300 relations</text>
+</g></g>
+<g transform="translate(962 130)"><g id="bento-skills" class="v2-panel" data-panel-id="skills" data-panel-type="tiles">
+<rect x="0.75" y="0.75" width="450.5" height="218.5" rx="13" fill="#fbfaf6" stroke="#332f2a" stroke-width="1.6"/>
+<rect x="0" y="0" width="452" height="4" rx="2" fill="#9e7fad"/>
+<text font-size="15" font-weight="750" fill="#292721"><tspan x="16" y="29">02 Building blocks</tspan></text>
+<path d="M13 44 H439" stroke="#d8d2c8" stroke-width="1"/>
+<g id="bento-skills-tile-0" class="v2-tile"><rect x="16" y="59" width="134" height="55" rx="8" fill="#fbfaf6" stroke="#d8d2c8"/>
+<text font-size="11" font-weight="650" fill="#292721"><tspan x="23" y="90.5">PDF</tspan></text>
+</g>
+<g id="bento-skills-tile-1" class="v2-tile"><rect x="159" y="59" width="134" height="55" rx="8" fill="#fbfaf6" stroke="#d8d2c8"/>
+<text font-size="11" font-weight="650" fill="#292721"><tspan x="166" y="90.5">DOCX</tspan></text>
+</g>
+<g id="bento-skills-tile-2" class="v2-tile"><rect x="302" y="59" width="134" height="55" rx="8" fill="#fbfaf6" stroke="#d8d2c8"/>
+<text font-size="11" font-weight="650" fill="#292721"><tspan x="309" y="90.5">Slides</tspan></text>
+</g>
+<g id="bento-skills-tile-3" class="v2-tile"><rect x="16" y="122" width="134" height="55" rx="8" fill="#fbfaf6" stroke="#d8d2c8"/>
+<text font-size="11" font-weight="650" fill="#292721"><tspan x="23" y="153.5">Charts</tspan></text>
+</g>
+<g id="bento-skills-tile-4" class="v2-tile"><rect x="159" y="122" width="134" height="55" rx="8" fill="#fbfaf6" stroke="#d8d2c8"/>
+<text font-size="11" font-weight="650" fill="#292721"><tspan x="166" y="153.5">Apps</tspan></text>
+</g>
+<g id="bento-skills-tile-5" class="v2-tile"><rect x="302" y="122" width="134" height="55" rx="8" fill="#fbfaf6" stroke="#d8d2c8"/>
+<text font-size="11" font-weight="650" fill="#292721"><tspan x="309" y="153.5">Testing</tspan></text>
+</g>
+</g></g>
+<g transform="translate(962 366)"><g id="bento-activity" class="v2-panel" data-panel-id="activity" data-panel-type="bars">
+<rect x="0.75" y="0.75" width="450.5" height="218.5" rx="13" fill="#fbfaf6" stroke="#332f2a" stroke-width="1.6"/>
+<rect x="0" y="0" width="452" height="4" rx="2" fill="#618994"/>
+<text font-size="15" font-weight="750" fill="#292721"><tspan x="16" y="29">03 Weekly activity</tspan></text>
+<path d="M13 44 H439" stroke="#d8d2c8" stroke-width="1"/>
+<rect id="bento-activity-bar-0" class="v2-grow" x="34.2" y="136.756" width="33.6" height="52.244" rx="4" fill="#c87450"/>
+<text x="51" y="209" text-anchor="middle" font-size="10" fill="#736d63">Mon</text>
+<rect id="bento-activity-bar-1" class="v2-grow" x="104.2" y="92.195" width="33.6" height="96.805" rx="4" fill="#618994"/>
+<text x="121" y="209" text-anchor="middle" font-size="10" fill="#736d63">Tue</text>
+<rect id="bento-activity-bar-2" class="v2-grow" x="174.2" y="116.78" width="33.6" height="72.22" rx="4" fill="#9ba66e"/>
+<text x="191" y="209" text-anchor="middle" font-size="10" fill="#736d63">Wed</text>
+<rect id="bento-activity-bar-3" class="v2-grow" x="244.2" y="63" width="33.6" height="126" rx="4" fill="#d8a53d"/>
+<text x="261" y="209" text-anchor="middle" font-size="10" fill="#736d63">Thu</text>
+<rect id="bento-activity-bar-4" class="v2-grow" x="314.2" y="79.902" width="33.6" height="109.098" rx="4" fill="#9e7fad"/>
+<text x="331" y="209" text-anchor="middle" font-size="10" fill="#736d63">Fri</text>
+<rect id="bento-activity-bar-5" class="v2-grow" x="384.2" y="130.61" width="33.6" height="58.39" rx="4" fill="#567a69"/>
+<text x="401" y="209" text-anchor="middle" font-size="10" fill="#736d63">Sat</text>
+</g></g>
+<g transform="translate(26 602)"><g id="bento-distribution" class="v2-panel" data-panel-id="distribution" data-panel-type="donut">
+<rect x="0.75" y="0.75" width="333.5" height="218.5" rx="13" fill="#fbfaf6" stroke="#332f2a" stroke-width="1.6"/>
+<rect x="0" y="0" width="335" height="4" rx="2" fill="#9e7fad"/>
+<text font-size="15" font-weight="750" fill="#292721"><tspan x="16" y="29">04 Example composition</tspan></text>
+<path d="M13 44 H322" stroke="#d8d2c8" stroke-width="1"/>
+<circle cx="127.3" cy="127.44" r="56.61" fill="none" stroke="#d8d2c8" stroke-width="15"/>
+<circle id="bento-distribution-arc-0" class="v2-arc" cx="127.3" cy="127.44" r="56.61" fill="none" stroke="#c87450" stroke-width="15" stroke-dasharray="110.264 355.691" stroke-dashoffset="0" transform="rotate(-90 127.3 127.44)"/>
+<circle id="bento-distribution-arc-1" class="v2-arc" cx="127.3" cy="127.44" r="56.61" fill="none" stroke="#618994" stroke-width="15" stroke-dasharray="96.037 355.691" stroke-dashoffset="-110.264" transform="rotate(-90 127.3 127.44)"/>
+<circle id="bento-distribution-arc-2" class="v2-arc" cx="127.3" cy="127.44" r="56.61" fill="none" stroke="#9ba66e" stroke-width="15" stroke-dasharray="78.252 355.691" stroke-dashoffset="-206.301" transform="rotate(-90 127.3 127.44)"/>
+<circle id="bento-distribution-arc-3" class="v2-arc" cx="127.3" cy="127.44" r="56.61" fill="none" stroke="#d8a53d" stroke-width="15" stroke-dasharray="71.138 355.691" stroke-dashoffset="-284.553" transform="rotate(-90 127.3 127.44)"/>
+<text font-size="18" font-weight="700" fill="#292721"><tspan x="91.07" y="132.44">100%</tspan></text>
+<circle cx="234.5" cy="72" r="5" fill="#c87450"/>
+<text font-size="11" font-weight="400" fill="#736d63"><tspan x="246.5" y="76">Core</tspan></text>
+<circle cx="234.5" cy="96" r="5" fill="#618994"/>
+<text font-size="11" font-weight="400" fill="#736d63"><tspan x="246.5" y="100">Skills</tspan></text>
+<circle cx="234.5" cy="120" r="5" fill="#9ba66e"/>
+<text font-size="11" font-weight="400" fill="#736d63"><tspan x="246.5" y="124">Tools</tspan></text>
+<circle cx="234.5" cy="144" r="5" fill="#d8a53d"/>
+<text font-size="11" font-weight="400" fill="#736d63"><tspan x="246.5" y="148">Docs</tspan></text>
+</g></g>
+<g transform="translate(377 602)"><g id="bento-completion" class="v2-panel" data-panel-id="completion" data-panel-type="progress">
+<rect x="0.75" y="0.75" width="333.5" height="218.5" rx="13" fill="#fbfaf6" stroke="#332f2a" stroke-width="1.6"/>
+<rect x="0" y="0" width="335" height="4" rx="2" fill="#9ba66e"/>
+<text font-size="15" font-weight="750" fill="#292721"><tspan x="16" y="29">05 Quality gate</tspan></text>
+<path d="M13 44 H322" stroke="#d8d2c8" stroke-width="1"/>
+<rect x="16" y="125.91" width="303" height="19" rx="8" fill="#d8d2c8"/>
+<rect id="bento-completion-progress" class="v2-grow-x" x="16" y="125.91" width="230.28" height="19" rx="8" fill="#9ba66e"/>
+<text x="17" y="112.91" font-size="24" font-weight="700" fill="#292721">76%</text>
+<text font-size="13" font-weight="400" fill="#736d63"><tspan x="16" y="174.91">Illustrative review completion</tspan></text>
+</g></g>
+<g transform="translate(728 602)"><g id="bento-counter" class="v2-panel" data-panel-id="counter" data-panel-type="counter">
+<rect x="0.75" y="0.75" width="333.5" height="218.5" rx="13" fill="#fbfaf6" stroke="#332f2a" stroke-width="1.6"/>
+<rect x="0" y="0" width="335" height="4" rx="2" fill="#c87450"/>
+<text font-size="15" font-weight="750" fill="#292721"><tspan x="16" y="29">06 Example total</tspan></text>
+<path d="M13 44 H322" stroke="#d8d2c8" stroke-width="1"/>
+<text id="bento-counter-counter-final" class="v2-counter-final" x="16" y="122" font-size="56.95" font-weight="760" fill="#c87450">347K</text>
+<text font-size="13" font-weight="400" fill="#736d63"><tspan x="16" y="150">Demonstration value, not a live metric</tspan></text>
+</g></g>
+<g transform="translate(1079 602)"><g id="bento-milestones" class="v2-panel" data-panel-id="milestones" data-panel-type="list">
+<rect x="0.75" y="0.75" width="333.5" height="218.5" rx="13" fill="#fbfaf6" stroke="#332f2a" stroke-width="1.6"/>
+<rect x="0" y="0" width="335" height="4" rx="2" fill="#567a69"/>
+<text font-size="15" font-weight="750" fill="#292721"><tspan x="16" y="29">07 Delivery workflow</tspan></text>
+<path d="M13 44 H322" stroke="#d8d2c8" stroke-width="1"/>
+<circle cx="23" cy="67" r="3" fill="#c87450"/>
+<text font-size="13" font-weight="400" fill="#292721"><tspan x="36" y="71">Research</tspan></text>
+<circle cx="23" cy="98" r="3" fill="#618994"/>
+<text font-size="13" font-weight="400" fill="#292721"><tspan x="36" y="102">Design</tspan></text>
+<circle cx="23" cy="129" r="3" fill="#9ba66e"/>
+<text font-size="13" font-weight="400" fill="#292721"><tspan x="36" y="133">Build</tspan></text>
+<circle cx="23" cy="160" r="3" fill="#d8a53d"/>
+<text font-size="13" font-weight="400" fill="#292721"><tspan x="36" y="164">Review</tspan></text>
+</g></g>
+<text x="26" y="880" font-size="11" fill="#736d63">ILLUSTRATIVE · VECTOR · NO EXTERNAL ASSETS</text>
+</svg>

@@ -1,0 +1,41 @@
+{
+  "artifacts": [
+    {
+      "bytes": 97164,
+      "path": "animated.svg",
+      "sha256": "a1bd18c1f40e6fb8b78ef448b930cceaa2adf0f2eaf59bd19ba4be80029724f3"
+    },
+    {
+      "bytes": 202815,
+      "path": "index.html",
+      "sha256": "0668a7f9e016620a1b623f31476e8eadaf5a85440af81c081ce2cfb1a5cc74e3"
+    },
+    {
+      "bytes": 5323,
+      "path": "scene.json",
+      "sha256": "4d350bdd759a854afd6f9b246e875fafcd573dd4e5b80df86199c738da7c1f90"
+    },
+    {
+      "bytes": 68642,
+      "path": "static.svg",
+      "sha256": "e6aaaf97d613d87e456e744c8d89f1430220aeef5c2e0c48c11c8ed375ef4c62"
+    },
+    {
+      "bytes": 658,
+      "path": "validation.json",
+      "sha256": "4dd30c9c12b7807e9b14065f8b4f22128baf9caeb99ed5e2a8fe5a4cc7a67d2e"
+    }
+  ],
+  "canvas": {
+    "height": 892,
+    "width": 1440
+  },
+  "duration_seconds": 12.0,
+  "format_version": 1,
+  "generator": "animated-svg-infographics",
+  "layout": "bento",
+  "scene_sha256": "4d350bdd759a854afd6f9b246e875fafcd573dd4e5b80df86199c738da7c1f90",
+  "scene_version": 2,
+  "title": "Developer Ecosystem in Motion",
+  "version": "0.6.1"
+}

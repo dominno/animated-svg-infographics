@@ -1,33 +1,39 @@
 # Rebuild the README GIF previews
 
-## Scene v2 bento — current README first image
+## Advanced slow bento — current README first image (0.6.1)
 
-The current README begins with
-[`docs/images/bento-animation.gif`](images/bento-animation.gif). It is a
-**360 × 223 px, 10-frame** reduced-size derivative of the independently
-rendered Scene v2 example. The full demonstration is available as
-[animated SVG](examples/bento/animated.svg),
-[static SVG](examples/bento/static.svg), and
-[self-contained HTML](examples/bento/index.html).
+The first README image is [`docs/images/advanced-bento-smooth.gif`](images/advanced-bento-smooth.gif).
+It is a **720 × 446 px** preview sampled from the actual
+[seven-panel Scene v2 HTML player](examples/bento-showcase/index.html):
+a **12-second scene** sampled at **18 FPS** (217 requested states,
+200 decoded GIF frames), with a 400 ms opening hold, an 1800 ms final
+reading hold and an 11-frame crossfade back to the start.
+Its decoded loop lasts **14.87 seconds** and the committed file uses
+about **1.35 MB**, thanks to 96 shared palette colors and GIF disposal=1
+with optimized delta frames. The crossfade is documentation-only;
+the standalone SVG plays once and retains its full ending state.
 
-To rebuild the README file with Pillow after generating a trusted full GIF:
+Rebuild from the **canonical, editable source scene**:
 
 ```sh
 python3 ".claude/skills/animated-svg-infographics/scripts/asvg.py" build \
-  .claude/skills/animated-svg-infographics/assets/examples/bento.json --out out/bento
-python3 ".claude/skills/animated-svg-infographics/scripts/asvg.py" export \
-  out/bento/index.html --format gif --out out/bento-full.gif --fps 5 --width 560
-python3 tools/render_bento_preview.py --source out/bento-full.gif \
-  --out docs/images/bento-animation.gif --force
+  .claude/skills/animated-svg-infographics/assets/examples/bento-showcase.json --out out/showcase
+python3 tools/render_readme_showcase.py \
+  --html out/showcase/index.html --out docs/images/advanced-bento-smooth.gif \
+  --fps 18 --width 720
 ```
 
-This developer-only preview helper keeps 10 evenly chosen decoded frames,
-reduces the width to 360, quantizes to 32 colors and adds a final hold.
-It uses no additional scene renderer and requires Pillow. The committed
-preview was locally regenerated **byte for byte** from its original full GIF.
-Rendering from another full-GIF source or different library versions can
-produce different bytes; inspect actual frames and record hashes before
-updating the README. This derivative is not browser/CI certification.
+The developer-only preview tool depends on Playwright, Chromium and Pillow.
+It reuses the installed GIF adapter's trusted-bundle verification before
+loading any HTML; it samples the **real** player's CSS animation positions
+and does not implement a second interpolation engine. The run writes
+`advanced-bento-smooth.preview.json` with SHA-256 identities, sampled/decoded
+frames and measured time. Font rasterization and GIF encoding may differ
+across browser/library versions; regenerate and inspect the actual frames
+before updating checked-in files.
+
+The previous [10-frame bento GIF](images/bento-animation.gif) is retained
+as a historical comparison; it is **not** the current README first image.
 
 ## Earlier process preview — retained for Scene v1
 
@@ -86,8 +92,7 @@ font/animation validation**. Keep that distinction in the verification record.
 
 The [bento](examples/bento/) and [trend](examples/trend/) scene bundles
 were regenerated with the 0.6.0 renderer and checked in with manifest
-SHA-256 identities. The README's small bento GIF was originally generated
-with 0.5.0 and is retained as a historic documentation preview, not as
-a pixel-exact screenshot of the current code. Regenerate it with
-`tools/render_bento_preview.py` from a freshly exported and reviewed
-0.6.0 GIF when Chromium/Pillow and the whole CLI package are available.
+SHA-256 identities. The earlier 10-frame bento GIF was generated with 0.5.0 and is kept
+for historical comparison. The first README GIF is now regenerated
+from the dedicated 0.6.1 twelve-second showcase, using the browser
+sampling tool documented above.

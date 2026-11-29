@@ -4,6 +4,16 @@ Use Scene v2 when the brief requests a multi-panel infographic with independentl
 
 ## Author from the example
 
+For advanced **calm and smooth** README-style dashboards, start with
+[`assets/examples/bento-showcase.json`](../assets/examples/bento-showcase.json)
+instead of shortening the original `bento.json`. Its 12-second
+narrative distributes particle, network, chart, ring and counter animations
+overlapping at deliberate intervals. For GIF documentation, sample
+the real player at 16–20 fps with an ending hold; do not make a sluggish
+10-frame GIF by lengthening frame durations. Keep the static overview and
+respect `prefers-reduced-motion`.
+
+
 Open [assets/examples/bento.json](../assets/examples/bento.json) and change only the content needed by the user. Associate [Scene v2 JSON Schema](../assets/scene-v2.schema.json) in an editor if useful. Keep seven primary areas or fewer when the audience needs a compact, easily scanned overview; v2 supports 1–12 panels, not unlimited complexity.
 
 - Pick grid positions, spans and clear titles first. Layout is a 12-column desktop bento grid with a separate 390-unit stacked mobile view. Do not assign intersecting cells or hide required labels.

@@ -142,8 +142,8 @@ def render_panel_content(box, palette, prefix, animated):
         if animated:
             # Discrete numerical SVG frames make count-up visible in standalone
             # script-free SVG and in the HTML player through the same CSS timeline.
-            for i in range(10):
-                interim = round(val * i / 10)
+            for i in range(36):
+                interim = round(val * i / 36)
                 if val >= 1000000:
                     label = f'{interim/1000000:,.1f}M'
                 elif val >= 1000:
@@ -265,7 +265,7 @@ class BentoSvgRenderer:
                     box = by_panel[a.target]
                     count = sum(x["count"] for x in box.panel.data["clusters"]) if box.panel.kind=="network" else len(box.panel.data["items"])
                     suffix = "particle" if box.panel.kind=="network" else "tile"
-                    local_d = min(.55,max(.14,a.duration / max(2,count//3)))
+                    local_d = min(.7, max(.38, a.duration / max(2, count//12)))
                     for i in range(count):
                         delay = a.start+(a.duration-local_d)*i/max(1,count-1)
                         css.append(f'#{p}-{a.target}-{suffix}-{i}{{animation:{p}-rise {n(local_d)}s {n(delay)}s 1 both ease-out}}')
@@ -306,10 +306,10 @@ class BentoSvgRenderer:
                             css.append(f'#{p}-{a.target}-arc-{i}{{animation:{key} '
                                        f'{duration}s {start}s 1 both ease-out}}')
                 elif a.effect == "count-up":
-                    for i in range(10):
-                        delay=a.start + i*a.duration/10
+                    for i in range(36):
+                        delay=a.start + i*a.duration/36
                         css.append(f'#{p}-{a.target}-counter-frame-{i}{{animation:{p}-countframe '
-                                   f'{n(a.duration/10)}s {n(delay)}s 1 both linear}}')
+                                   f'{n(a.duration/36)}s {n(delay)}s 1 both linear}}')
                     css.append(f'#{p}-{a.target}-counter-final{{animation:{p}-counterfinal .08s '
                                f'{n(a.start+a.duration-.08)}s 1 both linear}}')
             css.append(f'@media(prefers-reduced-motion:reduce){{#{p}-root *{{animation:none!important}} '

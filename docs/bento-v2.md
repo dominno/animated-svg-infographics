@@ -4,6 +4,15 @@ Scene v2 adds **multi-panel editorial infographics** with independently timed SV
 
 ## See it
 
+- [Slow advanced showcase GIF](images/advanced-bento-smooth.gif) — current
+  first README image, sampled from the actual CSS player at 18 FPS.
+- [Slow twelve-second animated SVG](examples/bento-showcase/animated.svg) and
+  [interactive HTML](examples/bento-showcase/index.html) — same scene,
+  with a [static fallback](examples/bento-showcase/static.svg).
+- [Editable showcase scene](../.claude/skills/animated-svg-infographics/assets/examples/bento-showcase.json)
+  — fourteen carefully paced effects across seven panels, all illustrative. 
+
+
 - [Animated README GIF preview](images/bento-animation.gif) — compressed sample,
   not a substitute for checking the complete SVG frames
 

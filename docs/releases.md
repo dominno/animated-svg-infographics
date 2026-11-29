@@ -1,11 +1,25 @@
 # Versions, source snapshots, and releases
 
-The current implementation identifies itself as **0.6.0**. **Input scene formats
+The current implementation identifies itself as **0.6.1**. **Input scene formats
 1 and 2** are supported; the generated **bundle manifest format remains 1**.
 These contracts are versioned separately from the generator version.
 A version string in source is not evidence that a GitHub Release, tag, or successful
 CI run exists. Consult the actual [releases](https://github.com/dominno/animated-svg-infographics/releases)
 and [verification record](verification.md).
+
+## 0.6.1 — slower, smoother advanced README preview (development snapshot)
+
+- Adds a 12-second seven-panel `bento-showcase` authoring template,
+  keeping the original bento and trend examples available.
+- Network particles now reveal over longer individual intervals;
+  count-up uses 36 discrete intermediate states instead of 10.
+- New first README GIF: 720 × 446 px, 18 target FPS, 200 encoded frames,
+  14.87 s loop including deliberate reading holds and a gentle crossfade;
+  only 1.35 MB due to optimized delta frames.
+- Provides source-matched HTML, SVG, static fallback and GIF metadata with
+  regression checks. Scene v1 and v2 formats remain unchanged.
+- Development only: full hosted CI/legacy matrix and external-host visual
+  checks remain release gates. See [0.6.1 verification](verification-0.6.1.md).
 
 ## 0.6.0 — Sparkline and scene-data fidelity (development snapshot)
 
