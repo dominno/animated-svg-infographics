@@ -8,6 +8,20 @@ and [verification record](verification.md).
 
 ## Source snapshots
 
+| Generator | Immutable source commit | Verification status |
+| --- | --- | --- |
+| `0.2.0` | [`54b92e1792e1894acaeecad7e8fcb4b55221fd1d`](https://github.com/dominno/animated-svg-infographics/commit/54b92e1792e1894acaeecad7e8fcb4b55221fd1d) | 87 local tests passed, 2 browser tests skipped; static rendering and copied installation passed. Chromium and hosted matrix execution remain release gates. |
+
+Install that implementation snapshot:
+
+```sh
+npx skills@1.9.0 add dominno/animated-svg-infographics@54b92e1792e1894acaeecad7e8fcb4b55221fd1d --skill animated-svg-infographics -a codex -a claude-code --copy
+```
+
+This pins both installer and source. The snapshot is not a stable release tag.
+Later documentation-only commits can record verification without changing the
+implementation installed by this command.
+
 Use the full commit recorded with a verification report when reproducing a build.
 The documentation install command follows the repository's default branch; the
 installer version is pinned independently. To pin the source too:

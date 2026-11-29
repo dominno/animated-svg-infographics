@@ -32,6 +32,15 @@ states and does not prove Chromium animation behavior.
 
 ### Remaining release gates
 
+The implementation was published as
+[`54b92e1792e1894acaeecad7e8fcb4b55221fd1d`](https://github.com/dominno/animated-svg-infographics/commit/54b92e1792e1894acaeecad7e8fcb4b55221fd1d).
+Its [Actions run 46266096010](https://github.com/dominno/animated-svg-infographics/actions/runs/46266096010)
+finished with failure for all five jobs before any test step was recorded. The
+jobs exposed no step logs. This produced no hosted unit, installer, or browser
+verification result and is consistent with the previously observed account-level
+runner restriction; the latest annotation text was not available through the
+connector. Local results above remain separate.
+
 Run the configured Chromium suite and inspect its actual frames, including the
 SVG-as-image captures. Restore hosted runner availability if account restrictions
 still prevent jobs from starting. Verify a functioning confidential security-report

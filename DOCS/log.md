@@ -138,3 +138,16 @@ and its evidence artifact for the remote verification outcome.
   reporting route must also be verified before a supported public release.
 - Published evidence and per-finding status live in docs/verification.md and
   docs/audit-followup.md. No stable tag/release is implied by the source version.
+
+## 2026-11-29 — Pin the implementation snapshot and record hosted status
+
+- Synced the 0.2.0 implementation to main at
+  54b92e1792e1894acaeecad7e8fcb4b55221fd1d and verified the remote tree matches the
+  locally staged tree. Added an exact commit installation command to releases.md.
+- Actions run 46266096010 completed with failure for all five jobs before any
+  test step was recorded, with no step logs. No hosted test pass is inferred.
+  The latest annotation endpoint was unavailable through the connector, so the
+  current report distinguishes observed job status from the earlier known
+  account-level runner restriction.
+- This follow-up records documentation only; it does not change runtime code,
+  generated examples, or the source snapshot's verification boundaries.
