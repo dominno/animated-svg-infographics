@@ -91,6 +91,7 @@ not tagged/stable releases.
 
 | Generator | Immutable source commit | Verification status |
 | --- | --- | --- |
+| `0.6.1` | [`47ef0ca9b7d1a670c8db5f99572c530c1fb117c8`](https://github.com/dominno/animated-svg-infographics/commit/47ef0ca9b7d1a670c8db5f99572c530c1fb117c8) | New 720×446 GIF: 200 encoded frames and 14.87 s loop. Focused 20/20 Scene v2 tests passed locally with Chromium. Complete hosted v1/v2 matrix remains open. |
 | `0.6.0` | [`9d698ec557c74a36362346bdfacc6177f3b35e49`](https://github.com/dominno/animated-svg-infographics/commit/9d698ec557c74a36362346bdfacc6177f3b35e49) | 16/16 local v2 tests passed, including Chromium; bento and trend inspect passed. Full v1/hosted CI and GIF adapter release gates remain open. |
 | `0.5.0` | [`82a854933b448928b66db897edf6c00389281be6`](https://github.com/dominno/animated-svg-infographics/commit/82a854933b448928b66db897edf6c00389281be6) | Scene v2: 9 Python checks and 1 real Chromium integration passed locally. Full legacy suite and hosted CI still pending; sample SVG/HTML and GIF are included. |
 | `0.4.0` | [`a3018356fa60627c37071f30c52e4b72cc367439`](https://github.com/dominno/animated-svg-infographics/commit/a3018356fa60627c37071f30c52e4b72cc367439) | Cumulative GIF timing and four-stage player checks passed in isolation; defensive chapter snapshots checked. Full Python/browser/CI release gates remain open. |
@@ -101,7 +102,7 @@ not tagged/stable releases.
 Install the current implementation snapshot:
 
 ```sh
-npx skills@1.9.0 add dominno/animated-svg-infographics@9d698ec557c74a36362346bdfacc6177f3b35e49 --skill animated-svg-infographics -a codex -a claude-code --copy
+npx skills@1.9.0 add dominno/animated-svg-infographics@47ef0ca9b7d1a670c8db5f99572c530c1fb117c8 --skill animated-svg-infographics -a codex -a claude-code --copy
 ```
 
 The previous `0.3.1` source revision remains available for rollback.

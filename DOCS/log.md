@@ -302,3 +302,9 @@ and its evidence artifact for the remote verification outcome.
   Separate Scene v2 inspector passed wide 1520px and compact 390px.
   Full v1/v2 hosted CI and external-host/assistive-technology checks are
   release gates and are not claimed as passed.
+
+- Published the 0.6.1 smooth showcase implementation as 47ef0ca9b7d1a670c8db5f99572c530c1fb117c8
+  on main. The 720px GIF has 200 decoded frames, 14.87s loop and ~1.35 MB size.
+  GitHub Actions run 46325516891 ended with failure before any steps in checked
+  Chromium and Python 3.10 jobs. Source pin added to releases.md; full
+  hosted verification and public-release gates remain open.

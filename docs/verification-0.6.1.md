@@ -24,3 +24,13 @@ The former README bento preview contained 10 encoded frames. This one samples th
 2. Rebuild and inspect all shipped demos, with expected version, manifest and browser-report hashes.
 3. Confirm actual GIF output in the intended GitHub README rendering context, reduced motion and keyboard/screen-reader experience.
 4. Verify the confidential vulnerability reporting channel and explicitly decide whether to make the repository public.
+
+## Published source and actual hosted check
+
+The implementation was pushed to main as
+[`47ef0ca9b7d1a670c8db5f99572c530c1fb117c8`](https://github.com/dominno/animated-svg-infographics/commit/47ef0ca9b7d1a670c8db5f99572c530c1fb117c8).
+Its [Actions run 46325516891](https://github.com/dominno/animated-svg-infographics/actions/runs/46325516891)
+completed with failure. Direct GitHub job-step queries for Chromium and Python
+3.10 reported **zero executed steps** for both jobs. That is not a test failure
+trace from this implementation, and supplies no hosted verification. The local
+20/20 focused Scene v2 result remains separate; no stable release tag was made.
