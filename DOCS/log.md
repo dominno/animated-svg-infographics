@@ -272,3 +272,11 @@ and its evidence artifact for the remote verification outcome.
   Both bento and trend render/inspect in Chromium with six captured
   frames each. Full legacy v1 test matrix and hosted CI were not run
   locally due to missing private repository checkout and remain gates.
+
+
+- Published Scene v2 0.6.0 implementation, regression tests, CI wiring and
+  regenerated bento/trend six-file examples in commit
+  `9d698ec557c74a36362346bdfacc6177f3b35e49` on `main`.
+- Hosted GitHub Actions run 46322506077 failed without executing any steps
+  in checked Chromium, Python 3.10 or installer jobs; no full-matrix pass.
+  Pinned the immutable source commit in the release guide.

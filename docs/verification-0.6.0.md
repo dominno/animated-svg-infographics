@@ -63,3 +63,16 @@ seven-panel screenshot.
 Build-time `validation.json` truthfully records `browser: not_run`
 and `visual_review: not_run`. Local browser observations are separate
 hash-bound reports and do not rewrite deterministic source artifacts.
+
+
+## Actual hosted Actions outcome — source commit 9d698ec
+
+[GitHub Actions run 46322506077](https://github.com/dominno/animated-svg-infographics/actions/runs/46322506077)
+completed with **failure**. Explicit GitHub job-step queries for Chromium,
+Python 3.10 and Skills CLI installation each returned **0 executed steps**.
+This run provided no hosted test evidence, success or Python traceback.
+The 16 local tests and browser observations above are separate results.
+
+The implementation source was pushed to `main` as
+[`9d698ec557c74a36362346bdfacc6177f3b35e49`](https://github.com/dominno/animated-svg-infographics/commit/9d698ec557c74a36362346bdfacc6177f3b35e49).
+No release tag was created. The repository visibility remains unchanged.
