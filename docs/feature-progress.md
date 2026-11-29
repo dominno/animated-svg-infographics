@@ -57,3 +57,12 @@ future work requiring evidence-preserving layout decisions.
   documented as technical debt until a semantics-preserving migration exists.
 - Included focused regression tests and an isolated browser-independent
   player harness. Hosted CI and real-browser rendering remain pending gates.
+
+## Fifth council follow-up
+
+Fixed a public player API leak: `getChapters()` now returns independent
+objects, so consumers cannot mutate the internal reader-facing timeline.
+New adversarial Node regression included. See
+[fifth council](council-round-5.md) for additional open findings,
+including real browser QA, GIF RSS benchmarking, documentation renderer
+consolidation and accessible graph transcripts.

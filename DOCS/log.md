@@ -206,3 +206,19 @@ and its evidence artifact for the remote verification outcome.
 - Added regression tests for deep JSON, GIF drift, chapter count, bilingual
   controls and mobile SVG dimensions. Real hosted CI and browser layout tests
   remain unverified in this environment.
+
+## 2026-11-29 — Fifth council post-implementation review
+
+- Reviewed export robustness, animation interaction, hexagonal DRY,
+  documentation accessibility and QA/open-source release readiness after
+  the new 0.4.0 commit.
+- Reproduced a real mutation bug: `getChapters().slice()` exposed the
+  same chapter objects used internally. Returned objects now have
+  independent key/time values; the isolated player regression passed.
+- Updated the production player and four checked-in HTML examples with
+  their generated-file manifest identities.
+- Recorded further open release gates and evidence boundaries in
+  `docs/council-round-5.md`. This was a review by five perspectives,
+  not a claim that five separate remote agent processes executed.
+- Full Python suite, actual rendered screenshots and hosted GitHub CI
+  remain unverified; no stable tag or public visibility change.

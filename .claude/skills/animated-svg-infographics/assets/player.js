@@ -171,7 +171,7 @@
   window.addEventListener("beforeprint", showStatic);
   document.addEventListener("visibilitychange", () => { if (document.hidden) pause(); });
   window.infographic = Object.freeze({durationSeconds: duration, renderAt, showStatic,
-    nextStep, previousStep, getChapters: () => chapters.slice(), play, pause,
+    nextStep, previousStep, getChapters: () => chapters.map(chapter => ({key: chapter.key, time: chapter.time})), play, pause,
     getTime: () => time, isPlaying: () => playing});
   showStatic();
   preferenceChanged();

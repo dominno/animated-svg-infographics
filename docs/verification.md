@@ -1,5 +1,20 @@
 # Verification record
 
+## Fifth council follow-up — 2026-11-29
+
+The [fifth council report](council-round-5.md) recorded five review
+perspectives after the 0.4.0 implementation. A direct JavaScript reproduction
+confirmed `getChapters()` exposed mutable chapter objects; changing the
+returned first chapter's time broke future navigation. After changing the API
+to return independent `{key,time}` objects, the isolated production-player
+harness retained the original 0.5-second first chapter. A regression was
+added to the Node fixture. The four checked-in player HTML files and
+their manifests were updated to match the changed script.
+
+This focused result is **not** a passed full Python suite, hosted CI run,
+or visual Chromium inspection. The README GIF's prior preview report
+remains historical and has not been re-labeled as newly captured evidence.
+
 ## 0.4.0 focused verification — 2026-11-29
 
 These are *focused* checks of the fourth council fixes, not a full release pass.

@@ -33,6 +33,10 @@ vm.runInNewContext(fs.readFileSync(process.argv[2],"utf8"),{
 });
 const time=()=>window.infographic.getTime();
 assert.equal(window.infographic.getChapters().length,4);
+const external = window.infographic.getChapters();
+external[0].time = -5;
+assert.equal(window.infographic.getChapters()[0].time, .5);
+
 for(const expected of [.5,1,1.5,2,.5]){
  elements["asvg-step"].listeners.click();
  assert.equal(time(),expected);
