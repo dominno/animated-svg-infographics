@@ -54,6 +54,14 @@ and [verification record](verification.md).
 
 ## Source snapshots
 
+The Scene v2 implementation was introduced in
+[`66994e07c73390025c5fbff993fc9f2758b85ee0`](https://github.com/dominno/animated-svg-infographics/commit/66994e07c73390025c5fbff993fc9f2758b85ee0).
+The checked-in SVG/HTML example and current README preview are subsequent
+documentation commits. These source commits remain development snapshots,
+not tagged/stable releases.
+
+
+
 | Generator | Immutable source commit | Verification status |
 | --- | --- | --- |
 | `0.4.0` | [`a3018356fa60627c37071f30c52e4b72cc367439`](https://github.com/dominno/animated-svg-infographics/commit/a3018356fa60627c37071f30c52e4b72cc367439) | Cumulative GIF timing and four-stage player checks passed in isolation; defensive chapter snapshots checked. Full Python/browser/CI release gates remain open. |

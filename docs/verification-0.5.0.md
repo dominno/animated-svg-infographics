@@ -14,6 +14,12 @@
 | Hosted GitHub Actions | **Pending** | Previous workflows completed before executing test steps; do not infer a hosted pass |
 | External image-host/browser matrix | **Not run** | SVG-as-image / GitHub rendering and assistive technologies need destination-specific review |
 
+The seven-panel example's generated files are now committed under
+[`docs/examples/bento`](examples/bento/). A reduced README GIF was also
+generated from actual sampled frames, with its helper reproducibly producing
+the same binary bytes from the original full GIF. That is documentation
+evidence, not a successful installed-CLI GIF export test.
+
 The sample network contains 214 points and 300 paths based on a fixed seed; those are **illustrative** counts. The browser test is optional (`ASVG_V2_BROWSER_TESTS=1`) and requires an installed Chromium binary. Missing optional dependencies must be marked `not_run`, never `passed`.
 
 The full release gate still requires the existing Python 3.10/3.12 and Windows/Linux matrix, two-version CLI compatibility, supported-agent copied installation, complete Chrome inspection, and final review of the GIF/README preview and security reporting route.

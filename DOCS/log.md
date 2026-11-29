@@ -227,3 +227,21 @@ and its evidence artifact for the remote verification outcome.
   GitHub Actions run 46286409052 completed with failure; selected jobs had
   zero executed steps and provided no verification evidence. Exact source
   pin added to releases.md.
+
+## 2026-11-29 — Scene v2 bento implementation (0.5.0 development)
+
+- Added pure typed Scene v2 model, deterministic bento geometry and animation
+  schedules with no network/browser/filesystem dependencies in the core.
+- Added independent SVG and HTML adapters composing through the existing
+  renderer/storage ports; retained Scene v1 CLI and bundle interfaces.
+- Wrote the bounded 7-panel fixture (214 particles / 300 links / 14 effects),
+  validation/schema rules and 9 unit plus 1 real Chromium integration tests.
+- Real local Chromium rendered desktop and compact frames, actual counter,
+  ring and bar changes. Font/host variations remain unverified.
+- Checked in all six generated demo files with exact local byte identities,
+  plus the compressed looping bento GIF as the new first README image.
+- Tested the developer Pillow GIF preview helper regenerated identical bytes
+  from the actual full demo GIF. The optional CLI GIF export and full v1
+  regression suite still require end-to-end verification.
+- Existing docs process GIF remains available; this remains a development
+  snapshot until hosted CI and external security/reporting gates are closed.

@@ -1,6 +1,37 @@
-# Rebuild the README GIF
+# Rebuild the README GIF previews
 
-The first README image is generated from the included process scene, the normal
+## Scene v2 bento — current README first image
+
+The current README begins with
+[`docs/images/bento-animation.gif`](images/bento-animation.gif). It is a
+**360 × 223 px, 10-frame** reduced-size derivative of the independently
+rendered Scene v2 example. The full demonstration is available as
+[animated SVG](examples/bento/animated.svg),
+[static SVG](examples/bento/static.svg), and
+[self-contained HTML](examples/bento/index.html).
+
+To rebuild the README file with Pillow after generating a trusted full GIF:
+
+```sh
+python3 ".claude/skills/animated-svg-infographics/scripts/asvg.py" build \
+  .claude/skills/animated-svg-infographics/assets/examples/bento.json --out out/bento
+python3 ".claude/skills/animated-svg-infographics/scripts/asvg.py" export \
+  out/bento/index.html --format gif --out out/bento-full.gif --fps 5 --width 560
+python3 tools/render_bento_preview.py --source out/bento-full.gif \
+  --out docs/images/bento-animation.gif --force
+```
+
+This developer-only preview helper keeps 10 evenly chosen decoded frames,
+reduces the width to 360, quantizes to 32 colors and adds a final hold.
+It uses no additional scene renderer and requires Pillow. The committed
+preview was locally regenerated **byte for byte** from its original full GIF.
+Rendering from another full-GIF source or different library versions can
+produce different bytes; inspect actual frames and record hashes before
+updating the README. This derivative is not browser/CI certification.
+
+## Earlier process preview — retained for Scene v1
+
+The earlier process GIF is generated from the included process scene, the normal
 SVG renderer, and the production HTML player. The repository includes the tool:
 
 ```sh
@@ -25,7 +56,8 @@ python3 tools/render_demo.py --docs-dir /tmp/asvg-preview
 
 Use `--template architecture`, `comparison`, or `polish` to render a different
 included scene. The preview tool is developer tooling outside the installable
-package; the installed CLI still exports SVG/HTML, not GIF or video.
+package. The installed CLI builds SVG/HTML and optionally exports GIF
+using Chromium and Pillow; MP4/video export remains out of scope.
 
 ## Method and evidence
 

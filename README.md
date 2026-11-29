@@ -1,23 +1,32 @@
-![Animated example: stages appear, connections are drawn, and flow moves through a review workflow with a correction loop](docs/images/process-animation.gif)
+![Animated bento infographic: seven independently animated panels with a network of particles, charts, counters, progress, and tiles](docs/images/bento-animation.gif)
 
 # Animated SVG Infographics
 
-Looping GIF preview of the included review workflow: stages appear, connections
-are drawn, and flow highlights the review and correction paths. The two outcomes
-are alternatives shown in one overview, not one execution of the workflow.
-[Static overview](docs/images/process.svg) · [Animated SVG](docs/examples/process/animated.svg)
+**New Scene v2 demo:** seven independently animated bento panels with
+214 illustrative network points, 300 connections, charts, counters and progress.
+The looping GIF above is a compressed documentation preview, not a claim that
+the data represents real GitHub or Anthropic statistics.
+[Full animated SVG](docs/examples/bento/animated.svg) ·
+[Static SVG](docs/examples/bento/static.svg) ·
+[HTML player](docs/examples/bento/index.html) ·
+[Earlier process GIF](docs/images/process-animation.gif)
 
-An installable agent skill for creating small, readable SVG infographics, with an
-offline Python renderer and a controlled HTML player. Describe a process,
-architecture, or comparison; the agent turns the brief into editable scene data,
-builds the outputs, and reports what was actually verified.
+An installable agent skill for creating SVG infographics with an offline
+Python renderer. Describe a process, architecture, comparison, or a complex
+bento dashboard. The agent turns the brief into editable scene data and
+generates static SVG, animated SVG, and a controlled HTML player with
+explicit verification results.
 
 To use playback controls, clone the repository and open
-[the example HTML player](docs/examples/process/index.html) locally in your browser.
+[the bento HTML player](docs/examples/bento/index.html) locally in your browser.
+The original [process player](docs/examples/process/index.html) remains supported.
 GitHub's file view displays the source; this repository does not require a hosted
 demo service.
 
 ## Scene v2 — Rich animated bento dashboards
+
+The complete [generated bento example](docs/examples/bento/) is checked in:
+all six artifacts are available without first running the CLI.
 
 **New in the 0.5.0 development snapshot:** combine independently animated
 network particles, links, charts, counters, ring segments, progress bars,
@@ -67,7 +76,7 @@ from the production scene renderer; see [known trade-offs](docs/feature-progress
 | `manifest.json` | Generator details, canvas dimensions, and hashes for generated artifacts. |
 | `validation.json` | Structural results and explicit browser, visual-review, and factual-support statuses. |
 
-Animations last 2–5 seconds and run once. The HTML player begins with the complete
+Scene v1 animations last 2–5 seconds; Scene v2 supports 2–12 seconds. Portable SVG animations run once. The HTML player begins with the complete
 overview and plays only when requested. Reduced-motion preferences retain a
 readable overview. Browser and embedding behavior still need to be checked in the
 intended destination; see the [compatibility guide](.claude/skills/animated-svg-infographics/references/compatibility.md).

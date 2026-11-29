@@ -4,6 +4,9 @@ Scene v2 adds **multi-panel editorial infographics** with independently timed SV
 
 ## See it
 
+- [Animated README GIF preview](images/bento-animation.gif) — compressed sample,
+  not a substitute for checking the complete SVG frames
+
 - [Seven-panel animated SVG](examples/bento/animated.svg) — portable CSS animation, no script or external assets
 - [Static overview](examples/bento/static.svg) — complete readable fallback
 - [HTML player](examples/bento/index.html) — self-contained play, pause, seek and narrow-screen layout (open the downloaded HTML locally; GitHub's file viewer is not a hosted player)
