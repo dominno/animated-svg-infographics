@@ -31,6 +31,27 @@ python3 "$ASVG_SKILL_DIR/scripts/asvg.py" validate scene.json --json
 python3 "$ASVG_SKILL_DIR/scripts/asvg.py" build scene.json --out infographic
 ```
 
+## Choosing the scene version
+
+Use **Scene v1** for small process/architecture/comparison diagrams, with up to
+8 nodes and 12 edges. Use **Scene v2** when the user requests animated
+bento dashboards, many moving particles, multiple independent chart/card
+animations or a visual composition similar to an editorial infographic.
+
+For Scene v2 read [bento authoring](references/bento-v2.md) and start from
+`assets/examples/bento.json`. Its version-2 input defines 1–12 bounded
+panels and explicit `animations` (target, effect, absolute start/duration).
+Preserve exact user-supplied values, declare fictional/demo numbers as
+illustrative, and do not infer factual numbers from a screenshot.
+
+V2 outputs use the same six-file bundle and `asvg.py validate/build/inspect`
+commands as v1. The standalone animated SVG uses CSS-only motion, while the
+HTML player seeks those exact CSS animations. Verify at mobile (390 px)
+and wide sizes and report real browser results separately. The optional
+GIF export accepts only a complete trusted generated bundle; use
+`--width` to bound output memory. Never insert arbitrary executable SVG,
+scripts, external fonts/images, or unverified links into the scene.
+
 ## 1. Establish the brief
 
 Identify the audience, intended destination, main message, required labels,
@@ -161,7 +182,8 @@ concrete risks have been resolved.
 
 | Reference | Read when |
 | --- | --- |
-| [Scene schema](references/scene-schema.md) | Authoring or correcting scene JSON. |
+| [Scene schema](references/scene-schema.md) | Authoring or correcting v1 scene JSON. |
+| [Scene v2 bento](references/bento-v2.md) | Building complex multi-panel independent animations. |
 | [Style and motion](references/style.md) | Choosing layout, theme, and narrative order. |
 | [Compatibility](references/compatibility.md) | Selecting an output and checking embedding. |
 | [Agentic principles](references/agentic-principles.md) | Grounding claims or applying review feedback. |

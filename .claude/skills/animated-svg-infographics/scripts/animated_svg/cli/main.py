@@ -11,6 +11,7 @@ from ..adapters.svg import SvgRenderer
 from ..application.build import build_bundle, json_text
 from ..core.layout import layout_scene
 from ..core.models import SceneError
+from ..core.v2_scene import parse_v2, layout_v2, SceneV2Error
 from ..core.validation import parse_scene
 
 SKILL_DIR = Path(__file__).resolve().parents[3]
@@ -54,7 +55,7 @@ def parser() -> argparse.ArgumentParser:
     result.add_argument("--version", action="version", version=__version__)
     commands = result.add_subparsers(dest="command", required=True)
     init = commands.add_parser("init", help="Copy an editable scene example")
-    init.add_argument("--template", choices=["process", "architecture", "comparison", "polish"], default="process")
+    init.add_argument("--template", choices=["process", "architecture", "comparison", "polish", "bento"], default="process")
     init.add_argument("--output", type=Path, required=True)
     validate = commands.add_parser("validate", help="Validate scene, references, and layout")
     validate.add_argument("scene", type=Path)
@@ -71,6 +72,7 @@ def parser() -> argparse.ArgumentParser:
     export.add_argument("--format", choices=["gif"], default="gif")
     export.add_argument("--out", type=Path, required=True)
     export.add_argument("--fps", type=int, default=12)
+    export.add_argument("--width", type=int, default=960, help="Maximum GIF width; full-resolution SVG is unchanged")
     export.add_argument("--hold", type=float, default=0.8, help="Final overview hold in seconds")
     export.add_argument("--force", action="store_true", help="Replace an existing GIF")
     doctor = commands.add_parser("doctor", help="Report core and optional browser requirements")
@@ -84,38 +86,66 @@ def main(argv=None) -> int:
         if args.command == "init":
             example = SKILL_DIR / "assets" / "examples" / (args.template + ".json")
             content = example.read_text(encoding="utf-8")
-            parse_scene(json.loads(content))
+            data = json.loads(content)
+            parse_v2(data) if args.template == "bento" else parse_scene(data)
             args.output.parent.mkdir(parents=True, exist_ok=True)
             with args.output.open("x", encoding="utf-8", newline="\n") as stream:
                 stream.write(content)
             print(str(args.output.resolve()))
         elif args.command == "validate":
-            scene = parse_scene(load_json(args.scene))
-            layout = layout_scene(scene)
-            layout_scene(scene, compact=True)
-            report = {"status": "passed", "nodes": len(scene.nodes), "edges": len(scene.edges),
-                      "canvas": {"width": layout.width, "height": layout.height},
-                      "factual_support": "not_verified", "visual_review": "not_run"}
-            print(json_text(report).rstrip() if args.json else
-                  f"PASS scene and layout: {len(scene.nodes)} nodes, {len(scene.edges)} edges; factual support and rendered appearance not verified")
+            data = load_json(args.scene)
+            if isinstance(data, dict) and type(data.get("version")) is int and data["version"] == 2:
+                scene = parse_v2(data)
+                layout = layout_v2(scene)
+                report = {"status": "passed", "scene_version": 2, "panels": len(scene.panels),
+                          "animations": len(scene.animations),
+                          "canvas": {"width": layout.width, "height": layout.height},
+                          "factual_support": "not_verified", "visual_review": "not_run"}
+                print(json_text(report).rstrip() if args.json else
+                      f"PASS bento scene: {len(scene.panels)} panels, {len(scene.animations)} effects; browser and factual review not run")
+            else:
+                scene = parse_scene(data)
+                layout = layout_scene(scene)
+                layout_scene(scene, compact=True)
+                report = {"status": "passed", "nodes": len(scene.nodes), "edges": len(scene.edges),
+                          "canvas": {"width": layout.width, "height": layout.height},
+                          "factual_support": "not_verified", "visual_review": "not_run"}
+                print(json_text(report).rstrip() if args.json else
+                      f"PASS scene and layout: {len(scene.nodes)} nodes, {len(scene.edges)} edges; factual support and rendered appearance not verified")
         elif args.command == "build":
-            result = build_bundle(load_json(args.scene), args.out,
-                                  {"static.svg": SvgRenderer(animated=False),
-                                   "animated.svg": SvgRenderer(animated=True),
-                                   "index.html": HtmlRenderer()},
-                                  FileArtifactStore(), overwrite=args.force)
+            data = load_json(args.scene)
+            if isinstance(data, dict) and type(data.get("version")) is int and data["version"] == 2:
+                from ..adapters.v2_svg import BentoSvgRenderer, BentoHtmlRenderer
+                from ..application.v2_build import build_v2_bundle
+                result = build_v2_bundle(data, args.out,
+                                         {"static.svg": BentoSvgRenderer(animated=False),
+                                          "animated.svg": BentoSvgRenderer(animated=True),
+                                          "index.html": BentoHtmlRenderer()},
+                                         FileArtifactStore(), overwrite=args.force)
+            else:
+                result = build_bundle(data, args.out,
+                                      {"static.svg": SvgRenderer(animated=False),
+                                       "animated.svg": SvgRenderer(animated=True),
+                                       "index.html": HtmlRenderer()},
+                                      FileArtifactStore(), overwrite=args.force)
             print(json_text({"status": "built", "files": [str(path) for path in result.paths],
                              "browser": result.validation["browser"]["status"],
                              "visual_review": result.validation["visual_review"]["status"]}).rstrip())
         elif args.command == "inspect":
-            from ..adapters.browser import inspect_document
-            report = inspect_document(args.html, args.out)
+            data = load_json(args.html.parent / "scene.json")
+            if isinstance(data, dict) and type(data.get("version")) is int and data["version"] == 2:
+                from ..adapters.browser_v2 import inspect_v2
+                report = inspect_v2(args.html, args.out)
+            else:
+                from ..adapters.browser import inspect_document
+                report = inspect_document(args.html, args.out)
             print(json_text(report).rstrip())
             return {"passed": 0, "failed": 2, "not_run": 3}[report["status"]]
         elif args.command == "export":
             from ..adapters.gif_export import export_gif
             result = export_gif(args.html, args.out, fps=args.fps,
-                                hold_seconds=args.hold, overwrite=args.force)
+                                hold_seconds=args.hold, overwrite=args.force,
+                                max_width=args.width)
             print(json_text(result).rstrip())
         elif args.command == "doctor":
             report = {"version": __version__, "python": sys.version.split()[0], "core": "available",
@@ -126,6 +156,6 @@ def main(argv=None) -> int:
                   "Core available (Python standard library). Optional Playwright: " + report["playwright"] +
                   ". Browser binary is checked by inspect; no packages are installed automatically.")
         return 0
-    except (SceneError, OSError, UnicodeError) as exc:
+    except (SceneError, SceneV2Error, OSError, UnicodeError) as exc:
         print(f"asvg: {exc}", file=sys.stderr)
         return 2

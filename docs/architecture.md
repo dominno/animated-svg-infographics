@@ -5,6 +5,23 @@ interactive HTML document. Its hexagonal boundary keeps content rules, layout,
 and timeline construction independent of the filesystem, browser, and
 command-line interface.
 
+## Scene v2 — typed bento infographics
+
+Version 0.5.0 adds a second **pure domain contract** in
+`core/v2_scene.py`: typed panels, collision-free bento layout, bounded
+deterministic particle geometry and absolute animation declarations.
+`application/v2_build.py` invokes the **same Renderer and ArtifactStore
+ports** as v1; `adapters/v2_svg.py` provides portable script-free SVG
+and a responsive HTML player which seeks CSS animations rather than
+reimplementing interpolation. `adapters/browser_v2.py` provides
+optional Chromium inspection. The CLI dispatches by explicit
+`scene.version`, leaving the existing v1 schema and renderer behavior
+unchanged.
+
+See the [Scene v2 guide](bento-v2.md) and
+[verification](verification-0.5.0.md). Scene version 2 does not imply
+a new manifest format: generated bundles still use format version 1.
+
 ## Dependency direction
 
 Arrows below mean a code dependency or an implemented interface. The CLI is the

@@ -1,0 +1,19 @@
+# Scene v2 / 0.5.0 development verification
+
+**Status: development; not a stable tagged release.** Verified against the checked-in illustrative 7-panel fixture on 2026-11-29.
+
+| Check | Result | Scope |
+| --- | --- | --- |
+| Python new v2 suite | 9 passed | Contracts, invalid input, deterministic geometry, portable static/animated SVG, HTML/manifest SHA-256 |
+| Chromium real browser | 1 passed | Desktop and 390 px narrow, at start/middle/end, DOM inventory, no external requests, animation frame differences |
+| HTML playback | Observed | Play, seek and native CSS animation-clock control; no JavaScript page errors |
+| Counter and charts | Observed | Counter 0 → intermediate values → 347K, bars change transform, donut sweep changes stroke dash |
+| JSON Schema | Passed | Draft 2020-12 fixture accepted by `jsonschema==4.26.0`; semantic Python checks are stricter |
+| Scene v1 regression suite | **Not run in this isolated v2 development snapshot** | Needs full repository checkout and supported platform matrix |
+| GIF exporter integration | **Pending production adapter verification** | PNG/GIF documentation preview samples the v2 HTML player; full installed CLI export must be tested separately |
+| Hosted GitHub Actions | **Pending** | Previous workflows completed before executing test steps; do not infer a hosted pass |
+| External image-host/browser matrix | **Not run** | SVG-as-image / GitHub rendering and assistive technologies need destination-specific review |
+
+The sample network contains 214 points and 300 paths based on a fixed seed; those are **illustrative** counts. The browser test is optional (`ASVG_V2_BROWSER_TESTS=1`) and requires an installed Chromium binary. Missing optional dependencies must be marked `not_run`, never `passed`.
+
+The full release gate still requires the existing Python 3.10/3.12 and Windows/Linux matrix, two-version CLI compatibility, supported-agent copied installation, complete Chrome inspection, and final review of the GIF/README preview and security reporting route.

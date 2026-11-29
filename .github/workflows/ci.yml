@@ -61,6 +61,16 @@ jobs:
             python "$skill_dir/scripts/asvg.py" build "$skill_dir/assets/examples/$example.json" --out "qa/$example"
             python "$skill_dir/scripts/asvg.py" inspect "qa/$example/index.html" --out "qa/$example-browser"
           done
+      - name: Build and inspect Scene v2 bento sample
+        shell: bash
+        env:
+          ASVG_V2_BROWSER_TESTS: '1'
+        run: |
+          skill_dir=.claude/skills/animated-svg-infographics
+          python "$skill_dir/scripts/asvg.py" build "$skill_dir/assets/examples/bento.json" --out qa/bento
+          python "$skill_dir/scripts/asvg.py" inspect qa/bento/index.html --out qa/bento-browser
+          python -m unittest tests.test_v2.BentoBrowserTests -v
+          python "$skill_dir/scripts/asvg.py" export qa/bento/index.html --format gif --out qa/bento.gif --fps 8 --width 720
       - name: Reject corrupted DOM and frozen motion in Chromium
         env:
           ASVG_BROWSER_TESTS: '1'
@@ -102,3 +112,6 @@ jobs:
           python .agents/skills/animated-svg-infographics/scripts/asvg.py doctor --json
           python .agents/skills/animated-svg-infographics/scripts/asvg.py init --template polish --output scene.json
           python .agents/skills/animated-svg-infographics/scripts/asvg.py build scene.json --out output
+          python .agents/skills/animated-svg-infographics/scripts/asvg.py init --template bento --output bento.json
+          python .agents/skills/animated-svg-infographics/scripts/asvg.py validate bento.json --json
+          python .agents/skills/animated-svg-infographics/scripts/asvg.py build bento.json --out bento-output

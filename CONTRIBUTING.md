@@ -5,6 +5,21 @@ and the [implementation contract](docs/implementation-contract.md). Changes shou
 preserve readable outputs, truthful verification records, and the ability to run
 the installed skill independently of the repository.
 
+## Scene v2 development
+
+Scene v2 is a separate pure domain model under `core/v2_scene.py`, composed
+with the same existing renderer and storage ports. Add typed visual elements
+and data validation to that domain, and output-only HTML/SVG behavior to
+`adapters/v2_svg.py`. Do not add a second CLI, duplicate animation
+interpolation in JavaScript, or make the standard-library build depend
+on Chromium/Pillow. Use the illustrative
+`assets/examples/bento.json` fixture and `tests/test_v2.py` for regression
+coverage. Optional browser integration:
+
+```sh
+ASVG_V2_BROWSER_TESTS=1 python -m unittest tests.test_v2.BentoBrowserTests -v
+```
+
 ## Local setup
 
 Use Python 3.10 or newer. The installed generation runtime has no third-party

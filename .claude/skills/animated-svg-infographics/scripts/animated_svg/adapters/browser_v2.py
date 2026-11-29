@@ -1,0 +1,97 @@
+"""Optional real-browser scene-v2 verification, recorded separately from build status."""
+from hashlib import sha256
+from pathlib import Path
+import json
+import os
+import shutil
+
+from ..core.v2_scene import parse_v2
+
+
+def inspect_v2(html: Path, destination: Path):
+    """Never claim a passed check if Chromium was not actually exercised."""
+    from ..core.v2_scene import SceneV2Error
+    html = Path(html)
+    destination = Path(destination)
+    if destination.exists():
+        raise SceneV2Error("Inspector destination already exists; choose an empty path")
+    raw = html.read_bytes()
+    scene_raw = (html.parent / "scene.json").read_bytes()
+    scene = parse_v2(json.loads(scene_raw))
+    report = {"format_version": 3, "scene_version": 2, "status": "not_run",
+              "input_sha256": {"html": sha256(raw).hexdigest(), "scene": sha256(scene_raw).hexdigest()},
+              "checks": [], "frames": [], "visual_review": "not_run"}
+    destination.mkdir(parents=True, exist_ok=False)
+    try:
+        from playwright.sync_api import sync_playwright
+    except ImportError:
+        report["reason"] = "Playwright is not installed"
+        (destination / "browser-report.json").write_text(json.dumps(report, indent=2) + "\n")
+        return report
+    issues = []
+    try:
+        with sync_playwright() as pw:
+            launch = {"headless": True}
+            browser_path = (os.environ.get("ASVG_CHROMIUM_EXECUTABLE") or
+                            shutil.which("chromium") or shutil.which("google-chrome"))
+            if browser_path:
+                launch["executable_path"] = browser_path
+            browser = pw.chromium.launch(**launch)
+            try:
+                page = browser.new_page(viewport={"width": 1520, "height": 1100})
+                js_errors = []
+                requests = []
+                page.on("pageerror", lambda exc: js_errors.append(str(exc)))
+                page.route("**/*", lambda route: (requests.append(route.request.url), route.abort()))
+                page.set_content(raw.decode("utf-8"), wait_until="load")
+                page.evaluate("document.fonts.ready")
+                duration = page.evaluate("window.infographic && window.infographic.durationSeconds")
+                if duration != scene.duration:
+                    issues.append("HTML timeline duration does not match the scene")
+                for width, variant in ((1520, ".asvg-wide"), (390, ".asvg-compact")):
+                    page.set_viewport_size({"width": width, "height": 1100})
+                    page.evaluate("document.fonts.ready")
+                    page.wait_for_timeout(60)  # let responsive CSS and animation targets settle
+                    for step, t in enumerate((0.0, scene.duration * .48, scene.duration)):
+                        page.evaluate("t => window.infographic.renderAt(t)", t)
+                        root = page.locator(f"{variant} .asvg-bento-svg")
+                        ids = root.locator("[data-panel-id]").evaluate_all("els => els.map(el => el.dataset.panelId)")
+                        if sorted(ids) != sorted(panel.id for panel in scene.panels):
+                            issues.append(f"{width}px: expected panel inventory differs: {ids}")
+                        sample = page.evaluate("""() => ({overflow:document.documentElement.scrollWidth > window.innerWidth + 2,
+                          activeAnimations:document.getAnimations().length})""")
+                        if sample["overflow"]:
+                            issues.append(f"{width}px: horizontal overflow")
+                        if sample["activeAnimations"] < len(scene.animations):
+                            issues.append(f"{width}px: not all animations have active DOM targets")
+                        file = f"{width}-{step}.png"
+                        screenshot = root.screenshot(path=str(destination / file), animations="allow")
+                        report["frames"].append({"file": file, "sha256": sha256(screenshot).hexdigest(),
+                                                 "time": round(t, 3), "width": width})
+                    # Confirm the captured initial, middle and final frames differ.
+                    local = report["frames"][-3:]
+                    if len({x["sha256"] for x in local}) < 2 and scene.animations:
+                        issues.append(f"{width}px: sampled images show no visible change")
+                page.emulate_media(reduced_motion="reduce")
+                page.evaluate("window.infographic.showStatic()")
+                reduced = page.evaluate("""() => [...document.querySelectorAll('.asvg-compact .v2-counter-frame')]
+                  .every(e => getComputedStyle(e).opacity === '0')""")
+                if not reduced:
+                    issues.append("Reduced motion did not retain a static counter overview")
+                if js_errors:
+                    issues.extend("JavaScript error: " + err for err in js_errors)
+                if requests:
+                    issues.extend("Blocked network request: " + url for url in requests)
+                if html.read_bytes() != raw or (html.parent / "scene.json").read_bytes() != scene_raw:
+                    issues.append("Input files changed while inspection was running")
+                report["checks"].append({"name": "panel-inventory-and-motion", "status": "failed" if issues else "passed",
+                                         "issues": issues})
+                report["status"] = "failed" if issues else "passed"
+            finally:
+                browser.close()
+    except Exception as exc:
+        reason = str(exc)
+        report["status"] = "not_run" if ("Executable doesn't exist" in reason or "browserType.launch" in reason and "download" in reason) else "failed"
+        report["reason"] = f"Chromium v2 inspection failed: {exc}"
+    (destination / "browser-report.json").write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n")
+    return report

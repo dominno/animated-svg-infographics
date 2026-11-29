@@ -1,0 +1,359 @@
+"""SVG/HTML output adapters for Scene v2; only typed, escaped primitives."""
+from html import escape
+import math
+
+from ..core.v2_scene import network_geometry, SceneV2Error, wrap_lines_v2
+
+
+def xml(value):
+    return escape(str(value), quote=True)
+
+
+def n(value):
+    return f"{value:.3f}".rstrip("0").rstrip(".") if isinstance(value, float) else str(value)
+
+
+PALETTES = {
+    "editorial": {"background": "#efece6", "card": "#fbfaf6", "ink": "#292721",
+                  "subtle": "#736d63", "stroke": "#332f2a", "soft": "#d8d2c8",
+                  "colors": ("#c87450", "#618994", "#9ba66e", "#d8a53d", "#9e7fad", "#567a69")},
+    "dark": {"background": "#121722", "card": "#202735", "ink": "#f6f1e8",
+             "subtle": "#bbc4cd", "stroke": "#d6dde4", "soft": "#445160",
+             "colors": ("#fba47c", "#75b4cc", "#b0c986", "#fbd185", "#cba5ea", "#9ec9ad")},
+}
+
+
+split_lines = wrap_lines_v2
+
+
+def textblock(value, x, y, width, size, color, weight="400", lines=3, step=None):
+    runs = split_lines(value, width, size, lines)
+    height = step or round(size * 1.28)
+    inner = "".join(f'<tspan x="{n(x)}" y="{n(y + i * height)}">{xml(line)}</tspan>'
+                    for i, line in enumerate(runs))
+    return f'<text font-size="{size}" font-weight="{weight}" fill="{color}">{inner}</text>'
+
+
+def render_panel_content(box, palette, prefix, animated):
+    panel, width, height = box.panel, box.width, box.height
+    kind, data, pid = panel.kind, panel.data, f"{prefix}-{panel.id}"
+    body_top = 54
+    body_height = height - body_top - 13
+    usable_width = width - 32
+    ink, muted, colors = palette["ink"], palette["subtle"], palette["colors"]
+    parts = []
+    # Stable class names for data-local effects; panel-level motion remains separate.
+    if kind == "network":
+        pts, links = network_geometry(panel, usable_width, body_height)
+        parts.append(f'<g transform="translate(16 {body_top})">')
+        for i, (src, dst) in enumerate(links):
+            ax, ay, ga = pts[src]
+            bx, by, gb = pts[dst]
+            parts.append(f'<path id="{pid}-link-{i}" class="v2-link" pathLength="1" '
+                         f'd="M{n(ax)} {n(ay)} L{n(bx)} {n(by)}" stroke="{palette["soft"]}"/>' )
+        for i, (x, y, group) in enumerate(pts):
+            radius = 2.2 + (i % 7 == 0) * 1.3
+            parts.append(f'<circle id="{pid}-particle-{i}" class="v2-particle" '
+                         f'cx="{n(x)}" cy="{n(y)}" r="{n(radius)}" fill="{colors[group % len(colors)]}"/>')
+        parts.append('</g>')
+        parts.append(f'<text x="{n(width-14)}" y="{n(height-12)}" text-anchor="end" '
+                     f'font-size="11" fill="{muted}">{len(pts)} particles · {len(links)} relations</text>')
+    elif kind == "bars":
+        seq = data["items"]
+        count = len(seq)
+        chart_top = body_top + 9
+        chart_bottom = height - 31
+        chart_h = chart_bottom - chart_top
+        cell = usable_width / count
+        maximum = max((item["value"] for item in seq), default=1) or 1
+        for i, item in enumerate(seq):
+            bar_w = min(36, cell * .48)
+            val_h = max(4, chart_h * item["value"] / maximum)
+            x = 16 + (i + .5) * cell - bar_w / 2
+            y = chart_bottom - val_h
+            parts.append(f'<rect id="{pid}-bar-{i}" class="v2-grow" x="{n(x)}" y="{n(y)}" '
+                         f'width="{n(bar_w)}" height="{n(val_h)}" rx="4" fill="{colors[i % len(colors)]}"/>')
+            parts.append(f'<text x="{n(x+bar_w/2)}" y="{n(height-11)}" text-anchor="middle" '
+                         f'font-size="10" fill="{muted}">{xml(item["label"])}</text>')
+    elif kind == "donut":
+        total = sum(x["value"] for x in data["segments"])
+        radius = min(body_height * .37, width * .20)
+        center_x = width * .38
+        center_y = body_top + body_height * .48
+        circumference = 2 * math.pi * radius
+        acc = 0
+        parts.append(f'<circle cx="{n(center_x)}" cy="{n(center_y)}" r="{n(radius)}" fill="none" '
+                     f'stroke="{palette["soft"]}" stroke-width="15"/>')
+        for i, item in enumerate(data["segments"]):
+            arc = item["value"] / total * circumference
+            parts.append(f'<circle id="{pid}-arc-{i}" class="v2-arc" '
+                         f'cx="{n(center_x)}" cy="{n(center_y)}" r="{n(radius)}" fill="none" '
+                         f'stroke="{colors[i % len(colors)]}" stroke-width="15" '
+                         f'stroke-dasharray="{n(arc)} {n(circumference)}" '
+                         f'stroke-dashoffset="{n(-acc)}" '
+                         f'transform="rotate(-90 {n(center_x)} {n(center_y)})"/>')
+            acc += arc
+        parts.append(textblock(data.get("center") or "MIX", center_x-radius*.64,
+                               center_y+5, radius*1.35, 18, ink, "700", 2))
+        for i, item in enumerate(data["segments"][:4]):
+            parts.append(f'<circle cx="{n(width*.70)}" cy="{n(body_top+18+i*24)}" r="5" '
+                         f'fill="{colors[i % len(colors)]}"/>')
+            parts.append(textblock(item["label"], width*.70+12, body_top+22+i*24,
+                                   width*.26-10, 11, muted, lines=1))
+    elif kind == "counter":
+        val = data["value"]
+        if val >= 1000000:
+            shown = f'{val/1000000:,.1f}M'
+        elif val >= 1000:
+            shown = f'{val/1000:,.0f}K'
+        else:
+            shown = f'{val:,}'
+        shown += data.get("suffix", "")
+        x, y = 16, body_top + min(68, body_height*.60)
+        size = min(58, max(32, width * .17))
+        parts.append(f'<text id="{pid}-counter-final" class="v2-counter-final" x="{x}" y="{n(y)}" '
+                     f'font-size="{n(size)}" font-weight="760" fill="{colors[0]}">{xml(shown)}</text>')
+        if animated:
+            # Discrete numerical SVG frames make count-up visible in standalone
+            # script-free SVG and in the HTML player through the same CSS timeline.
+            for i in range(10):
+                interim = round(val * i / 10)
+                if val >= 1000000:
+                    label = f'{interim/1000000:,.1f}M'
+                elif val >= 1000:
+                    label = f'{interim/1000:,.0f}K'
+                else:
+                    label = f'{interim:,}'
+                label += data.get("suffix", "")
+                parts.append(f'<text id="{pid}-counter-frame-{i}" class="v2-counter-frame" '
+                             f'x="{x}" y="{n(y)}" font-size="{n(size)}" font-weight="760" '
+                             f'fill="{colors[0]}" opacity="0">{xml(label)}</text>')
+        if data.get("caption"):
+            parts.append(textblock(data["caption"], x, min(height-20, y+28), usable_width, 13, muted, lines=2))
+    elif kind == "progress":
+        fraction = data["value"] / data.get("maximum", 100)
+        y = body_top + body_height * .47
+        parts.append(f'<rect x="16" y="{n(y)}" width="{n(usable_width)}" height="19" rx="8" fill="{palette["soft"]}"/>')
+        parts.append(f'<rect id="{pid}-progress" class="v2-grow-x" x="16" y="{n(y)}" '
+                     f'width="{n(usable_width*fraction)}" height="19" rx="8" fill="{colors[2]}"/>')
+        parts.append(f'<text x="17" y="{n(y-13)}" font-size="24" font-weight="700" fill="{ink}">{n(round(fraction*100,1))}%</text>')
+        if data.get("caption"):
+            parts.append(textblock(data["caption"], 16, min(y+49,height-18), usable_width, 13, muted, lines=2))
+    elif kind == "tiles":
+        seq = data["items"]
+        cols = min(3, len(seq))
+        rows = math.ceil(len(seq) / cols)
+        tile_h = min(55, max(26, (body_height - (rows - 1)*8) / rows))
+        tile_w = (usable_width - (cols - 1)*9) / cols
+        for i, label in enumerate(seq):
+            x, y = 16 + (i%cols)*(tile_w+9), body_top+5+(i//cols)*(tile_h+8)
+            parts.append(f'<g id="{pid}-tile-{i}" class="v2-tile"><rect x="{n(x)}" y="{n(y)}" '
+                         f'width="{n(tile_w)}" height="{n(tile_h)}" rx="8" '
+                         f'fill="{palette["card"]}" stroke="{palette["soft"]}"/>')
+            parts.append(textblock(label, x+7, y+tile_h/2+4, tile_w-14, 11, ink, "650", lines=2))
+            parts.append('</g>')
+    elif kind in ("list", "text"):
+        seq = data["items"] if kind == "list" else [data["body"]]
+        if len(seq) > 7 and body_height < 250:
+            raise SceneV2Error(f"{panel.id} needs more height for list items")
+        row_h = min(31, body_height / max(1,len(seq)))
+        for i, item in enumerate(seq):
+            y = body_top + 17 + i*row_h
+            parts.append(f'<circle cx="23" cy="{n(y-4)}" r="3" fill="{colors[i%len(colors)]}"/>')
+            parts.append(textblock(item, 36, y, width-52, 13, ink, lines=2))
+    return "\n".join(parts)
+
+
+class BentoSvgRenderer:
+    def __init__(self, animated=False, prefix="bento"):
+        self.animated = animated
+        self.prefix = prefix
+
+    def render(self, composition, beats=None):
+        scene = composition.scene
+        palette = PALETTES[scene.theme]
+        p = self.prefix
+        bg, ink, muted = palette["background"], palette["ink"], palette["subtle"]
+        css = [f'#{p}-root{{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}}',
+               f'#{p}-root text{{font-family:inherit}}',
+               f'#{p}-root .v2-link{{fill:none;stroke-width:.7;opacity:.6}}']
+        if self.animated:
+            css += [f'@keyframes {p}-fade{{from{{opacity:0}}to{{opacity:1}}}}',
+                    f'@keyframes {p}-rise{{from{{opacity:0;transform:translateY(17px)}}to{{opacity:1;transform:translateY(0)}}}}',
+                    f'@keyframes {p}-pulse{{0%,100%{{opacity:1}}50%{{opacity:.45}}}}',
+                    f'@keyframes {p}-draw{{from{{stroke-dashoffset:1}}to{{stroke-dashoffset:0}}}}',
+                    f'@keyframes {p}-grow{{from{{transform:scaleY(0)}}to{{transform:scaleY(1)}}}}',
+                    f'@keyframes {p}-growx{{from{{transform:scaleX(0)}}to{{transform:scaleX(1)}}}}',
+                    f'@keyframes {p}-countframe{{0%{{opacity:0}}.1%{{opacity:1}}99.9%{{opacity:1}}100%{{opacity:0}}}}',
+                    f'@keyframes {p}-counterfinal{{from{{opacity:0}}to{{opacity:1}}}}',
+                    f'#{p}-root .v2-grow{{transform-box:fill-box;transform-origin:center bottom}}',
+                    f'#{p}-root .v2-grow-x{{transform-box:fill-box;transform-origin:left center}}']
+        parts = [f'<svg xmlns="http://www.w3.org/2000/svg" id="{p}-root" class="asvg-bento-svg" '
+                 f'data-asvg-v2="{p}" lang="en" xml:lang="en" role="img" '
+                 f'aria-labelledby="{p}-title {p}-desc" '
+                 f'width="{composition.width}" height="{composition.height}" '
+                 f'viewBox="0 0 {composition.width} {composition.height}">',
+                 f'<title id="{p}-title">{xml(scene.title)}</title>',
+                 f'<desc id="{p}-desc">{xml(scene.description or "Illustrative rich infographic with multiple animated panels.")}</desc>',
+                 f'<rect width="{composition.width}" height="{composition.height}" fill="{bg}"/>']
+        header_size = 27 if composition.compact else 38
+        parts.append(textblock(scene.title, 18 if composition.compact else scene.padding,
+                               43 if composition.compact else 47,
+                               composition.width - 44, header_size, ink, "800",
+                               lines=2 if composition.compact else 1, step=29))
+        subtitle = scene.description
+        if len(subtitle) > 75 and composition.compact:
+            # Compact delivers the full description via SVG <desc> and HTML copy;
+            # visible header remains a short user-authored title.
+            subtitle = "Illustrative panels; all numbers are examples"
+        parts.append(textblock(subtitle, 18 if composition.compact else scene.padding,
+                               108 if composition.compact else 79,
+                               composition.width - 40, 13 if composition.compact else 17,
+                               muted, lines=2))
+        parts.append(f'<text x="{composition.width-18}" y="25" text-anchor="end" '
+                     f'font-size="11" fill="{muted}">SCENE V2 · BENTO</text>')
+        for box in composition.panels:
+            panel = box.panel
+            x,y,w,h = box.x,box.y,box.width,box.height
+            pid = f"{p}-{panel.id}"
+            parts.append(f'<g transform="translate({n(x)} {n(y)})"><g id="{pid}" class="v2-panel" '
+                         f'data-panel-id="{panel.id}" data-panel-type="{panel.kind}">')
+            parts.append(f'<rect x="0.75" y="0.75" width="{n(w-1.5)}" height="{n(h-1.5)}" '
+                         f'rx="13" fill="{palette["card"]}" stroke="{palette["stroke"]}" stroke-width="1.6"/>')
+            parts.append(f'<rect x="0" y="0" width="{n(w)}" height="4" rx="2" '
+                         f'fill="{palette["colors"][sum(map(ord,panel.id)) % 6]}"/>')
+            parts.append(textblock(panel.title, 16, 29, w-32, 13 if composition.compact else 15, ink, "750", lines=2))
+            parts.append(f'<path d="M13 44 H{n(w-13)}" stroke="{palette["soft"]}" stroke-width="1"/>')
+            parts.append(render_panel_content(box, palette, p, self.animated))
+            parts.append('</g></g>')
+        parts.append(f'<text x="{scene.padding if not composition.compact else 16}" y="{composition.height-12}" '
+                     f'font-size="11" fill="{muted}">ILLUSTRATIVE · VECTOR · NO EXTERNAL ASSETS</text>')
+        if self.animated:
+            by_panel = {box.panel.id: box for box in composition.panels}
+            for a in scene.animations:
+                target = f'#{p}-{a.target}'
+                start, duration = n(a.start),n(a.duration)
+                if a.effect in ("fade","rise","pulse"):
+                    css.append(f'{target}{{animation:{p}-{a.effect} {duration}s {start}s 1 both ease-out}}')
+                elif a.effect == "stagger":
+                    box = by_panel[a.target]
+                    count = sum(x["count"] for x in box.panel.data["clusters"]) if box.panel.kind=="network" else len(box.panel.data["items"])
+                    suffix = "particle" if box.panel.kind=="network" else "tile"
+                    local_d = min(.55,max(.14,a.duration / max(2,count//3)))
+                    for i in range(count):
+                        delay = a.start+(a.duration-local_d)*i/max(1,count-1)
+                        css.append(f'#{p}-{a.target}-{suffix}-{i}{{animation:{p}-rise {n(local_d)}s {n(delay)}s 1 both ease-out}}')
+                elif a.effect == "draw":
+                    box = by_panel[a.target]
+                    links = network_geometry(box.panel, box.width-32,box.height-67)[1]
+                    for i in range(len(links)):
+                        css.append(f'#{p}-{a.target}-link-{i}{{stroke-dasharray:1;animation:{p}-draw {duration}s {start}s 1 both ease-in-out}}')
+                elif a.effect == "grow":
+                    box = by_panel[a.target]
+                    if box.panel.kind=="bars":
+                        for i in range(len(box.panel.data["items"])):
+                            css.append(f'#{p}-{a.target}-bar-{i}{{animation:{p}-grow {duration}s {n(a.start+.08*i)}s 1 both ease-out}}')
+                    elif box.panel.kind=="progress":
+                        css.append(f'#{p}-{a.target}-progress{{animation:{p}-growx {duration}s {start}s 1 both ease-out}}')
+                    elif box.panel.kind=="donut":
+                        values = box.panel.data["segments"]
+                        total = sum(item["value"] for item in values)
+                        body_h = box.height - 67
+                        circumference = 2 * math.pi * min(body_h * .37, box.width * .20)
+                        for i, item in enumerate(values):
+                            arc = item["value"] / total * circumference
+                            key = f'{p}-arc-{a.target}-{i}'
+                            css.append(f'@keyframes {key}{{from{{stroke-dasharray:0 {n(circumference)}}}'
+                                       f'to{{stroke-dasharray:{n(arc)} {n(circumference)}}}}}')
+                            css.append(f'#{p}-{a.target}-arc-{i}{{animation:{key} '
+                                       f'{duration}s {start}s 1 both ease-out}}')
+                elif a.effect == "count-up":
+                    for i in range(10):
+                        delay=a.start + i*a.duration/10
+                        css.append(f'#{p}-{a.target}-counter-frame-{i}{{animation:{p}-countframe '
+                                   f'{n(a.duration/10)}s {n(delay)}s 1 both linear}}')
+                    css.append(f'#{p}-{a.target}-counter-final{{animation:{p}-counterfinal .08s '
+                               f'{n(a.start+a.duration-.08)}s 1 both linear}}')
+            css.append(f'@media(prefers-reduced-motion:reduce){{#{p}-root *{{animation:none!important}} '
+                       f'#{p}-root .v2-counter-frame{{opacity:0!important}}}}')
+        parts.insert(3, '<style>'+"\n".join(css)+'</style>')
+        parts.append('</svg>')
+        return '\n'.join(parts)+'\n'
+
+
+class BentoHtmlRenderer:
+    """HTML player owns controls, not timing or graphic data."""
+    def render(self, composition, beats=None):
+        from ..core.v2_scene import layout_v2
+        scene = composition.scene
+        wide = BentoSvgRenderer(True, "wide2").render(composition)
+        compact = BentoSvgRenderer(True, "compact2").render(layout_v2(scene, compact=True))
+        transcript = '\n'.join(f'<li><strong>{xml(p.title)}</strong> — {xml(p.kind)}</li>' for p in scene.panels)
+        return f'''<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{xml(scene.title)}</title><style>
+body{{margin:0;color:{PALETTES[scene.theme]["ink"]};background:{PALETTES[scene.theme]["background"]};font:16px/1.5 system-ui,sans-serif}}
+main{{max-width:1480px;margin:auto;padding:16px}}.asvg-wide svg,.asvg-compact svg{{width:100%;height:auto;display:block}}
+.asvg-compact{{display:none}}.controls{{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:18px auto;max-width:760px}}
+.controls button{{padding:10px 15px;min-height:44px;background:#292721;color:#fff;border:0;border-radius:8px;font:inherit;cursor:pointer}}
+.controls input{{flex:1;min-width:100px}}.controls button:disabled{{opacity:.45}}button:focus-visible,input:focus-visible{{outline:3px solid #618994;outline-offset:3px}}
+.sr-only{{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}}
+@media(max-width:780px){{.asvg-wide{{display:none}}.asvg-compact{{display:block}}main{{padding:5px}}}}
+@media print{{.controls{{display:none}}}}
+</style></head><body><main id="bento-player"><h1 class="sr-only">{xml(scene.title)}</h1>
+<div class="asvg-wide">{wide}</div><div class="asvg-compact">{compact}</div>
+<div class="controls" aria-label="Animation controls"><button id="bento-play">Play</button>
+<button id="bento-overview">Overview</button><input id="bento-seek" type="range" min="0" max="{n(scene.duration)}" value="{n(scene.duration)}" step="0.01" aria-label="Time in seconds">
+<output id="bento-clock" for="bento-seek">{n(scene.duration)} s</output></div>
+<p id="bento-status" role="status" aria-live="polite">Complete overview</p>
+<details><summary>Accessible panel descriptions</summary><p>{xml(scene.description)}</p><ul>{transcript}</ul></details>
+<noscript>The complete overview is available in static.svg. Interactive playback requires JavaScript.</noscript>
+</main><script>{PLAYER_SCRIPT}</script></body></html>'''
+
+
+PLAYER_SCRIPT = r'''(() => {
+"use strict";
+const duration = Number(document.getElementById("bento-seek").max);
+const playButton = document.getElementById("bento-play");
+const seek = document.getElementById("bento-seek");
+const clock = document.getElementById("bento-clock");
+const status = document.getElementById("bento-status");
+const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+const animations = () => document.getAnimations().filter(a =>
+  a.effect && a.effect.target && a.effect.target.closest(".asvg-bento-svg"));
+let time = duration, playing = false, frame = 0, epoch = 0;
+function applyAt(t) {
+  if (!Number.isFinite(t)) throw new TypeError("Time must be finite");
+  time = Math.max(0, Math.min(duration, t));
+  for (const animation of animations()) { animation.pause(); animation.currentTime = time * 1000; }
+  seek.value = String(time);
+  seek.setAttribute("aria-valuetext", `${time.toFixed(1)} of ${duration.toFixed(1)} seconds`);
+  clock.textContent = `${time.toFixed(1)} / ${duration.toFixed(1)} s`;
+}
+function pause() {
+  playing = false; cancelAnimationFrame(frame);
+  playButton.textContent = "Play";
+  status.textContent = time >= duration ? "Complete overview" : "Paused";
+}
+function renderAt(t){applyAt(t);pause();}
+function showStatic(){renderAt(duration);}
+function tick(now){if (!playing) return; applyAt((now-epoch)/1000);
+  if (time >= duration) pause(); else frame=requestAnimationFrame(tick);}
+function play(){if(motionPreference.matches){showStatic();return;}
+  if(playing){pause();return;}
+  if(time >= duration)applyAt(0);
+  epoch=performance.now()-time*1000;playing=true;playButton.textContent="Pause";
+  status.textContent="Playing";frame=requestAnimationFrame(tick);}
+function preferenceChanged(){if(motionPreference.matches)showStatic();
+  playButton.disabled=motionPreference.matches;}
+playButton.addEventListener("click",play);
+document.getElementById("bento-overview").addEventListener("click",showStatic);
+seek.addEventListener("input",()=>renderAt(Number(seek.value)));
+motionPreference.addEventListener("change",preferenceChanged);
+document.addEventListener("visibilitychange",()=>{if(document.hidden)pause();});
+window.addEventListener("beforeprint",showStatic);
+window.addEventListener("resize", () => requestAnimationFrame(() => { if (!playing) applyAt(time); }));
+window.infographic=Object.freeze({durationSeconds:duration,renderAt,showStatic,play,pause,
+  getTime:()=>time,isPlaying:()=>playing});
+showStatic();preferenceChanged();
+})();'''

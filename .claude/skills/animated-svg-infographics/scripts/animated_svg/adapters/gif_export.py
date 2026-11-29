@@ -59,10 +59,19 @@ def _trusted_html(html: Path) -> bytes:
                 raise SceneError("GIF bundle artifact hash/size mismatch: " + name)
         if manifest["scene_sha256"] != sha256(scene_bytes).hexdigest():
             raise SceneError("GIF bundle scene hash mismatch")
-        scene = parse_scene(json.loads(scene_bytes))
-        composition = layout_scene(scene)
-        layout_scene(scene, compact=True)
-        rendered = HtmlRenderer().render(composition, build_timeline(composition)).encode("utf-8")
+        data = json.loads(scene_bytes)
+        if isinstance(data, dict) and type(data.get("version")) is int and data["version"] == 2:
+            from ..core.v2_scene import parse_v2, layout_v2
+            from .v2_svg import BentoHtmlRenderer
+            scene = parse_v2(data)
+            composition = layout_v2(scene)
+            layout_v2(scene, compact=True)
+            rendered = BentoHtmlRenderer().render(composition).encode("utf-8")
+        else:
+            scene = parse_scene(data)
+            composition = layout_scene(scene)
+            layout_scene(scene, compact=True)
+            rendered = HtmlRenderer().render(composition, build_timeline(composition)).encode("utf-8")
     except SceneError:
         raise
     except (ValueError, KeyError, TypeError, UnicodeError, IndexError, AttributeError,
@@ -92,12 +101,14 @@ def _gif_frame_delays(frame_count: int, fps: int, hold_seconds: float) -> list[i
 
 
 def export_gif(html: Path, destination: Path, fps: int = 12, hold_seconds: float = 0.8,
-               overwrite: bool = False) -> dict:
+               overwrite: bool = False, max_width: int = 960) -> dict:
     if type(fps) is not int or not 1 <= fps <= 30:
         raise SceneError("GIF fps must be an integer from 1 to 30")
     if (isinstance(hold_seconds, bool) or not isinstance(hold_seconds, (int, float))
             or not math.isfinite(hold_seconds) or not 0 <= hold_seconds <= 5):
         raise SceneError("GIF hold must be a number from 0 to 5 seconds")
+    if type(max_width) is not int or not 320 <= max_width <= 3840:
+        raise SceneError("GIF maximum width must be an integer from 320 to 3840")
     if destination.suffix.lower() != ".gif":
         raise SceneError("GIF destination must end with .gif")
     if destination.exists() and not overwrite:
@@ -134,7 +145,7 @@ def export_gif(html: Path, destination: Path, fps: int = 12, hold_seconds: float
                     raise SceneError("GIF player JavaScript failed: " + errors[0])
                 duration = page.evaluate("window.infographic && window.infographic.durationSeconds")
                 if (isinstance(duration, bool) or not isinstance(duration, (int, float))
-                        or not math.isfinite(duration) or not 0 < duration <= 5):
+                        or not math.isfinite(duration) or not 0 < duration <= 12):
                     raise SceneError("HTML player has no valid finite timeline")
                 svg = page.locator(".asvg-wide svg")
                 if svg.count() != 1 or not svg.is_visible():
@@ -143,13 +154,20 @@ def export_gif(html: Path, destination: Path, fps: int = 12, hold_seconds: float
                 if not dimensions or dimensions["width"] <= 0 or dimensions["height"] <= 0:
                     raise SceneError("GIF scene has invalid SVG dimensions")
                 count = max(2, int(math.ceil(duration * fps)) + 1)
-                if count * math.ceil(dimensions["width"]) * math.ceil(dimensions["height"]) > _MAX_TOTAL_FRAME_PIXELS:
-                    raise SceneError("GIF exceeds safe frame memory budget; reduce fps or canvas size")
+                scale = min(1.0, max_width / dimensions["width"])
+                target_width = max(1, round(dimensions["width"] * scale))
+                target_height = max(1, round(dimensions["height"] * scale))
+                if count * target_width * target_height > _MAX_TOTAL_FRAME_PIXELS:
+                    raise SceneError("GIF exceeds safe frame memory budget; reduce fps or --width")
                 for index in range(count):
                     seconds = min(duration, index / fps)
                     page.evaluate("seconds => window.infographic.renderAt(seconds)", seconds)
-                    with Image.open(BytesIO(svg.screenshot(animations="disabled"))) as image:
-                        frames.append(image.convert("RGB"))
+                    # Preserve explicitly seeked CSS animations in Scene v2.
+                    with Image.open(BytesIO(svg.screenshot(animations="allow"))) as image:
+                        frame = image.convert("RGB")
+                        if frame.size != (target_width, target_height):
+                            frame = frame.resize((target_width, target_height), Image.Resampling.LANCZOS)
+                        frames.append(frame)
                 if errors:
                     raise SceneError("GIF player JavaScript failed: " + errors[0])
             finally:

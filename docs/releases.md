@@ -1,10 +1,21 @@
 # Versions, source snapshots, and releases
 
-The current implementation identifies itself as **0.4.0**. Scene format and bundle
+The current implementation identifies itself as **0.5.0**. Scene format and bundle
 format remain **1**; they are separate contracts from the generator version.
 A version string in source is not evidence that a GitHub Release, tag, or successful
 CI run exists. Consult the actual [releases](https://github.com/dominno/animated-svg-infographics/releases)
 and [verification record](verification.md).
+
+## 0.5.0 — Scene v2 rich bento infographics (development snapshot)
+
+- New version-2 scene contract: bounded multicolumn panels, typed chart and
+  network elements, explicit overlapping CSS animation schedules.
+- Portable animated SVG, static SVG and responsive HTML with shared
+  deterministic timeline, plus browser inspection and optional GIF conversion.
+- New seven-panel illustrative sample, Schema Draft 2020-12 and regression
+  cases. Scene v1 and its bundle format remain supported.
+- This is source development, not a tagged public/stable release. See
+  [verification-0.5.0.md](verification-0.5.0.md) before publishing.
 
 ## 0.4.0 — narrative navigation and mobile documentation (development snapshot)
 

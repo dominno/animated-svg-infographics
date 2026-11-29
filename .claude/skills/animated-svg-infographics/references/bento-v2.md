@@ -1,0 +1,27 @@
+# Rich bento infographic authoring — Scene v2
+
+Use Scene v2 when the brief requests a multi-panel infographic with independently moving charts, networks, numbers, cards, and decorative points. For a small process, architecture or comparison graph, continue using v1; do not silently migrate it.
+
+## Author from the example
+
+Open [assets/examples/bento.json](../assets/examples/bento.json) and change only the content needed by the user. Associate [Scene v2 JSON Schema](../assets/scene-v2.schema.json) in an editor if useful. Keep seven primary areas or fewer when the audience needs a compact, easily scanned overview; v2 supports 1–12 panels, not unlimited complexity.
+
+- Pick grid positions, spans and clear titles first. Layout is a 12-column desktop bento grid with a separate 390-unit stacked mobile view. Do not assign intersecting cells or hide required labels.
+- Choose only implemented panels: network, bars, donut, counter, progress, tiles, list, text. Match each panel to its type-specific data; do not inject SVG/JS/CSS strings or download external assets.
+- Use explicit per-panel effects: fade, rise, pulse, stagger, draw, grow, count-up. Effects can overlap in absolute seconds within the 2–12-second finite timeline. Count-up is implemented with script-free discrete SVG values.
+- For a network, choose deterministic cluster counts, link count and seed. Nodes are bounded at 240 and links at 400; positions are calculated in pure core and must not imply a measured statistical layout.
+- Make source status clear. Built-in data is illustrative. A cited URL or user-provided number is not independent factual verification; retain qualifications in visible text or accompanying explanation.
+
+Commands (using the resolved skill directory):
+
+```sh
+python3 "$ASVG_SKILL_DIR/scripts/asvg.py" init --template bento --output scene.json
+python3 "$ASVG_SKILL_DIR/scripts/asvg.py" validate scene.json --json
+python3 "$ASVG_SKILL_DIR/scripts/asvg.py" build scene.json --out out/bento
+python3 "$ASVG_SKILL_DIR/scripts/asvg.py" inspect out/bento/index.html --out qa/bento
+python3 "$ASVG_SKILL_DIR/scripts/asvg.py" export out/bento/index.html --format gif --out out/bento.gif --fps 8 --width 720
+```
+
+The first three commands require only Python 3.10+ standard library. `inspect` requires Playwright/Chromium; GIF export also requires Pillow. If Chromium isn't available, report `not_run`; do not assert visual QA from a structural pass. Inspect first/middle/final frames and wide/compact text sizes. Keep v1's no-network and unsafe-overwrite safeguards.
+
+This skill does not implement MP4, multi-scene film production, external logos or arbitrary SVG import. Make a change in the pure domain when it alters layout/animation semantics; keep SVG/HTML/GIF/Chromium output mechanisms in adapters. Avoid adding a second parallel animation engine.

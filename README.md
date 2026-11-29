@@ -17,6 +17,28 @@ To use playback controls, clone the repository and open
 GitHub's file view displays the source; this repository does not require a hosted
 demo service.
 
+## Scene v2 — Rich animated bento dashboards
+
+**New in the 0.5.0 development snapshot:** combine independently animated
+network particles, links, charts, counters, ring segments, progress bars,
+tiles and text into multi-panel editorial layouts. The included
+[seven-panel bento scene](.claude/skills/animated-svg-infographics/assets/examples/bento.json)
+contains **214 illustrative points and 300 illustrative connections**.
+The [Scene v2 guide](docs/bento-v2.md) describes the validated, script-free SVG
+animations and the optional HTML/GIF playback routes.
+
+```sh
+ASVG_SKILL_DIR="$PWD/.claude/skills/animated-svg-infographics"
+python3 "$ASVG_SKILL_DIR/scripts/asvg.py" init --template bento --output scene.json
+python3 "$ASVG_SKILL_DIR/scripts/asvg.py" validate scene.json --json
+python3 "$ASVG_SKILL_DIR/scripts/asvg.py" build scene.json --out out/bento
+```
+
+Scene v1 remains supported unchanged. Both versions use the same CLI and
+existing small renderer/storage ports. The v2 panel animation duration may be
+2–12 seconds; real-browser validation is separate from build-time structural
+validation. All demo statistics are fictional.
+
 ## Visual explanation: how the skill works
 
 ![Flow from a user brief to a validated scene, rendering, quality checks, and delivery](docs/diagrams/01-how-it-works.svg)
