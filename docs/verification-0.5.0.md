@@ -23,3 +23,19 @@ evidence, not a successful installed-CLI GIF export test.
 The sample network contains 214 points and 300 paths based on a fixed seed; those are **illustrative** counts. The browser test is optional (`ASVG_V2_BROWSER_TESTS=1`) and requires an installed Chromium binary. Missing optional dependencies must be marked `not_run`, never `passed`.
 
 The full release gate still requires the existing Python 3.10/3.12 and Windows/Linux matrix, two-version CLI compatibility, supported-agent copied installation, complete Chrome inspection, and final review of the GIF/README preview and security reporting route.
+
+## Published demonstration and manifest evidence
+
+The checked-in [bento sample](examples/bento/) contains exactly six files:
+animated SVG, static SVG, HTML, editable scene, manifest and structural
+validation. Independently re-read all five manifest artifact entries from
+the generated bundle and confirmed byte counts and SHA-256 hashes for
+every artifact; the manifest is not itself in its artifact list.
+The first README GIF was converted from the independently sampled
+7-panel HTML to a 10-frame, 360×223 px looping preview. The
+`tools/render_bento_preview.py` helper regenerated an identical binary
+from that original full GIF. GitHub source alone does not establish
+browser compatibility across every target host.
+
+Scene v1 and its legacy suite were not rerun in a complete checkout.
+This revision is a development snapshot, not an official stable tag.

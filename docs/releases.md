@@ -1,7 +1,8 @@
 # Versions, source snapshots, and releases
 
-The current implementation identifies itself as **0.5.0**. Scene format and bundle
-format remain **1**; they are separate contracts from the generator version.
+The current implementation identifies itself as **0.5.0**. **Input scene formats
+1 and 2** are supported; the generated **bundle manifest format remains 1**.
+These contracts are versioned separately from the generator version.
 A version string in source is not evidence that a GitHub Release, tag, or successful
 CI run exists. Consult the actual [releases](https://github.com/dominno/animated-svg-infographics/releases)
 and [verification record](verification.md).
@@ -64,6 +65,7 @@ not tagged/stable releases.
 
 | Generator | Immutable source commit | Verification status |
 | --- | --- | --- |
+| `0.5.0` | [`82a854933b448928b66db897edf6c00389281be6`](https://github.com/dominno/animated-svg-infographics/commit/82a854933b448928b66db897edf6c00389281be6) | Scene v2: 9 Python checks and 1 real Chromium integration passed locally. Full legacy suite and hosted CI still pending; sample SVG/HTML and GIF are included. |
 | `0.4.0` | [`a3018356fa60627c37071f30c52e4b72cc367439`](https://github.com/dominno/animated-svg-infographics/commit/a3018356fa60627c37071f30c52e4b72cc367439) | Cumulative GIF timing and four-stage player checks passed in isolation; defensive chapter snapshots checked. Full Python/browser/CI release gates remain open. |
 | `0.3.1` | [`54a379a279258e283519df42c0fc64b9ad557d64`](https://github.com/dominno/animated-svg-infographics/commit/54a379a279258e283519df42c0fc64b9ad557d64) | Isolated GIF smoke and negative trust checks passed; six SVG docs reproduce from models. Complete repository test suite and hosted Chromium/CI matrix remain open. |
 | `0.3.0` | [`b6dcc2dbf8eac64c5d7246820dff173d6fe98bab`](https://github.com/dominno/animated-svg-infographics/commit/b6dcc2dbf8eac64c5d7246820dff173d6fe98bab) | Documentation SVG model reproduction and isolated player-step simulation passed. GIF adapter successfully exported a synthetic HTML example locally. Complete package and Chromium example matrix remain unverified. |
@@ -72,7 +74,7 @@ not tagged/stable releases.
 Install the current implementation snapshot:
 
 ```sh
-npx skills@1.9.0 add dominno/animated-svg-infographics@a3018356fa60627c37071f30c52e4b72cc367439 --skill animated-svg-infographics -a codex -a claude-code --copy
+npx skills@1.9.0 add dominno/animated-svg-infographics@82a854933b448928b66db897edf6c00389281be6 --skill animated-svg-infographics -a codex -a claude-code --copy
 ```
 
 The previous `0.3.1` source revision remains available for rollback.
