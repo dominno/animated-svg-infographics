@@ -1,6 +1,6 @@
 # Versions, source snapshots, and releases
 
-The current implementation identifies itself as **0.2.0**. Scene format and bundle
+The current implementation identifies itself as **0.3.0**. Scene format and bundle
 format remain **1**; they are separate contracts from the generator version.
 A version string in source is not evidence that a GitHub Release, tag, or successful
 CI run exists. Consult the actual [releases](https://github.com/dominno/animated-svg-infographics/releases)
@@ -20,9 +20,17 @@ and [verification record](verification.md).
 
 | Generator | Immutable source commit | Verification status |
 | --- | --- | --- |
+| `0.3.0` | [`b6dcc2dbf8eac64c5d7246820dff173d6fe98bab`](https://github.com/dominno/animated-svg-infographics/commit/b6dcc2dbf8eac64c5d7246820dff173d6fe98bab) | Documentation SVG model reproduction and isolated player-step simulation passed. GIF adapter successfully exported a synthetic HTML example locally. Complete package and Chromium example matrix remain unverified. |
 | `0.2.0` | [`54b92e1792e1894acaeecad7e8fcb4b55221fd1d`](https://github.com/dominno/animated-svg-infographics/commit/54b92e1792e1894acaeecad7e8fcb4b55221fd1d) | 87 local tests passed, 2 browser tests skipped; static rendering and copied installation passed. Chromium and hosted matrix execution remain release gates. |
 
-Install that implementation snapshot:
+Install the current implementation snapshot:
+
+```sh
+npx skills@1.9.0 add dominno/animated-svg-infographics@b6dcc2dbf8eac64c5d7246820dff173d6fe98bab --skill animated-svg-infographics -a codex -a claude-code --copy
+```
+
+For the older 0.2.0 snapshot, the command below remains available:
+
 
 ```sh
 npx skills@1.9.0 add dominno/animated-svg-infographics@54b92e1792e1894acaeecad7e8fcb4b55221fd1d --skill animated-svg-infographics -a codex -a claude-code --copy

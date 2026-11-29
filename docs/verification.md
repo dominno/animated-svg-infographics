@@ -20,6 +20,30 @@ visual review of all new documentation diagrams. Previous 0.2.0 results
 below must not be reinterpreted as a 0.3.0 pass.
 
 
+### Post-publication observations for 0.3.0
+
+- Checked that the documentation SVG generator reproduces the six committed
+  SVG files byte-for-byte from `models.json` using an isolated filesystem
+  harness (six matches, zero mismatches). This is not a user-visible browser
+  image review.
+- Executed the actual new player JavaScript in a simulated DOM with two reveal
+  beats: Next step visited times 1, 2, 3, 1, and backward/forward seeking
+  recreated identical style state. This is not Chromium painting.
+- The optional GIF adapter exported a 450×160 synthetic generated-style HTML
+  player through local Chromium using `page.set_content`. The output decoded
+  as a GIF containing 17 frames. This does **not** validate the full production
+  player or the real example scenes.
+- Published implementation commit
+  [`b6dcc2d`](https://github.com/dominno/animated-svg-infographics/commit/b6dcc2dbf8eac64c5d7246820dff173d6fe98bab).
+  Its [GitHub Actions run 46276311217](https://github.com/dominno/animated-svg-infographics/actions/runs/46276311217)
+  finished with five failing jobs and **zero test steps**. It supplied no
+  hosted test result. Existing account-level runner restrictions remain a
+  likely infrastructure blocker; inspect actual GitHub annotations to confirm.
+- The new repository test suite was committed but could not be run end to end
+  in this environment because the complete GitHub checkout was unavailable.
+  Do not treat the documentation regression scripts or individual smoke tests
+  as a substitute for that full run.
+
 ## 0.2.0 implementation — 2026-11-29
 
 The audit follow-up preserves the pure core, the two existing ports, and the

@@ -168,3 +168,15 @@ and its evidence artifact for the remote verification outcome.
   executed for this revision; 0.2.0 verification remains historical.
 - Deferred user-requested larger capabilities such as custom storyboard,
   sequence/swimlane and hosted demo to docs/feature-progress.md.
+
+## 2026-11-29 — Confirm post-publication state
+
+- Published feature and documentation changes together in commit
+  b6dcc2dbf8eac64c5d7246820dff173d6fe98bab (main).
+- Verified six documentation SVGs against their JSON models by executing the
+  committed source generator in a controlled filesystem harness.
+- Executed the new production player JavaScript against a simulated DOM: step
+  sequence 1 → 2 → 3 → 1 and repeatable backward seek passed.
+- Hosted Actions run 46276311217 stopped before all five jobs executed steps.
+  Full production example browser review and end-to-end repository testing are
+  not claimed as passed. The release remains a development snapshot.
