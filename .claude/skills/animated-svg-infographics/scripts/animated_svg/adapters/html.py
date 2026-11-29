@@ -3,6 +3,7 @@ from dataclasses import asdict
 from pathlib import Path
 
 from animated_svg.core.layout import layout_scene
+from animated_svg.core.timeline import build_chapters
 from animated_svg.core.models import Composition, Beat
 from animated_svg.adapters.presentation import script_json, seconds, text, theme_variables, translations
 from animated_svg.adapters.svg import SvgRenderer
@@ -32,7 +33,8 @@ class HtmlRenderer:
         desktop_svg = SvgRenderer(prefix="wide").render(composition, beats)
         compact_svg = SvgRenderer(prefix="compact").render(compact, beats)
         data = script_json({"durationSeconds": scene.duration, "language": scene.language, "ui": ui,
-                            "beats": [asdict(beat) for beat in beats]})
+                            "beats": [asdict(beat) for beat in beats],
+                            "chapters": [asdict(chapter) for chapter in build_chapters(beats, scene.duration)]})
         css = (_ASSETS / "player.css").read_text(encoding="utf-8")
         javascript = (_ASSETS / "player.js").read_text(encoding="utf-8")
         license_notice = (_SKILL / "LICENSE").read_text(encoding="utf-8").strip()
@@ -73,6 +75,7 @@ This notice does not license user-supplied scene content, data, or source materi
     <div class="asvg-control-row">
       <button id="asvg-play" type="button" aria-label="{text(ui['playFromStart'])}">{text(ui['play'])}</button>
       <button id="asvg-overview" type="button" class="asvg-secondary">{text(ui['overview'])}</button>
+      <button id="asvg-prev" type="button" class="asvg-secondary" aria-label="{text(ui['previousStepAria'])}">{text(ui['previousStep'])}</button>
       <button id="asvg-step" type="button" class="asvg-secondary" aria-label="{text(ui['nextStepAria'])}">{text(ui['nextStep'])}</button>
       <input id="asvg-timeline" type="range" min="0" max="{scene.duration}" step="0.01"
              value="{scene.duration}" aria-label="{text(ui['timelineAria'])}">

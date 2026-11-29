@@ -1,51 +1,104 @@
 #!/usr/bin/env node
 "use strict";
-// Documentation SVG authoring only; not the production infographic renderer.
+// Documentation-only renderer: one small static/mobile layout; source models are
+// distinct from scene.json because they describe the skill itself, not an app graph.
 const fs=require("node:fs");
 const path=require("node:path");
 const root=path.resolve(__dirname,"..");
-function escapeXml(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&apos;");}
-function renderDocSvg(d){
- const cardHeight=118, step=144, top=176, end=top+d.cards.length*step+12, h=Math.max(500,end+80),w=800;
- const compare=d.kind!=="flow";
- const roles=d.kind==="roles";
- let out=[`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-labelledby="title description">`,
- `<title id="title">${escapeXml(d.title)}</title><desc id="description">${escapeXml(d.subtitle)}. ${d.cards.map((n,i)=>`${i+1}: ${n[0]}. ${n[1]}`).join(". ")}</desc>`,
- `<rect width="${w}" height="${h}" fill="#f8fafc"/>`,
- `<rect x="0" y="0" width="${w}" height="12" fill="#2563eb"/>`,
- `<text x="54" y="69" fill="#2563eb" font-size="15" font-weight="700" letter-spacing="3.3" font-family="system-ui,sans-serif">ANIMATED SVG INFOGRAPHICS</text>`,
- `<text x="54" y="118" fill="#0f172a" font-size="33" font-weight="800" font-family="system-ui,sans-serif">${escapeXml(d.title)}</text>`,
- `<text x="54" y="154" fill="#475569" font-size="18" font-family="system-ui,sans-serif">${escapeXml(d.subtitle)}</text>`];
- if(!compare){
-  out.push(`<g fill="none" stroke="#64748b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">`);
-  for(let i=0;i<d.cards.length-1;i++){let y=top+i*step+cardHeight+6;out.push(`<path d="M400 ${y} V${y+step-cardHeight-13}"/><path d="m391 ${y+step-cardHeight-23} 9 10 9 -10"/>`)}
-  if(d.title==="QUALITY ASSURANCE LOOP"){
-    let a=top+4*step+60,b=top+step+59;
-    out.push(`<path d="M54 ${a} H24 V${b} H54" stroke="#dc7c36" stroke-dasharray="8 7"/>`,
-      `<path d="m44 ${b-9} 10 9 -10 9" stroke="#dc7c36"/>`);
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&apos;");}
+function estimatedWidth(text,size){
+ let units=0;
+ for(const ch of text){if(ch===" ")units+=0.32;else if("MWmw@%".includes(ch))units+=0.96;else if("ilI1|.,:!'".includes(ch))units+=0.37;else if("ABCDEFGHJKLMNOPQRSTUVWXYZ".includes(ch))units+=0.74;else units+=0.64;}
+ return units*size;
+}
+function wrapLines(text,maxWidth,size){
+ let lines=[],line="";
+ function pushWord(word){
+  const next=line ? line+" "+word:word;
+  if(estimatedWidth(next,size)<=maxWidth){line=next;return;}
+  if(line){lines.push(line);line="";}
+  if(estimatedWidth(word,size)<=maxWidth){line=word;return;}
+  let part="";
+  for(const char of word){
+   if(part && estimatedWidth(part+char,size)>maxWidth){lines.push(part);part="";}
+   part+=char;
   }
-  out.push(`</g>`);
+  line=part;
  }
- for(let i=0;i<d.cards.length;i++){
-  const y=top+i*step;
-  const [name,detail]=d.cards[i];
-  out.push(`<g>`, `<rect x="54" y="${y}" width="692" height="${cardHeight}" rx="18" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>`,
-  `<rect x="54" y="${y}" width="8" height="${cardHeight}" rx="3" fill="${roles?"#2563eb":i===0?"#2563eb":i===d.cards.length-1?"#16a34a":"#7c3aed"}"/>`,
-  `<circle cx="97" cy="${y+39}" r="22" fill="#dbeafe"/><text x="97" y="${y+46}" text-anchor="middle" fill="#1e40af" font-family="system-ui,sans-serif" font-size="20" font-weight="700">${String(i+1).padStart(2,"0")}</text>`,
-  `<text x="137" y="${y+43}" fill="#0f172a" font-family="system-ui,sans-serif" font-size="25" font-weight="700">${escapeXml(name)}</text>`,
-  `<text x="137" y="${y+82}" fill="#475569" font-family="system-ui,sans-serif" font-size="17">${escapeXml(detail)}</text>`,
-  `</g>`);
+ for(const word of String(text).split(/\s+/).filter(Boolean))pushWord(word);
+ if(line)lines.push(line);
+ return lines.length ? lines : [""];
+}
+function textLines(lines,x,y,size,weight,fill,lineHeight){
+ return `<text font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="${size}" font-weight="${weight}" fill="${fill}">${lines.map((l,i)=>`<tspan x="${x}" y="${y+i*lineHeight}">${esc(l)}</tspan>`).join("")}</text>`;
+}
+function renderDocSvg(d){
+ const w=390,cardX=18,cardW=354,margin=18;
+ const flow=d.kind==="flow",roles=d.kind==="roles";
+ const titleLines=wrapLines(d.title,w-2*margin,24);
+ const subtitleLines=wrapLines(d.subtitle,w-2*margin,16);
+ const headerY=66,subtitleY=headerY+titleLines.length*30+18;
+ let y=subtitleY+(subtitleLines.length-1)*23+42;
+ const cards=d.cards.map(([name,detail],i)=>{
+  const labelLines=wrapLines(name,cardW-84,18);
+  const detailLines=wrapLines(detail,cardW-84,15);
+  const detailY=36+labelLines.length*23+12;
+  const h=Math.max(110,detailY+(detailLines.length-1)*21+23);
+  const item={i,name,detail,labelLines,detailLines,detailY,y,h};
+  y+=h+(flow?39:19);
+  return item;
+ });
+ const footer=roles?"Roles, not a dependency sequence. See architecture.md.":flow?
+ "Arrows show explanation order, not elapsed time.":"These outputs are alternatives, not process steps.";
+ const footerLines=wrapLines(footer,w-2*margin,13);
+ const height=y-(flow?39:19)+31+footerLines.length*18+28;
+ const out=[
+ `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${height}" viewBox="0 0 ${w} ${height}" role="img" aria-labelledby="title description">`,
+ `<title id="title">${esc(d.title)}</title>`,
+ `<desc id="description">${esc(d.subtitle)}. ${d.cards.map((n,i)=>`${i+1}: ${n[0]}. ${n[1]}`).join(". ")}</desc>`,
+ `<rect x="0" y="0" width="${w}" height="${height}" fill="#f8fafc"/>`,
+ `<rect x="0" y="0" width="${w}" height="8" fill="#2563eb"/>`,
+ textLines(["SVG INFOGRAPHICS"],margin,35,12,"700","#2563eb",18),
+ textLines(titleLines,margin,headerY,24,"750","#0f172a",30),
+ textLines(subtitleLines,margin,subtitleY,16,"400","#475569",23)
+ ];
+ for(const item of cards){
+   const {i,name,detail,labelLines,detailLines,detailY,y:top,h}=item;
+   out.push(`<g aria-label="${esc(name+": "+detail)}">`,
+    `<rect x="${cardX}" y="${top}" width="${cardW}" height="${h}" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>`,
+    `<rect x="${cardX}" y="${top}" width="6" height="${h}" rx="3" fill="${roles?"#2563eb":i===0?"#2563eb":i===cards.length-1?"#16a34a":"#7c3aed"}"/>`,
+    `<circle cx="${cardX+28}" cy="${top+34}" r="17" fill="#dbeafe"/>`,
+    `<text x="${cardX+28}" y="${top+40}" text-anchor="middle" fill="#1e40af" font-family="system-ui,sans-serif" font-size="15" font-weight="700">${i+1}</text>`,
+    textLines(labelLines,cardX+66,top+36,18,"650","#0f172a",23),
+    textLines(detailLines,cardX+66,top+detailY,15,"400","#475569",21),
+    `</g>`);
+   if(flow&&i<cards.length-1){
+    const from=top+h+3,to=cards[i+1].y-8;
+    out.push(`<path d="M195 ${from} V${to}" fill="none" stroke="#64748b" stroke-width="2.5" stroke-linecap="round"/>`,
+      `<path d="M189 ${to-7} L195 ${to} L201 ${to-7}" fill="none" stroke="#64748b" stroke-width="2.5" stroke-linejoin="round"/>`);
+   }
  }
- out.push(`<text x="54" y="${h-38}" fill="#64748b" font-size="15" font-family="system-ui,sans-serif">${roles?"Roles are not a pipeline. For dependency arrows, see docs/architecture.md.":compare?"Cards represent related outputs, not execution stages.":"Arrows show explanation order, not measured execution time."}</text>`, `</svg>\n`);
+ if(flow && d.title==="QUALITY ASSURANCE LOOP"){
+  const source=cards[5],target=cards[4];
+  out.push(`<path d="M18 ${source.y+source.h/2} H8 V${target.y+target.h/2} H18" fill="none" stroke="#ea580c" stroke-width="2" stroke-dasharray="4 4"/>`);
+ }
+ out.push(textLines(footerLines,margin,height-22-(footerLines.length-1)*18,13,"500","#64748b",18),`</svg>\n`);
  return out.join("\n");
 }
 const models=JSON.parse(fs.readFileSync(path.join(root,"docs/diagrams/models.json"),"utf8"));
 const check=process.argv.includes("--check");
-let changed=0;
-for(const [slug,scene] of Object.entries(models)){
- const dest=path.join(root,"docs/diagrams",slug+".svg");
- const content=renderDocSvg(scene);
- if(check){if(!fs.existsSync(dest)||fs.readFileSync(dest,"utf8")!==content){console.error("Stale: "+dest);changed++}}
- else{fs.writeFileSync(dest,content);console.log("Wrote "+dest)}
+let stale=0;
+for(const [name,scene] of Object.entries(models)){
+ const target=path.join(root,"docs/diagrams",name+".svg");
+ const expected=renderDocSvg(scene);
+ if(check){
+   if(!fs.existsSync(target)||fs.readFileSync(target,"utf8")!==expected){
+     console.error("Stale documentation SVG: "+name);
+     stale++;
+   }
+ }else{
+   fs.writeFileSync(target,expected,"utf8");
+   console.log("Wrote "+target);
+ }
 }
-if(check && changed)process.exitCode=1;
+if(stale)process.exitCode=1;

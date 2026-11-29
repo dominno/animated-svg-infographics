@@ -19,7 +19,10 @@ being executed under the guise of a skill preview. Keep `scene.json`,
 `manifest.json`, and `index.html` together, and rebuild after changing
 the player. Source hashes are identity checks, not signatures. The exporter
 bounds total frame pixels, blocks network requests, checks JavaScript errors,
-and reports decoded GIF timing and frame count. It is not browser QA or visual
+and reports decoded GIF timing and frame count. Cumulative GIF-centisecond
+quantization avoids drift from assigning a constant duration to every frame.
+Malformed or deeply nested scene JSON produces a controlled error instead of
+a Python traceback. It is not browser QA or visual
 approval. It does not
 import arbitrary SVG or fetch external icon packs. Do not offer those as completed
 features.

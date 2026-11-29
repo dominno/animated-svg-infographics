@@ -1,5 +1,24 @@
 # Verification record
 
+## 0.4.0 focused verification — 2026-11-29
+
+These are *focused* checks of the fourth council fixes, not a full release pass.
+
+- **Cumulative timing:** an isolated Python check covered 7, 12, 24, 27 and
+  30 FPS for a five-second scene plus 0.8-second final hold. Deviation from
+  ideal quantized duration was under 5 ms for these samples; rounded delays
+  alternate correctly between permitted 10-ms ticks.
+- **Narrative stages:** a representative 8-node/12-edge beat list produced
+  four ordered chapter markers. A JavaScript simulated-DOM run of the
+  actual updated player covered Next, Previous, seeking and reduced-motion.
+- **Documentation:** SVG output was built with the source-controlled static
+  documentation generator on 390-unit canvases. This does not certify paint
+  or font measurements in a real browser.
+- **Not completed:** full Python repository test suite, real Chromium
+  inspection of all generated examples, hosted CI and reviewed screenshots.
+  Previous 0.3.1 / 0.2.0 verification remains historical.
+
+
 ## Third-round hardening (0.3.1) — 2026-11-29
 
 Five critical review perspectives examined export safety, decoded animation

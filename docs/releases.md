@@ -1,10 +1,20 @@
 # Versions, source snapshots, and releases
 
-The current implementation identifies itself as **0.3.1**. Scene format and bundle
+The current implementation identifies itself as **0.4.0**. Scene format and bundle
 format remain **1**; they are separate contracts from the generator version.
 A version string in source is not evidence that a GitHub Release, tag, or successful
 CI run exists. Consult the actual [releases](https://github.com/dominno/animated-svg-infographics/releases)
 and [verification record](verification.md).
+
+## 0.4.0 — narrative navigation and mobile documentation (development snapshot)
+
+- Core-owned narrative chapters replace per-beat microsteps in HTML controls.
+- Reader can navigate Previous/Next with localized stage announcement.
+- Six documentation SVGs now use 390-unit portrait canvases and wrapped text.
+- GIF frame delays use cumulative centisecond rounding rather than fixed
+  per-frame delays; deeply nested JSON becomes a controlled error.
+- This is not a tagged stable release. Full Python/Chromium/hosted CI and
+  visual reviews are still required.
 
 ## 0.3.1 — development security and documentation hardening
 

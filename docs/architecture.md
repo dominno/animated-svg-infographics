@@ -145,6 +145,16 @@ framework. The CLI constructs concrete objects. The browser adapter is an
 optional observation tool invoked directly by the CLI and imports Playwright only
 when inspection is requested.
 
+## Reader-facing navigation chapters
+
+The core timeline also derives a bounded set of narrative chapters from
+existing absolute-time beats. The HTML adapter serializes that same domain
+value; its player handles only Previous/Next navigation and translated
+announcements. The CSS-only SVG continues to use the original beat timing.
+A dense graph with 12 edges still has at most four reader-facing stages,
+not one navigation stop for every connection. Chapter selection does not
+simulate conditional branch execution.
+
 ## One timeline, three delivery modes
 
 | Mode | State and timing |

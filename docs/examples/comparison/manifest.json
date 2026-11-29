@@ -6,9 +6,9 @@
       "sha256": "d6feee31d8d1ff9ada8dac491ffc2945ce63a62cc55e95db00dfda1f5c2e771d"
     },
     {
-      "bytes": 23738,
+      "bytes": 25047,
       "path": "index.html",
-      "sha256": "4eebdf2e5fdd0be80a2eebced1e6775ce57efd599c547f0a6c6b412cf03c264d"
+      "sha256": "584c89563f108176133c4c0aed7f524f8a9beeef7fb3d4c722edd439261429fb"
     },
     {
       "bytes": 891,
@@ -30,11 +30,11 @@
     "height": 640,
     "width": 1120
   },
-  "duration_seconds": 4,
+  "duration_seconds": 4.0,
   "format_version": 1,
   "generator": "animated-svg-infographics",
   "layout": "comparison",
   "scene_sha256": "1d342031517bfd5d6010700285368111377f9f9936788a9df5e2b8d553b58618",
   "title": "Choose how to share the explanation",
-  "version": "0.3.1"
+  "version": "0.4.0"
 }

@@ -138,8 +138,11 @@ When the user requests GIF, build the trusted HTML player first and use the
 optional `asvg.py export index.html --format gif --out preview.gif` command.
 It requires Pillow, Playwright, and Chromium and does **not** make browser or visual
 QA pass automatically. Inspect decoded GIF frames and report any unavailable
-dependencies. A manually stepped explanation is available in the HTML player
-through `Next step`; this walks timeline beats without changing the domain scene.
+dependencies. A manually stepped explanation is available in the HTML player with
+`Previous step` / `Next step`. The Core groups low-level beats into
+reader-facing Elements, Connections, Flow and Overview stages (or only Elements
+and Overview without edges). This does not change the domain scene or imply
+conditional branch execution.
 
 ## 7. Deliver and explain usage
 

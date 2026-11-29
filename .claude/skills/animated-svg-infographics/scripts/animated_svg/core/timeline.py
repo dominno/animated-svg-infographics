@@ -1,5 +1,5 @@
 """Finite absolute-time beats shared by every output adapter."""
-from .models import Beat
+from .models import Beat, Chapter
 
 
 def build_timeline(composition):
@@ -23,3 +23,25 @@ def build_timeline(composition):
             beats.append(Beat('pulse-' + edge.edge.id, 'flow',
                               duration * 0.60 + index * flow_duration, flow_duration))
     return tuple(sorted(beats, key=lambda beat: (beat.start, beat.target)))
+
+
+def build_chapters(beats, duration):
+    """Derive a few meaningful stages from the same absolute-time beats.
+
+    The domain determines when an explanation becomes visible; adapters
+    only translate keys and navigate these positions. Individual edges
+    are *not* separate chapters, even in a dense graph.
+    """
+    chapters = []
+    reveals = [beat for beat in beats if beat.effect == 'reveal']
+    draws = [beat for beat in beats if beat.effect == 'draw']
+    flows = [beat for beat in beats if beat.effect == 'flow']
+    if reveals:
+        chapters.append(Chapter('elements', max(beat.start + beat.duration for beat in reveals)))
+    if draws:
+        chapters.append(Chapter('connections', max(beat.start + beat.duration for beat in draws)))
+    if flows:
+        central = flows[len(flows) // 2]
+        chapters.append(Chapter('flow', central.start + central.duration / 2))
+    chapters.append(Chapter('overview', duration))
+    return tuple(chapters)

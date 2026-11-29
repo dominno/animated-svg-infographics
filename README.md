@@ -28,8 +28,11 @@ infographics: [how it works](docs/diagrams/01-how-it-works.svg),
 [animation timeline](docs/diagrams/04-animation-timeline.svg),
 [quality assurance](docs/diagrams/05-quality-assurance.svg), and
 [first infographic](docs/diagrams/06-first-infographic.svg).
-Documentation SVGs are rebuilt with `node tools/render_doc_diagrams.cjs`;
-they illustrate the system rather than substituting for runtime QA.
+The six documentation SVGs now use **390-unit portrait canvases** with readable
+wrapped labels instead of scaling 800-unit diagrams down on phones. Rebuild them
+with `node tools/render_doc_diagrams.cjs`. They illustrate the system rather than
+substituting for runtime QA. The documentation-only renderer is still separate
+from the production scene renderer; see [known trade-offs](docs/feature-progress.md).
 
 ## What you get
 
@@ -37,7 +40,7 @@ they illustrate the system rather than substituting for runtime QA.
 | --- | --- |
 | `static.svg` | A complete vector overview, suitable when motion is unavailable or unwanted. |
 | `animated.svg` | A self-contained, script-free SVG with a finite CSS animation. |
-| `index.html` | A self-contained SVG player with play/pause, timeline seeking, a Next step button, an overview control, and a compact layout. |
+| `index.html` | A self-contained SVG player with play/pause, timeline seeking, up to four named stages (Previous/Next), an overview control, and a compact layout. |
 | `scene.json` | The editable input, including declared relationships and source records. |
 | `manifest.json` | Generator details, canvas dimensions, and hashes for generated artifacts. |
 | `validation.json` | Structural results and explicit browser, visual-review, and factual-support statuses. |
@@ -219,7 +222,8 @@ python3 "$ASVG_SKILL_DIR/scripts/asvg.py" export out/process/index.html --format
 ```
 
 This export samples the production player's time positions and adds a final
-reading hold. It requires the **original generated bundle**: `index.html`,
+reading hold. GIF frame delays use cumulative 10-ms ticks to avoid timing drift
+at 7, 12, 24, 27 or 30 FPS. It requires the **original generated bundle**: `index.html`,
 `scene.json`, and `manifest.json` must be together and match the current
 installed renderer. Arbitrary or manually edited HTML is rejected **before
 Chromium launches**; rebuild using `asvg.py build` after updating the skill.

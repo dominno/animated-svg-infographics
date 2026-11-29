@@ -65,7 +65,9 @@ direction or branch meaning is still hard to follow. Do not assert that every
 maximum-size scene is readable just because it validates.
 
 The HTML player starts at the complete overview. Playback is opt-in; the user can
-pause or seek. All visible timeline state is derived from absolute time, so a
+pause or seek. Previous/Next navigate up to four narrative chapters (elements,
+connections, visible flow, complete overview), derived once in Core from the
+existing beats. A comparison without edges has only two chapters. All visible timeline state is derived from absolute time, so a
 backward seek must not leave stale elements from later stages.
 
 ## Review at the intended size

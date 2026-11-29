@@ -1,51 +1,58 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1132" viewBox="0 0 800 1132" role="img" aria-labelledby="title description">
-<title id="title">ONE SCENE, THREE OUTPUTS</title><desc id="description">Independent delivery formats generated from the same semantic scene. 1: static.svg. Complete vector overview; no playback. 2: animated.svg. Self-contained script-free CSS animation. 3: index.html. Player: pause, seek and compact rendering. 4: scene.json. Editable declarative input; preserves sources. 5: manifest.json. Bundle identity and SHA-256 artifact hashes. 6: validation.json. Structural pass; browser and review not_run until tested</desc>
-<rect width="800" height="1132" fill="#f8fafc"/>
-<rect x="0" y="0" width="800" height="12" fill="#2563eb"/>
-<text x="54" y="69" fill="#2563eb" font-size="15" font-weight="700" letter-spacing="3.3" font-family="system-ui,sans-serif">ANIMATED SVG INFOGRAPHICS</text>
-<text x="54" y="118" fill="#0f172a" font-size="33" font-weight="800" font-family="system-ui,sans-serif">ONE SCENE, THREE OUTPUTS</text>
-<text x="54" y="154" fill="#475569" font-size="18" font-family="system-ui,sans-serif">Independent delivery formats generated from the same semantic scene</text>
-<g>
-<rect x="54" y="176" width="692" height="118" rx="18" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
-<rect x="54" y="176" width="8" height="118" rx="3" fill="#2563eb"/>
-<circle cx="97" cy="215" r="22" fill="#dbeafe"/><text x="97" y="222" text-anchor="middle" fill="#1e40af" font-family="system-ui,sans-serif" font-size="20" font-weight="700">01</text>
-<text x="137" y="219" fill="#0f172a" font-family="system-ui,sans-serif" font-size="25" font-weight="700">static.svg</text>
-<text x="137" y="258" fill="#475569" font-family="system-ui,sans-serif" font-size="17">Complete vector overview; no playback</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="1112" viewBox="0 0 390 1112" role="img" aria-labelledby="title description">
+<title id="title">ONE SCENE, THREE OUTPUTS</title>
+<desc id="description">Independent delivery formats generated from the same semantic scene. 1: static.svg. Complete vector overview; no playback. 2: animated.svg. Self-contained script-free CSS animation. 3: index.html. Player: pause, seek and compact rendering. 4: scene.json. Editable declarative input; preserves sources. 5: manifest.json. Bundle identity and SHA-256 artifact hashes. 6: validation.json. Structural pass; browser and review not_run until tested</desc>
+<rect x="0" y="0" width="390" height="1112" fill="#f8fafc"/>
+<rect x="0" y="0" width="390" height="8" fill="#2563eb"/>
+<text font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#2563eb"><tspan x="18" y="35">SVG INFOGRAPHICS</tspan></text>
+<text font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="750" fill="#0f172a"><tspan x="18" y="66">ONE SCENE, THREE</tspan><tspan x="18" y="96">OUTPUTS</tspan></text>
+<text font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="400" fill="#475569"><tspan x="18" y="144">Independent delivery formats</tspan><tspan x="18" y="167">generated from the same semantic</tspan><tspan x="18" y="190">scene</tspan></text>
+<g aria-label="static.svg: Complete vector overview; no playback">
+<rect x="18" y="232" width="354" height="115" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="18" y="232" width="6" height="115" rx="3" fill="#2563eb"/>
+<circle cx="46" cy="266" r="17" fill="#dbeafe"/>
+<text x="46" y="272" text-anchor="middle" fill="#1e40af" font-family="system-ui,sans-serif" font-size="15" font-weight="700">1</text>
+<text font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18" font-weight="650" fill="#0f172a"><tspan x="84" y="268">static.svg</tspan></text>
+<text font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="400" fill="#475569"><tspan x="84" y="303">Complete vector overview; no</tspan><tspan x="84" y="324">playback</tspan></text>
 </g>
-<g>
-<rect x="54" y="320" width="692" height="118" rx="18" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
-<rect x="54" y="320" width="8" height="118" rx="3" fill="#7c3aed"/>
-<circle cx="97" cy="359" r="22" fill="#dbeafe"/><text x="97" y="366" text-anchor="middle" fill="#1e40af" font-family="system-ui,sans-serif" font-size="20" font-weight="700">02</text>
-<text x="137" y="363" fill="#0f172a" font-family="system-ui,sans-serif" font-size="25" font-weight="700">animated.svg</text>
-<text x="137" y="402" fill="#475569" font-family="system-ui,sans-serif" font-size="17">Self-contained script-free CSS animation</text>
+<g aria-label="animated.svg: Self-contained script-free CSS animation">
+<rect x="18" y="366" width="354" height="115" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="18" y="366" width="6" height="115" rx="3" fill="#7c3aed"/>
+<circle cx="46" cy="400" r="17" fill="#dbeafe"/>
+<text x="46" y="406" text-anchor="middle" fill="#1e40af" font-family="system-ui,sans-serif" font-size="15" font-weight="700">2</text>
+<text font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18" font-weight="650" fill="#0f172a"><tspan x="84" y="402">animated.svg</tspan></text>
+<text font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="400" fill="#475569"><tspan x="84" y="437">Self-contained script-free</tspan><tspan x="84" y="458">CSS animation</tspan></text>
 </g>
-<g>
-<rect x="54" y="464" width="692" height="118" rx="18" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
-<rect x="54" y="464" width="8" height="118" rx="3" fill="#7c3aed"/>
-<circle cx="97" cy="503" r="22" fill="#dbeafe"/><text x="97" y="510" text-anchor="middle" fill="#1e40af" font-family="system-ui,sans-serif" font-size="20" font-weight="700">03</text>
-<text x="137" y="507" fill="#0f172a" font-family="system-ui,sans-serif" font-size="25" font-weight="700">index.html</text>
-<text x="137" y="546" fill="#475569" font-family="system-ui,sans-serif" font-size="17">Player: pause, seek and compact rendering</text>
+<g aria-label="index.html: Player: pause, seek and compact rendering">
+<rect x="18" y="500" width="354" height="115" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="18" y="500" width="6" height="115" rx="3" fill="#7c3aed"/>
+<circle cx="46" cy="534" r="17" fill="#dbeafe"/>
+<text x="46" y="540" text-anchor="middle" fill="#1e40af" font-family="system-ui,sans-serif" font-size="15" font-weight="700">3</text>
+<text font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18" font-weight="650" fill="#0f172a"><tspan x="84" y="536">index.html</tspan></text>
+<text font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="400" fill="#475569"><tspan x="84" y="571">Player: pause, seek and</tspan><tspan x="84" y="592">compact rendering</tspan></text>
 </g>
-<g>
-<rect x="54" y="608" width="692" height="118" rx="18" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
-<rect x="54" y="608" width="8" height="118" rx="3" fill="#7c3aed"/>
-<circle cx="97" cy="647" r="22" fill="#dbeafe"/><text x="97" y="654" text-anchor="middle" fill="#1e40af" font-family="system-ui,sans-serif" font-size="20" font-weight="700">04</text>
-<text x="137" y="651" fill="#0f172a" font-family="system-ui,sans-serif" font-size="25" font-weight="700">scene.json</text>
-<text x="137" y="690" fill="#475569" font-family="system-ui,sans-serif" font-size="17">Editable declarative input; preserves sources</text>
+<g aria-label="scene.json: Editable declarative input; preserves sources">
+<rect x="18" y="634" width="354" height="115" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="18" y="634" width="6" height="115" rx="3" fill="#7c3aed"/>
+<circle cx="46" cy="668" r="17" fill="#dbeafe"/>
+<text x="46" y="674" text-anchor="middle" fill="#1e40af" font-family="system-ui,sans-serif" font-size="15" font-weight="700">4</text>
+<text font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18" font-weight="650" fill="#0f172a"><tspan x="84" y="670">scene.json</tspan></text>
+<text font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="400" fill="#475569"><tspan x="84" y="705">Editable declarative input;</tspan><tspan x="84" y="726">preserves sources</tspan></text>
 </g>
-<g>
-<rect x="54" y="752" width="692" height="118" rx="18" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
-<rect x="54" y="752" width="8" height="118" rx="3" fill="#7c3aed"/>
-<circle cx="97" cy="791" r="22" fill="#dbeafe"/><text x="97" y="798" text-anchor="middle" fill="#1e40af" font-family="system-ui,sans-serif" font-size="20" font-weight="700">05</text>
-<text x="137" y="795" fill="#0f172a" font-family="system-ui,sans-serif" font-size="25" font-weight="700">manifest.json</text>
-<text x="137" y="834" fill="#475569" font-family="system-ui,sans-serif" font-size="17">Bundle identity and SHA-256 artifact hashes</text>
+<g aria-label="manifest.json: Bundle identity and SHA-256 artifact hashes">
+<rect x="18" y="768" width="354" height="115" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="18" y="768" width="6" height="115" rx="3" fill="#7c3aed"/>
+<circle cx="46" cy="802" r="17" fill="#dbeafe"/>
+<text x="46" y="808" text-anchor="middle" fill="#1e40af" font-family="system-ui,sans-serif" font-size="15" font-weight="700">5</text>
+<text font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18" font-weight="650" fill="#0f172a"><tspan x="84" y="804">manifest.json</tspan></text>
+<text font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="400" fill="#475569"><tspan x="84" y="839">Bundle identity and SHA-256</tspan><tspan x="84" y="860">artifact hashes</tspan></text>
 </g>
-<g>
-<rect x="54" y="896" width="692" height="118" rx="18" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
-<rect x="54" y="896" width="8" height="118" rx="3" fill="#16a34a"/>
-<circle cx="97" cy="935" r="22" fill="#dbeafe"/><text x="97" y="942" text-anchor="middle" fill="#1e40af" font-family="system-ui,sans-serif" font-size="20" font-weight="700">06</text>
-<text x="137" y="939" fill="#0f172a" font-family="system-ui,sans-serif" font-size="25" font-weight="700">validation.json</text>
-<text x="137" y="978" fill="#475569" font-family="system-ui,sans-serif" font-size="17">Structural pass; browser and review not_run until tested</text>
+<g aria-label="validation.json: Structural pass; browser and review not_run until tested">
+<rect x="18" y="902" width="354" height="115" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="18" y="902" width="6" height="115" rx="3" fill="#16a34a"/>
+<circle cx="46" cy="936" r="17" fill="#dbeafe"/>
+<text x="46" y="942" text-anchor="middle" fill="#1e40af" font-family="system-ui,sans-serif" font-size="15" font-weight="700">6</text>
+<text font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18" font-weight="650" fill="#0f172a"><tspan x="84" y="938">validation.json</tspan></text>
+<text font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="400" fill="#475569"><tspan x="84" y="973">Structural pass; browser and</tspan><tspan x="84" y="994">review not_run until tested</tspan></text>
 </g>
-<text x="54" y="1094" fill="#64748b" font-size="15" font-family="system-ui,sans-serif">Cards represent related outputs, not execution stages.</text>
+<text font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="500" fill="#64748b"><tspan x="18" y="1072">These outputs are alternatives, not process</tspan><tspan x="18" y="1090">steps.</tspan></text>
 </svg>

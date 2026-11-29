@@ -65,11 +65,30 @@ def _trusted_html(html: Path) -> bytes:
         rendered = HtmlRenderer().render(composition, build_timeline(composition)).encode("utf-8")
     except SceneError:
         raise
-    except (ValueError, KeyError, TypeError, UnicodeError, IndexError, AttributeError) as exc:
+    except (ValueError, KeyError, TypeError, UnicodeError, IndexError, AttributeError,
+            RecursionError) as exc:
         raise SceneError("GIF export requires an intact generated scene and manifest") from exc
     if rendered != html_bytes:
         raise SceneError("HTML does not match the installed trusted player; rebuild the bundle")
     return html_bytes
+
+
+def _gif_frame_delays(frame_count: int, fps: int, hold_seconds: float) -> list[int]:
+    """Quantize cumulative sample time, avoiding drift from fixed 10-ms GIF ticks.
+
+    The final sampled overview remains visible for one frame interval plus the
+    requested hold. The number of encoded frames may be lower if Pillow merges
+    identical frames, but decoded duration must remain unchanged.
+    """
+    if frame_count < 2 or not 1 <= fps <= 30:
+        raise SceneError("GIF frame timing requires at least two frames and valid fps")
+    tick_bounds = [round(index * 100 / fps) for index in range(frame_count + 1)]
+    durations = [(tick_bounds[i + 1] - tick_bounds[i]) * 10
+                 for i in range(frame_count)]
+    if any(delay < 20 for delay in durations):
+        raise SceneError("GIF frame timing is below the supported browser minimum")
+    durations[-1] += round(hold_seconds * 100) * 10
+    return durations
 
 
 def export_gif(html: Path, destination: Path, fps: int = 12, hold_seconds: float = 0.8,
@@ -146,9 +165,7 @@ def export_gif(html: Path, destination: Path, fps: int = 12, hold_seconds: float
         palette_source.paste(frame.resize((palette_source.width, 106)), (0, index * 106))
     palette = palette_source.quantize(colors=256, method=Image.Quantize.MEDIANCUT)
     indexed = [frame.quantize(palette=palette, dither=Image.Dither.NONE) for frame in frames]
-    delay = max(20, round(1000 / fps / 10) * 10)
-    durations = [delay] * len(indexed)
-    durations[-1] += round(hold_seconds * 1000 / 10) * 10
+    durations = _gif_frame_delays(len(indexed), fps, hold_seconds)
     destination.parent.mkdir(parents=True, exist_ok=True)
     fd, tempname = tempfile.mkstemp(prefix=".asvg-gif-", suffix=".gif", dir=destination.parent)
     os.close(fd)

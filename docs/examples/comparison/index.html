@@ -175,7 +175,8 @@ button:focus-visible, input:focus-visible, summary:focus-visible, a:focus-visibl
     <div class="asvg-control-row">
       <button id="asvg-play" type="button" aria-label="Play animation from beginning">Play</button>
       <button id="asvg-overview" type="button" class="asvg-secondary">Overview</button>
-      <button id="asvg-step" type="button" class="asvg-secondary" aria-label="Show next animation step">Next step</button>
+      <button id="asvg-prev" type="button" class="asvg-secondary" aria-label="Show previous explanation stage">Previous step</button>
+      <button id="asvg-step" type="button" class="asvg-secondary" aria-label="Show next explanation stage">Next step</button>
       <input id="asvg-timeline" type="range" min="0" max="4.0" step="0.01"
              value="4.0" aria-label="Timeline, seconds">
     </div>
@@ -189,7 +190,7 @@ button:focus-visible, input:focus-visible, summary:focus-visible, a:focus-visibl
   </details>
   <noscript><p>The complete diagram is visible. Playback requires JavaScript.</p></noscript>
 </main>
-<script id="asvg-data" type="application/json">{"durationSeconds":4.0,"language":"en","ui":{"diagram":"Animated diagram","controls":"Playback controls","timeline":"Timeline","timelineAria":"Timeline, seconds","play":"Play","pause":"Pause","overview":"Overview","nextStep":"Next step","nextStepAria":"Show next animation step","playFromStart":"Play animation from beginning","playAnimation":"Play animation","pauseAnimation":"Pause animation","complete":"Complete overview","paused":"Paused","playing":"Playing","reducedMotion":"Reduced motion: use the timeline or overview.","timeAria":"{time} of {duration} seconds","invalidTime":"Timeline time must be a finite number of seconds","provenance":"Content status and sources","provenanceNote":"These references come from the brief. Source support and factual accuracy require a separate review.","noSources":"No external sources were supplied.","noScript":"The complete diagram is visible. Playback requires JavaScript.","infographic":"SVG INFOGRAPHIC","layouts":{"process":"PROCESS","architecture":"ARCHITECTURE","comparison":"COMPARISON"},"evidence":{"illustrative":"Illustrative","user-provided":"User-provided","sourced":"Source references supplied"}},"beats":[{"target":"node-static","effect":"reveal","start":0.0,"duration":0.4266666666666667},{"target":"node-animated","effect":"reveal","start":0.4266666666666667,"duration":0.4266666666666667},{"target":"node-interactive","effect":"reveal","start":0.8533333333333334,"duration":0.4266666666666667}]}</script>
+<script id="asvg-data" type="application/json">{"durationSeconds":4.0,"language":"en","ui":{"diagram":"Animated diagram","controls":"Playback controls","timeline":"Timeline","timelineAria":"Timeline, seconds","play":"Play","pause":"Pause","overview":"Overview","nextStep":"Next step","nextStepAria":"Show next explanation stage","previousStep":"Previous step","previousStepAria":"Show previous explanation stage","chapterStatus":"Step {index} of {total}: {title}","chapterNames":{"elements":"Elements","connections":"Connections","flow":"Flow","overview":"Overview"},"playFromStart":"Play animation from beginning","playAnimation":"Play animation","pauseAnimation":"Pause animation","complete":"Complete overview","paused":"Paused","playing":"Playing","reducedMotion":"Reduced motion: use the timeline or overview.","timeAria":"{time} of {duration} seconds","invalidTime":"Timeline time must be a finite number of seconds","provenance":"Content status and sources","provenanceNote":"These references come from the brief. Source support and factual accuracy require a separate review.","noSources":"No external sources were supplied.","noScript":"The complete diagram is visible. Playback requires JavaScript.","infographic":"SVG INFOGRAPHIC","layouts":{"process":"PROCESS","architecture":"ARCHITECTURE","comparison":"COMPARISON"},"evidence":{"illustrative":"Illustrative","user-provided":"User-provided","sourced":"Source references supplied"}},"beats":[{"target":"node-static","effect":"reveal","start":0.0,"duration":0.4266666666666667},{"target":"node-animated","effect":"reveal","start":0.4266666666666667,"duration":0.4266666666666667},{"target":"node-interactive","effect":"reveal","start":0.8533333333333334,"duration":0.4266666666666667}],"chapters":[{"key":"elements","time":1.28},{"key":"overview","time":4.0}]}</script>
 <script>/* One state function owns all visible motion. The playback clock is an adapter. */
 (() => {
   "use strict";
@@ -203,6 +204,7 @@ button:focus-visible, input:focus-visible, summary:focus-visible, a:focus-visibl
   const playButton = document.getElementById("asvg-play");
   const overviewButton = document.getElementById("asvg-overview");
   const stepButton = document.getElementById("asvg-step");
+  const previousStepButton = document.getElementById("asvg-prev");
   const slider = document.getElementById("asvg-timeline");
   const clock = document.getElementById("asvg-time");
   const status = document.getElementById("asvg-status");
@@ -228,9 +230,7 @@ button:focus-visible, input:focus-visible, summary:focus-visible, a:focus-visibl
   const clamp = number => Math.max(0, Math.min(1, number));
   const progress = (t, beat) => clamp((t - beat.start) / beat.duration);
   const smooth = number => number * number * (3 - 2 * number);
-  const stepStops = [...new Set([0, ...specification.beats.map(beat =>
-    Math.min(duration, beat.start + beat.duration)), duration])]
-    .filter(Number.isFinite).sort((a, b) => a - b);
+  const chapters = specification.chapters || [];
 
   function applyAt(seconds) {
     if (typeof seconds !== "number" || !Number.isFinite(seconds)) {
@@ -302,13 +302,28 @@ button:focus-visible, input:focus-visible, summary:focus-visible, a:focus-visibl
     renderAt(duration);
   }
 
-  function nextStep() {
-    // All state is reconstructed from absolute time; stepping never resumes
-    // a previous requestAnimationFrame or accumulates transforms.
-    const reference = time >= duration - 0.001 ? 0 : time;
-    const next = stepStops.find(value => value > reference + 0.001);
-    renderAt(next === undefined ? duration : next);
+  function moveChapter(direction) {
+    // The core defines semantic stages; this adapter handles navigation only.
+    // Every seek goes through the same absolute-time state reconstruction.
+    if (preference.matches) { showStatic(); return; }
+    if (!chapters.length) { showStatic(); return; }
+    let index = -1;
+    if (direction > 0) {
+      index = chapters.findIndex(chapter => chapter.time > time + 0.001);
+    } else {
+      for (let i = chapters.length - 1; i >= 0; i--) {
+        if (chapters[i].time < time - 0.001) { index = i; break; }
+      }
+    }
+    if (index < 0) index = direction > 0 ? 0 : chapters.length - 1;
+    renderAt(chapters[index].time);
+    const title = ui.chapterNames[chapters[index].key] || chapters[index].key;
+    status.textContent = ui.chapterStatus.replace("{index}", String(index + 1))
+      .replace("{total}", String(chapters.length)).replace("{title}", title);
   }
+
+  function nextStep() { moveChapter(1); }
+  function previousStep() { moveChapter(-1); }
 
   function tick(now) {
     if (!playing) return;
@@ -336,16 +351,20 @@ button:focus-visible, input:focus-visible, summary:focus-visible, a:focus-visibl
     if (preference.matches) showStatic();
     else pause();
     playButton.disabled = preference.matches;
+    if (stepButton) stepButton.disabled = preference.matches;
+    if (previousStepButton) previousStepButton.disabled = preference.matches;
   }
 
   playButton.addEventListener("click", () => playing ? pause() : play());
   overviewButton.addEventListener("click", showStatic);
   if (stepButton) stepButton.addEventListener("click", nextStep);
+  if (previousStepButton) previousStepButton.addEventListener("click", previousStep);
   slider.addEventListener("input", () => renderAt(Number(slider.value)));
   preference.addEventListener("change", preferenceChanged);
   window.addEventListener("beforeprint", showStatic);
   document.addEventListener("visibilitychange", () => { if (document.hidden) pause(); });
-  window.infographic = Object.freeze({durationSeconds: duration, renderAt, showStatic, nextStep, play, pause,
+  window.infographic = Object.freeze({durationSeconds: duration, renderAt, showStatic,
+    nextStep, previousStep, getChapters: () => chapters.slice(), play, pause,
     getTime: () => time, isPlaying: () => playing});
   showStatic();
   preferenceChanged();

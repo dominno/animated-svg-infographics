@@ -39,3 +39,21 @@ reporting channel, and a public release. The current SVG documentation
 illustrations are built by a **separate documentation generator** (not the
 installed skill). Migrating them to a canonical scene-based pipeline is
 future work requiring evidence-preserving layout decisions.
+
+
+## Fourth review implementation (0.4.0 development snapshot)
+
+- Fixed deep JSON recursion escaping the GIF export adapter as an unhandled
+  Python traceback. Error is now a controlled `SceneError`.
+- Fixed GIF timing drift with cumulative centisecond frame delays, tested for
+  fps 7/12/24/27/30 rather than fixed per-frame rounding.
+- Added domain-owned chapters (Elements, Connections, Flow, Overview), with
+  Previous/Next navigation and accessible step announcements. Comparison has
+  only Elements/Overview. Reduced-motion mode disables chapter navigation and
+  keeps the complete diagram readable.
+- Redesigned all six documentation SVG files as 390-unit portrait graphics
+  with text wrapping. Their special-purpose static docs renderer is still
+  separate from the installed production scene renderer, intentionally
+  documented as technical debt until a semantics-preserving migration exists.
+- Included focused regression tests and an isolated browser-independent
+  player harness. Hosted CI and real-browser rendering remain pending gates.

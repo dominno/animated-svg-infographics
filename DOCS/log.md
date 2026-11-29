@@ -190,3 +190,19 @@ and its evidence artifact for the remote verification outcome.
   Verified the remote main ref and commit tree; GitHub Actions run 46280559817
   showed zero executed steps across five failing jobs.
   Added the source-pinned installation command and CI observation to docs.
+
+## 2026-11-29 — Fourth council implementation (0.4.0 development)
+
+- GIF export now catches deeply nested manifest/scene parsing errors at its
+  adapter boundary and returns controlled SceneError diagnostics.
+- Cumulative GIF centisecond frame-delay calculation replaces constant delay
+  rounding; isolated tests cover fps 7/12/24/27/30.
+- Core now generates up to four semantic chapters from absolute-time beats;
+  HTML consumes them to drive Previous/Next and accessible stage announcements.
+  Reduced-motion keeps the complete overview and disables chapter controls.
+- Six documentation SVGs were regenerated in readable 390-unit portrait format,
+  with word wrapping and complete alt descriptions. The separate docs renderer
+  is explicitly documented as a remaining consolidation opportunity.
+- Added regression tests for deep JSON, GIF drift, chapter count, bilingual
+  controls and mobile SVG dimensions. Real hosted CI and browser layout tests
+  remain unverified in this environment.

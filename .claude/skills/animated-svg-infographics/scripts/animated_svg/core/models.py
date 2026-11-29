@@ -76,6 +76,13 @@ class Composition:
 
 
 @dataclass(frozen=True)
+class Chapter:
+    """One reader-facing stage, not a low-level animation beat."""
+    key: str
+    time: float
+
+
+@dataclass(frozen=True)
 class Beat:
     target: str
     effect: str

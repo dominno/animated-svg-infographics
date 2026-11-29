@@ -126,6 +126,8 @@ class StepPlayerTests(unittest.TestCase):
                 composition = layout_scene(parse_scene(scene))
                 output = HtmlRenderer().render(composition, build_timeline(composition))
                 self.assertIn('id="asvg-step"', output)
+                self.assertIn('id="asvg-prev"', output)
+                self.assertIn('"chapters":', output)
                 self.assertIn(marker, output)
                 self.assertIn("function nextStep()", output)
 

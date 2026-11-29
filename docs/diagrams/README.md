@@ -19,3 +19,19 @@ The documentation generator is a small, isolated developer utility, **not** an a
 | [06 — First infographic](06-first-infographic.svg) | Install, author, validate, build, review, share |
 
 **Reading notes:** The architecture diagram intentionally has no connecting arrows: it is a role map, not an execution sequence or a UML dependency diagram; use [architecture.md](../architecture.md) for precise dependency directions. The three delivery outputs are peers. In the QA diagram, the orange return line denotes an optional repair iteration. Browser and visual results remain `not_run` until performed. The underlying [build verification record](../verification.md) explains the current status.
+
+
+## Mobile readability and source boundaries
+
+The primary documentation SVGs use 390-unit portrait canvases; labels and
+details wrap instead of being downscaled from an 800-unit desktop source.
+They remain non-animated and include accessible titles and full text in `desc`.
+Check each rendered image at its actual host width for font substitutions.
+
+These six introductory illustrations are rendered by a small, isolated Node
+**documentation presentation tool**, not by the Python scene renderer.
+Their JSON model is a documentation-specific format, not a second version of
+`scene.json`. This remains a known DRY trade-off: a full migration to the
+production scene contract needs design work to preserve the role map and
+long explanatory text without changing meaning. The runtime Core, layout,
+timeline and SVG generator are not duplicated by this documentation adapter.

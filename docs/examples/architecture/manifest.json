@@ -6,9 +6,9 @@
       "sha256": "76b278925477d9bb04229ab85680824d33cc803ab9b3e3dfca0e36d8e915a3db"
     },
     {
-      "bytes": 35732,
+      "bytes": 37116,
       "path": "index.html",
-      "sha256": "c2095f06a891bd94c666a6b57bea1868a7342ca3d3c1c955ef81a5e311a11548"
+      "sha256": "3832bc7080d6516dfc63f9780a23e98a3d9592952c38029c29e71d5d7e50beba"
     },
     {
       "bytes": 1639,
@@ -30,11 +30,11 @@
     "height": 1114,
     "width": 1120
   },
-  "duration_seconds": 4,
+  "duration_seconds": 4.0,
   "format_version": 1,
   "generator": "animated-svg-infographics",
   "layout": "architecture",
   "scene_sha256": "8ae31d8521cb7c52ea58c7f749748bb1d3f1fddbb72e4a4b7643025f835087b6",
   "title": "Illustrative application architecture",
-  "version": "0.3.1"
+  "version": "0.4.0"
 }

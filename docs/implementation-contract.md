@@ -1,6 +1,6 @@
 # Implementation contract
 
-This document records the implemented contracts in version **0.3.1**. The
+This document records the implemented contracts in version **0.4.0**. The
 canonical installable package is `.claude/skills/animated-svg-infographics`;
 `.agents/skills/animated-svg-infographics` is its repository alias. Generation
 uses Python 3.10+ and the standard library. Playwright and Chromium are optional
@@ -10,7 +10,7 @@ requirements for browser inspection.
 
 | Contract | Current value | Meaning |
 | --- | --- | --- |
-| Generator package | `0.2.0` | `animated_svg.__version__`, written into the bundle manifest and inspector metadata. |
+| Generator package | `0.4.0` | `animated_svg.__version__`, written into the bundle manifest and inspector metadata. |
 | Scene input | `version: 1` | The parser requires the JSON integer `1`; `true`, `1.0`, and `"1"` are rejected. |
 | Bundle manifest and build validation record | `format_version: 1` | Shared `core.contracts.FORMAT_VERSION`; the store requires exactly an integer `1` before managed replacement. |
 | Generator identity | `animated-svg-infographics` | Shared `core.contracts.GENERATOR`, used by the application and store. |
@@ -241,3 +241,16 @@ inspector tests include missing objects and stationary tokens. Obtain real
 browser evidence separately with `asvg.py inspect` and available
 Playwright/Chromium. Missing optional tooling is reported as skipped or `not_run`,
 as appropriate, and must not be presented as executed browser or visual evidence.
+
+
+## Narrative chapters (0.4.0)
+
+`core.timeline.build_chapters(beats, scene.duration)` derives a bounded,
+ordered tuple of domain `Chapter(key, time)` values. It groups individual
+reveal, draw and flow beats into Elements, Connections, a visible mid-flow
+sample and the complete Overview. A comparison without edges has only two
+chapters. The HTML renderer serializes the chapters; the JavaScript player
+performs only Previous/Next navigation and localized announcements. All
+rendering still uses the original deterministic beat/timeline state. Reduced
+motion disables stepping and retains the complete overview. This is
+narrative navigation, not a configurable or conditional storyboard.

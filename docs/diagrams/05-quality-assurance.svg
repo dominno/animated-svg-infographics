@@ -1,68 +1,79 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1276" viewBox="0 0 800 1276" role="img" aria-labelledby="title description">
-<title id="title">QUALITY ASSURANCE LOOP</title><desc id="description">Different checks answer different questions; unknown is not passed. 1: Scene validation. Correct shape, IDs, references and fit?. 2: Build + manifest. Complete SVG/HTML and hash identities?. 3: Browser inspection. Visible elements, motion, seek and geometry?. 4: Visual review. Do real frames communicate clearly?. 5: Repair (max 2 passes). Fix observed defects; do not weaken checks. 6: Re-check affected output. Capture fresh evidence after changes. 7: Deliver with status. Passed / failed / not_run, each separately</desc>
-<rect width="800" height="1276" fill="#f8fafc"/>
-<rect x="0" y="0" width="800" height="12" fill="#2563eb"/>
-<text x="54" y="69" fill="#2563eb" font-size="15" font-weight="700" letter-spacing="3.3" font-family="system-ui,sans-serif">ANIMATED SVG INFOGRAPHICS</text>
-<text x="54" y="118" fill="#0f172a" font-size="33" font-weight="800" font-family="system-ui,sans-serif">QUALITY ASSURANCE LOOP</text>
-<text x="54" y="154" fill="#475569" font-size="18" font-family="system-ui,sans-serif">Different checks answer different questions; unknown is not passed</text>
-<g fill="none" stroke="#64748b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-<path d="M400 300 V313"/><path d="m391 303 9 10 9 -10"/>
-<path d="M400 444 V457"/><path d="m391 447 9 10 9 -10"/>
-<path d="M400 588 V601"/><path d="m391 591 9 10 9 -10"/>
-<path d="M400 732 V745"/><path d="m391 735 9 10 9 -10"/>
-<path d="M400 876 V889"/><path d="m391 879 9 10 9 -10"/>
-<path d="M400 1020 V1033"/><path d="m391 1023 9 10 9 -10"/>
-<path d="M54 812 H24 V379 H54" stroke="#dc7c36" stroke-dasharray="8 7"/>
-<path d="m44 370 10 9 -10 9" stroke="#dc7c36"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="1343" viewBox="0 0 390 1343" role="img" aria-labelledby="title description">
+<title id="title">QUALITY ASSURANCE LOOP</title>
+<desc id="description">Different checks answer different questions; unknown is not passed. 1: Scene validation. Correct shape, IDs, references and fit?. 2: Build + manifest. Complete SVG/HTML and hash identities?. 3: Browser inspection. Visible elements, motion, seek and geometry?. 4: Visual review. Do real frames communicate clearly?. 5: Repair (max 2 passes). Fix observed defects; do not weaken checks. 6: Re-check affected output. Capture fresh evidence after changes. 7: Deliver with status. Passed / failed / not_run, each separately</desc>
+<rect x="0" y="0" width="390" height="1343" fill="#f8fafc"/>
+<rect x="0" y="0" width="390" height="8" fill="#2563eb"/>
+<text font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#2563eb"><tspan x="18" y="35">SVG INFOGRAPHICS</tspan></text>
+<text font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="750" fill="#0f172a"><tspan x="18" y="66">QUALITY ASSURANCE</tspan><tspan x="18" y="96">LOOP</tspan></text>
+<text font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="400" fill="#475569"><tspan x="18" y="144">Different checks answer different</tspan><tspan x="18" y="167">questions; unknown is not passed</tspan></text>
+<g aria-label="Scene validation: Correct shape, IDs, references and fit?">
+<rect x="18" y="209" width="354" height="115" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="18" y="209" width="6" height="115" rx="3" fill="#2563eb"/>
+<circle cx="46" cy="243" r="17" fill="#dbeafe"/>
+<text x="46" y="249" text-anchor="middle" fill="#1e40af" font-family="system-ui,sans-serif" font-size="15" font-weight="700">1</text>
+<text font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18" font-weight="650" fill="#0f172a"><tspan x="84" y="245">Scene validation</tspan></text>
+<text font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="400" fill="#475569"><tspan x="84" y="280">Correct shape, IDs, references</tspan><tspan x="84" y="301">and fit?</tspan></text>
 </g>
-<g>
-<rect x="54" y="176" width="692" height="118" rx="18" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
-<rect x="54" y="176" width="8" height="118" rx="3" fill="#2563eb"/>
-<circle cx="97" cy="215" r="22" fill="#dbeafe"/><text x="97" y="222" text-anchor="middle" fill="#1e40af" font-family="system-ui,sans-serif" font-size="20" font-weight="700">01</text>
-<text x="137" y="219" fill="#0f172a" font-family="system-ui,sans-serif" font-size="25" font-weight="700">Scene validation</text>
-<text x="137" y="258" fill="#475569" font-family="system-ui,sans-serif" font-size="17">Correct shape, IDs, references and fit?</text>
+<path d="M195 327 V355" fill="none" stroke="#64748b" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M189 348 L195 355 L201 348" fill="none" stroke="#64748b" stroke-width="2.5" stroke-linejoin="round"/>
+<g aria-label="Build + manifest: Complete SVG/HTML and hash identities?">
+<rect x="18" y="363" width="354" height="115" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="18" y="363" width="6" height="115" rx="3" fill="#7c3aed"/>
+<circle cx="46" cy="397" r="17" fill="#dbeafe"/>
+<text x="46" y="403" text-anchor="middle" fill="#1e40af" font-family="system-ui,sans-serif" font-size="15" font-weight="700">2</text>
+<text font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18" font-weight="650" fill="#0f172a"><tspan x="84" y="399">Build + manifest</tspan></text>
+<text font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="400" fill="#475569"><tspan x="84" y="434">Complete SVG/HTML and hash</tspan><tspan x="84" y="455">identities?</tspan></text>
 </g>
-<g>
-<rect x="54" y="320" width="692" height="118" rx="18" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
-<rect x="54" y="320" width="8" height="118" rx="3" fill="#7c3aed"/>
-<circle cx="97" cy="359" r="22" fill="#dbeafe"/><text x="97" y="366" text-anchor="middle" fill="#1e40af" font-family="system-ui,sans-serif" font-size="20" font-weight="700">02</text>
-<text x="137" y="363" fill="#0f172a" font-family="system-ui,sans-serif" font-size="25" font-weight="700">Build + manifest</text>
-<text x="137" y="402" fill="#475569" font-family="system-ui,sans-serif" font-size="17">Complete SVG/HTML and hash identities?</text>
+<path d="M195 481 V509" fill="none" stroke="#64748b" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M189 502 L195 509 L201 502" fill="none" stroke="#64748b" stroke-width="2.5" stroke-linejoin="round"/>
+<g aria-label="Browser inspection: Visible elements, motion, seek and geometry?">
+<rect x="18" y="517" width="354" height="115" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="18" y="517" width="6" height="115" rx="3" fill="#7c3aed"/>
+<circle cx="46" cy="551" r="17" fill="#dbeafe"/>
+<text x="46" y="557" text-anchor="middle" fill="#1e40af" font-family="system-ui,sans-serif" font-size="15" font-weight="700">3</text>
+<text font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18" font-weight="650" fill="#0f172a"><tspan x="84" y="553">Browser inspection</tspan></text>
+<text font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="400" fill="#475569"><tspan x="84" y="588">Visible elements, motion, seek</tspan><tspan x="84" y="609">and geometry?</tspan></text>
 </g>
-<g>
-<rect x="54" y="464" width="692" height="118" rx="18" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
-<rect x="54" y="464" width="8" height="118" rx="3" fill="#7c3aed"/>
-<circle cx="97" cy="503" r="22" fill="#dbeafe"/><text x="97" y="510" text-anchor="middle" fill="#1e40af" font-family="system-ui,sans-serif" font-size="20" font-weight="700">03</text>
-<text x="137" y="507" fill="#0f172a" font-family="system-ui,sans-serif" font-size="25" font-weight="700">Browser inspection</text>
-<text x="137" y="546" fill="#475569" font-family="system-ui,sans-serif" font-size="17">Visible elements, motion, seek and geometry?</text>
+<path d="M195 635 V663" fill="none" stroke="#64748b" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M189 656 L195 663 L201 656" fill="none" stroke="#64748b" stroke-width="2.5" stroke-linejoin="round"/>
+<g aria-label="Visual review: Do real frames communicate clearly?">
+<rect x="18" y="671" width="354" height="115" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="18" y="671" width="6" height="115" rx="3" fill="#7c3aed"/>
+<circle cx="46" cy="705" r="17" fill="#dbeafe"/>
+<text x="46" y="711" text-anchor="middle" fill="#1e40af" font-family="system-ui,sans-serif" font-size="15" font-weight="700">4</text>
+<text font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18" font-weight="650" fill="#0f172a"><tspan x="84" y="707">Visual review</tspan></text>
+<text font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="400" fill="#475569"><tspan x="84" y="742">Do real frames communicate</tspan><tspan x="84" y="763">clearly?</tspan></text>
 </g>
-<g>
-<rect x="54" y="608" width="692" height="118" rx="18" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
-<rect x="54" y="608" width="8" height="118" rx="3" fill="#7c3aed"/>
-<circle cx="97" cy="647" r="22" fill="#dbeafe"/><text x="97" y="654" text-anchor="middle" fill="#1e40af" font-family="system-ui,sans-serif" font-size="20" font-weight="700">04</text>
-<text x="137" y="651" fill="#0f172a" font-family="system-ui,sans-serif" font-size="25" font-weight="700">Visual review</text>
-<text x="137" y="690" fill="#475569" font-family="system-ui,sans-serif" font-size="17">Do real frames communicate clearly?</text>
+<path d="M195 789 V817" fill="none" stroke="#64748b" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M189 810 L195 817 L201 810" fill="none" stroke="#64748b" stroke-width="2.5" stroke-linejoin="round"/>
+<g aria-label="Repair (max 2 passes): Fix observed defects; do not weaken checks">
+<rect x="18" y="825" width="354" height="115" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="18" y="825" width="6" height="115" rx="3" fill="#7c3aed"/>
+<circle cx="46" cy="859" r="17" fill="#dbeafe"/>
+<text x="46" y="865" text-anchor="middle" fill="#1e40af" font-family="system-ui,sans-serif" font-size="15" font-weight="700">5</text>
+<text font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18" font-weight="650" fill="#0f172a"><tspan x="84" y="861">Repair (max 2 passes)</tspan></text>
+<text font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="400" fill="#475569"><tspan x="84" y="896">Fix observed defects; do not</tspan><tspan x="84" y="917">weaken checks</tspan></text>
 </g>
-<g>
-<rect x="54" y="752" width="692" height="118" rx="18" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
-<rect x="54" y="752" width="8" height="118" rx="3" fill="#7c3aed"/>
-<circle cx="97" cy="791" r="22" fill="#dbeafe"/><text x="97" y="798" text-anchor="middle" fill="#1e40af" font-family="system-ui,sans-serif" font-size="20" font-weight="700">05</text>
-<text x="137" y="795" fill="#0f172a" font-family="system-ui,sans-serif" font-size="25" font-weight="700">Repair (max 2 passes)</text>
-<text x="137" y="834" fill="#475569" font-family="system-ui,sans-serif" font-size="17">Fix observed defects; do not weaken checks</text>
+<path d="M195 943 V971" fill="none" stroke="#64748b" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M189 964 L195 971 L201 964" fill="none" stroke="#64748b" stroke-width="2.5" stroke-linejoin="round"/>
+<g aria-label="Re-check affected output: Capture fresh evidence after changes">
+<rect x="18" y="979" width="354" height="115" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="18" y="979" width="6" height="115" rx="3" fill="#7c3aed"/>
+<circle cx="46" cy="1013" r="17" fill="#dbeafe"/>
+<text x="46" y="1019" text-anchor="middle" fill="#1e40af" font-family="system-ui,sans-serif" font-size="15" font-weight="700">6</text>
+<text font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18" font-weight="650" fill="#0f172a"><tspan x="84" y="1015">Re-check affected output</tspan></text>
+<text font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="400" fill="#475569"><tspan x="84" y="1050">Capture fresh evidence after</tspan><tspan x="84" y="1071">changes</tspan></text>
 </g>
-<g>
-<rect x="54" y="896" width="692" height="118" rx="18" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
-<rect x="54" y="896" width="8" height="118" rx="3" fill="#7c3aed"/>
-<circle cx="97" cy="935" r="22" fill="#dbeafe"/><text x="97" y="942" text-anchor="middle" fill="#1e40af" font-family="system-ui,sans-serif" font-size="20" font-weight="700">06</text>
-<text x="137" y="939" fill="#0f172a" font-family="system-ui,sans-serif" font-size="25" font-weight="700">Re-check affected output</text>
-<text x="137" y="978" fill="#475569" font-family="system-ui,sans-serif" font-size="17">Capture fresh evidence after changes</text>
+<path d="M195 1097 V1125" fill="none" stroke="#64748b" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M189 1118 L195 1125 L201 1118" fill="none" stroke="#64748b" stroke-width="2.5" stroke-linejoin="round"/>
+<g aria-label="Deliver with status: Passed / failed / not_run, each separately">
+<rect x="18" y="1133" width="354" height="115" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="18" y="1133" width="6" height="115" rx="3" fill="#16a34a"/>
+<circle cx="46" cy="1167" r="17" fill="#dbeafe"/>
+<text x="46" y="1173" text-anchor="middle" fill="#1e40af" font-family="system-ui,sans-serif" font-size="15" font-weight="700">7</text>
+<text font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18" font-weight="650" fill="#0f172a"><tspan x="84" y="1169">Deliver with status</tspan></text>
+<text font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="400" fill="#475569"><tspan x="84" y="1204">Passed / failed / not_run, each</tspan><tspan x="84" y="1225">separately</tspan></text>
 </g>
-<g>
-<rect x="54" y="1040" width="692" height="118" rx="18" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
-<rect x="54" y="1040" width="8" height="118" rx="3" fill="#16a34a"/>
-<circle cx="97" cy="1079" r="22" fill="#dbeafe"/><text x="97" y="1086" text-anchor="middle" fill="#1e40af" font-family="system-ui,sans-serif" font-size="20" font-weight="700">07</text>
-<text x="137" y="1083" fill="#0f172a" font-family="system-ui,sans-serif" font-size="25" font-weight="700">Deliver with status</text>
-<text x="137" y="1122" fill="#475569" font-family="system-ui,sans-serif" font-size="17">Passed / failed / not_run, each separately</text>
-</g>
-<text x="54" y="1238" fill="#64748b" font-size="15" font-family="system-ui,sans-serif">Arrows show explanation order, not measured execution time.</text>
+<path d="M18 1036.5 H8 V882.5 H18" fill="none" stroke="#ea580c" stroke-width="2" stroke-dasharray="4 4"/>
+<text font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="500" fill="#64748b"><tspan x="18" y="1303">Arrows show explanation order, not elapsed</tspan><tspan x="18" y="1321">time.</tspan></text>
 </svg>
