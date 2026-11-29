@@ -1,6 +1,6 @@
 # Implementation contract
 
-This document records the implemented contracts in version **0.4.0**. The
+This document records the implemented contracts in version **0.6.0**. The
 canonical installable package is `.claude/skills/animated-svg-infographics`;
 `.agents/skills/animated-svg-infographics` is its repository alias. Generation
 uses Python 3.10+ and the standard library. Playwright and Chromium are optional
@@ -10,7 +10,7 @@ requirements for browser inspection.
 
 | Contract | Current value | Meaning |
 | --- | --- | --- |
-| Generator package | `0.4.0` | `animated_svg.__version__`, written into the bundle manifest and inspector metadata. |
+| Generator package | `0.6.0` | `animated_svg.__version__`, written into the bundle manifest and inspector metadata. |
 | Scene input | `version: 1` | The parser requires the JSON integer `1`; `true`, `1.0`, and `"1"` are rejected. |
 | Bundle manifest and build validation record | `format_version: 1` | Shared `core.contracts.FORMAT_VERSION`; the store requires exactly an integer `1` before managed replacement. |
 | Generator identity | `animated-svg-infographics` | Shared `core.contracts.GENERATOR`, used by the application and store. |

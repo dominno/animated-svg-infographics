@@ -5,6 +5,22 @@ interactive HTML document. Its hexagonal boundary keeps content rules, layout,
 and timeline construction independent of the filesystem, browser, and
 command-line interface.
 
+## 0.6.0 Scene v2 hardening and sparkline
+
+- Core retains the full authored description in compact layouts and
+  increases header space instead of replacing context with generic text.
+- The typed `sparkline` panel validates 3–32 numeric points in the pure
+  core. The SVG adapter draws its path with existing `draw` keyframes.
+- Network links share a single CSS animation selector, rather than one
+  duplicate CSS declaration per edge. This changes presentation volume,
+  not graph semantics.
+- The core rejects concurrent panel-level `fade`, `rise` and `pulse`
+  effects on one target because they compete for the same CSS opacity
+  property; no authored motion is silently ignored.
+- Accessible HTML transcripts now include entered data values. The
+  HTML player still seeks the SVG/CSS timeline: no second JS keyframe
+  interpolation engine was added.
+
 ## Scene v2 — typed bento infographics
 
 Version 0.5.0 adds a second **pure domain contract** in

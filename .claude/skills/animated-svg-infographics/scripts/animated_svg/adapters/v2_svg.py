@@ -100,6 +100,32 @@ def render_panel_content(box, palette, prefix, animated):
                          f'fill="{colors[i % len(colors)]}"/>')
             parts.append(textblock(item["label"], width*.70+12, body_top+22+i*24,
                                    width*.26-10, 11, muted, lines=1))
+    elif kind == "sparkline":
+        series = data["points"]
+        low, high = min(series), max(series)
+        spread = high - low or 1
+        x0, x1 = 21, width - 21
+        y0, y1 = body_top + 18, height - 46
+        for fraction in (0, .5, 1):
+            yy = y0 + (y1 - y0) * fraction
+            parts.append(f'<path d="M{n(x0)} {n(yy)} H{n(x1)}" stroke="{palette["soft"]}" '
+                         f'stroke-width=".8" stroke-dasharray="3 5" fill="none"/>')
+        coordinates = [(x0 + (x1-x0)*i/(len(series)-1),
+                        y1 - (float(value)-low)/spread * (y1-y0))
+                       for i, value in enumerate(series)]
+        direction = ' '.join(f'{"M" if i == 0 else "L"}{n(x)} {n(y)}'
+                             for i, (x, y) in enumerate(coordinates))
+        parts.append(f'<path id="{pid}-trend" class="v2-trend" pathLength="1" '
+                     f'd="{direction}" fill="none" stroke="{colors[0]}" '
+                     f'stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>')
+        last_x, last_y = coordinates[-1]
+        parts.append(f'<circle cx="{n(last_x)}" cy="{n(last_y)}" r="4" '
+                     f'fill="{colors[0]}" stroke="{palette["card"]}" stroke-width="2"/>')
+        if data.get("caption"):
+            caption_lines = wrap_lines_v2(data["caption"], usable_width, 13, 2)
+            parts.append(textblock(data["caption"], x0,
+                                   height - 14 - 17 * (len(caption_lines)-1),
+                                   usable_width, 13, muted, lines=2))
     elif kind == "counter":
         val = data["value"]
         if val >= 1000000:
@@ -201,15 +227,15 @@ class BentoSvgRenderer:
                                43 if composition.compact else 47,
                                composition.width - 44, header_size, ink, "800",
                                lines=2 if composition.compact else 1, step=29))
-        subtitle = scene.description
-        if len(subtitle) > 75 and composition.compact:
-            # Compact delivers the full description via SVG <desc> and HTML copy;
-            # visible header remains a short user-authored title.
-            subtitle = "Illustrative panels; all numbers are examples"
-        parts.append(textblock(subtitle, 18 if composition.compact else scene.padding,
-                               108 if composition.compact else 79,
-                               composition.width - 40, 13 if composition.compact else 17,
-                               muted, lines=2))
+        # Keep the full user-authored explanation visible, including important
+        # qualifications; the compact canvas grows with wrapped header text.
+        title_lines = wrap_lines_v2(scene.title, composition.width - 44,
+                                    header_size, 2 if composition.compact else 1)
+        subtitle_y = max(90, 43 + (len(title_lines) - 1) * 29 + 35) if composition.compact else 79
+        parts.append(textblock(scene.description, 18 if composition.compact else scene.padding,
+                               subtitle_y, composition.width - 40,
+                               13 if composition.compact else 17,
+                               muted, lines=8 if composition.compact else 2, step=19))
         parts.append(f'<text x="{composition.width-18}" y="25" text-anchor="end" '
                      f'font-size="11" fill="{muted}">SCENE V2 · BENTO</text>')
         for box in composition.panels:
@@ -245,14 +271,26 @@ class BentoSvgRenderer:
                         css.append(f'#{p}-{a.target}-{suffix}-{i}{{animation:{p}-rise {n(local_d)}s {n(delay)}s 1 both ease-out}}')
                 elif a.effect == "draw":
                     box = by_panel[a.target]
-                    links = network_geometry(box.panel, box.width-32,box.height-67)[1]
-                    for i in range(len(links)):
-                        css.append(f'#{p}-{a.target}-link-{i}{{stroke-dasharray:1;animation:{p}-draw {duration}s {start}s 1 both ease-in-out}}')
+                    # All links draw together: one scoped CSS selector instead
+                    # of up to 400 identical rules. Geometry is unchanged.
+                    if box.panel.kind == "sparkline":
+                        css.append(f'#{p}-{a.target}-trend{{stroke-dasharray:1;animation:{p}-draw '
+                                   f'{duration}s {start}s 1 both ease-in-out}}')
+                    else:
+                        css.append(f'{target} .v2-link{{stroke-dasharray:1;animation:{p}-draw '
+                                   f'{duration}s {start}s 1 both ease-in-out}}')
                 elif a.effect == "grow":
                     box = by_panel[a.target]
                     if box.panel.kind=="bars":
-                        for i in range(len(box.panel.data["items"])):
-                            css.append(f'#{p}-{a.target}-bar-{i}{{animation:{p}-grow {duration}s {n(a.start+.08*i)}s 1 both ease-out}}')
+                        count = len(box.panel.data["items"])
+                        # Keep every bar *inside* the validated animation window.
+                        # Previously an extra .08s per bar extended past the
+                        # scene end when the author used its entire duration.
+                        step = min(.08, a.duration * .25 / max(1, count - 1))
+                        local_d = a.duration - step * (count - 1)
+                        for i in range(count):
+                            css.append(f'#{p}-{a.target}-bar-{i}{{animation:{p}-grow '
+                                       f'{n(local_d)}s {n(a.start + step*i)}s 1 both ease-out}}')
                     elif box.panel.kind=="progress":
                         css.append(f'#{p}-{a.target}-progress{{animation:{p}-growx {duration}s {start}s 1 both ease-out}}')
                     elif box.panel.kind=="donut":
@@ -281,6 +319,37 @@ class BentoSvgRenderer:
         return '\n'.join(parts)+'\n'
 
 
+def panel_transcript(panel):
+    """Describe every visual data value in an accessible HTML text equivalent.
+
+    This is deliberately plain text: escaping happens at the HTML boundary,
+    and the graph still reflects illustrative/user-supplied values only.
+    """
+    data = panel.data
+    kind = panel.kind
+    if kind == "network":
+        clusters = "; ".join(f"{item['label']}: {item['count']} points"
+                             for item in data["clusters"])
+        details = f"Clusters: {clusters}; links: {data.get('links', 'automatic')}"
+    elif kind == "bars":
+        details = "; ".join(f"{item['label']}: {item['value']}" for item in data["items"])
+    elif kind == "donut":
+        details = "; ".join(f"{item['label']}: {item['value']}" for item in data["segments"])
+    elif kind == "counter":
+        details = f"Value: {data['value']}{data.get('suffix', '')}; {data.get('caption', '')}"
+    elif kind == "progress":
+        details = f"Value: {data['value']} of {data.get('maximum', 100)}; {data.get('caption', '')}"
+    elif kind == "sparkline":
+        details = "Trend values: " + ", ".join(str(value) for value in data["points"])
+        if data.get("caption"):
+            details += "; " + data["caption"]
+    elif kind in ("list", "tiles"):
+        details = "; ".join(data["items"])
+    else:
+        details = data["body"]
+    return f'<li><strong>{xml(panel.title)}</strong> — {xml(kind)}: {xml(details)}</li>'
+
+
 class BentoHtmlRenderer:
     """HTML player owns controls, not timing or graphic data."""
     def render(self, composition, beats=None):
@@ -288,7 +357,7 @@ class BentoHtmlRenderer:
         scene = composition.scene
         wide = BentoSvgRenderer(True, "wide2").render(composition)
         compact = BentoSvgRenderer(True, "compact2").render(layout_v2(scene, compact=True))
-        transcript = '\n'.join(f'<li><strong>{xml(p.title)}</strong> — {xml(p.kind)}</li>' for p in scene.panels)
+        transcript = '\n'.join(panel_transcript(p) for p in scene.panels)
         return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{xml(scene.title)}</title><style>

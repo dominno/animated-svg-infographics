@@ -47,10 +47,38 @@ Supported typed panels:
 | `tiles` | `items: [text]` (max 9) | `stagger`, `fade`, `rise`, `pulse` |
 | `list` | `items: [text]` (max 9) | `fade`, `rise`, `pulse` |
 | `text` | `body: text` | `fade`, `rise`, `pulse` |
+| `sparkline` | `points: [number]` (3–32), optional `caption` | `draw`, `fade`, `rise`, `pulse` |
 
 Animations reference **panel IDs**; supported effects: `fade`, `rise`, `pulse`, `stagger`, `draw`, `grow`, `count-up`. Each declares absolute `start` and `duration` seconds, may overlap others, must finish within scene duration, and must be applicable to its target panel. Unrecognized fields, arbitrary SVG markup, scripts, external images, and arbitrary CSS are never accepted as scene instructions. Factual source support is **not** checked automatically.
 
 The timeline is represented by the same scene data in portable SVG and HTML. Standalone `animated.svg` uses finite CSS keyframes; the HTML player's JavaScript **only seeks and controls those CSS animations** via the Web Animations API. SVG counters use discrete intermediate text snapshots to make numeric changes visible without scripts. No simulation of actual process duration is implied by animation timing.
+
+## Trend example (0.6.0 development)
+
+The additional [trend source](../.claude/skills/animated-svg-infographics/assets/examples/trend.json)
+demonstrates four panels: a sparkline with `draw`, animated bars, progress
+and a counter. The values are fictional. Use:
+
+```sh
+python3 ".claude/skills/animated-svg-infographics/scripts/asvg.py" init --template trend --output trend.json
+python3 ".claude/skills/animated-svg-infographics/scripts/asvg.py" build trend.json --out out/trend
+```
+
+The compact layout keeps the complete user-authored description visible
+and allocates additional header height. This is important when captions
+contain limitations or factual qualifications. The HTML player's accessible
+panel transcript lists the actual entered values. When authoring animation,
+`fade`, `rise`, and `pulse` cannot be combined on the *same* panel
+because they compete for the same opacity property. Separate panels can
+still animate concurrently.
+
+### Rendering efficiency
+
+The original 214-point/300-link fixture now animates its network links with
+one scoped CSS rule instead of 300 repeated rules. Local builds reduced the
+animated SVG from approximately 118 KB to 91 KB and the HTML player from
+approximately 248 KB to 190 KB, without removing links or points. These are
+artifact-size measurements, **not** benchmarks of peak memory or frame rate.
 
 ## What v2 deliberately does not do
 

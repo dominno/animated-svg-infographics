@@ -66,3 +66,17 @@ New adversarial Node regression included. See
 [fifth council](council-round-5.md) for additional open findings,
 including real browser QA, GIF RSS benchmarking, documentation renderer
 consolidation and accessible graph transcripts.
+
+
+## Scene v2 0.6.0 extension
+
+Implemented: a typed sparkline panel, an additional four-panel trend sample,
+mobile-description preservation, CSS reuse for network links, fixed bar animation
+window and data-complete accessible HTML transcripts. Both generated example
+bundles are checked in with updated hash manifests.
+
+Still required before stable release: full Scene v1 regression suite across
+the supported Python/Windows/Linux matrix, hosted CI actually executing jobs,
+GIF adapter validation against the latest bundled HTML, and destination-specific
+visual/accessibility review. The README preview GIF remains a previous
+documentation snapshot until rebuilt and reviewed.

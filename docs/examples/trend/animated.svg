@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="bento-root" class="asvg-bento-svg" data-asvg-v2="bento" lang="en" xml:lang="en" role="img" aria-labelledby="bento-title bento-desc" width="1200" height="686" viewBox="0 0 1200 686">
+<title id="bento-title">Trend Signals — Illustrative Data</title>
+<desc id="bento-desc">Example dashboard for visual storytelling. All values are invented and do not describe an actual service.</desc>
+<style>#bento-root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+#bento-root text{font-family:inherit}
+#bento-root .v2-link{fill:none;stroke-width:.7;opacity:.6}
+@keyframes bento-fade{from{opacity:0}to{opacity:1}}
+@keyframes bento-rise{from{opacity:0;transform:translateY(17px)}to{opacity:1;transform:translateY(0)}}
+@keyframes bento-pulse{0%,100%{opacity:1}50%{opacity:.45}}
+@keyframes bento-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes bento-grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes bento-growx{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes bento-countframe{0%{opacity:0}.1%{opacity:1}99.9%{opacity:1}100%{opacity:0}}
+@keyframes bento-counterfinal{from{opacity:0}to{opacity:1}}
+#bento-root .v2-grow{transform-box:fill-box;transform-origin:center bottom}
+#bento-root .v2-grow-x{transform-box:fill-box;transform-origin:left center}
+#bento-trend{animation:bento-rise 0.8s 0.2s 1 both ease-out}
+#bento-trend-trend{stroke-dasharray:1;animation:bento-draw 3s 1.4s 1 both ease-in-out}
+#bento-bars-bar-0{animation:bento-grow 3.76s 1s 1 both ease-out}
+#bento-bars-bar-1{animation:bento-grow 3.76s 1.08s 1 both ease-out}
+#bento-bars-bar-2{animation:bento-grow 3.76s 1.16s 1 both ease-out}
+#bento-bars-bar-3{animation:bento-grow 3.76s 1.24s 1 both ease-out}
+#bento-progress-progress{animation:bento-growx 2s 2s 1 both ease-out}
+#bento-total-counter-frame-0{animation:bento-countframe 0.3s 2s 1 both linear}
+#bento-total-counter-frame-1{animation:bento-countframe 0.3s 2.3s 1 both linear}
+#bento-total-counter-frame-2{animation:bento-countframe 0.3s 2.6s 1 both linear}
+#bento-total-counter-frame-3{animation:bento-countframe 0.3s 2.9s 1 both linear}
+#bento-total-counter-frame-4{animation:bento-countframe 0.3s 3.2s 1 both linear}
+#bento-total-counter-frame-5{animation:bento-countframe 0.3s 3.5s 1 both linear}
+#bento-total-counter-frame-6{animation:bento-countframe 0.3s 3.8s 1 both linear}
+#bento-total-counter-frame-7{animation:bento-countframe 0.3s 4.1s 1 both linear}
+#bento-total-counter-frame-8{animation:bento-countframe 0.3s 4.4s 1 both linear}
+#bento-total-counter-frame-9{animation:bento-countframe 0.3s 4.7s 1 both linear}
+#bento-total-counter-final{animation:bento-counterfinal .08s 4.92s 1 both linear}
+@media(prefers-reduced-motion:reduce){#bento-root *{animation:none!important} #bento-root .v2-counter-frame{opacity:0!important}}</style>
+<rect width="1200" height="686" fill="#efece6"/>
+<text font-size="38" font-weight="800" fill="#292721"><tspan x="26" y="47">Trend Signals — Illustrative Data</tspan></text>
+<text font-size="17" font-weight="400" fill="#736d63"><tspan x="26" y="79">Example dashboard for visual storytelling. All values are invented and do not describe an actual service.</tspan></text>
+<text x="1182" y="25" text-anchor="end" font-size="11" fill="#736d63">SCENE V2 · BENTO</text>
+<g transform="translate(26 130)"><g id="bento-trend" class="v2-panel" data-panel-id="trend" data-panel-type="sparkline">
+<rect x="0.75" y="0.75" width="564.5" height="233.5" rx="13" fill="#fbfaf6" stroke="#332f2a" stroke-width="1.6"/>
+<rect x="0" y="0" width="566" height="4" rx="2" fill="#618994"/>
+<text font-size="15" font-weight="750" fill="#292721"><tspan x="16" y="29">01 Sample activity trend</tspan></text>
+<path d="M13 44 H553" stroke="#d8d2c8" stroke-width="1"/>
+<path d="M21 72 H545" stroke="#d8d2c8" stroke-width=".8" stroke-dasharray="3 5" fill="none"/>
+<path d="M21 130.5 H545" stroke="#d8d2c8" stroke-width=".8" stroke-dasharray="3 5" fill="none"/>
+<path d="M21 189 H545" stroke="#d8d2c8" stroke-width=".8" stroke-dasharray="3 5" fill="none"/>
+<path id="bento-trend-trend" class="v2-trend" pathLength="1" d="M21 189 L68.636 175.435 L116.273 182.217 L163.909 165.261 L211.545 172.043 L259.182 160.174 L306.818 134.739 L354.455 141.522 L402.091 116.087 L449.727 124.565 L497.364 94.043 L545 72" fill="none" stroke="#c87450" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="545" cy="72" r="4" fill="#c87450" stroke="#fbfaf6" stroke-width="2"/>
+<text font-size="13" font-weight="400" fill="#736d63"><tspan x="21" y="221">Synthetic weekly series</tspan></text>
+</g></g>
+<g transform="translate(608 130)"><g id="bento-bars" class="v2-panel" data-panel-id="bars" data-panel-type="bars">
+<rect x="0.75" y="0.75" width="564.5" height="233.5" rx="13" fill="#fbfaf6" stroke="#332f2a" stroke-width="1.6"/>
+<rect x="0" y="0" width="566" height="4" rx="2" fill="#9e7fad"/>
+<text font-size="15" font-weight="750" fill="#292721"><tspan x="16" y="29">02 Sample channels</tspan></text>
+<path d="M13 44 H553" stroke="#d8d2c8" stroke-width="1"/>
+<rect id="bento-bars-bar-0" class="v2-grow" x="64.75" y="145.25" width="36" height="58.75" rx="4" fill="#c87450"/>
+<text x="82.75" y="224" text-anchor="middle" font-size="10" fill="#736d63">A</text>
+<rect id="bento-bars-bar-1" class="v2-grow" x="198.25" y="98.25" width="36" height="105.75" rx="4" fill="#618994"/>
+<text x="216.25" y="224" text-anchor="middle" font-size="10" fill="#736d63">B</text>
+<rect id="bento-bars-bar-2" class="v2-grow" x="331.75" y="133.5" width="36" height="70.5" rx="4" fill="#9ba66e"/>
+<text x="349.75" y="224" text-anchor="middle" font-size="10" fill="#736d63">C</text>
+<rect id="bento-bars-bar-3" class="v2-grow" x="465.25" y="63" width="36" height="141" rx="4" fill="#d8a53d"/>
+<text x="483.25" y="224" text-anchor="middle" font-size="10" fill="#736d63">D</text>
+</g></g>
+<g transform="translate(26 381)"><g id="bento-progress" class="v2-panel" data-panel-id="progress" data-panel-type="progress">
+<rect x="0.75" y="0.75" width="564.5" height="233.5" rx="13" fill="#fbfaf6" stroke="#332f2a" stroke-width="1.6"/>
+<rect x="0" y="0" width="566" height="4" rx="2" fill="#d8a53d"/>
+<text font-size="15" font-weight="750" fill="#292721"><tspan x="16" y="29">03 Illustrative progress</tspan></text>
+<path d="M13 44 H553" stroke="#d8d2c8" stroke-width="1"/>
+<rect x="16" y="132.96" width="534" height="19" rx="8" fill="#d8d2c8"/>
+<rect id="bento-progress-progress" class="v2-grow-x" x="16" y="132.96" width="384.48" height="19" rx="8" fill="#9ba66e"/>
+<text x="17" y="119.96" font-size="24" font-weight="700" fill="#292721">72%</text>
+<text font-size="13" font-weight="400" fill="#736d63"><tspan x="16" y="181.96">Not a measured completion ratio</tspan></text>
+</g></g>
+<g transform="translate(608 381)"><g id="bento-total" class="v2-panel" data-panel-id="total" data-panel-type="counter">
+<rect x="0.75" y="0.75" width="564.5" height="233.5" rx="13" fill="#fbfaf6" stroke="#332f2a" stroke-width="1.6"/>
+<rect x="0" y="0" width="566" height="4" rx="2" fill="#9ba66e"/>
+<text font-size="15" font-weight="750" fill="#292721"><tspan x="16" y="29">04 Illustrative total</tspan></text>
+<path d="M13 44 H553" stroke="#d8d2c8" stroke-width="1"/>
+<text id="bento-total-counter-final" class="v2-counter-final" x="16" y="122" font-size="58" font-weight="760" fill="#c87450">12K</text>
+<text id="bento-total-counter-frame-0" class="v2-counter-frame" x="16" y="122" font-size="58" font-weight="760" fill="#c87450" opacity="0">0K</text>
+<text id="bento-total-counter-frame-1" class="v2-counter-frame" x="16" y="122" font-size="58" font-weight="760" fill="#c87450" opacity="0">1K</text>
+<text id="bento-total-counter-frame-2" class="v2-counter-frame" x="16" y="122" font-size="58" font-weight="760" fill="#c87450" opacity="0">2K</text>
+<text id="bento-total-counter-frame-3" class="v2-counter-frame" x="16" y="122" font-size="58" font-weight="760" fill="#c87450" opacity="0">4K</text>
+<text id="bento-total-counter-frame-4" class="v2-counter-frame" x="16" y="122" font-size="58" font-weight="760" fill="#c87450" opacity="0">5K</text>
+<text id="bento-total-counter-frame-5" class="v2-counter-frame" x="16" y="122" font-size="58" font-weight="760" fill="#c87450" opacity="0">6K</text>
+<text id="bento-total-counter-frame-6" class="v2-counter-frame" x="16" y="122" font-size="58" font-weight="760" fill="#c87450" opacity="0">8K</text>
+<text id="bento-total-counter-frame-7" class="v2-counter-frame" x="16" y="122" font-size="58" font-weight="760" fill="#c87450" opacity="0">9K</text>
+<text id="bento-total-counter-frame-8" class="v2-counter-frame" x="16" y="122" font-size="58" font-weight="760" fill="#c87450" opacity="0">10K</text>
+<text id="bento-total-counter-frame-9" class="v2-counter-frame" x="16" y="122" font-size="58" font-weight="760" fill="#c87450" opacity="0">11K</text>
+<text font-size="13" font-weight="400" fill="#736d63"><tspan x="16" y="150">Demonstration value only</tspan></text>
+</g></g>
+<text x="26" y="674" font-size="11" fill="#736d63">ILLUSTRATIVE · VECTOR · NO EXTERNAL ASSETS</text>
+</svg>

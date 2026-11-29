@@ -44,6 +44,13 @@ panels and explicit `animations` (target, effect, absolute start/duration).
 Preserve exact user-supplied values, declare fictional/demo numbers as
 illustrative, and do not infer factual numbers from a screenshot.
 
+A Scene v2 `sparkline` accepts 3–32 numbers and an optional caption and
+supports the existing `draw` effect; use the bundled
+`assets/examples/trend.json` as a starting point. Preserve exact values
+and keep important qualifications fully visible on mobile. Conflicting
+panel-level opacity effects (`fade`, `rise`, `pulse`) are rejected
+rather than silently ignoring authored animation instructions.
+
 V2 outputs use the same six-file bundle and `asvg.py validate/build/inspect`
 commands as v1. The standalone animated SVG uses CSS-only motion, while the
 HTML player seeks those exact CSS animations. Verify at mobile (390 px)

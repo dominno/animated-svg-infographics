@@ -1,0 +1,41 @@
+{
+  "artifacts": [
+    {
+      "bytes": 9113,
+      "path": "animated.svg",
+      "sha256": "b5f617f105c0e97a6a1092974753ff613bb2deab72f0c3645ac6e15412934883"
+    },
+    {
+      "bytes": 23396,
+      "path": "index.html",
+      "sha256": "b60f3fc77a5c9f9ab5f31ababaf8fc3cd39e1f5339a65020e6b76827219e41e9"
+    },
+    {
+      "bytes": 2467,
+      "path": "scene.json",
+      "sha256": "569f5a8d9ccab382c6b4924ceca4b6507c50920d77ad4f162005cf5e34a79166"
+    },
+    {
+      "bytes": 5383,
+      "path": "static.svg",
+      "sha256": "26af4d2da07bc22642aa813e52fa7ef6a8310da116efaa43cae63ffe1d286104"
+    },
+    {
+      "bytes": 658,
+      "path": "validation.json",
+      "sha256": "4dd30c9c12b7807e9b14065f8b4f22128baf9caeb99ed5e2a8fe5a4cc7a67d2e"
+    }
+  ],
+  "canvas": {
+    "height": 686,
+    "width": 1200
+  },
+  "duration_seconds": 6.0,
+  "format_version": 1,
+  "generator": "animated-svg-infographics",
+  "layout": "bento",
+  "scene_sha256": "569f5a8d9ccab382c6b4924ceca4b6507c50920d77ad4f162005cf5e34a79166",
+  "scene_version": 2,
+  "title": "Trend Signals — Illustrative Data",
+  "version": "0.6.0"
+}

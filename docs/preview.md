@@ -80,3 +80,14 @@ reveal, connection, and pulse frames to assess appearance and palette quality.
 
 This is reproducible documentation rendering, **not Chromium execution or browser
 font/animation validation**. Keep that distinction in the verification record.
+
+
+## Scene v2 0.6.0 artifact notes
+
+The [bento](examples/bento/) and [trend](examples/trend/) scene bundles
+were regenerated with the 0.6.0 renderer and checked in with manifest
+SHA-256 identities. The README's small bento GIF was originally generated
+with 0.5.0 and is retained as a historic documentation preview, not as
+a pixel-exact screenshot of the current code. Regenerate it with
+`tools/render_bento_preview.py` from a freshly exported and reviewed
+0.6.0 GIF when Chromium/Pillow and the whole CLI package are available.

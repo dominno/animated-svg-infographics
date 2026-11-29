@@ -12,9 +12,12 @@ with the same existing renderer and storage ports. Add typed visual elements
 and data validation to that domain, and output-only HTML/SVG behavior to
 `adapters/v2_svg.py`. Do not add a second CLI, duplicate animation
 interpolation in JavaScript, or make the standard-library build depend
-on Chromium/Pillow. Use the illustrative
-`assets/examples/bento.json` fixture and `tests/test_v2.py` for regression
-coverage. Optional browser integration:
+on Chromium/Pillow. Use `assets/examples/bento.json` and `assets/examples/trend.json` fixtures
+with `tests/test_v2.py` and `tests/test_enhancements.py` for regression
+coverage. If adding another panel type, update the installed JSON Schema,
+the typed core validator, the SVG adapter, both layout variants and a real
+browser rendering test. Reject animation effects that would silently
+overwrite one another. Optional browser integration:
 
 ```sh
 ASVG_V2_BROWSER_TESTS=1 python -m unittest tests.test_v2.BentoBrowserTests -v

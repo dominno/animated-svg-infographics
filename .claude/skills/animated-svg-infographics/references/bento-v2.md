@@ -7,9 +7,16 @@ Use Scene v2 when the brief requests a multi-panel infographic with independentl
 Open [assets/examples/bento.json](../assets/examples/bento.json) and change only the content needed by the user. Associate [Scene v2 JSON Schema](../assets/scene-v2.schema.json) in an editor if useful. Keep seven primary areas or fewer when the audience needs a compact, easily scanned overview; v2 supports 1–12 panels, not unlimited complexity.
 
 - Pick grid positions, spans and clear titles first. Layout is a 12-column desktop bento grid with a separate 390-unit stacked mobile view. Do not assign intersecting cells or hide required labels.
-- Choose only implemented panels: network, bars, donut, counter, progress, tiles, list, text. Match each panel to its type-specific data; do not inject SVG/JS/CSS strings or download external assets.
-- Use explicit per-panel effects: fade, rise, pulse, stagger, draw, grow, count-up. Effects can overlap in absolute seconds within the 2–12-second finite timeline. Count-up is implemented with script-free discrete SVG values.
+- Choose only implemented panels: network, bars, donut, counter, progress, tiles, list, text, sparkline. Match each panel to its type-specific data; do not inject SVG/JS/CSS strings or download external assets.
+- Use explicit per-panel effects: fade, rise, pulse, stagger, draw, grow, count-up.
+  A sparkline accepts 3–32 bounded numeric points and optional caption; `draw`
+  reveals its line. For one panel, `fade`, `rise` and `pulse` are mutually
+  exclusive because they otherwise overwrite the same CSS opacity property.
+  Use separate panels to animate them independently. Effects can overlap in absolute seconds within the 2–12-second finite timeline. Count-up is implemented with script-free discrete SVG values.
 - For a network, choose deterministic cluster counts, link count and seed. Nodes are bounded at 240 and links at 400; positions are calculated in pure core and must not imply a measured statistical layout.
+- Keep essential qualifications and descriptions visible in both layouts;
+  the compact header expands rather than replacing long author text. The
+  HTML panel transcript includes data values, not just titles.
 - Make source status clear. Built-in data is illustrative. A cited URL or user-provided number is not independent factual verification; retain qualifications in visible text or accompanying explanation.
 
 Commands (using the resolved skill directory):

@@ -30,7 +30,7 @@
         "required": ["id", "type", "title", "grid", "data"],
         "properties": {
           "id": {"$ref": "#/$defs/identifier"},
-          "type": {"enum": ["network", "bars", "donut", "counter", "progress", "tiles", "list", "text"]},
+          "type": {"enum": ["network", "bars", "donut", "counter", "progress", "tiles", "list", "text", "sparkline"]},
           "title": {"type": "string", "minLength": 1, "maxLength": 56},
           "grid": {
             "type": "object", "additionalProperties": false,

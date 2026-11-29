@@ -1,11 +1,23 @@
 # Versions, source snapshots, and releases
 
-The current implementation identifies itself as **0.5.0**. **Input scene formats
+The current implementation identifies itself as **0.6.0**. **Input scene formats
 1 and 2** are supported; the generated **bundle manifest format remains 1**.
 These contracts are versioned separately from the generator version.
 A version string in source is not evidence that a GitHub Release, tag, or successful
 CI run exists. Consult the actual [releases](https://github.com/dominno/animated-svg-infographics/releases)
 and [verification record](verification.md).
+
+## 0.6.0 — Sparkline and scene-data fidelity (development snapshot)
+
+- Adds a data-only `sparkline` panel with CSS path-draw animation and a
+  four-panel illustrative trend fixture.
+- Retains full authored descriptions on narrow SVG canvases; improves HTML
+  accessible transcripts with values for each panel type.
+- Reduces repeated CSS rules for network links; fixes staggered bar grow
+  animation end times; rejects conflicting panel-level opacity animations.
+- Tested the v2 and trend examples locally in Chromium; full v1 matrix and
+  hosted CI remain release gates. The 0.5.0 GIF/HTML examples are historical
+  artifacts until regenerated and reviewed.
 
 ## 0.5.0 — Scene v2 rich bento infographics (development snapshot)
 

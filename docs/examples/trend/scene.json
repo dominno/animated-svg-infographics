@@ -1,0 +1,134 @@
+{
+  "animations": [
+    {
+      "duration": 0.8,
+      "effect": "rise",
+      "start": 0.2,
+      "target": "trend"
+    },
+    {
+      "duration": 3,
+      "effect": "draw",
+      "start": 1.4,
+      "target": "trend"
+    },
+    {
+      "duration": 4,
+      "effect": "grow",
+      "start": 1,
+      "target": "bars"
+    },
+    {
+      "duration": 2,
+      "effect": "grow",
+      "start": 2,
+      "target": "progress"
+    },
+    {
+      "duration": 3,
+      "effect": "count-up",
+      "start": 2,
+      "target": "total"
+    }
+  ],
+  "description": "Example dashboard for visual storytelling. All values are invented and do not describe an actual service.",
+  "duration": 6,
+  "layout": {
+    "columns": 6,
+    "gap": 16,
+    "padding": 26,
+    "row_height": 235,
+    "type": "bento"
+  },
+  "panels": [
+    {
+      "data": {
+        "caption": "Synthetic weekly series",
+        "points": [
+          10,
+          18,
+          14,
+          24,
+          20,
+          27,
+          42,
+          38,
+          53,
+          48,
+          66,
+          79
+        ]
+      },
+      "grid": {
+        "col": 1,
+        "col_span": 3,
+        "row": 1
+      },
+      "id": "trend",
+      "title": "01  Sample activity trend",
+      "type": "sparkline"
+    },
+    {
+      "data": {
+        "items": [
+          {
+            "label": "A",
+            "value": 25
+          },
+          {
+            "label": "B",
+            "value": 45
+          },
+          {
+            "label": "C",
+            "value": 30
+          },
+          {
+            "label": "D",
+            "value": 60
+          }
+        ]
+      },
+      "grid": {
+        "col": 4,
+        "col_span": 3,
+        "row": 1
+      },
+      "id": "bars",
+      "title": "02  Sample channels",
+      "type": "bars"
+    },
+    {
+      "data": {
+        "caption": "Not a measured completion ratio",
+        "value": 72
+      },
+      "grid": {
+        "col": 1,
+        "col_span": 3,
+        "row": 2
+      },
+      "id": "progress",
+      "title": "03  Illustrative progress",
+      "type": "progress"
+    },
+    {
+      "data": {
+        "caption": "Demonstration value only",
+        "value": 12500
+      },
+      "grid": {
+        "col": 4,
+        "col_span": 3,
+        "row": 2
+      },
+      "id": "total",
+      "title": "04  Illustrative total",
+      "type": "counter"
+    }
+  ],
+  "theme": "editorial",
+  "title": "Trend Signals — Illustrative Data",
+  "version": 2,
+  "width": 1200
+}

@@ -71,6 +71,8 @@ jobs:
           python "$skill_dir/scripts/asvg.py" inspect qa/bento/index.html --out qa/bento-browser
           python -m unittest tests.test_v2.BentoBrowserTests -v
           python "$skill_dir/scripts/asvg.py" export qa/bento/index.html --format gif --out qa/bento.gif --fps 8 --width 720
+          python "$skill_dir/scripts/asvg.py" build "$skill_dir/assets/examples/trend.json" --out qa/trend
+          python "$skill_dir/scripts/asvg.py" inspect qa/trend/index.html --out qa/trend-browser
       - name: Reject corrupted DOM and frozen motion in Chromium
         env:
           ASVG_BROWSER_TESTS: '1'
@@ -115,3 +117,6 @@ jobs:
           python .agents/skills/animated-svg-infographics/scripts/asvg.py init --template bento --output bento.json
           python .agents/skills/animated-svg-infographics/scripts/asvg.py validate bento.json --json
           python .agents/skills/animated-svg-infographics/scripts/asvg.py build bento.json --out bento-output
+          python .agents/skills/animated-svg-infographics/scripts/asvg.py init --template trend --output trend.json
+          python .agents/skills/animated-svg-infographics/scripts/asvg.py validate trend.json --json
+          python .agents/skills/animated-svg-infographics/scripts/asvg.py build trend.json --out trend-output

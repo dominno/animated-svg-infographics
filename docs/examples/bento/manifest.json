@@ -1,14 +1,14 @@
 {
   "artifacts": [
     {
-      "bytes": 119021,
+      "bytes": 91025,
       "path": "animated.svg",
-      "sha256": "06f74b4352b50a7018609ce9080537181854e8b89327870250226cdb34ca75a6"
+      "sha256": "5cdf20dee1a0ab49aa1c8858bab1f01828e78c23585007c0b5a70440ea1f284a"
     },
     {
-      "bytes": 247649,
+      "bytes": 190391,
       "path": "index.html",
-      "sha256": "f71db86749c38bfb97bafe4c9b2fe540230e77598a4b7b80a5124902229c4cb8"
+      "sha256": "c73a64d82dd8895fc86906c1c808d38c32264dac8ddee437fc08ea5714a4109d"
     },
     {
       "bytes": 5331,
@@ -37,5 +37,5 @@
   "scene_sha256": "517eb6f7cd34f37f0f994e100fed9e68749d9a459c75f50c7db679e9b131e615",
   "scene_version": 2,
   "title": "Developer Ecosystem in Motion",
-  "version": "0.5.0"
+  "version": "0.6.0"
 }

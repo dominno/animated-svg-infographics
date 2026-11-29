@@ -1,0 +1,134 @@
+{
+  "version": 2,
+  "title": "Trend Signals — Illustrative Data",
+  "description": "Example dashboard for visual storytelling. All values are invented and do not describe an actual service.",
+  "theme": "editorial",
+  "width": 1200,
+  "duration": 6,
+  "layout": {
+    "type": "bento",
+    "columns": 6,
+    "gap": 16,
+    "padding": 26,
+    "row_height": 235
+  },
+  "panels": [
+    {
+      "id": "trend",
+      "type": "sparkline",
+      "title": "01  Sample activity trend",
+      "grid": {
+        "col": 1,
+        "row": 1,
+        "col_span": 3
+      },
+      "data": {
+        "points": [
+          10,
+          18,
+          14,
+          24,
+          20,
+          27,
+          42,
+          38,
+          53,
+          48,
+          66,
+          79
+        ],
+        "caption": "Synthetic weekly series"
+      }
+    },
+    {
+      "id": "bars",
+      "type": "bars",
+      "title": "02  Sample channels",
+      "grid": {
+        "col": 4,
+        "row": 1,
+        "col_span": 3
+      },
+      "data": {
+        "items": [
+          {
+            "label": "A",
+            "value": 25
+          },
+          {
+            "label": "B",
+            "value": 45
+          },
+          {
+            "label": "C",
+            "value": 30
+          },
+          {
+            "label": "D",
+            "value": 60
+          }
+        ]
+      }
+    },
+    {
+      "id": "progress",
+      "type": "progress",
+      "title": "03  Illustrative progress",
+      "grid": {
+        "col": 1,
+        "row": 2,
+        "col_span": 3
+      },
+      "data": {
+        "value": 72,
+        "caption": "Not a measured completion ratio"
+      }
+    },
+    {
+      "id": "total",
+      "type": "counter",
+      "title": "04  Illustrative total",
+      "grid": {
+        "col": 4,
+        "row": 2,
+        "col_span": 3
+      },
+      "data": {
+        "value": 12500,
+        "caption": "Demonstration value only"
+      }
+    }
+  ],
+  "animations": [
+    {
+      "target": "trend",
+      "effect": "rise",
+      "start": 0.2,
+      "duration": 0.8
+    },
+    {
+      "target": "trend",
+      "effect": "draw",
+      "start": 1.4,
+      "duration": 3
+    },
+    {
+      "target": "bars",
+      "effect": "grow",
+      "start": 1,
+      "duration": 4
+    },
+    {
+      "target": "progress",
+      "effect": "grow",
+      "start": 2,
+      "duration": 2
+    },
+    {
+      "target": "total",
+      "effect": "count-up",
+      "start": 2,
+      "duration": 3
+    }
+  ]
+}

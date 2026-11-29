@@ -249,3 +249,26 @@ and its evidence artifact for the remote verification outcome.
 - Final hosted Actions observation: run 46321019147 finished with failure
   before any steps in checked Chromium and installer jobs (both step counts 0).
   No hosted matrix pass is claimed; local 10-test v2 verification is separate.
+
+
+## 2026-11-30 — Scene v2 reliability, size and sparkline (0.6.0 development)
+
+- Kept the entire author-written description visible on mobile by
+  growing the compact header; removed the former substitute wording.
+  Playwright confirmed the visible text ends before the first panel.
+- Replaced up to 400 identical network draw-animation CSS rules with
+  one scoped rule. The original 214-point/300-link fixture reduced
+  animated SVG from ~118 KB to ~91 KB and HTML from ~248 KB to ~190 KB.
+  Source data and point counts remain unchanged.
+- Fixed staggered bar grow timing so each bar finishes within the
+  declared animation interval.
+- Added pure, data-validated sparkline with optional path-draw animation,
+  a four-panel illustrative trend fixture, schema/editor updates and
+  targeted regression tests.
+- Rejects incompatible panel-level opacity animations before rendering.
+  Expanded accessible HTML transcript to enumerate values and labels
+  rather than only card titles.
+- Local Scene v2 suite: 16/16 passed including a real Chromium test.
+  Both bento and trend render/inspect in Chromium with six captured
+  frames each. Full legacy v1 test matrix and hosted CI were not run
+  locally due to missing private repository checkout and remain gates.

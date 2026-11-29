@@ -14,10 +14,10 @@ class SceneV2Error(ValueError):
 
 
 ID = re.compile(r"[a-z][a-z0-9-]{0,39}\Z")
-TYPES = frozenset(("network", "bars", "donut", "counter", "progress", "tiles", "list", "text"))
+TYPES = frozenset(("network", "bars", "donut", "counter", "progress", "tiles", "list", "text", "sparkline"))
 EFFECTS = frozenset(("fade", "rise", "pulse", "stagger", "draw", "grow", "count-up"))
 SUPPORTED = {
-    "stagger": ("network", "tiles"), "draw": ("network",),
+    "stagger": ("network", "tiles"), "draw": ("network", "sparkline"),
     "grow": ("bars", "donut", "progress"), "count-up": ("counter",),
 }
 
@@ -68,7 +68,7 @@ def _data(kind, value, path):
         "network": {"clusters", "links", "seed"}, "bars": {"items"},
         "donut": {"segments", "center"}, "counter": {"value", "suffix", "caption"},
         "progress": {"value", "maximum", "caption"}, "tiles": {"items"},
-        "list": {"items"}, "text": {"body"},
+        "list": {"items"}, "text": {"body"}, "sparkline": {"points", "caption"},
     }
     _record(value, keys[kind], path)
     if kind == "network":
@@ -93,6 +93,11 @@ def _data(kind, value, path):
             raise SceneV2Error("donut values must have positive total")
         if kind == "donut":
             _string(value.get("center", ""), path + ".center", 20, True)
+    elif kind == "sparkline":
+        points = _items(value.get("points"), path + ".points", 3, 32)
+        for i, point in enumerate(points):
+            _number(point, f"{path}.points[{i}]", 0, 1_000_000)
+        _string(value.get("caption", ""), path + ".caption", 75, True)
     elif kind == "counter":
         _number(value.get("value"), path + ".value", 0, 1_000_000_000, True)
         _string(value.get("suffix", ""), path + ".suffix", 8, True)
@@ -229,6 +234,17 @@ def parse_v2(data):
             raise SceneV2Error(f"{pth} duplicates target/effect")
         pairs.add((target, effect))
         animations.append(BentoMotion(target, effect, start, length))
+    # Parent-level opacity animations all own the same CSS properties. The
+    # browser would otherwise silently let the last animation win, discarding
+    # valid authoring intent. Reject rather than pretend both effects played.
+    by_target = {}
+    for motion in animations:
+        if motion.effect in ("fade", "rise", "pulse"):
+            if motion.target in by_target:
+                raise SceneV2Error(
+                    f"{motion.target} has conflicting panel-level opacity effects: "
+                    f"{by_target[motion.target]} and {motion.effect}")
+            by_target[motion.target] = motion.effect
     scene = BentoScene(title, description, theme, duration, width, columns, gap, padding, row_height, tuple(panels), tuple(animations))
     layout_v2(scene)
     layout_v2(scene, compact=True)
@@ -259,10 +275,10 @@ def _check_text_fit(composition):
     scene = composition.scene
     compact = composition.compact
     wrap_lines_v2(scene.title, composition.width - 44, 27 if compact else 38, 2 if compact else 1)
-    subtitle = scene.description
-    if compact and len(subtitle) > 75:
-        subtitle = "Illustrative panels; all numbers are examples"
-    wrap_lines_v2(subtitle, composition.width - 40, 13 if compact else 17, 2)
+    # Descriptions are authored claims/caveats, never replace them with a
+    # generic message on narrow screens. The compact header grows to fit.
+    wrap_lines_v2(scene.description, composition.width - 40,
+                  13 if compact else 17, 8 if compact else 2)
     for box in composition.panels:
         p, w = box.panel, box.width
         wrap_lines_v2(p.title, w - 32, 13 if compact else 15, 2)
@@ -279,7 +295,7 @@ def _check_text_fit(composition):
             values = p.data["items"] if p.kind == "list" else [p.data["body"]]
             for value in values:
                 wrap_lines_v2(value, w - 52, 13, 2)
-        elif p.kind in ("counter", "progress"):
+        elif p.kind in ("counter", "progress", "sparkline"):
             wrap_lines_v2(p.data.get("caption", ""), w - 32, 13, 2)
 
 
@@ -287,10 +303,13 @@ def layout_v2(scene, compact=False):
     if compact:
         width = 390
         x = 14
-        y = 146
+        title_lines = wrap_lines_v2(scene.title, width - 44, 27, 2)
+        subtitle_lines = wrap_lines_v2(scene.description, width - 40, 13, 8)
+        subtitle_y = max(90, 43 + (len(title_lines) - 1) * 29 + 35)
+        y = max(146, subtitle_y + max(0, len(subtitle_lines) - 1) * 19 + 39)
         positions = []
         for panel in scene.panels:
-            h = 330 if panel.kind == "network" else 222 if panel.kind in ("bars", "tiles", "list") else 190
+            h = 330 if panel.kind == "network" else 222 if panel.kind in ("bars", "tiles", "list", "sparkline") else 190
             positions.append(PlacedPanel(panel, x, y, width - 28, h))
             y += h + 14
         height = y + 30
