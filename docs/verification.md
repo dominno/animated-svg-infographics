@@ -2,6 +2,14 @@
 
 ## Fifth council follow-up — 2026-11-29
 
+The post-review implementation snapshot is
+[`a3018356fa60627c37071f30c52e4b72cc367439`](https://github.com/dominno/animated-svg-infographics/commit/a3018356fa60627c37071f30c52e4b72cc367439).
+[GitHub Actions run 46286409052](https://github.com/dominno/animated-svg-infographics/actions/runs/46286409052)
+completed with failure. Explicit job-step lookups for the installer and Python
+3.10 job showed **zero executed steps**; this is not a Python test result.
+A real-browser QA or full suite pass remains unverified.
+
+
 The [fifth council report](council-round-5.md) recorded five review
 perspectives after the 0.4.0 implementation. A direct JavaScript reproduction
 confirmed `getChapters()` exposed mutable chapter objects; changing the

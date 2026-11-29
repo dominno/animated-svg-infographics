@@ -45,6 +45,7 @@ and [verification record](verification.md).
 
 | Generator | Immutable source commit | Verification status |
 | --- | --- | --- |
+| `0.4.0` | [`a3018356fa60627c37071f30c52e4b72cc367439`](https://github.com/dominno/animated-svg-infographics/commit/a3018356fa60627c37071f30c52e4b72cc367439) | Cumulative GIF timing and four-stage player checks passed in isolation; defensive chapter snapshots checked. Full Python/browser/CI release gates remain open. |
 | `0.3.1` | [`54a379a279258e283519df42c0fc64b9ad557d64`](https://github.com/dominno/animated-svg-infographics/commit/54a379a279258e283519df42c0fc64b9ad557d64) | Isolated GIF smoke and negative trust checks passed; six SVG docs reproduce from models. Complete repository test suite and hosted Chromium/CI matrix remain open. |
 | `0.3.0` | [`b6dcc2dbf8eac64c5d7246820dff173d6fe98bab`](https://github.com/dominno/animated-svg-infographics/commit/b6dcc2dbf8eac64c5d7246820dff173d6fe98bab) | Documentation SVG model reproduction and isolated player-step simulation passed. GIF adapter successfully exported a synthetic HTML example locally. Complete package and Chromium example matrix remain unverified. |
 | `0.2.0` | [`54b92e1792e1894acaeecad7e8fcb4b55221fd1d`](https://github.com/dominno/animated-svg-infographics/commit/54b92e1792e1894acaeecad7e8fcb4b55221fd1d) | 87 local tests passed, 2 browser tests skipped; static rendering and copied installation passed. Chromium and hosted matrix execution remain release gates. |
@@ -52,8 +53,10 @@ and [verification record](verification.md).
 Install the current implementation snapshot:
 
 ```sh
-npx skills@1.9.0 add dominno/animated-svg-infographics@54a379a279258e283519df42c0fc64b9ad557d64 --skill animated-svg-infographics -a codex -a claude-code --copy
+npx skills@1.9.0 add dominno/animated-svg-infographics@a3018356fa60627c37071f30c52e4b72cc367439 --skill animated-svg-infographics -a codex -a claude-code --copy
 ```
+
+The previous `0.3.1` source revision remains available for rollback.
 
 For the older 0.2.0 snapshot, the command below remains available; see the table for the 0.3.0 commit:
 

@@ -11,12 +11,11 @@ agents or a completed hosted browser test existed.
 
 ## 1. Export reliability and security reviewer
 
-**C5-01 · P1 · Fixed in follow-up:** the original `getChapters()`
-client API does not belong to this area, but it illustrates why all
-public interfaces need defensive boundaries. The GIF exporter itself now
-turns nested JSON into `SceneError`, and its manifest-verified HTML
-still executes only the current trusted player. No new code-execution
-bypass was demonstrated.
+**C5-01 · P2 · No newly confirmed security bypass:** the GIF exporter
+now turns deeply nested JSON into `SceneError`, and its manifest-verified HTML
+executes only the installed trusted player. Review of this specific path
+found no new reproducible code-execution bypass. This does not certify
+the exporter as a general-purpose sandbox.
 
 **C5-02 · P2 · Open verification:** the 80-million aggregate-frame-pixel
 limit is not a measured peak-RSS memory budget. At high resolutions, PNG,
@@ -82,7 +81,9 @@ tools and a verifiable renderer are available.
 
 **C5-09 · P0 release gate · Still open:** GitHub Actions run
 [46286113253](https://github.com/dominno/animated-svg-infographics/actions/runs/46286113253)
-failed without executing any steps in checked jobs. The 0.4.0 Python
+failed without executing any steps in checked jobs. The follow-up
+[46286409052](https://github.com/dominno/animated-svg-infographics/actions/runs/46286409052)
+also failed; selected job-step lookups returned zero steps. The 0.4.0 Python
 suite and full Chromium matrix have not been completed in this session.
 Four checked-in HTML examples were updated, and a new test compares
 them with the current renderer, but the test itself must be executed

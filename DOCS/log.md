@@ -222,3 +222,8 @@ and its evidence artifact for the remote verification outcome.
   not a claim that five separate remote agent processes executed.
 - Full Python suite, actual rendered screenshots and hosted GitHub CI
   remain unverified; no stable tag or public visibility change.
+
+- Follow-up implementation commit a3018356fa60627c37071f30c52e4b72cc367439 verified on main.
+  GitHub Actions run 46286409052 completed with failure; selected jobs had
+  zero executed steps and provided no verification evidence. Exact source
+  pin added to releases.md.
