@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1132" viewBox="0 0 800 1132" role="img" aria-labelledby="title description">
+<title id="title">ONE SCENE, THREE OUTPUTS</title><desc id="description">Independent delivery formats generated from the same semantic scene. 1: static.svg. Complete vector overview; no playback. 2: animated.svg. Self-contained script-free CSS animation. 3: index.html. Player: pause, seek and compact rendering. 4: scene.json. Editable declarative input; preserves sources. 5: manifest.json. Bundle identity and SHA-256 artifact hashes. 6: validation.json. Structural pass; browser and review not_run until tested</desc>
+<rect width="800" height="1132" fill="#f8fafc"/>
+<rect x="0" y="0" width="800" height="12" fill="#2563eb"/>
+<text x="54" y="69" fill="#2563eb" font-size="15" font-weight="700" letter-spacing="3.3" font-family="system-ui,sans-serif">ANIMATED SVG INFOGRAPHICS</text>
+<text x="54" y="118" fill="#0f172a" font-size="33" font-weight="800" font-family="system-ui,sans-serif">ONE SCENE, THREE OUTPUTS</text>
+<text x="54" y="154" fill="#475569" font-size="18" font-family="system-ui,sans-serif">Independent delivery formats generated from the same semantic scene</text>
+<g>
+<rect x="54" y="176" width="692" height="118" rx="18" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+<rect x="54" y="176" width="8" height="118" rx="3" fill="#2563eb"/>
+<circle cx="97" cy="215" r="22" fill="#dbeafe"/><text x="97" y="222" text-anchor="middle" fill="#1e40af" font-family="system-ui,sans-serif" font-size="20" font-weight="700">01</text>
+<text x="137" y="219" fill="#0f172a" font-family="system-ui,sans-serif" font-size="25" font-weight="700">static.svg</text>
+<text x="137" y="258" fill="#475569" font-family="system-ui,sans-serif" font-size="17">Complete vector overview; no playback</text>
+</g>
+<g>
+<rect x="54" y="320" width="692" height="118" rx="18" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+<rect x="54" y="320" width="8" height="118" rx="3" fill="#7c3aed"/>
+<circle cx="97" cy="359" r="22" fill="#dbeafe"/><text x="97" y="366" text-anchor="middle" fill="#1e40af" font-family="system-ui,sans-serif" font-size="20" font-weight="700">02</text>
+<text x="137" y="363" fill="#0f172a" font-family="system-ui,sans-serif" font-size="25" font-weight="700">animated.svg</text>
+<text x="137" y="402" fill="#475569" font-family="system-ui,sans-serif" font-size="17">Self-contained script-free CSS animation</text>
+</g>
+<g>
+<rect x="54" y="464" width="692" height="118" rx="18" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+<rect x="54" y="464" width="8" height="118" rx="3" fill="#7c3aed"/>
+<circle cx="97" cy="503" r="22" fill="#dbeafe"/><text x="97" y="510" text-anchor="middle" fill="#1e40af" font-family="system-ui,sans-serif" font-size="20" font-weight="700">03</text>
+<text x="137" y="507" fill="#0f172a" font-family="system-ui,sans-serif" font-size="25" font-weight="700">index.html</text>
+<text x="137" y="546" fill="#475569" font-family="system-ui,sans-serif" font-size="17">Player: pause, seek and compact rendering</text>
+</g>
+<g>
+<rect x="54" y="608" width="692" height="118" rx="18" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+<rect x="54" y="608" width="8" height="118" rx="3" fill="#7c3aed"/>
+<circle cx="97" cy="647" r="22" fill="#dbeafe"/><text x="97" y="654" text-anchor="middle" fill="#1e40af" font-family="system-ui,sans-serif" font-size="20" font-weight="700">04</text>
+<text x="137" y="651" fill="#0f172a" font-family="system-ui,sans-serif" font-size="25" font-weight="700">scene.json</text>
+<text x="137" y="690" fill="#475569" font-family="system-ui,sans-serif" font-size="17">Editable declarative input; preserves sources</text>
+</g>
+<g>
+<rect x="54" y="752" width="692" height="118" rx="18" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+<rect x="54" y="752" width="8" height="118" rx="3" fill="#7c3aed"/>
+<circle cx="97" cy="791" r="22" fill="#dbeafe"/><text x="97" y="798" text-anchor="middle" fill="#1e40af" font-family="system-ui,sans-serif" font-size="20" font-weight="700">05</text>
+<text x="137" y="795" fill="#0f172a" font-family="system-ui,sans-serif" font-size="25" font-weight="700">manifest.json</text>
+<text x="137" y="834" fill="#475569" font-family="system-ui,sans-serif" font-size="17">Bundle identity and SHA-256 artifact hashes</text>
+</g>
+<g>
+<rect x="54" y="896" width="692" height="118" rx="18" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+<rect x="54" y="896" width="8" height="118" rx="3" fill="#16a34a"/>
+<circle cx="97" cy="935" r="22" fill="#dbeafe"/><text x="97" y="942" text-anchor="middle" fill="#1e40af" font-family="system-ui,sans-serif" font-size="20" font-weight="700">06</text>
+<text x="137" y="939" fill="#0f172a" font-family="system-ui,sans-serif" font-size="25" font-weight="700">validation.json</text>
+<text x="137" y="978" fill="#475569" font-family="system-ui,sans-serif" font-size="17">Structural pass; browser and review not_run until tested</text>
+</g>
+<text x="54" y="1094" fill="#64748b" font-size="15" font-family="system-ui,sans-serif">Cards represent related outputs, not execution stages.</text>
+</svg>

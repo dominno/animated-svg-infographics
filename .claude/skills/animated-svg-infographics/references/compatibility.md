@@ -10,7 +10,10 @@
 | `scene.json` | Editable source data. | Validate before rebuilding. |
 | `manifest.json`, `validation.json` | Build records and structural validation. | These do not imply that visual inspection occurred. |
 
-The runtime does not export MP4, GIF, narration, or transparent video. It does not
+The standard-library runtime does not export MP4, narration, or transparent video.
+An optional `export --format gif` adapter uses Playwright/Chromium and Pillow
+to sample a trusted generated HTML player. It is not a browser QA or visual
+approval substitute. It does not
 import arbitrary SVG or fetch external icon packs. Do not offer those as completed
 features.
 

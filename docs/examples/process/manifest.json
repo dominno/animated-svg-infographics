@@ -6,9 +6,9 @@
       "sha256": "3e081c9b9436387a3ff97d23964379e5ab7c50ee2aedcec9ed1acd9ff0c09313"
     },
     {
-      "bytes": 33240,
+      "bytes": 34104,
       "path": "index.html",
-      "sha256": "e575567a9bce5039ced39ce609753252384df1f9b104aa2e682413026147c222"
+      "sha256": "5f1c25e49cdf10c99f5d96c265f9e17c7a19a22cf51b77bf30a7ac7f5ceb7db3"
     },
     {
       "bytes": 1564,
@@ -30,11 +30,11 @@
     "height": 770,
     "width": 1120
   },
-  "duration_seconds": 4.0,
+  "duration_seconds": 4,
   "format_version": 1,
   "generator": "animated-svg-infographics",
   "layout": "process",
   "scene_sha256": "26a3ef17ea7b9ead316817911be66db91d3a1e92d44aa6deafbeeaa78f31262f",
   "title": "From request to reviewed work",
-  "version": "0.2.0"
+  "version": "0.3.0"
 }

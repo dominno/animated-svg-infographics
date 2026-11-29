@@ -213,6 +213,7 @@ button:focus-visible, input:focus-visible, summary:focus-visible, a:focus-visibl
     <div class="asvg-control-row">
       <button id="asvg-play" type="button" aria-label="Odtwórz animację od początku">Odtwórz</button>
       <button id="asvg-overview" type="button" class="asvg-secondary">Widok całości</button>
+      <button id="asvg-step" type="button" class="asvg-secondary" aria-label="Pokaż kolejny krok animacji">Następny krok</button>
       <input id="asvg-timeline" type="range" min="0" max="4.5" step="0.01"
              value="4.5" aria-label="Oś czasu w sekundach">
     </div>
@@ -226,7 +227,7 @@ button:focus-visible, input:focus-visible, summary:focus-visible, a:focus-visibl
   </details>
   <noscript><p>Cały diagram jest widoczny. Odtwarzanie wymaga obsługi JavaScript.</p></noscript>
 </main>
-<script id="asvg-data" type="application/json">{"durationSeconds":4.5,"language":"pl","ui":{"diagram":"Animowany diagram","controls":"Sterowanie odtwarzaniem","timeline":"Oś czasu","timelineAria":"Oś czasu w sekundach","play":"Odtwórz","pause":"Wstrzymaj","overview":"Widok całości","playFromStart":"Odtwórz animację od początku","playAnimation":"Odtwórz animację","pauseAnimation":"Wstrzymaj animację","complete":"Pełny widok","paused":"Wstrzymano","playing":"Odtwarzanie","reducedMotion":"Ograniczony ruch: użyj osi czasu lub widoku całości.","timeAria":"{time} z {duration} sekund","invalidTime":"Czas animacji musi być skończoną liczbą sekund","provenance":"Treść i źródła","provenanceNote":"Źródła pochodzą z opisu wejściowego. Ich zgodność z treścią i poprawność faktów wymagają osobnego sprawdzenia.","noSources":"Nie podano źródeł zewnętrznych.","noScript":"Cały diagram jest widoczny. Odtwarzanie wymaga obsługi JavaScript.","infographic":"INFOGRAFIKA SVG","layouts":{"process":"PROCES","architecture":"ARCHITEKTURA","comparison":"PORÓWNANIE"},"evidence":{"illustrative":"Przykład ilustracyjny","user-provided":"Podane przez użytkownika","sourced":"Podano odniesienia do źródeł"}},"beats":[{"target":"node-zgloszenie","effect":"reveal","start":0.0,"duration":0.36},{"target":"node-przygotowanie","effect":"reveal","start":0.36,"duration":0.36},{"target":"node-przeglad","effect":"reveal","start":0.72,"duration":0.36},{"target":"node-przekazanie","effect":"reveal","start":1.08,"duration":0.36},{"target":"edge-zgloszenie-przygotowanie","effect":"draw","start":1.575,"duration":0.40499999999999997},{"target":"edge-przygotowanie-przeglad","effect":"draw","start":1.7325,"duration":0.40499999999999997},{"target":"edge-przeglad-przekazanie","effect":"draw","start":1.8900000000000001,"duration":0.40499999999999997},{"target":"edge-przeglad-przygotowanie","effect":"draw","start":2.0475,"duration":0.40499999999999997},{"target":"pulse-zgloszenie-przygotowanie","effect":"flow","start":2.6999999999999997,"duration":0.2925},{"target":"pulse-przygotowanie-przeglad","effect":"flow","start":2.9924999999999997,"duration":0.2925},{"target":"pulse-przeglad-przekazanie","effect":"flow","start":3.2849999999999997,"duration":0.2925},{"target":"pulse-przeglad-przygotowanie","effect":"flow","start":3.5774999999999997,"duration":0.2925}]}</script>
+<script id="asvg-data" type="application/json">{"durationSeconds":4.5,"language":"pl","ui":{"diagram":"Animowany diagram","controls":"Sterowanie odtwarzaniem","timeline":"Oś czasu","timelineAria":"Oś czasu w sekundach","play":"Odtwórz","pause":"Wstrzymaj","overview":"Widok całości","nextStep":"Następny krok","nextStepAria":"Pokaż kolejny krok animacji","playFromStart":"Odtwórz animację od początku","playAnimation":"Odtwórz animację","pauseAnimation":"Wstrzymaj animację","complete":"Pełny widok","paused":"Wstrzymano","playing":"Odtwarzanie","reducedMotion":"Ograniczony ruch: użyj osi czasu lub widoku całości.","timeAria":"{time} z {duration} sekund","invalidTime":"Czas animacji musi być skończoną liczbą sekund","provenance":"Treść i źródła","provenanceNote":"Źródła pochodzą z opisu wejściowego. Ich zgodność z treścią i poprawność faktów wymagają osobnego sprawdzenia.","noSources":"Nie podano źródeł zewnętrznych.","noScript":"Cały diagram jest widoczny. Odtwarzanie wymaga obsługi JavaScript.","infographic":"INFOGRAFIKA SVG","layouts":{"process":"PROCES","architecture":"ARCHITEKTURA","comparison":"PORÓWNANIE"},"evidence":{"illustrative":"Przykład ilustracyjny","user-provided":"Podane przez użytkownika","sourced":"Podano odniesienia do źródeł"}},"beats":[{"target":"node-zgloszenie","effect":"reveal","start":0.0,"duration":0.36},{"target":"node-przygotowanie","effect":"reveal","start":0.36,"duration":0.36},{"target":"node-przeglad","effect":"reveal","start":0.72,"duration":0.36},{"target":"node-przekazanie","effect":"reveal","start":1.08,"duration":0.36},{"target":"edge-zgloszenie-przygotowanie","effect":"draw","start":1.575,"duration":0.40499999999999997},{"target":"edge-przygotowanie-przeglad","effect":"draw","start":1.7325,"duration":0.40499999999999997},{"target":"edge-przeglad-przekazanie","effect":"draw","start":1.8900000000000001,"duration":0.40499999999999997},{"target":"edge-przeglad-przygotowanie","effect":"draw","start":2.0475,"duration":0.40499999999999997},{"target":"pulse-zgloszenie-przygotowanie","effect":"flow","start":2.6999999999999997,"duration":0.2925},{"target":"pulse-przygotowanie-przeglad","effect":"flow","start":2.9924999999999997,"duration":0.2925},{"target":"pulse-przeglad-przekazanie","effect":"flow","start":3.2849999999999997,"duration":0.2925},{"target":"pulse-przeglad-przygotowanie","effect":"flow","start":3.5774999999999997,"duration":0.2925}]}</script>
 <script>/* One state function owns all visible motion. The playback clock is an adapter. */
 (() => {
   "use strict";
@@ -239,6 +240,7 @@ button:focus-visible, input:focus-visible, summary:focus-visible, a:focus-visibl
   });
   const playButton = document.getElementById("asvg-play");
   const overviewButton = document.getElementById("asvg-overview");
+  const stepButton = document.getElementById("asvg-step");
   const slider = document.getElementById("asvg-timeline");
   const clock = document.getElementById("asvg-time");
   const status = document.getElementById("asvg-status");
@@ -264,6 +266,9 @@ button:focus-visible, input:focus-visible, summary:focus-visible, a:focus-visibl
   const clamp = number => Math.max(0, Math.min(1, number));
   const progress = (t, beat) => clamp((t - beat.start) / beat.duration);
   const smooth = number => number * number * (3 - 2 * number);
+  const stepStops = [...new Set([0, ...specification.beats.map(beat =>
+    Math.min(duration, beat.start + beat.duration)), duration])]
+    .filter(Number.isFinite).sort((a, b) => a - b);
 
   function applyAt(seconds) {
     if (typeof seconds !== "number" || !Number.isFinite(seconds)) {
@@ -335,6 +340,14 @@ button:focus-visible, input:focus-visible, summary:focus-visible, a:focus-visibl
     renderAt(duration);
   }
 
+  function nextStep() {
+    // All state is reconstructed from absolute time; stepping never resumes
+    // a previous requestAnimationFrame or accumulates transforms.
+    const reference = time >= duration - 0.001 ? 0 : time;
+    const next = stepStops.find(value => value > reference + 0.001);
+    renderAt(next === undefined ? duration : next);
+  }
+
   function tick(now) {
     if (!playing) return;
     applyAt((now - origin) / 1000);
@@ -365,11 +378,12 @@ button:focus-visible, input:focus-visible, summary:focus-visible, a:focus-visibl
 
   playButton.addEventListener("click", () => playing ? pause() : play());
   overviewButton.addEventListener("click", showStatic);
+  if (stepButton) stepButton.addEventListener("click", nextStep);
   slider.addEventListener("input", () => renderAt(Number(slider.value)));
   preference.addEventListener("change", preferenceChanged);
   window.addEventListener("beforeprint", showStatic);
   document.addEventListener("visibilitychange", () => { if (document.hidden) pause(); });
-  window.infographic = Object.freeze({durationSeconds: duration, renderAt, showStatic, play, pause,
+  window.infographic = Object.freeze({durationSeconds: duration, renderAt, showStatic, nextStep, play, pause,
     getTime: () => time, isPlaying: () => playing});
   showStatic();
   preferenceChanged();

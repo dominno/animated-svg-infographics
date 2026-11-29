@@ -1,0 +1,204 @@
+{
+  "01-how-it-works": {
+    "title": "HOW THE SKILL WORKS",
+    "subtitle": "From a natural-language request to a verified SVG infographic",
+    "kind": "flow",
+    "cards": [
+      [
+        "Brief",
+        "Audience, purpose, labels, and evidence"
+      ],
+      [
+        "AI agent + SKILL.md",
+        "Turn the brief into an explicit storyboard"
+      ],
+      [
+        "scene.json",
+        "Editable nodes, edges, source references"
+      ],
+      [
+        "Validation",
+        "Schema, graph, text and responsive fit"
+      ],
+      [
+        "Core layout + timeline",
+        "Deterministic geometry and animation beats"
+      ],
+      [
+        "Renderer adapters",
+        "Standalone SVG and responsive HTML"
+      ],
+      [
+        "Quality checks",
+        "Structural, browser and visual statuses"
+      ],
+      [
+        "Deliver",
+        "Files, editable scene, validation and caveats"
+      ]
+    ]
+  },
+  "02-hexagonal-architecture": {
+    "title": "HEXAGONAL ARCHITECTURE",
+    "subtitle": "One domain model, dependency direction toward a pure core",
+    "kind": "flow",
+    "cards": [
+      [
+        "CLI (composition root)",
+        "Wires the use case to concrete adapters"
+      ],
+      [
+        "Application use case",
+        "Orchestrates validation, rendering and bundles"
+      ],
+      [
+        "Renderer + storage ports",
+        "Small protocols defined around domain values"
+      ],
+      [
+        "Pure core",
+        "Scene, validation, layout, absolute-time beats"
+      ],
+      [
+        "SVG / HTML / filesystem",
+        "Adapters implement rendering and persistence"
+      ],
+      [
+        "Optional browser inspector",
+        "Observes output; never required for building"
+      ]
+    ]
+  },
+  "03-output-formats": {
+    "title": "ONE SCENE, THREE OUTPUTS",
+    "subtitle": "Independent delivery formats generated from the same semantic scene",
+    "kind": "comparison",
+    "cards": [
+      [
+        "static.svg",
+        "Complete vector overview; no playback"
+      ],
+      [
+        "animated.svg",
+        "Self-contained script-free CSS animation"
+      ],
+      [
+        "index.html",
+        "Player: pause, seek and compact rendering"
+      ],
+      [
+        "scene.json",
+        "Editable declarative input; preserves sources"
+      ],
+      [
+        "manifest.json",
+        "Bundle identity and SHA-256 artifact hashes"
+      ],
+      [
+        "validation.json",
+        "Structural pass; browser and review not_run until tested"
+      ]
+    ]
+  },
+  "04-animation-timeline": {
+    "title": "ANIMATION TIMELINE",
+    "subtitle": "A finite sequence derived from one deterministic absolute-time model",
+    "kind": "flow",
+    "cards": [
+      [
+        "0.00s — Reveal",
+        "Introduce the nodes in reading order"
+      ],
+      [
+        "0.35 × duration — Draw",
+        "Connect nodes with directed lines"
+      ],
+      [
+        "0.60 × duration — Flow",
+        "Show a moving pulse for each declared edge"
+      ],
+      [
+        "Final — Overview",
+        "Leave every object and relationship visible"
+      ],
+      [
+        "HTML player",
+        "Seek to any time; reconstruct exact state"
+      ],
+      [
+        "Reduced motion",
+        "Show full static context without movement"
+      ]
+    ]
+  },
+  "05-quality-assurance": {
+    "title": "QUALITY ASSURANCE LOOP",
+    "subtitle": "Different checks answer different questions; unknown is not passed",
+    "kind": "flow",
+    "cards": [
+      [
+        "Scene validation",
+        "Correct shape, IDs, references and fit?"
+      ],
+      [
+        "Build + manifest",
+        "Complete SVG/HTML and hash identities?"
+      ],
+      [
+        "Browser inspection",
+        "Visible elements, motion, seek and geometry?"
+      ],
+      [
+        "Visual review",
+        "Do real frames communicate clearly?"
+      ],
+      [
+        "Repair (max 2 passes)",
+        "Fix observed defects; do not weaken checks"
+      ],
+      [
+        "Re-check affected output",
+        "Capture fresh evidence after changes"
+      ],
+      [
+        "Deliver with status",
+        "Passed / failed / not_run, each separately"
+      ]
+    ]
+  },
+  "06-first-infographic": {
+    "title": "YOUR FIRST INFOGRAPHIC",
+    "subtitle": "Install once, prompt an agent, inspect the output, share with care",
+    "kind": "flow",
+    "cards": [
+      [
+        "Install skill",
+        "npx skills@1.9.0 add dominno/animated-svg-infographics"
+      ],
+      [
+        "Describe the diagram",
+        "Ask Claude Code, Codex or Cursor for a small scene"
+      ],
+      [
+        "Create scene.json",
+        "Review names, relationships and evidence markers"
+      ],
+      [
+        "Validate",
+        "python asvg.py validate scene.json"
+      ],
+      [
+        "Build",
+        "python asvg.py build scene.json --out output"
+      ],
+      [
+        "Inspect",
+        "Open static.svg and index.html; optional Chromium QA"
+      ],
+      [
+        "Share",
+        "Choose SVG/HTML and include any required caveats"
+      ]
+    ]
+  }
+}

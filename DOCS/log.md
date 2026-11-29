@@ -151,3 +151,20 @@ and its evidence artifact for the remote verification outcome.
   account-level runner restriction.
 - This follow-up records documentation only; it does not change runtime code,
   generated examples, or the source snapshot's verification boundaries.
+
+## 2026-11-29 — Second-review follow-up: visual guide and opt-in GIF (0.3.0 source)
+
+- Added six source-controlled SVG documentation illustrations with editable
+  JSON models and a reproducible Node development script.
+- Added deterministic Next step navigation to the standalone HTML player using
+  the existing absolute-time state function. No duplicate timeline engine.
+- Added an optional Playwright/Pillow adapter for GIF export from trusted generated
+  HTML. Core Python remains standard-library-only. The export reports input/output
+  hashes and does not imply a visual-review pass.
+- Added input-boundary and opt-in Chromium GIF regression checks and CI wiring.
+- Local adapter smoke: a synthetic trusted HTML player yielded a decodable
+  450x160 GIF with 17 frames, using system Chromium and Pillow.
+- Full installed-package unit suite and GitHub hosted CI have not yet been
+  executed for this revision; 0.2.0 verification remains historical.
+- Deferred user-requested larger capabilities such as custom storyboard,
+  sequence/swimlane and hosted demo to docs/feature-progress.md.

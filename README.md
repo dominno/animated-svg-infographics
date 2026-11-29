@@ -17,13 +17,27 @@ To use playback controls, clone the repository and open
 GitHub's file view displays the source; this repository does not require a hosted
 demo service.
 
+## Visual explanation: how the skill works
+
+![Flow from a user brief to a validated scene, rendering, quality checks, and delivery](docs/diagrams/01-how-it-works.svg)
+
+Start with the [visual guide](docs/diagrams/README.md), which includes six editable SVG
+infographics: [how it works](docs/diagrams/01-how-it-works.svg),
+[hexagonal architecture](docs/diagrams/02-hexagonal-architecture.svg),
+[output formats](docs/diagrams/03-output-formats.svg),
+[animation timeline](docs/diagrams/04-animation-timeline.svg),
+[quality assurance](docs/diagrams/05-quality-assurance.svg), and
+[first infographic](docs/diagrams/06-first-infographic.svg).
+Documentation SVGs are rebuilt with `node tools/render_doc_diagrams.cjs`;
+they illustrate the system rather than substituting for runtime QA.
+
 ## What you get
 
 | Output | Purpose |
 | --- | --- |
 | `static.svg` | A complete vector overview, suitable when motion is unavailable or unwanted. |
 | `animated.svg` | A self-contained, script-free SVG with a finite CSS animation. |
-| `index.html` | A self-contained SVG player with play/pause, seeking, an overview control, and a compact layout. |
+| `index.html` | A self-contained SVG player with play/pause, timeline seeking, a Next step button, an overview control, and a compact layout. |
 | `scene.json` | The editable input, including declared relationships and source records. |
 | `manifest.json` | Generator details, canvas dimensions, and hashes for generated artifacts. |
 | `validation.json` | Structural results and explicit browser, visual-review, and factual-support statuses. |
@@ -192,6 +206,23 @@ reported as `not_run`. The browser report is a separate artifact; inspection doe
 not rewrite the build's `validation.json`. See [installation](.claude/skills/animated-svg-infographics/references/installation.md)
 for platform details.
 
+## Optional GIF export
+
+The generation runtime is still Python-standard-library-only. To convert a **trusted,
+generated** HTML player to a looping GIF, install optional dependencies (Pillow
+and Playwright + Chromium), then run:
+
+```sh
+python3 -m pip install Pillow==13.0.0 playwright==1.62.0
+python3 -m playwright install chromium
+python3 "$ASVG_SKILL_DIR/scripts/asvg.py" export out/process/index.html --format gif --out out/process.gif --fps 12 --hold 0.8
+```
+
+This export samples the production player's time positions, adds a final reading
+hold, and reports hashes and the actual browser status. Use `--force` for intentional
+replacement. Use `ASVG_CHROMIUM_EXECUTABLE` to point to a system Chromium.
+The export is not a browser quality certificate; inspect the resulting GIF.
+
 ## Architecture and research
 
 The runtime uses a hexagonal structure: a pure core defines scenes, validation,
@@ -208,7 +239,7 @@ maps those sources to observable feedback, bounded repair, project-local issue
 records, and evidence status. These adaptations do not establish a measured
 quality improvement for animated infographics.
 
-The current runtime produces SVG and HTML. Video/GIF export, narration, arbitrary
+The standard runtime produces SVG and HTML; optional GIF export is available. Video, narration, arbitrary
 SVG import, external icon retrieval, and multi-scene video composition are outside
 its implemented scope. The GIF above is a separately rendered documentation
 preview; its [rebuild command and method](docs/preview.md) are included.
@@ -218,6 +249,12 @@ preview; its [rebuild command and method](docs/preview.md) are included.
 ```sh
 python3 -m unittest discover -s tests -v
 git diff --check
+```
+
+Check that documentation SVGs match their editable models:
+
+```sh
+node tools/render_doc_diagrams.cjs --check
 ```
 
 Some player checks use Node.js when available; browser paint and font measurements

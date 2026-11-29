@@ -1,5 +1,11 @@
 # Installation, CLI, and upgrades
 
+
+Optional GIF export is a separate capability: use Python 3.11+ with Pillow,
+Playwright, and Chromium, and run `asvg.py export <generated-index.html>
+--format gif --out preview.gif`. The basic skill requires only Python 3.10+.
+The GIF exporter accepts trusted generated HTML, not arbitrary websites.
+
 ## Install the skill
 
 The documented installer is [Skills CLI 1.9.0](https://github.com/vercel-labs/skills/tree/v1.9.0),

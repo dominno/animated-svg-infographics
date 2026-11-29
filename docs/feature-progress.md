@@ -1,0 +1,25 @@
+# Feature progress after the second review
+
+## Implemented in 0.3.0 source
+
+- Six standalone, accessible SVG explainers with editable documentation models and a reproducible Node development script.
+- A guided `Next step` button in the self-contained HTML player. It jumps between deterministic timeline beat boundaries; the same absolute-time renderer owns the state.
+- Optional `asvg.py export ... --format gif` with Playwright/Chromium and Pillow. It runs only on trusted, generated HTML, does not alter the Python-stdlib core, and reports output identity and `visual_review: not_run`.
+- Tests for documentation model parity and regeneration, bad GIF inputs, translated step controls and an opt-in real-browser GIF smoke.
+
+## Still proposed — not implemented
+
+| Capability | Reason for deferral |
+| --- | --- |
+| Declarative custom storyboard, focus/hold beats | Changes input schema, timeline semantics and both output adapters; needs a separate design and migration. |
+| New sequence and swimlane layouts | Require domain-level layout semantics, routing tests, examples and responsive rules. |
+| Visible source footnotes inside standalone SVG | Needs a designed layout treatment that does not confuse provenance with factual verification. |
+| Live hosted demo / gallery | Requires an actual deployment and review of security/hosting configuration; the current HTML is a local example. |
+| MP4 and multi-scene composition | Larger optional-export design, not suitable as a hidden dependency of the small offline generator. |
+| Mermaid import | Requires mapping decisions for unsupported shapes and graph semantics; silent loss of content would be unacceptable. |
+
+Release gates remain: real Chromium inspection of all delivered outputs, real hosted CI results, visual review of frames, a working confidential security reporting route, and a reviewed immutable tag. Never report a development version as a stable release without those gates.
+
+## Architecture invariant
+
+Any new storyboard belongs to the domain. New format exports live in optional adapters, not the core or the application. Keep one canonical SVG and HTML rendering pipeline, a thin CLI, existing small ports, and testable pure layout and timeline functions. Do not duplicate the installed skill under `.agents`.

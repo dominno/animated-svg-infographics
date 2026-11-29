@@ -1,6 +1,6 @@
 # Implementation contract
 
-This document records the implemented contracts in version **0.2.0**. The
+This document records the implemented contracts in version **0.3.0**. The
 canonical installable package is `.claude/skills/animated-svg-infographics`;
 `.agents/skills/animated-svg-infographics` is its repository alias. Generation
 uses Python 3.10+ and the standard library. Playwright and Chromium are optional

@@ -1,6 +1,6 @@
 # Architecture
 
-The 0.2.0 runtime turns a small declarative scene into portable SVG and an
+The 0.3.0 runtime turns a small declarative scene into portable SVG and an
 interactive HTML document. Its hexagonal boundary keeps content rules, layout,
 and timeline construction independent of the filesystem, browser, and
 command-line interface.

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1276" viewBox="0 0 800 1276" role="img" aria-labelledby="title description">
+<title id="title">QUALITY ASSURANCE LOOP</title><desc id="description">Different checks answer different questions; unknown is not passed. 1: Scene validation. Correct shape, IDs, references and fit?. 2: Build + manifest. Complete SVG/HTML and hash identities?. 3: Browser inspection. Visible elements, motion, seek and geometry?. 4: Visual review. Do real frames communicate clearly?. 5: Repair (max 2 passes). Fix observed defects; do not weaken checks. 6: Re-check affected output. Capture fresh evidence after changes. 7: Deliver with status. Passed / failed / not_run, each separately</desc>
+<rect width="800" height="1276" fill="#f8fafc"/>
+<rect x="0" y="0" width="800" height="12" fill="#2563eb"/>
+<text x="54" y="69" fill="#2563eb" font-size="15" font-weight="700" letter-spacing="3.3" font-family="system-ui,sans-serif">ANIMATED SVG INFOGRAPHICS</text>
+<text x="54" y="118" fill="#0f172a" font-size="33" font-weight="800" font-family="system-ui,sans-serif">QUALITY ASSURANCE LOOP</text>
+<text x="54" y="154" fill="#475569" font-size="18" font-family="system-ui,sans-serif">Different checks answer different questions; unknown is not passed</text>
+<g fill="none" stroke="#64748b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M400 300 V313"/><path d="m391 303 9 10 9 -10"/>
+<path d="M400 444 V457"/><path d="m391 447 9 10 9 -10"/>
+<path d="M400 588 V601"/><path d="m391 591 9 10 9 -10"/>
+<path d="M400 732 V745"/><path d="m391 735 9 10 9 -10"/>
+<path d="M400 876 V889"/><path d="m391 879 9 10 9 -10"/>
+<path d="M400 1020 V1033"/><path d="m391 1023 9 10 9 -10"/>
+<path d="M54 812 H24 V379 H54" stroke="#dc7c36" stroke-dasharray="8 7"/>
+<path d="m44 370 10 9 -10 9" stroke="#dc7c36"/>
+</g>
+<g>
+<rect x="54" y="176" width="692" height="118" rx="18" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+<rect x="54" y="176" width="8" height="118" rx="3" fill="#2563eb"/>
+<circle cx="97" cy="215" r="22" fill="#dbeafe"/><text x="97" y="222" text-anchor="middle" fill="#1e40af" font-family="system-ui,sans-serif" font-size="20" font-weight="700">01</text>
+<text x="137" y="219" fill="#0f172a" font-family="system-ui,sans-serif" font-size="25" font-weight="700">Scene validation</text>
+<text x="137" y="258" fill="#475569" font-family="system-ui,sans-serif" font-size="17">Correct shape, IDs, references and fit?</text>
+</g>
+<g>
+<rect x="54" y="320" width="692" height="118" rx="18" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+<rect x="54" y="320" width="8" height="118" rx="3" fill="#7c3aed"/>
+<circle cx="97" cy="359" r="22" fill="#dbeafe"/><text x="97" y="366" text-anchor="middle" fill="#1e40af" font-family="system-ui,sans-serif" font-size="20" font-weight="700">02</text>
+<text x="137" y="363" fill="#0f172a" font-family="system-ui,sans-serif" font-size="25" font-weight="700">Build + manifest</text>
+<text x="137" y="402" fill="#475569" font-family="system-ui,sans-serif" font-size="17">Complete SVG/HTML and hash identities?</text>
+</g>
+<g>
+<rect x="54" y="464" width="692" height="118" rx="18" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+<rect x="54" y="464" width="8" height="118" rx="3" fill="#7c3aed"/>
+<circle cx="97" cy="503" r="22" fill="#dbeafe"/><text x="97" y="510" text-anchor="middle" fill="#1e40af" font-family="system-ui,sans-serif" font-size="20" font-weight="700">03</text>
+<text x="137" y="507" fill="#0f172a" font-family="system-ui,sans-serif" font-size="25" font-weight="700">Browser inspection</text>
+<text x="137" y="546" fill="#475569" font-family="system-ui,sans-serif" font-size="17">Visible elements, motion, seek and geometry?</text>
+</g>
+<g>
+<rect x="54" y="608" width="692" height="118" rx="18" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+<rect x="54" y="608" width="8" height="118" rx="3" fill="#7c3aed"/>
+<circle cx="97" cy="647" r="22" fill="#dbeafe"/><text x="97" y="654" text-anchor="middle" fill="#1e40af" font-family="system-ui,sans-serif" font-size="20" font-weight="700">04</text>
+<text x="137" y="651" fill="#0f172a" font-family="system-ui,sans-serif" font-size="25" font-weight="700">Visual review</text>
+<text x="137" y="690" fill="#475569" font-family="system-ui,sans-serif" font-size="17">Do real frames communicate clearly?</text>
+</g>
+<g>
+<rect x="54" y="752" width="692" height="118" rx="18" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+<rect x="54" y="752" width="8" height="118" rx="3" fill="#7c3aed"/>
+<circle cx="97" cy="791" r="22" fill="#dbeafe"/><text x="97" y="798" text-anchor="middle" fill="#1e40af" font-family="system-ui,sans-serif" font-size="20" font-weight="700">05</text>
+<text x="137" y="795" fill="#0f172a" font-family="system-ui,sans-serif" font-size="25" font-weight="700">Repair (max 2 passes)</text>
+<text x="137" y="834" fill="#475569" font-family="system-ui,sans-serif" font-size="17">Fix observed defects; do not weaken checks</text>
+</g>
+<g>
+<rect x="54" y="896" width="692" height="118" rx="18" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+<rect x="54" y="896" width="8" height="118" rx="3" fill="#7c3aed"/>
+<circle cx="97" cy="935" r="22" fill="#dbeafe"/><text x="97" y="942" text-anchor="middle" fill="#1e40af" font-family="system-ui,sans-serif" font-size="20" font-weight="700">06</text>
+<text x="137" y="939" fill="#0f172a" font-family="system-ui,sans-serif" font-size="25" font-weight="700">Re-check affected output</text>
+<text x="137" y="978" fill="#475569" font-family="system-ui,sans-serif" font-size="17">Capture fresh evidence after changes</text>
+</g>
+<g>
+<rect x="54" y="1040" width="692" height="118" rx="18" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+<rect x="54" y="1040" width="8" height="118" rx="3" fill="#16a34a"/>
+<circle cx="97" cy="1079" r="22" fill="#dbeafe"/><text x="97" y="1086" text-anchor="middle" fill="#1e40af" font-family="system-ui,sans-serif" font-size="20" font-weight="700">07</text>
+<text x="137" y="1083" fill="#0f172a" font-family="system-ui,sans-serif" font-size="25" font-weight="700">Deliver with status</text>
+<text x="137" y="1122" fill="#475569" font-family="system-ui,sans-serif" font-size="17">Passed / failed / not_run, each separately</text>
+</g>
+<text x="54" y="1238" fill="#64748b" font-size="15" font-family="system-ui,sans-serif">Arrows show explanation order, not measured execution time.</text>
+</svg>

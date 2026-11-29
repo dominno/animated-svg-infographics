@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1276" viewBox="0 0 800 1276" role="img" aria-labelledby="title description">
+<title id="title">YOUR FIRST INFOGRAPHIC</title><desc id="description">Install once, prompt an agent, inspect the output, share with care. 1: Install skill. npx skills@1.9.0 add dominno/animated-svg-infographics. 2: Describe the diagram. Ask Claude Code, Codex or Cursor for a small scene. 3: Create scene.json. Review names, relationships and evidence markers. 4: Validate. python asvg.py validate scene.json. 5: Build. python asvg.py build scene.json --out output. 6: Inspect. Open static.svg and index.html; optional Chromium QA. 7: Share. Choose SVG/HTML and include any required caveats</desc>
+<rect width="800" height="1276" fill="#f8fafc"/>
+<rect x="0" y="0" width="800" height="12" fill="#2563eb"/>
+<text x="54" y="69" fill="#2563eb" font-size="15" font-weight="700" letter-spacing="3.3" font-family="system-ui,sans-serif">ANIMATED SVG INFOGRAPHICS</text>
+<text x="54" y="118" fill="#0f172a" font-size="33" font-weight="800" font-family="system-ui,sans-serif">YOUR FIRST INFOGRAPHIC</text>
+<text x="54" y="154" fill="#475569" font-size="18" font-family="system-ui,sans-serif">Install once, prompt an agent, inspect the output, share with care</text>
+<g fill="none" stroke="#64748b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M400 300 V313"/><path d="m391 303 9 10 9 -10"/>
+<path d="M400 444 V457"/><path d="m391 447 9 10 9 -10"/>
+<path d="M400 588 V601"/><path d="m391 591 9 10 9 -10"/>
+<path d="M400 732 V745"/><path d="m391 735 9 10 9 -10"/>
+<path d="M400 876 V889"/><path d="m391 879 9 10 9 -10"/>
+<path d="M400 1020 V1033"/><path d="m391 1023 9 10 9 -10"/>
+</g>
+<g>
+<rect x="54" y="176" width="692" height="118" rx="18" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+<rect x="54" y="176" width="8" height="118" rx="3" fill="#2563eb"/>
+<circle cx="97" cy="215" r="22" fill="#dbeafe"/><text x="97" y="222" text-anchor="middle" fill="#1e40af" font-family="system-ui,sans-serif" font-size="20" font-weight="700">01</text>
+<text x="137" y="219" fill="#0f172a" font-family="system-ui,sans-serif" font-size="25" font-weight="700">Install skill</text>
+<text x="137" y="258" fill="#475569" font-family="system-ui,sans-serif" font-size="17">npx skills@1.9.0 add dominno/animated-svg-infographics</text>
+</g>
+<g>
+<rect x="54" y="320" width="692" height="118" rx="18" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+<rect x="54" y="320" width="8" height="118" rx="3" fill="#7c3aed"/>
+<circle cx="97" cy="359" r="22" fill="#dbeafe"/><text x="97" y="366" text-anchor="middle" fill="#1e40af" font-family="system-ui,sans-serif" font-size="20" font-weight="700">02</text>
+<text x="137" y="363" fill="#0f172a" font-family="system-ui,sans-serif" font-size="25" font-weight="700">Describe the diagram</text>
+<text x="137" y="402" fill="#475569" font-family="system-ui,sans-serif" font-size="17">Ask Claude Code, Codex or Cursor for a small scene</text>
+</g>
+<g>
+<rect x="54" y="464" width="692" height="118" rx="18" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+<rect x="54" y="464" width="8" height="118" rx="3" fill="#7c3aed"/>
+<circle cx="97" cy="503" r="22" fill="#dbeafe"/><text x="97" y="510" text-anchor="middle" fill="#1e40af" font-family="system-ui,sans-serif" font-size="20" font-weight="700">03</text>
+<text x="137" y="507" fill="#0f172a" font-family="system-ui,sans-serif" font-size="25" font-weight="700">Create scene.json</text>
+<text x="137" y="546" fill="#475569" font-family="system-ui,sans-serif" font-size="17">Review names, relationships and evidence markers</text>
+</g>
+<g>
+<rect x="54" y="608" width="692" height="118" rx="18" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+<rect x="54" y="608" width="8" height="118" rx="3" fill="#7c3aed"/>
+<circle cx="97" cy="647" r="22" fill="#dbeafe"/><text x="97" y="654" text-anchor="middle" fill="#1e40af" font-family="system-ui,sans-serif" font-size="20" font-weight="700">04</text>
+<text x="137" y="651" fill="#0f172a" font-family="system-ui,sans-serif" font-size="25" font-weight="700">Validate</text>
+<text x="137" y="690" fill="#475569" font-family="system-ui,sans-serif" font-size="17">python asvg.py validate scene.json</text>
+</g>
+<g>
+<rect x="54" y="752" width="692" height="118" rx="18" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+<rect x="54" y="752" width="8" height="118" rx="3" fill="#7c3aed"/>
+<circle cx="97" cy="791" r="22" fill="#dbeafe"/><text x="97" y="798" text-anchor="middle" fill="#1e40af" font-family="system-ui,sans-serif" font-size="20" font-weight="700">05</text>
+<text x="137" y="795" fill="#0f172a" font-family="system-ui,sans-serif" font-size="25" font-weight="700">Build</text>
+<text x="137" y="834" fill="#475569" font-family="system-ui,sans-serif" font-size="17">python asvg.py build scene.json --out output</text>
+</g>
+<g>
+<rect x="54" y="896" width="692" height="118" rx="18" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+<rect x="54" y="896" width="8" height="118" rx="3" fill="#7c3aed"/>
+<circle cx="97" cy="935" r="22" fill="#dbeafe"/><text x="97" y="942" text-anchor="middle" fill="#1e40af" font-family="system-ui,sans-serif" font-size="20" font-weight="700">06</text>
+<text x="137" y="939" fill="#0f172a" font-family="system-ui,sans-serif" font-size="25" font-weight="700">Inspect</text>
+<text x="137" y="978" fill="#475569" font-family="system-ui,sans-serif" font-size="17">Open static.svg and index.html; optional Chromium QA</text>
+</g>
+<g>
+<rect x="54" y="1040" width="692" height="118" rx="18" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+<rect x="54" y="1040" width="8" height="118" rx="3" fill="#16a34a"/>
+<circle cx="97" cy="1079" r="22" fill="#dbeafe"/><text x="97" y="1086" text-anchor="middle" fill="#1e40af" font-family="system-ui,sans-serif" font-size="20" font-weight="700">07</text>
+<text x="137" y="1083" fill="#0f172a" font-family="system-ui,sans-serif" font-size="25" font-weight="700">Share</text>
+<text x="137" y="1122" fill="#475569" font-family="system-ui,sans-serif" font-size="17">Choose SVG/HTML and include any required caveats</text>
+</g>
+<text x="54" y="1238" fill="#64748b" font-size="15" font-family="system-ui,sans-serif">Arrows show explanation order, not measured execution time.</text>
+</svg>

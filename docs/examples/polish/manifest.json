@@ -6,9 +6,9 @@
       "sha256": "81cc26ec3dc8bfa495071bdf0082dc2e905cd2210791a1b85582ecd64211747a"
     },
     {
-      "bytes": 33125,
+      "bytes": 34007,
       "path": "index.html",
-      "sha256": "c357f34a84a231be1677466657f2a758801ead19ad90d2ea2f2a3a48c5d4fc71"
+      "sha256": "aa974bf134db5e600a3cb0207cc3742c25d5fe445a8ac822e5eab55d9b632170"
     },
     {
       "bytes": 1599,
@@ -36,5 +36,5 @@
   "layout": "process",
   "scene_sha256": "ee2cfa39c0f6e0a50ebf0421b7741cc70d1be9a649e3ebfafe9b5f73e16e469b",
   "title": "Od zgłoszenia do zatwierdzonego rozwiązania",
-  "version": "0.2.0"
+  "version": "0.3.0"
 }

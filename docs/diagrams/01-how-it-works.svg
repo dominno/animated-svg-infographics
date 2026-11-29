@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1420" viewBox="0 0 800 1420" role="img" aria-labelledby="title description">
+<title id="title">HOW THE SKILL WORKS</title><desc id="description">From a natural-language request to a verified SVG infographic. 1: Brief. Audience, purpose, labels, and evidence. 2: AI agent + SKILL.md. Turn the brief into an explicit storyboard. 3: scene.json. Editable nodes, edges, source references. 4: Validation. Schema, graph, text and responsive fit. 5: Core layout + timeline. Deterministic geometry and animation beats. 6: Renderer adapters. Standalone SVG and responsive HTML. 7: Quality checks. Structural, browser and visual statuses. 8: Deliver. Files, editable scene, validation and caveats</desc>
+<rect width="800" height="1420" fill="#f8fafc"/>
+<rect x="0" y="0" width="800" height="12" fill="#2563eb"/>
+<text x="54" y="69" fill="#2563eb" font-size="15" font-weight="700" letter-spacing="3.3" font-family="system-ui,sans-serif">ANIMATED SVG INFOGRAPHICS</text>
+<text x="54" y="118" fill="#0f172a" font-size="33" font-weight="800" font-family="system-ui,sans-serif">HOW THE SKILL WORKS</text>
+<text x="54" y="154" fill="#475569" font-size="18" font-family="system-ui,sans-serif">From a natural-language request to a verified SVG infographic</text>
+<g fill="none" stroke="#64748b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M400 300 V313"/><path d="m391 303 9 10 9 -10"/>
+<path d="M400 444 V457"/><path d="m391 447 9 10 9 -10"/>
+<path d="M400 588 V601"/><path d="m391 591 9 10 9 -10"/>
+<path d="M400 732 V745"/><path d="m391 735 9 10 9 -10"/>
+<path d="M400 876 V889"/><path d="m391 879 9 10 9 -10"/>
+<path d="M400 1020 V1033"/><path d="m391 1023 9 10 9 -10"/>
+<path d="M400 1164 V1177"/><path d="m391 1167 9 10 9 -10"/>
+</g>
+<g>
+<rect x="54" y="176" width="692" height="118" rx="18" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+<rect x="54" y="176" width="8" height="118" rx="3" fill="#2563eb"/>
+<circle cx="97" cy="215" r="22" fill="#dbeafe"/><text x="97" y="222" text-anchor="middle" fill="#1e40af" font-family="system-ui,sans-serif" font-size="20" font-weight="700">01</text>
+<text x="137" y="219" fill="#0f172a" font-family="system-ui,sans-serif" font-size="25" font-weight="700">Brief</text>
+<text x="137" y="258" fill="#475569" font-family="system-ui,sans-serif" font-size="17">Audience, purpose, labels, and evidence</text>
+</g>
+<g>
+<rect x="54" y="320" width="692" height="118" rx="18" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+<rect x="54" y="320" width="8" height="118" rx="3" fill="#7c3aed"/>
+<circle cx="97" cy="359" r="22" fill="#dbeafe"/><text x="97" y="366" text-anchor="middle" fill="#1e40af" font-family="system-ui,sans-serif" font-size="20" font-weight="700">02</text>
+<text x="137" y="363" fill="#0f172a" font-family="system-ui,sans-serif" font-size="25" font-weight="700">AI agent + SKILL.md</text>
+<text x="137" y="402" fill="#475569" font-family="system-ui,sans-serif" font-size="17">Turn the brief into an explicit storyboard</text>
+</g>
+<g>
+<rect x="54" y="464" width="692" height="118" rx="18" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+<rect x="54" y="464" width="8" height="118" rx="3" fill="#7c3aed"/>
+<circle cx="97" cy="503" r="22" fill="#dbeafe"/><text x="97" y="510" text-anchor="middle" fill="#1e40af" font-family="system-ui,sans-serif" font-size="20" font-weight="700">03</text>
+<text x="137" y="507" fill="#0f172a" font-family="system-ui,sans-serif" font-size="25" font-weight="700">scene.json</text>
+<text x="137" y="546" fill="#475569" font-family="system-ui,sans-serif" font-size="17">Editable nodes, edges, source references</text>
+</g>
+<g>
+<rect x="54" y="608" width="692" height="118" rx="18" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+<rect x="54" y="608" width="8" height="118" rx="3" fill="#7c3aed"/>
+<circle cx="97" cy="647" r="22" fill="#dbeafe"/><text x="97" y="654" text-anchor="middle" fill="#1e40af" font-family="system-ui,sans-serif" font-size="20" font-weight="700">04</text>
+<text x="137" y="651" fill="#0f172a" font-family="system-ui,sans-serif" font-size="25" font-weight="700">Validation</text>
+<text x="137" y="690" fill="#475569" font-family="system-ui,sans-serif" font-size="17">Schema, graph, text and responsive fit</text>
+</g>
+<g>
+<rect x="54" y="752" width="692" height="118" rx="18" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+<rect x="54" y="752" width="8" height="118" rx="3" fill="#7c3aed"/>
+<circle cx="97" cy="791" r="22" fill="#dbeafe"/><text x="97" y="798" text-anchor="middle" fill="#1e40af" font-family="system-ui,sans-serif" font-size="20" font-weight="700">05</text>
+<text x="137" y="795" fill="#0f172a" font-family="system-ui,sans-serif" font-size="25" font-weight="700">Core layout + timeline</text>
+<text x="137" y="834" fill="#475569" font-family="system-ui,sans-serif" font-size="17">Deterministic geometry and animation beats</text>
+</g>
+<g>
+<rect x="54" y="896" width="692" height="118" rx="18" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+<rect x="54" y="896" width="8" height="118" rx="3" fill="#7c3aed"/>
+<circle cx="97" cy="935" r="22" fill="#dbeafe"/><text x="97" y="942" text-anchor="middle" fill="#1e40af" font-family="system-ui,sans-serif" font-size="20" font-weight="700">06</text>
+<text x="137" y="939" fill="#0f172a" font-family="system-ui,sans-serif" font-size="25" font-weight="700">Renderer adapters</text>
+<text x="137" y="978" fill="#475569" font-family="system-ui,sans-serif" font-size="17">Standalone SVG and responsive HTML</text>
+</g>
+<g>
+<rect x="54" y="1040" width="692" height="118" rx="18" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+<rect x="54" y="1040" width="8" height="118" rx="3" fill="#7c3aed"/>
+<circle cx="97" cy="1079" r="22" fill="#dbeafe"/><text x="97" y="1086" text-anchor="middle" fill="#1e40af" font-family="system-ui,sans-serif" font-size="20" font-weight="700">07</text>
+<text x="137" y="1083" fill="#0f172a" font-family="system-ui,sans-serif" font-size="25" font-weight="700">Quality checks</text>
+<text x="137" y="1122" fill="#475569" font-family="system-ui,sans-serif" font-size="17">Structural, browser and visual statuses</text>
+</g>
+<g>
+<rect x="54" y="1184" width="692" height="118" rx="18" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+<rect x="54" y="1184" width="8" height="118" rx="3" fill="#16a34a"/>
+<circle cx="97" cy="1223" r="22" fill="#dbeafe"/><text x="97" y="1230" text-anchor="middle" fill="#1e40af" font-family="system-ui,sans-serif" font-size="20" font-weight="700">08</text>
+<text x="137" y="1227" fill="#0f172a" font-family="system-ui,sans-serif" font-size="25" font-weight="700">Deliver</text>
+<text x="137" y="1266" fill="#475569" font-family="system-ui,sans-serif" font-size="17">Files, editable scene, validation and caveats</text>
+</g>
+<text x="54" y="1382" fill="#64748b" font-size="15" font-family="system-ui,sans-serif">Arrows show explanation order, not measured execution time.</text>
+</svg>

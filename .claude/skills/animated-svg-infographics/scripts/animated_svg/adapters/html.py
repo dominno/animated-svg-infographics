@@ -73,6 +73,7 @@ This notice does not license user-supplied scene content, data, or source materi
     <div class="asvg-control-row">
       <button id="asvg-play" type="button" aria-label="{text(ui['playFromStart'])}">{text(ui['play'])}</button>
       <button id="asvg-overview" type="button" class="asvg-secondary">{text(ui['overview'])}</button>
+      <button id="asvg-step" type="button" class="asvg-secondary" aria-label="{text(ui['nextStepAria'])}">{text(ui['nextStep'])}</button>
       <input id="asvg-timeline" type="range" min="0" max="{scene.duration}" step="0.01"
              value="{scene.duration}" aria-label="{text(ui['timelineAria'])}">
     </div>

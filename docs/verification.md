@@ -1,5 +1,25 @@
 # Verification record
 
+## 0.3.0 development changes — 2026-11-29
+
+This iteration adds six editable documentation SVG explainers,
+manual Next step navigation in HTML, and optional GIF export.
+It does **not** add an arbitrary storyboard format, new graph layouts,
+or a hosted demo. See [feature progress](feature-progress.md) and
+[visual guide](diagrams/README.md).
+
+The GIF adapter was exercised against a small generated-style HTML fixture:
+a decodable 450×160 looping GIF with 17 frames was produced using local Chromium.
+This does not validate the whole installed package or its complex example
+animation. Documentation diagrams were generated from their editable JSON
+models; the automated reproducibility check is in the test suite.
+
+**Pending for this revision:** full installed-package unit/integration run,
+real Chromium inspection of all production examples, hosted CI results, and
+visual review of all new documentation diagrams. Previous 0.2.0 results
+below must not be reinterpreted as a 0.3.0 pass.
+
+
 ## 0.2.0 implementation — 2026-11-29
 
 The audit follow-up preserves the pure core, the two existing ports, and the

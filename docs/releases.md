@@ -6,6 +6,16 @@ A version string in source is not evidence that a GitHub Release, tag, or succes
 CI run exists. Consult the actual [releases](https://github.com/dominno/animated-svg-infographics/releases)
 and [verification record](verification.md).
 
+## 0.3.0 — development source, not a tagged release
+
+- Visual documentation now includes six standalone SVG explainers and editable
+  JSON models under [docs/diagrams](diagrams/README.md).
+- HTML adds `Next step` navigation over absolute-time beat endpoints.
+- Optional `asvg.py export ... --format gif` uses Chromium/Playwright and Pillow.
+  It is independent of the installed standard-library generation path.
+- See the [verification record](verification.md); no stable tag or claim of
+  completed hosted CI is implied.
+
 ## Source snapshots
 
 | Generator | Immutable source commit | Verification status |

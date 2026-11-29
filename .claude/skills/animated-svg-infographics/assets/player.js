@@ -10,6 +10,7 @@
   });
   const playButton = document.getElementById("asvg-play");
   const overviewButton = document.getElementById("asvg-overview");
+  const stepButton = document.getElementById("asvg-step");
   const slider = document.getElementById("asvg-timeline");
   const clock = document.getElementById("asvg-time");
   const status = document.getElementById("asvg-status");
@@ -35,6 +36,9 @@
   const clamp = number => Math.max(0, Math.min(1, number));
   const progress = (t, beat) => clamp((t - beat.start) / beat.duration);
   const smooth = number => number * number * (3 - 2 * number);
+  const stepStops = [...new Set([0, ...specification.beats.map(beat =>
+    Math.min(duration, beat.start + beat.duration)), duration])]
+    .filter(Number.isFinite).sort((a, b) => a - b);
 
   function applyAt(seconds) {
     if (typeof seconds !== "number" || !Number.isFinite(seconds)) {
@@ -106,6 +110,14 @@
     renderAt(duration);
   }
 
+  function nextStep() {
+    // All state is reconstructed from absolute time; stepping never resumes
+    // a previous requestAnimationFrame or accumulates transforms.
+    const reference = time >= duration - 0.001 ? 0 : time;
+    const next = stepStops.find(value => value > reference + 0.001);
+    renderAt(next === undefined ? duration : next);
+  }
+
   function tick(now) {
     if (!playing) return;
     applyAt((now - origin) / 1000);
@@ -136,11 +148,12 @@
 
   playButton.addEventListener("click", () => playing ? pause() : play());
   overviewButton.addEventListener("click", showStatic);
+  if (stepButton) stepButton.addEventListener("click", nextStep);
   slider.addEventListener("input", () => renderAt(Number(slider.value)));
   preference.addEventListener("change", preferenceChanged);
   window.addEventListener("beforeprint", showStatic);
   document.addEventListener("visibilitychange", () => { if (document.hidden) pause(); });
-  window.infographic = Object.freeze({durationSeconds: duration, renderAt, showStatic, play, pause,
+  window.infographic = Object.freeze({durationSeconds: duration, renderAt, showStatic, nextStep, play, pause,
     getTime: () => time, isPlaying: () => playing});
   showStatic();
   preferenceChanged();

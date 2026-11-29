@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1132" viewBox="0 0 800 1132" role="img" aria-labelledby="title description">
+<title id="title">HEXAGONAL ARCHITECTURE</title><desc id="description">One domain model, dependency direction toward a pure core. 1: CLI (composition root). Wires the use case to concrete adapters. 2: Application use case. Orchestrates validation, rendering and bundles. 3: Renderer + storage ports. Small protocols defined around domain values. 4: Pure core. Scene, validation, layout, absolute-time beats. 5: SVG / HTML / filesystem. Adapters implement rendering and persistence. 6: Optional browser inspector. Observes output; never required for building</desc>
+<rect width="800" height="1132" fill="#f8fafc"/>
+<rect x="0" y="0" width="800" height="12" fill="#2563eb"/>
+<text x="54" y="69" fill="#2563eb" font-size="15" font-weight="700" letter-spacing="3.3" font-family="system-ui,sans-serif">ANIMATED SVG INFOGRAPHICS</text>
+<text x="54" y="118" fill="#0f172a" font-size="33" font-weight="800" font-family="system-ui,sans-serif">HEXAGONAL ARCHITECTURE</text>
+<text x="54" y="154" fill="#475569" font-size="18" font-family="system-ui,sans-serif">One domain model, dependency direction toward a pure core</text>
+<g fill="none" stroke="#64748b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M400 300 V313"/><path d="m391 303 9 10 9 -10"/>
+<path d="M400 444 V457"/><path d="m391 447 9 10 9 -10"/>
+<path d="M400 588 V601"/><path d="m391 591 9 10 9 -10"/>
+<path d="M400 732 V745"/><path d="m391 735 9 10 9 -10"/>
+<path d="M400 876 V889"/><path d="m391 879 9 10 9 -10"/>
+</g>
+<g>
+<rect x="54" y="176" width="692" height="118" rx="18" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+<rect x="54" y="176" width="8" height="118" rx="3" fill="#2563eb"/>
+<circle cx="97" cy="215" r="22" fill="#dbeafe"/><text x="97" y="222" text-anchor="middle" fill="#1e40af" font-family="system-ui,sans-serif" font-size="20" font-weight="700">01</text>
+<text x="137" y="219" fill="#0f172a" font-family="system-ui,sans-serif" font-size="25" font-weight="700">CLI (composition root)</text>
+<text x="137" y="258" fill="#475569" font-family="system-ui,sans-serif" font-size="17">Wires the use case to concrete adapters</text>
+</g>
+<g>
+<rect x="54" y="320" width="692" height="118" rx="18" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+<rect x="54" y="320" width="8" height="118" rx="3" fill="#7c3aed"/>
+<circle cx="97" cy="359" r="22" fill="#dbeafe"/><text x="97" y="366" text-anchor="middle" fill="#1e40af" font-family="system-ui,sans-serif" font-size="20" font-weight="700">02</text>
+<text x="137" y="363" fill="#0f172a" font-family="system-ui,sans-serif" font-size="25" font-weight="700">Application use case</text>
+<text x="137" y="402" fill="#475569" font-family="system-ui,sans-serif" font-size="17">Orchestrates validation, rendering and bundles</text>
+</g>
+<g>
+<rect x="54" y="464" width="692" height="118" rx="18" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+<rect x="54" y="464" width="8" height="118" rx="3" fill="#7c3aed"/>
+<circle cx="97" cy="503" r="22" fill="#dbeafe"/><text x="97" y="510" text-anchor="middle" fill="#1e40af" font-family="system-ui,sans-serif" font-size="20" font-weight="700">03</text>
+<text x="137" y="507" fill="#0f172a" font-family="system-ui,sans-serif" font-size="25" font-weight="700">Renderer + storage ports</text>
+<text x="137" y="546" fill="#475569" font-family="system-ui,sans-serif" font-size="17">Small protocols defined around domain values</text>
+</g>
+<g>
+<rect x="54" y="608" width="692" height="118" rx="18" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+<rect x="54" y="608" width="8" height="118" rx="3" fill="#7c3aed"/>
+<circle cx="97" cy="647" r="22" fill="#dbeafe"/><text x="97" y="654" text-anchor="middle" fill="#1e40af" font-family="system-ui,sans-serif" font-size="20" font-weight="700">04</text>
+<text x="137" y="651" fill="#0f172a" font-family="system-ui,sans-serif" font-size="25" font-weight="700">Pure core</text>
+<text x="137" y="690" fill="#475569" font-family="system-ui,sans-serif" font-size="17">Scene, validation, layout, absolute-time beats</text>
+</g>
+<g>
+<rect x="54" y="752" width="692" height="118" rx="18" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+<rect x="54" y="752" width="8" height="118" rx="3" fill="#7c3aed"/>
+<circle cx="97" cy="791" r="22" fill="#dbeafe"/><text x="97" y="798" text-anchor="middle" fill="#1e40af" font-family="system-ui,sans-serif" font-size="20" font-weight="700">05</text>
+<text x="137" y="795" fill="#0f172a" font-family="system-ui,sans-serif" font-size="25" font-weight="700">SVG / HTML / filesystem</text>
+<text x="137" y="834" fill="#475569" font-family="system-ui,sans-serif" font-size="17">Adapters implement rendering and persistence</text>
+</g>
+<g>
+<rect x="54" y="896" width="692" height="118" rx="18" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+<rect x="54" y="896" width="8" height="118" rx="3" fill="#16a34a"/>
+<circle cx="97" cy="935" r="22" fill="#dbeafe"/><text x="97" y="942" text-anchor="middle" fill="#1e40af" font-family="system-ui,sans-serif" font-size="20" font-weight="700">06</text>
+<text x="137" y="939" fill="#0f172a" font-family="system-ui,sans-serif" font-size="25" font-weight="700">Optional browser inspector</text>
+<text x="137" y="978" fill="#475569" font-family="system-ui,sans-serif" font-size="17">Observes output; never required for building</text>
+</g>
+<text x="54" y="1094" fill="#64748b" font-size="15" font-family="system-ui,sans-serif">Arrows show explanation order, not measured execution time.</text>
+</svg>

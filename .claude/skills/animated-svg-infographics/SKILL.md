@@ -132,14 +132,23 @@ Do not weaken requirements or tests to make a failure disappear. Stop and report
 an unresolved defect if the budget is exhausted or a repeated failure produces
 no new evidence. Keep factual uncertainty distinct from rendering defects.
 
+## Optional output conversion
+
+When the user requests GIF, build the trusted HTML player first and use the
+optional `asvg.py export index.html --format gif --out preview.gif` command.
+It requires Pillow, Playwright, and Chromium and does **not** make browser or visual
+QA pass automatically. Inspect decoded GIF frames and report any unavailable
+dependencies. A manually stepped explanation is available in the HTML player
+through `Next step`; this walks timeline beats without changing the domain scene.
+
 ## 7. Deliver and explain usage
 
 Provide links to the requested files, the editable scene, and the static fallback.
 Explain which file fits the destination and summarize verified limitations.
 Keep numeric and factual caveats with the graphic's accompanying explanation.
-Do not claim video, GIF, narration, arbitrary SVG import, or external icon support;
-these features are outside this runtime. The repository's developer-only GIF
-preview tool samples this player and does not add an installed export command.
+Do not claim video, narration, arbitrary SVG import, or external icon support;
+these features are outside this runtime. GIF export is optional and is implemented
+as a separate adapter, not part of the standard-library build path.
 
 Use `assets/evaluations.json` for representative task checks when changing the
 skill. Prefer a small, focused regression over repeated broad testing after the

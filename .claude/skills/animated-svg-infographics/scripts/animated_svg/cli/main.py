@@ -66,6 +66,13 @@ def parser() -> argparse.ArgumentParser:
     inspect = commands.add_parser("inspect", help="Optional real-browser checks and frame captures")
     inspect.add_argument("html", type=Path)
     inspect.add_argument("--out", type=Path, required=True)
+    export = commands.add_parser("export", help="Export trusted generated HTML to a looping GIF (optional dependencies)")
+    export.add_argument("html", type=Path)
+    export.add_argument("--format", choices=["gif"], default="gif")
+    export.add_argument("--out", type=Path, required=True)
+    export.add_argument("--fps", type=int, default=12)
+    export.add_argument("--hold", type=float, default=0.8, help="Final overview hold in seconds")
+    export.add_argument("--force", action="store_true", help="Replace an existing GIF")
     doctor = commands.add_parser("doctor", help="Report core and optional browser requirements")
     doctor.add_argument("--json", action="store_true")
     return result
@@ -105,6 +112,11 @@ def main(argv=None) -> int:
             report = inspect_document(args.html, args.out)
             print(json_text(report).rstrip())
             return {"passed": 0, "failed": 2, "not_run": 3}[report["status"]]
+        elif args.command == "export":
+            from ..adapters.gif_export import export_gif
+            result = export_gif(args.html, args.out, fps=args.fps,
+                                hold_seconds=args.hold, overwrite=args.force)
+            print(json_text(result).rstrip())
         elif args.command == "doctor":
             report = {"version": __version__, "python": sys.version.split()[0], "core": "available",
                       "runtime_dependencies": "Python standard library only",
