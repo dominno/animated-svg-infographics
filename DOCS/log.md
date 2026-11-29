@@ -245,3 +245,7 @@ and its evidence artifact for the remote verification outcome.
   regression suite still require end-to-end verification.
 - Existing docs process GIF remains available; this remains a development
   snapshot until hosted CI and external security/reporting gates are closed.
+
+- Final hosted Actions observation: run 46321019147 finished with failure
+  before any steps in checked Chromium and installer jobs (both step counts 0).
+  No hosted matrix pass is claimed; local 10-test v2 verification is separate.

@@ -24,6 +24,14 @@ The sample network contains 214 points and 300 paths based on a fixed seed; thos
 
 The full release gate still requires the existing Python 3.10/3.12 and Windows/Linux matrix, two-version CLI compatibility, supported-agent copied installation, complete Chrome inspection, and final review of the GIF/README preview and security reporting route.
 
+## Hosted CI status after publication
+
+[GitHub Actions run 46321019147](https://github.com/dominno/animated-svg-infographics/actions/runs/46321019147)
+for the post-demo documentation commit finished as **failed**. Direct job-step
+queries for both the Chromium and Skills CLI installer jobs returned **zero
+executed steps**. This run produced **no hosted Python, browser, or installation
+test verdict**. The previously reported 10 local v2 tests remain independent.
+
 ## Published demonstration and manifest evidence
 
 The checked-in [bento sample](examples/bento/) contains exactly six files:
