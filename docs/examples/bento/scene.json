@@ -1,0 +1,282 @@
+{
+  "animations": [
+    {
+      "duration": 0.65,
+      "effect": "fade",
+      "start": 0,
+      "target": "network"
+    },
+    {
+      "duration": 4.7,
+      "effect": "stagger",
+      "start": 0.25,
+      "target": "network"
+    },
+    {
+      "duration": 3.2,
+      "effect": "draw",
+      "start": 1.4,
+      "target": "network"
+    },
+    {
+      "duration": 0.9,
+      "effect": "rise",
+      "start": 0.5,
+      "target": "skills"
+    },
+    {
+      "duration": 2.5,
+      "effect": "stagger",
+      "start": 1.2,
+      "target": "skills"
+    },
+    {
+      "duration": 0.75,
+      "effect": "rise",
+      "start": 0.9,
+      "target": "activity"
+    },
+    {
+      "duration": 2.3,
+      "effect": "grow",
+      "start": 1.8,
+      "target": "activity"
+    },
+    {
+      "duration": 0.75,
+      "effect": "rise",
+      "start": 1.4,
+      "target": "distribution"
+    },
+    {
+      "duration": 2.2,
+      "effect": "grow",
+      "start": 2.2,
+      "target": "distribution"
+    },
+    {
+      "duration": 0.75,
+      "effect": "rise",
+      "start": 1.6,
+      "target": "completion"
+    },
+    {
+      "duration": 2.5,
+      "effect": "grow",
+      "start": 2.5,
+      "target": "completion"
+    },
+    {
+      "duration": 0.75,
+      "effect": "rise",
+      "start": 1.8,
+      "target": "counter"
+    },
+    {
+      "duration": 2.9,
+      "effect": "count-up",
+      "start": 2.7,
+      "target": "counter"
+    },
+    {
+      "duration": 1.1,
+      "effect": "fade",
+      "start": 2.1,
+      "target": "milestones"
+    }
+  ],
+  "description": "Illustrative seven-panel overview: components, relationships, formats, activity and progress. All figures are fictional.",
+  "duration": 7.8,
+  "layout": {
+    "columns": 12,
+    "gap": 16,
+    "padding": 26,
+    "row_height": 220,
+    "type": "bento"
+  },
+  "panels": [
+    {
+      "data": {
+        "clusters": [
+          {
+            "count": 30,
+            "label": "core"
+          },
+          {
+            "count": 68,
+            "label": "skills"
+          },
+          {
+            "count": 44,
+            "label": "plugins"
+          },
+          {
+            "count": 32,
+            "label": "tools"
+          },
+          {
+            "count": 40,
+            "label": "examples"
+          }
+        ],
+        "links": 300,
+        "seed": 272
+      },
+      "grid": {
+        "col": 1,
+        "col_span": 8,
+        "row": 1,
+        "row_span": 2
+      },
+      "id": "network",
+      "title": "01  Ecosystem • connected components",
+      "type": "network"
+    },
+    {
+      "data": {
+        "items": [
+          "PDF",
+          "DOCX",
+          "Slides",
+          "Charts",
+          "Apps",
+          "Testing"
+        ]
+      },
+      "grid": {
+        "col": 9,
+        "col_span": 4,
+        "row": 1,
+        "row_span": 1
+      },
+      "id": "skills",
+      "title": "02  Building blocks",
+      "type": "tiles"
+    },
+    {
+      "data": {
+        "items": [
+          {
+            "label": "Mon",
+            "value": 34
+          },
+          {
+            "label": "Tue",
+            "value": 63
+          },
+          {
+            "label": "Wed",
+            "value": 47
+          },
+          {
+            "label": "Thu",
+            "value": 82
+          },
+          {
+            "label": "Fri",
+            "value": 71
+          },
+          {
+            "label": "Sat",
+            "value": 38
+          }
+        ]
+      },
+      "grid": {
+        "col": 9,
+        "col_span": 4,
+        "row": 2,
+        "row_span": 1
+      },
+      "id": "activity",
+      "title": "03  Weekly activity",
+      "type": "bars"
+    },
+    {
+      "data": {
+        "center": "100%",
+        "segments": [
+          {
+            "label": "Core",
+            "value": 31
+          },
+          {
+            "label": "Skills",
+            "value": 27
+          },
+          {
+            "label": "Tools",
+            "value": 22
+          },
+          {
+            "label": "Docs",
+            "value": 20
+          }
+        ]
+      },
+      "grid": {
+        "col": 1,
+        "col_span": 3,
+        "row": 3,
+        "row_span": 1
+      },
+      "id": "distribution",
+      "title": "04  Example composition",
+      "type": "donut"
+    },
+    {
+      "data": {
+        "caption": "Illustrative review completion",
+        "maximum": 100,
+        "value": 76
+      },
+      "grid": {
+        "col": 4,
+        "col_span": 3,
+        "row": 3,
+        "row_span": 1
+      },
+      "id": "completion",
+      "title": "05  Quality gate",
+      "type": "progress"
+    },
+    {
+      "data": {
+        "caption": "Demonstration value, not a live metric",
+        "value": 347000
+      },
+      "grid": {
+        "col": 7,
+        "col_span": 3,
+        "row": 3,
+        "row_span": 1
+      },
+      "id": "counter",
+      "title": "06  Example total",
+      "type": "counter"
+    },
+    {
+      "data": {
+        "items": [
+          "Research",
+          "Design",
+          "Build",
+          "Review"
+        ]
+      },
+      "grid": {
+        "col": 10,
+        "col_span": 3,
+        "row": 3,
+        "row_span": 1
+      },
+      "id": "milestones",
+      "title": "07  Delivery workflow",
+      "type": "list"
+    }
+  ],
+  "theme": "editorial",
+  "title": "Developer Ecosystem in Motion",
+  "version": 2,
+  "width": 1440
+}
