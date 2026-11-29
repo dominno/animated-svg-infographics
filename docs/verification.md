@@ -1,5 +1,30 @@
 # Verification record
 
+## Third-round hardening (0.3.1) — 2026-11-29
+
+Five critical review perspectives examined export safety, decoded animation
+evidence, the architecture explanation, regression coverage, and open-source
+release readiness. The complete repository suite is **not** claimed as passed.
+
+- **Local isolated Chromium/Pillow smoke:** a verified synthetic 480×160 player
+  produced a nine-frame GIF. The decoded GIF was checked for dimensions, timing,
+  and loop output.
+- **Negative export cases:** a forged manifest updated to match a modified
+  JavaScript body, an incorrect manifest hash, and a missing manifest were each
+  rejected before browser execution. No GIF was produced for these cases.
+- **Source verification:** the new exporter code was syntax-checked with Python.
+  All six SVG documentation diagrams were reproduced from their models; the
+  architecture diagram has no fake dependency arrows.
+- **Not completed:** full repo unit suite, actual generated-example Chromium
+  inspection, hosted GitHub Actions, and manual frame review. The isolated
+  harness is not evidence that these ran.
+
+The implementation commit is [`54a379a279258e283519df42c0fc64b9ad557d64`](https://github.com/dominno/animated-svg-infographics/commit/54a379a279258e283519df42c0fc64b9ad557d64).
+Its [GitHub Actions run 46280559817](https://github.com/dominno/animated-svg-infographics/actions/runs/46280559817)
+completed with five failed jobs, each with **zero executed steps**.
+It supplies no hosted test pass, failure trace from Python, or Chromium QA evidence.
+
+
 ## 0.3.0 development changes — 2026-11-29
 
 This iteration adds six editable documentation SVG explainers,

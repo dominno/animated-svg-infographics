@@ -185,3 +185,8 @@ and its evidence artifact for the remote verification outcome.
   byte-for-byte after correcting the architecture role map and the claim
   in the first graphic's subtitle. The architecture figure contains no
   misleading sequential dependency paths.
+
+- Published the 0.3.1 implementation on main at 54a379a279258e283519df42c0fc64b9ad557d64.
+  Verified the remote main ref and commit tree; GitHub Actions run 46280559817
+  showed zero executed steps across five failing jobs.
+  Added the source-pinned installation command and CI observation to docs.
