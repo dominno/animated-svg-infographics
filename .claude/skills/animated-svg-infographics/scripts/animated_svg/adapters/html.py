@@ -7,7 +7,21 @@ from animated_svg.core.models import Composition, Beat
 from animated_svg.adapters.presentation import script_json, seconds, text, theme_variables, translations
 from animated_svg.adapters.svg import SvgRenderer
 
-_ASSETS = Path(__file__).resolve().parents[3] / "assets"
+_SKILL = Path(__file__).resolve().parents[3]
+_ASSETS = _SKILL / "assets"
+
+
+def _source_link(source):
+    return (f'<a href="{text(source.url)}" rel="noreferrer noopener" '
+            f'target="_blank" data-source-id="{text(source.id)}">{text(source.title)}</a>')
+
+
+def _node_evidence(node, sources, ui):
+    references = ''.join(f'<li>{_source_link(sources[source_id])}</li>'
+                         for source_id in node.source_ids)
+    source_list = f'<ul>{references}</ul>' if references else ''
+    return (f'<li data-provenance-node="{text(node.id)}"><strong>{text(node.label)}</strong>: '
+            f'{text(ui["evidence"][node.evidence])}{source_list}</li>')
 
 
 class HtmlRenderer:
@@ -21,15 +35,21 @@ class HtmlRenderer:
                             "beats": [asdict(beat) for beat in beats]})
         css = (_ASSETS / "player.css").read_text(encoding="utf-8")
         javascript = (_ASSETS / "player.js").read_text(encoding="utf-8")
-        evidence = ''.join(f'<li><strong>{text(node.label)}</strong>: '
-                           f'{text(ui["evidence"][node.evidence])}</li>' for node in scene.nodes)
-        sources = ''.join(f'<li><a href="{text(source.url)}" rel="noreferrer noopener" '
-                         f'target="_blank">{text(source.title)}</a></li>' for source in scene.sources)
+        license_notice = (_SKILL / "LICENSE").read_text(encoding="utf-8").strip()
+        sources_by_id = {source.id: source for source in scene.sources}
+        evidence = ''.join(_node_evidence(node, sources_by_id, ui) for node in scene.nodes)
+        sources = ''.join(f'<li>{_source_link(source)}</li>' for source in scene.sources)
         source_list = f'<ol>{sources}</ol>' if sources else f'<p>{text(ui["noSources"])}</p>'
         return f'''<!doctype html>
 <html lang="{text(scene.language)}">
 <head>
 <meta charset="utf-8">
+<!--
+License for the embedded animated-svg-infographics player JavaScript and CSS.
+This notice does not license user-supplied scene content, data, or source material.
+
+{license_notice}
+-->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="{'dark' if scene.theme != 'light' else 'light'}">
 <title>{text(scene.title)}</title>

@@ -64,3 +64,31 @@ and reduced motion. Record concrete errors with an element ID or evidence path.
 
 Use the optional `inspect` CLI for supported browser checks. If dependencies are
 missing, retain the generated bundle and report which checks remain unperformed.
+
+## Inspection report identity and limits
+
+The browser report (format 2) records SHA-256 and byte counts for the captured
+HTML, animated SVG, scene, and manifest, plus the inspector/package versions.
+Chromium receives those captured bytes; an input change during inspection is
+recorded and prevents a passed result. Each saved frame has its own hash and time
+or clock description. Keep reports with the exact inspected bundle and rerun
+inspection after edits. The deterministic build-time `validation.json` is not
+rewritten by inspection.
+
+Expected node, edge, label, and motion-target inventories come from scene data.
+Empty or missing DOM collections fail; comparison scenes legitimately have no
+edges. Motion checks compare two actual token positions inside every flow beat.
+Text/title bounds and label/card collisions are measured, but those checks do not
+judge whether the explanation is easy to follow or whether every crossing is clear.
+
+The standalone SVG is measured independently of the HTML player. An additional
+`<img>` check verifies loading and captures frames at elapsed times. Because an
+image does not expose its internal SVG DOM, `img_animation_measurement` remains
+`not_run`: inspect those frames yourself. Screenshot time can drift; a successful
+load is not a motion or readability pass. A local Chromium result also does not
+establish behavior in every GitHub preview, browser, converter, or assistive tool.
+
+Check the visible title, labels, detail text, and captions for necessary caveats.
+Descriptions, evidence statuses, and source records in SVG metadata are not a
+visible citation footer. The HTML content-status section exposes per-node links;
+standalone SVG sharing requires an accompanying caption or visible qualification.

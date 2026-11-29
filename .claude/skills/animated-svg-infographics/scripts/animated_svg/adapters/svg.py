@@ -4,7 +4,7 @@ import json
 import math
 import re
 
-from animated_svg.core.layout import (DETAIL_FONT_SIZE, DETAIL_LINE_HEIGHT,
+from animated_svg.core.layout import (DETAIL_FONT_SIZE, DETAIL_LINE_HEIGHT, EDGE_FONT_SIZE,
                                       LABEL_FONT_SIZE, LABEL_LINE_HEIGHT,
                                       NODE_PADDING, TITLE_FONT_SIZE,
                                       TITLE_LINE_HEIGHT)
@@ -66,6 +66,7 @@ class SvgRenderer:
             f'<svg xmlns="http://www.w3.org/2000/svg" id="{p}-root" class="asvg-svg" '
             f'viewBox="0 0 {composition.width} {composition.height}" '
             f'width="{composition.width}" height="{composition.height}" '
+            f'lang="{text(scene.language)}" xml:lang="{text(scene.language)}" '
             f'role="img" aria-labelledby="{p}-title {p}-desc" '
             f'data-asvg-variant="{p}">',
             f'<title id="{p}-title">{text(scene.title)}</title>',
@@ -88,7 +89,7 @@ class SvgRenderer:
         parts.append(f'<g id="{p}-connections">')
         for edge in composition.edges:
             target = "edge-" + edge.edge.id
-            parts.append(f'<path id="{p}-{target}" class="asvg-edge" data-motion-target="{target}" '
+            parts.append(f'<path id="{p}-path-{edge.edge.id}" class="asvg-edge" data-motion-target="{target}" '
                          f'pathLength="1" d="{_polyline(edge.points)}"/>')
             parts.append(f'<polygon id="{p}-head-{edge.edge.id}" class="asvg-arrow" '
                          f'data-arrow-for="{target}" points="{_arrow(edge.points)}"/>')
@@ -142,7 +143,7 @@ class SvgRenderer:
 {root} .asvg-detail{{font-size:{DETAIL_FONT_SIZE}px;fill:{palette['muted']}}}
 {root} .asvg-edge{{fill:none;stroke:{palette['line']};stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0}}
 {root} .asvg-arrow{{fill:{palette['line']}}}
-{root} .asvg-edge-label{{font-size:13px;font-weight:500;fill:{palette['muted']};stroke:{palette['background']};stroke-width:5;stroke-linejoin:round;paint-order:stroke}}
+{root} .asvg-edge-label{{font-size:{EDGE_FONT_SIZE}px;font-weight:500;fill:{palette['muted']};stroke:{palette['background']};stroke-width:5;stroke-linejoin:round;paint-order:stroke}}
 {root} .asvg-pulse{{fill:{palette['accent']};stroke:{palette['surface']};stroke-width:2;opacity:0}}
 """
 
@@ -158,8 +159,8 @@ class SvgRenderer:
             if beat.effect == "reveal":
                 css.append(f"{selector}{{animation:{p}-reveal {timing} ease-out}}")
             elif beat.effect == "draw":
-                css.append(f"{selector}{{animation:{p}-draw {timing} ease-in-out}}")
                 edge_id = beat.target.removeprefix("edge-")
+                css.append(f"#{p}-path-{edge_id}{{animation:{p}-draw {timing} ease-in-out}}")
                 end = number(beat.start + beat.duration)
                 css.append(f"#{p}-head-{edge_id},#{p}-edge-label-{edge_id}{{animation:{p}-fade .12s {end}s 1 both}}")
             elif beat.effect == "flow" and beat.target in edge_by_id:

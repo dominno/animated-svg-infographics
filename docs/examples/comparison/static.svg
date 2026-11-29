@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="asvg-root" class="asvg-svg" viewBox="0 0 1120 640" width="1120" height="640" lang="en" xml:lang="en" role="img" aria-labelledby="asvg-title asvg-desc" data-asvg-variant="asvg">
+<title id="asvg-title">Choose how to share the explanation</title>
+<desc id="asvg-desc">An illustrative comparison of three delivery formats. The options are peers rather than sequential stages.</desc>
+<metadata>{&quot;description&quot;: &quot;An illustrative comparison of three delivery formats. The options are peers rather than sequential stages.&quot;, &quot;duration&quot;: 4.0, &quot;edges&quot;: [], &quot;height&quot;: 640, &quot;language&quot;: &quot;en&quot;, &quot;layout&quot;: &quot;comparison&quot;, &quot;nodes&quot;: [{&quot;detail&quot;: &quot;A complete vector overview for reading without motion.&quot;, &quot;evidence&quot;: &quot;illustrative&quot;, &quot;id&quot;: &quot;static&quot;, &quot;label&quot;: &quot;Static SVG&quot;, &quot;source_ids&quot;: []}, {&quot;detail&quot;: &quot;A finite CSS animation in a standalone vector file.&quot;, &quot;evidence&quot;: &quot;illustrative&quot;, &quot;id&quot;: &quot;animated&quot;, &quot;label&quot;: &quot;Animated SVG&quot;, &quot;source_ids&quot;: []}, {&quot;detail&quot;: &quot;An opt-in player with pause, seeking, and a compact layout.&quot;, &quot;evidence&quot;: &quot;illustrative&quot;, &quot;id&quot;: &quot;interactive&quot;, &quot;label&quot;: &quot;Interactive HTML&quot;, &quot;source_ids&quot;: []}], &quot;sources&quot;: [], &quot;theme&quot;: &quot;dark&quot;, &quot;title&quot;: &quot;Choose how to share the explanation&quot;, &quot;width&quot;: 1120}</metadata>
+<style>
+#asvg-root{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;color:#f2f5fc}
+#asvg-root .asvg-background{fill:#101727}
+#asvg-root text{fill:#f2f5fc}
+#asvg-root .asvg-title{font-size:28px;font-weight:650;letter-spacing:-0.5px}
+#asvg-root .asvg-eyebrow{font-size:10px;font-weight:600;letter-spacing:1.6px;fill:#b9c5dc}
+#asvg-root .asvg-header-rule{stroke:#3b4b66;stroke-width:1}
+#asvg-root .asvg-node-box{fill:#1b263b;stroke:#3b4b66;stroke-width:1.5}
+#asvg-root .asvg-label{font-size:18px;font-weight:600}
+#asvg-root .asvg-detail{font-size:14px;fill:#b9c5dc}
+#asvg-root .asvg-edge{fill:none;stroke:#8c9bb7;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0}
+#asvg-root .asvg-arrow{fill:#8c9bb7}
+#asvg-root .asvg-edge-label{font-size:13px;font-weight:500;fill:#b9c5dc;stroke:#101727;stroke-width:5;stroke-linejoin:round;paint-order:stroke}
+#asvg-root .asvg-pulse{fill:#a6c5ff;stroke:#1b263b;stroke-width:2;opacity:0}
+</style>
+<rect class="asvg-background" width="1120" height="640"/>
+<text class="asvg-eyebrow" x="32" y="20">COMPARISON / SVG INFOGRAPHIC</text>
+<text class="asvg-title"><tspan x="32" y="48">Choose how to share the explanation</tspan></text>
+<path class="asvg-header-rule" d="M32 72H1088"/>
+<g id="asvg-connections">
+</g>
+<g id="asvg-nodes">
+<g id="asvg-node-static" class="asvg-node" data-node-id="static" data-motion-target="node-static" aria-label="Static SVG: A complete vector overview for reading without motion.">
+<rect data-node-box="" class="asvg-node-box" x="68" y="130" width="440" height="112" rx="12"/>
+<text class="asvg-label" data-node-text=""><tspan x="88" y="168">Static SVG</tspan></text>
+<text class="asvg-detail" data-node-text=""><tspan x="88" y="202">A complete vector overview for reading</tspan><tspan x="88" y="222">without motion.</tspan></text>
+</g>
+<g id="asvg-node-animated" class="asvg-node" data-node-id="animated" data-motion-target="node-animated" aria-label="Animated SVG: A finite CSS animation in a standalone vector file.">
+<rect data-node-box="" class="asvg-node-box" x="612" y="130" width="440" height="112" rx="12"/>
+<text class="asvg-label" data-node-text=""><tspan x="632" y="168">Animated SVG</tspan></text>
+<text class="asvg-detail" data-node-text=""><tspan x="632" y="202">A finite CSS animation in a standalone</tspan><tspan x="632" y="222">vector file.</tspan></text>
+</g>
+<g id="asvg-node-interactive" class="asvg-node" data-node-id="interactive" data-motion-target="node-interactive" aria-label="Interactive HTML: An opt-in player with pause, seeking, and a compact layout.">
+<rect data-node-box="" class="asvg-node-box" x="340" y="330" width="440" height="112" rx="12"/>
+<text class="asvg-label" data-node-text=""><tspan x="360" y="368">Interactive HTML</tspan></text>
+<text class="asvg-detail" data-node-text=""><tspan x="360" y="402">An opt-in player with pause, seeking, and a</tspan><tspan x="360" y="422">compact layout.</tspan></text>
+</g>
+</g>
+</svg>

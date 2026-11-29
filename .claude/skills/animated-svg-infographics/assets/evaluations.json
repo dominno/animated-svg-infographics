@@ -90,6 +90,32 @@
         "The unresolved defect and available evidence are reported.",
         "Requirements and assertions are not weakened to manufacture a pass."
       ]
+    },
+    {
+      "id": "alternative-branches",
+      "prompt": "Explain a workflow with accepted and rejected outcomes in one animation.",
+      "fixture": "examples/process.json",
+      "checks": [
+        "The explanation identifies branches as alternatives, not one execution taking both paths.",
+        "Node and edge ordering is intentional; animation timing is not a measured process duration."
+      ]
+    },
+    {
+      "id": "dense-flow",
+      "prompt": "Review a scene near the eight-node/twelve-edge limit at both two and five seconds.",
+      "checks": [
+        "Inspect actual flow frames and the complete overview; record the chosen duration and any unclear routes.",
+        "Do not treat finite timing or valid geometry as proof of perceptual clarity.",
+        "Split the scene or use seeking when individual flows cannot be followed."
+      ]
+    },
+    {
+      "id": "source-visibility",
+      "prompt": "Deliver a sourced infographic with a qualification that must stay visible when the SVG is shared alone.",
+      "checks": [
+        "HTML displays source links for the relevant node, not merely a disconnected bibliography.",
+        "Keep the essential qualification in visible details or a delivered caption; metadata is not a citation footer."
+      ]
     }
   ]
 }

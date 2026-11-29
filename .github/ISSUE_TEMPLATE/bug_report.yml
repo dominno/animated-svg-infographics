@@ -1,0 +1,34 @@
+name: Bug report
+description: Report a reproducible generation, installation, or rendering defect.
+body:
+  - type: markdown
+    attributes:
+      value: "For security-sensitive reports, follow SECURITY.md. Remove confidential content before sharing a scene."
+  - type: input
+    id: version
+    attributes:
+      label: Generator version and source commit
+      placeholder: "asvg.py --version and the full commit, if known"
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Operating system, Python, browser/viewer, installation method.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal reproduction
+      description: Include the exact command and a small non-sensitive scene or steps.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Expected and actual result
+      description: Include diagnostics, inspection status, and a relevant frame for visual defects.
+    validations:
+      required: true

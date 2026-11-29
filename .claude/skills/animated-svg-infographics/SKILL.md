@@ -51,6 +51,9 @@ starts with the complete overview and waits for the user to play.
 Classify each node's evidence as `illustrative`, `user-provided`, or `sourced`.
 For a sourced node, attach resolvable `source_ids` and a source title and URL.
 Record the exact source or user statement used for factual labels in the brief.
+HTML displays the source mapping per node. SVG preserves it in metadata; keep
+essential qualifications in visible node details or a caption, because metadata
+and descriptions are not a visible source footer.
 
 The validator checks provenance structure, not whether a source is true or
 supports the claim. Verify factual claims separately when needed. Preserve
@@ -66,6 +69,10 @@ do not request or retain private chain-of-thought logs.
 State the communication purpose of each stage: introduce elements, connect them,
 show activity, and leave a complete overview. Put nodes in the intended reading
 order. Label branches and feedback edges when direction alone is insufficient.
+Edges are highlighted in their input order, including alternative branches.
+Explain that overview sequence; it does not simulate a chosen process outcome.
+For dense graphs, prefer a five-second duration, shorter labels, or multiple
+scenes, and review actual flow frames before declaring the motion readable.
 
 Use the existing layouts and motion vocabulary. Read [style and motion](references/style.md).
 Begin from `assets/examples/process.json`, `architecture.json`,
@@ -102,6 +109,9 @@ transitions, final state, narrow layout, readable labels, connector directions,
 feedback paths, and reduced-motion behavior. Check that play, pause, and seeking
 work in the HTML player. The same time must reconstruct the same state after
 seeking backward; include a sequence such as 3 → 1 → 3 seconds.
+Keep the report with the exact bundle it identifies by SHA-256; regenerate the
+inspection after changing any input. An image-embedding load result does not
+establish that the animation is visually legible.
 
 Distinguish structural validation, browser measurements, and visual judgment.
 Only mark a check passed when it was performed and the evidence supports it.
@@ -128,7 +138,8 @@ Provide links to the requested files, the editable scene, and the static fallbac
 Explain which file fits the destination and summarize verified limitations.
 Keep numeric and factual caveats with the graphic's accompanying explanation.
 Do not claim video, GIF, narration, arbitrary SVG import, or external icon support;
-these features are outside this runtime.
+these features are outside this runtime. The repository's developer-only GIF
+preview tool samples this player and does not add an installed export command.
 
 Use `assets/evaluations.json` for representative task checks when changing the
 skill. Prefer a small, focused regression over repeated broad testing after the

@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<!--
+License for the embedded animated-svg-infographics player JavaScript and CSS.
+This notice does not license user-supplied scene content, data, or source material.
+
+MIT License
+
+Copyright (c) 2026 Dominik Szopa
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Od zgłoszenia do zatwierdzonego rozwiązania</title>
+<style>:root{--background:#f7f9fd;--surface:#ffffff;--ink:#17253e;--muted:#53637b;--line:#7c8da7;--border:#cbd5e4;--accent:#2856cf;--soft:#e8eefc}
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: var(--background); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+#asvg-player { max-width: 1200px; margin: 0 auto; padding: 28px; }
+.asvg-introduction { padding: 0 32px; }
+.asvg-introduction p { max-width: 78ch; margin: 0 0 12px; color: var(--muted); }
+.asvg-stage { width: 100%; }
+.asvg-stage svg { display: block; width: 100%; height: auto; }
+.asvg-compact { display: none; max-width: 460px; margin: 0 auto; }
+.asvg-controls { max-width: 760px; margin: 16px auto 0; padding: 20px 0 12px; border-top: 1px solid var(--border); }
+.asvg-timeline-label { display: flex; justify-content: space-between; gap: 16px; margin-bottom: 10px; }
+.asvg-timeline-label output { font-variant-numeric: tabular-nums; color: var(--muted); }
+.asvg-control-row { display: flex; gap: 10px; align-items: center; }
+.asvg-control-row input { flex: 1; min-width: 60px; height: 40px; accent-color: var(--accent); }
+.asvg-control-row button { min-height: 44px; min-width: 76px; border: 1px solid var(--accent); border-radius: 8px; padding: 8px 15px; color: var(--background); background: var(--accent); font: inherit; font-weight: 600; cursor: pointer; }
+.asvg-control-row button.asvg-secondary { color: var(--ink); border-color: var(--border); background: var(--surface); }
+.asvg-control-row button:disabled { opacity: .55; cursor: default; }
+button:focus-visible, input:focus-visible, summary:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+#asvg-status { margin: 8px 0 0; color: var(--muted); font-size: 13px; }
+.asvg-provenance { max-width: 760px; margin: 12px auto 0; padding: 16px 0; color: var(--muted); border-top: 1px solid var(--border); }
+.asvg-provenance summary { color: var(--ink); cursor: pointer; }
+.asvg-provenance p, .asvg-provenance li { font-size: 14px; overflow-wrap: anywhere; }
+.asvg-provenance a { color: var(--accent); }
+.asvg-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+@media (max-width: 939px) {
+  #asvg-player { padding: 20px; }
+  .asvg-introduction { padding: 0; max-width: 600px; margin: 0 auto; }
+  .asvg-wide { display: none; }
+  .asvg-compact { display: block; }
+}
+@media (max-width: 420px) {
+  #asvg-player { padding: 12px; }
+  .asvg-control-row { flex-wrap: wrap; }
+  .asvg-control-row input { flex-basis: 100%; }
+}
+@media print {
+  .asvg-controls, .asvg-provenance { display: none; }
+}
+</style>
+</head>
+<body>
+<main id="asvg-player">
+  <header class="asvg-introduction">
+    <h1 class="asvg-sr-only">Od zgłoszenia do zatwierdzonego rozwiązania</h1>
+    <p>Przykładowy proces z polskimi znakami, dłuższymi etykietami i powrotem do poprawy rozwiązania po przeglądzie.</p>
+  </header>
+  <section class="asvg-stage" aria-label="Animowany diagram">
+    <div class="asvg-wide"><svg xmlns="http://www.w3.org/2000/svg" id="wide-root" class="asvg-svg" viewBox="0 0 1120 850" width="1120" height="850" lang="pl" xml:lang="pl" role="img" aria-labelledby="wide-title wide-desc" data-asvg-variant="wide">
+<title id="wide-title">Od zgłoszenia do zatwierdzonego rozwiązania</title>
+<desc id="wide-desc">Przykładowy proces z polskimi znakami, dłuższymi etykietami i powrotem do poprawy rozwiązania po przeglądzie.</desc>
+<metadata>{&quot;description&quot;: &quot;Przykładowy proces z polskimi znakami, dłuższymi etykietami i powrotem do poprawy rozwiązania po przeglądzie.&quot;, &quot;duration&quot;: 4.5, &quot;edges&quot;: [{&quot;from_id&quot;: &quot;zgloszenie&quot;, &quot;id&quot;: &quot;zgloszenie-przygotowanie&quot;, &quot;label&quot;: &quot;&quot;, &quot;to_id&quot;: &quot;przygotowanie&quot;}, {&quot;from_id&quot;: &quot;przygotowanie&quot;, &quot;id&quot;: &quot;przygotowanie-przeglad&quot;, &quot;label&quot;: &quot;&quot;, &quot;to_id&quot;: &quot;przeglad&quot;}, {&quot;from_id&quot;: &quot;przeglad&quot;, &quot;id&quot;: &quot;przeglad-przekazanie&quot;, &quot;label&quot;: &quot;Akceptacja&quot;, &quot;to_id&quot;: &quot;przekazanie&quot;}, {&quot;from_id&quot;: &quot;przeglad&quot;, &quot;id&quot;: &quot;przeglad-przygotowanie&quot;, &quot;label&quot;: &quot;Do poprawy&quot;, &quot;to_id&quot;: &quot;przygotowanie&quot;}], &quot;height&quot;: 640, &quot;language&quot;: &quot;pl&quot;, &quot;layout&quot;: &quot;process&quot;, &quot;nodes&quot;: [{&quot;detail&quot;: &quot;Zapisz oczekiwany rezultat i kryteria odbioru.&quot;, &quot;evidence&quot;: &quot;illustrative&quot;, &quot;id&quot;: &quot;zgloszenie&quot;, &quot;label&quot;: &quot;Zgłoszenie klienta&quot;, &quot;source_ids&quot;: []}, {&quot;detail&quot;: &quot;Wprowadź zmianę i sprawdź jej zachowanie.&quot;, &quot;evidence&quot;: &quot;illustrative&quot;, &quot;id&quot;: &quot;przygotowanie&quot;, &quot;label&quot;: &quot;Przygotowanie rozwiązania&quot;, &quot;source_ids&quot;: []}, {&quot;detail&quot;: &quot;Zweryfikuj działanie, czytelność i zgodność z opisem.&quot;, &quot;evidence&quot;: &quot;illustrative&quot;, &quot;id&quot;: &quot;przeglad&quot;, &quot;label&quot;: &quot;Niezależny przegląd&quot;, &quot;source_ids&quot;: []}, {&quot;detail&quot;: &quot;Udostępnij sprawdzone rozwiązanie i potrzebne wskazówki.&quot;, &quot;evidence&quot;: &quot;illustrative&quot;, &quot;id&quot;: &quot;przekazanie&quot;, &quot;label&quot;: &quot;Gotowe do przekazania&quot;, &quot;source_ids&quot;: []}], &quot;sources&quot;: [], &quot;theme&quot;: &quot;light&quot;, &quot;title&quot;: &quot;Od zgłoszenia do zatwierdzonego rozwiązania&quot;, &quot;width&quot;: 1120}</metadata>
+<style>
+#wide-root{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;color:#17253e}
+#wide-root .asvg-background{fill:#f7f9fd}
+#wide-root text{fill:#17253e}
+#wide-root .asvg-title{font-size:28px;font-weight:650;letter-spacing:-0.5px}
+#wide-root .asvg-eyebrow{font-size:10px;font-weight:600;letter-spacing:1.6px;fill:#53637b}
+#wide-root .asvg-header-rule{stroke:#cbd5e4;stroke-width:1}
+#wide-root .asvg-node-box{fill:#ffffff;stroke:#cbd5e4;stroke-width:1.5}
+#wide-root .asvg-label{font-size:18px;font-weight:600}
+#wide-root .asvg-detail{font-size:14px;fill:#53637b}
+#wide-root .asvg-edge{fill:none;stroke:#7c8da7;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0}
+#wide-root .asvg-arrow{fill:#7c8da7}
+#wide-root .asvg-edge-label{font-size:13px;font-weight:500;fill:#53637b;stroke:#f7f9fd;stroke-width:5;stroke-linejoin:round;paint-order:stroke}
+#wide-root .asvg-pulse{fill:#2856cf;stroke:#ffffff;stroke-width:2;opacity:0}
+</style>
+<rect class="asvg-background" width="1120" height="850"/>
+<text class="asvg-eyebrow" x="32" y="20">PROCES / INFOGRAFIKA SVG</text>
+<text class="asvg-title"><tspan x="32" y="48">Od zgłoszenia do zatwierdzonego rozwiązania</tspan></text>
+<path class="asvg-header-rule" d="M32 72H1088"/>
+<g id="wide-connections">
+<path id="wide-path-zgloszenie-przygotowanie" class="asvg-edge" data-motion-target="edge-zgloszenie-przygotowanie" pathLength="1" d="M290.6667 304 L394.6667 304"/>
+<polygon id="wide-head-zgloszenie-przygotowanie" class="asvg-arrow" data-arrow-for="edge-zgloszenie-przygotowanie" points="394.6667,304 385.6667,308 385.6667,300"/>
+<path id="wide-path-przygotowanie-przeglad" class="asvg-edge" data-motion-target="edge-przygotowanie-przeglad" pathLength="1" d="M653.3333 304 L757.3333 304"/>
+<polygon id="wide-head-przygotowanie-przeglad" class="asvg-arrow" data-arrow-for="edge-przygotowanie-przeglad" points="757.3333,304 748.3333,308 748.3333,300"/>
+<path id="wide-path-przeglad-przekazanie" class="asvg-edge" data-motion-target="edge-przeglad-przekazanie" pathLength="1" d="M777.3333 382 L777.3333 414 L1046 414 L1046 542 L161.3333 542 L161.3333 574"/>
+<polygon id="wide-head-przeglad-przekazanie" class="asvg-arrow" data-arrow-for="edge-przeglad-przekazanie" points="161.3333,574 157.3333,565 165.3333,565"/>
+<text id="wide-edge-label-przeglad-przekazanie" class="asvg-edge-label" data-edge-label-for="edge-przeglad-przekazanie" x="911.6667" y="406" text-anchor="middle">Akceptacja</text>
+<path id="wide-path-przeglad-przygotowanie" class="asvg-edge" data-motion-target="edge-przeglad-przygotowanie" pathLength="1" d="M777.3333 382 L777.3333 446 L1052 446 L1052 194 L559.1111 194 L559.1111 226"/>
+<polygon id="wide-head-przeglad-przygotowanie" class="asvg-arrow" data-arrow-for="edge-przeglad-przygotowanie" points="559.1111,226 555.1111,217 563.1111,217"/>
+<text id="wide-edge-label-przeglad-przygotowanie" class="asvg-edge-label" data-edge-label-for="edge-przeglad-przygotowanie" x="914.6667" y="438" text-anchor="middle">Do poprawy</text>
+</g>
+<g id="wide-nodes">
+<g id="wide-node-zgloszenie" class="asvg-node" data-node-id="zgloszenie" data-motion-target="node-zgloszenie" aria-label="Zgłoszenie klienta: Zapisz oczekiwany rezultat i kryteria odbioru.">
+<rect data-node-box="" class="asvg-node-box" x="32" y="226" width="258.6667" height="156" rx="12"/>
+<text class="asvg-label" data-node-text=""><tspan x="52" y="264">Zgłoszenie klienta</tspan></text>
+<text class="asvg-detail" data-node-text=""><tspan x="52" y="298">Zapisz oczekiwany</tspan><tspan x="52" y="318">rezultat i kryteria</tspan><tspan x="52" y="338">odbioru.</tspan></text>
+</g>
+<g id="wide-node-przygotowanie" class="asvg-node" data-node-id="przygotowanie" data-motion-target="node-przygotowanie" aria-label="Przygotowanie rozwiązania: Wprowadź zmianę i sprawdź jej zachowanie.">
+<rect data-node-box="" class="asvg-node-box" x="394.6667" y="226" width="258.6667" height="156" rx="12"/>
+<text class="asvg-label" data-node-text=""><tspan x="414.6667" y="264">Przygotowanie</tspan><tspan x="414.6667" y="288">rozwiązania</tspan></text>
+<text class="asvg-detail" data-node-text=""><tspan x="414.6667" y="322">Wprowadź zmianę i</tspan><tspan x="414.6667" y="342">sprawdź jej</tspan><tspan x="414.6667" y="362">zachowanie.</tspan></text>
+</g>
+<g id="wide-node-przeglad" class="asvg-node" data-node-id="przeglad" data-motion-target="node-przeglad" aria-label="Niezależny przegląd: Zweryfikuj działanie, czytelność i zgodność z opisem.">
+<rect data-node-box="" class="asvg-node-box" x="757.3333" y="226" width="258.6667" height="156" rx="12"/>
+<text class="asvg-label" data-node-text=""><tspan x="777.3333" y="264">Niezależny</tspan><tspan x="777.3333" y="288">przegląd</tspan></text>
+<text class="asvg-detail" data-node-text=""><tspan x="777.3333" y="322">Zweryfikuj działanie,</tspan><tspan x="777.3333" y="342">czytelność i zgodność z</tspan><tspan x="777.3333" y="362">opisem.</tspan></text>
+</g>
+<g id="wide-node-przekazanie" class="asvg-node" data-node-id="przekazanie" data-motion-target="node-przekazanie" aria-label="Gotowe do przekazania: Udostępnij sprawdzone rozwiązanie i potrzebne wskazówki.">
+<rect data-node-box="" class="asvg-node-box" x="32" y="574" width="258.6667" height="156" rx="12"/>
+<text class="asvg-label" data-node-text=""><tspan x="52" y="612">Gotowe do</tspan><tspan x="52" y="636">przekazania</tspan></text>
+<text class="asvg-detail" data-node-text=""><tspan x="52" y="670">Udostępnij sprawdzone</tspan><tspan x="52" y="690">rozwiązanie i potrzebne</tspan><tspan x="52" y="710">wskazówki.</tspan></text>
+</g>
+</g>
+<circle id="wide-pulse-zgloszenie-przygotowanie" class="asvg-pulse" data-motion-target="pulse-zgloszenie-przygotowanie" data-path-target="edge-zgloszenie-przygotowanie" cx="0" cy="0" r="5" opacity="0" aria-hidden="true"/>
+<circle id="wide-pulse-przygotowanie-przeglad" class="asvg-pulse" data-motion-target="pulse-przygotowanie-przeglad" data-path-target="edge-przygotowanie-przeglad" cx="0" cy="0" r="5" opacity="0" aria-hidden="true"/>
+<circle id="wide-pulse-przeglad-przekazanie" class="asvg-pulse" data-motion-target="pulse-przeglad-przekazanie" data-path-target="edge-przeglad-przekazanie" cx="0" cy="0" r="5" opacity="0" aria-hidden="true"/>
+<circle id="wide-pulse-przeglad-przygotowanie" class="asvg-pulse" data-motion-target="pulse-przeglad-przygotowanie" data-path-target="edge-przeglad-przygotowanie" cx="0" cy="0" r="5" opacity="0" aria-hidden="true"/>
+</svg>
+</div>
+    <div class="asvg-compact"><svg xmlns="http://www.w3.org/2000/svg" id="compact-root" class="asvg-svg" viewBox="0 0 360 1348" width="360" height="1348" lang="pl" xml:lang="pl" role="img" aria-labelledby="compact-title compact-desc" data-asvg-variant="compact">
+<title id="compact-title">Od zgłoszenia do zatwierdzonego rozwiązania</title>
+<desc id="compact-desc">Przykładowy proces z polskimi znakami, dłuższymi etykietami i powrotem do poprawy rozwiązania po przeglądzie.</desc>
+<metadata>{&quot;description&quot;: &quot;Przykładowy proces z polskimi znakami, dłuższymi etykietami i powrotem do poprawy rozwiązania po przeglądzie.&quot;, &quot;duration&quot;: 4.5, &quot;edges&quot;: [{&quot;from_id&quot;: &quot;zgloszenie&quot;, &quot;id&quot;: &quot;zgloszenie-przygotowanie&quot;, &quot;label&quot;: &quot;&quot;, &quot;to_id&quot;: &quot;przygotowanie&quot;}, {&quot;from_id&quot;: &quot;przygotowanie&quot;, &quot;id&quot;: &quot;przygotowanie-przeglad&quot;, &quot;label&quot;: &quot;&quot;, &quot;to_id&quot;: &quot;przeglad&quot;}, {&quot;from_id&quot;: &quot;przeglad&quot;, &quot;id&quot;: &quot;przeglad-przekazanie&quot;, &quot;label&quot;: &quot;Akceptacja&quot;, &quot;to_id&quot;: &quot;przekazanie&quot;}, {&quot;from_id&quot;: &quot;przeglad&quot;, &quot;id&quot;: &quot;przeglad-przygotowanie&quot;, &quot;label&quot;: &quot;Do poprawy&quot;, &quot;to_id&quot;: &quot;przygotowanie&quot;}], &quot;height&quot;: 640, &quot;language&quot;: &quot;pl&quot;, &quot;layout&quot;: &quot;process&quot;, &quot;nodes&quot;: [{&quot;detail&quot;: &quot;Zapisz oczekiwany rezultat i kryteria odbioru.&quot;, &quot;evidence&quot;: &quot;illustrative&quot;, &quot;id&quot;: &quot;zgloszenie&quot;, &quot;label&quot;: &quot;Zgłoszenie klienta&quot;, &quot;source_ids&quot;: []}, {&quot;detail&quot;: &quot;Wprowadź zmianę i sprawdź jej zachowanie.&quot;, &quot;evidence&quot;: &quot;illustrative&quot;, &quot;id&quot;: &quot;przygotowanie&quot;, &quot;label&quot;: &quot;Przygotowanie rozwiązania&quot;, &quot;source_ids&quot;: []}, {&quot;detail&quot;: &quot;Zweryfikuj działanie, czytelność i zgodność z opisem.&quot;, &quot;evidence&quot;: &quot;illustrative&quot;, &quot;id&quot;: &quot;przeglad&quot;, &quot;label&quot;: &quot;Niezależny przegląd&quot;, &quot;source_ids&quot;: []}, {&quot;detail&quot;: &quot;Udostępnij sprawdzone rozwiązanie i potrzebne wskazówki.&quot;, &quot;evidence&quot;: &quot;illustrative&quot;, &quot;id&quot;: &quot;przekazanie&quot;, &quot;label&quot;: &quot;Gotowe do przekazania&quot;, &quot;source_ids&quot;: []}], &quot;sources&quot;: [], &quot;theme&quot;: &quot;light&quot;, &quot;title&quot;: &quot;Od zgłoszenia do zatwierdzonego rozwiązania&quot;, &quot;width&quot;: 1120}</metadata>
+<style>
+#compact-root{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;color:#17253e}
+#compact-root .asvg-background{fill:#f7f9fd}
+#compact-root text{fill:#17253e}
+#compact-root .asvg-title{font-size:28px;font-weight:650;letter-spacing:-0.5px}
+#compact-root .asvg-eyebrow{font-size:10px;font-weight:600;letter-spacing:1.6px;fill:#53637b}
+#compact-root .asvg-header-rule{stroke:#cbd5e4;stroke-width:1}
+#compact-root .asvg-node-box{fill:#ffffff;stroke:#cbd5e4;stroke-width:1.5}
+#compact-root .asvg-label{font-size:18px;font-weight:600}
+#compact-root .asvg-detail{font-size:14px;fill:#53637b}
+#compact-root .asvg-edge{fill:none;stroke:#7c8da7;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0}
+#compact-root .asvg-arrow{fill:#7c8da7}
+#compact-root .asvg-edge-label{font-size:13px;font-weight:500;fill:#53637b;stroke:#f7f9fd;stroke-width:5;stroke-linejoin:round;paint-order:stroke}
+#compact-root .asvg-pulse{fill:#2856cf;stroke:#ffffff;stroke-width:2;opacity:0}
+</style>
+<rect class="asvg-background" width="360" height="1348"/>
+<text class="asvg-eyebrow" x="32" y="20">PROCES / INFOGRAFIKA SVG</text>
+<text class="asvg-title"><tspan x="32" y="48">Od zgłoszenia</tspan><tspan x="32" y="82">do</tspan><tspan x="32" y="116">zatwierdzonego</tspan><tspan x="32" y="150">rozwiązania</tspan></text>
+<path class="asvg-header-rule" d="M32 174H328"/>
+<g id="compact-connections">
+<path id="compact-path-zgloszenie-przygotowanie" class="asvg-edge" data-motion-target="edge-zgloszenie-przygotowanie" pathLength="1" d="M44 388 L44 420 L282 420 L282 452 L112 452 L112 516"/>
+<polygon id="compact-head-zgloszenie-przygotowanie" class="asvg-arrow" data-arrow-for="edge-zgloszenie-przygotowanie" points="112,516 108,507 116,507"/>
+<path id="compact-path-przygotowanie-przeglad" class="asvg-edge" data-motion-target="edge-przygotowanie-przeglad" pathLength="1" d="M144 672 L144 768"/>
+<polygon id="compact-head-przygotowanie-przeglad" class="asvg-arrow" data-arrow-for="edge-przygotowanie-przeglad" points="144,768 140,759 148,759"/>
+<path id="compact-path-przeglad-przekazanie" class="asvg-edge" data-motion-target="edge-przeglad-przekazanie" pathLength="1" d="M44 924 L44 956 L294 956 L294 1020 L144 1020 L144 1052"/>
+<polygon id="compact-head-przeglad-przekazanie" class="asvg-arrow" data-arrow-for="edge-przeglad-przekazanie" points="144,1052 140,1043 148,1043"/>
+<text id="compact-edge-label-przeglad-przekazanie" class="asvg-edge-label" data-edge-label-for="edge-przeglad-przekazanie" x="169" y="948" text-anchor="middle">Akceptacja</text>
+<path id="compact-path-przeglad-przygotowanie" class="asvg-edge" data-motion-target="edge-przeglad-przygotowanie" pathLength="1" d="M44 924 L44 988 L300 988 L300 484 L176 484 L176 516"/>
+<polygon id="compact-head-przeglad-przygotowanie" class="asvg-arrow" data-arrow-for="edge-przeglad-przygotowanie" points="176,516 172,507 180,507"/>
+<text id="compact-edge-label-przeglad-przygotowanie" class="asvg-edge-label" data-edge-label-for="edge-przeglad-przygotowanie" x="172" y="980" text-anchor="middle">Do poprawy</text>
+</g>
+<g id="compact-nodes">
+<g id="compact-node-zgloszenie" class="asvg-node" data-node-id="zgloszenie" data-motion-target="node-zgloszenie" aria-label="Zgłoszenie klienta: Zapisz oczekiwany rezultat i kryteria odbioru.">
+<rect data-node-box="" class="asvg-node-box" x="24" y="232" width="240" height="156" rx="12"/>
+<text class="asvg-label" data-node-text=""><tspan x="44" y="270">Zgłoszenie</tspan><tspan x="44" y="294">klienta</tspan></text>
+<text class="asvg-detail" data-node-text=""><tspan x="44" y="328">Zapisz oczekiwany</tspan><tspan x="44" y="348">rezultat i kryteria</tspan><tspan x="44" y="368">odbioru.</tspan></text>
+</g>
+<g id="compact-node-przygotowanie" class="asvg-node" data-node-id="przygotowanie" data-motion-target="node-przygotowanie" aria-label="Przygotowanie rozwiązania: Wprowadź zmianę i sprawdź jej zachowanie.">
+<rect data-node-box="" class="asvg-node-box" x="24" y="516" width="240" height="156" rx="12"/>
+<text class="asvg-label" data-node-text=""><tspan x="44" y="554">Przygotowanie</tspan><tspan x="44" y="578">rozwiązania</tspan></text>
+<text class="asvg-detail" data-node-text=""><tspan x="44" y="612">Wprowadź zmianę i</tspan><tspan x="44" y="632">sprawdź jej</tspan><tspan x="44" y="652">zachowanie.</tspan></text>
+</g>
+<g id="compact-node-przeglad" class="asvg-node" data-node-id="przeglad" data-motion-target="node-przeglad" aria-label="Niezależny przegląd: Zweryfikuj działanie, czytelność i zgodność z opisem.">
+<rect data-node-box="" class="asvg-node-box" x="24" y="768" width="240" height="156" rx="12"/>
+<text class="asvg-label" data-node-text=""><tspan x="44" y="806">Niezależny</tspan><tspan x="44" y="830">przegląd</tspan></text>
+<text class="asvg-detail" data-node-text=""><tspan x="44" y="864">Zweryfikuj działanie,</tspan><tspan x="44" y="884">czytelność i</tspan><tspan x="44" y="904">zgodność z opisem.</tspan></text>
+</g>
+<g id="compact-node-przekazanie" class="asvg-node" data-node-id="przekazanie" data-motion-target="node-przekazanie" aria-label="Gotowe do przekazania: Udostępnij sprawdzone rozwiązanie i potrzebne wskazówki.">
+<rect data-node-box="" class="asvg-node-box" x="24" y="1052" width="240" height="176" rx="12"/>
+<text class="asvg-label" data-node-text=""><tspan x="44" y="1090">Gotowe do</tspan><tspan x="44" y="1114">przekazania</tspan></text>
+<text class="asvg-detail" data-node-text=""><tspan x="44" y="1148">Udostępnij</tspan><tspan x="44" y="1168">sprawdzone</tspan><tspan x="44" y="1188">rozwiązanie i</tspan><tspan x="44" y="1208">potrzebne wskazówki.</tspan></text>
+</g>
+</g>
+<circle id="compact-pulse-zgloszenie-przygotowanie" class="asvg-pulse" data-motion-target="pulse-zgloszenie-przygotowanie" data-path-target="edge-zgloszenie-przygotowanie" cx="0" cy="0" r="5" opacity="0" aria-hidden="true"/>
+<circle id="compact-pulse-przygotowanie-przeglad" class="asvg-pulse" data-motion-target="pulse-przygotowanie-przeglad" data-path-target="edge-przygotowanie-przeglad" cx="0" cy="0" r="5" opacity="0" aria-hidden="true"/>
+<circle id="compact-pulse-przeglad-przekazanie" class="asvg-pulse" data-motion-target="pulse-przeglad-przekazanie" data-path-target="edge-przeglad-przekazanie" cx="0" cy="0" r="5" opacity="0" aria-hidden="true"/>
+<circle id="compact-pulse-przeglad-przygotowanie" class="asvg-pulse" data-motion-target="pulse-przeglad-przygotowanie" data-path-target="edge-przeglad-przygotowanie" cx="0" cy="0" r="5" opacity="0" aria-hidden="true"/>
+</svg>
+</div>
+  </section>
+  <section class="asvg-controls" aria-label="Sterowanie odtwarzaniem">
+    <div class="asvg-timeline-label">
+      <label for="asvg-timeline">Oś czasu</label>
+      <output id="asvg-time" for="asvg-timeline">4,5 / 4,5 s</output>
+    </div>
+    <div class="asvg-control-row">
+      <button id="asvg-play" type="button" aria-label="Odtwórz animację od początku">Odtwórz</button>
+      <button id="asvg-overview" type="button" class="asvg-secondary">Widok całości</button>
+      <input id="asvg-timeline" type="range" min="0" max="4.5" step="0.01"
+             value="4.5" aria-label="Oś czasu w sekundach">
+    </div>
+    <p id="asvg-status" role="status" aria-live="polite">Pełny widok</p>
+  </section>
+  <details class="asvg-provenance">
+    <summary>Treść i źródła</summary>
+    <p>Źródła pochodzą z opisu wejściowego. Ich zgodność z treścią i poprawność faktów wymagają osobnego sprawdzenia.</p>
+    <ul><li data-provenance-node="zgloszenie"><strong>Zgłoszenie klienta</strong>: Przykład ilustracyjny</li><li data-provenance-node="przygotowanie"><strong>Przygotowanie rozwiązania</strong>: Przykład ilustracyjny</li><li data-provenance-node="przeglad"><strong>Niezależny przegląd</strong>: Przykład ilustracyjny</li><li data-provenance-node="przekazanie"><strong>Gotowe do przekazania</strong>: Przykład ilustracyjny</li></ul>
+    <p>Nie podano źródeł zewnętrznych.</p>
+  </details>
+  <noscript><p>Cały diagram jest widoczny. Odtwarzanie wymaga obsługi JavaScript.</p></noscript>
+</main>
+<script id="asvg-data" type="application/json">{"durationSeconds":4.5,"language":"pl","ui":{"diagram":"Animowany diagram","controls":"Sterowanie odtwarzaniem","timeline":"Oś czasu","timelineAria":"Oś czasu w sekundach","play":"Odtwórz","pause":"Wstrzymaj","overview":"Widok całości","playFromStart":"Odtwórz animację od początku","playAnimation":"Odtwórz animację","pauseAnimation":"Wstrzymaj animację","complete":"Pełny widok","paused":"Wstrzymano","playing":"Odtwarzanie","reducedMotion":"Ograniczony ruch: użyj osi czasu lub widoku całości.","timeAria":"{time} z {duration} sekund","invalidTime":"Czas animacji musi być skończoną liczbą sekund","provenance":"Treść i źródła","provenanceNote":"Źródła pochodzą z opisu wejściowego. Ich zgodność z treścią i poprawność faktów wymagają osobnego sprawdzenia.","noSources":"Nie podano źródeł zewnętrznych.","noScript":"Cały diagram jest widoczny. Odtwarzanie wymaga obsługi JavaScript.","infographic":"INFOGRAFIKA SVG","layouts":{"process":"PROCES","architecture":"ARCHITEKTURA","comparison":"PORÓWNANIE"},"evidence":{"illustrative":"Przykład ilustracyjny","user-provided":"Podane przez użytkownika","sourced":"Podano odniesienia do źródeł"}},"beats":[{"target":"node-zgloszenie","effect":"reveal","start":0.0,"duration":0.36},{"target":"node-przygotowanie","effect":"reveal","start":0.36,"duration":0.36},{"target":"node-przeglad","effect":"reveal","start":0.72,"duration":0.36},{"target":"node-przekazanie","effect":"reveal","start":1.08,"duration":0.36},{"target":"edge-zgloszenie-przygotowanie","effect":"draw","start":1.575,"duration":0.40499999999999997},{"target":"edge-przygotowanie-przeglad","effect":"draw","start":1.7325,"duration":0.40499999999999997},{"target":"edge-przeglad-przekazanie","effect":"draw","start":1.8900000000000001,"duration":0.40499999999999997},{"target":"edge-przeglad-przygotowanie","effect":"draw","start":2.0475,"duration":0.40499999999999997},{"target":"pulse-zgloszenie-przygotowanie","effect":"flow","start":2.6999999999999997,"duration":0.2925},{"target":"pulse-przygotowanie-przeglad","effect":"flow","start":2.9924999999999997,"duration":0.2925},{"target":"pulse-przeglad-przekazanie","effect":"flow","start":3.2849999999999997,"duration":0.2925},{"target":"pulse-przeglad-przygotowanie","effect":"flow","start":3.5774999999999997,"duration":0.2925}]}</script>
+<script>/* One state function owns all visible motion. The playback clock is an adapter. */
+(() => {
+  "use strict";
+  const root = document.getElementById("asvg-player");
+  const specification = JSON.parse(document.getElementById("asvg-data").textContent);
+  const ui = specification.ui;
+  const duration = specification.durationSeconds;
+  const formatSeconds = number => number.toLocaleString(specification.language, {
+    minimumFractionDigits: 1, maximumFractionDigits: 1
+  });
+  const playButton = document.getElementById("asvg-play");
+  const overviewButton = document.getElementById("asvg-overview");
+  const slider = document.getElementById("asvg-timeline");
+  const clock = document.getElementById("asvg-time");
+  const status = document.getElementById("asvg-status");
+  const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const targets = new Map();
+  for (const element of root.querySelectorAll("[data-motion-target]")) {
+    const key = element.dataset.motionTarget;
+    if (!targets.has(key)) targets.set(key, []);
+    targets.get(key).push(element);
+  }
+  const arrows = Array.from(root.querySelectorAll("[data-arrow-for]"));
+  const labels = Array.from(root.querySelectorAll("[data-edge-label-for]"));
+  const pulsePaths = new Map();
+  for (const pulse of root.querySelectorAll("[data-path-target]")) {
+    const local = pulse.closest("svg");
+    const path = local.querySelector(`[data-motion-target="${pulse.dataset.pathTarget}"]`);
+    pulsePaths.set(pulse, {path, length: path.getTotalLength()});
+  }
+  let time = duration;
+  let playing = false;
+  let animationFrame = 0;
+  let origin = 0;
+  const clamp = number => Math.max(0, Math.min(1, number));
+  const progress = (t, beat) => clamp((t - beat.start) / beat.duration);
+  const smooth = number => number * number * (3 - 2 * number);
+
+  function applyAt(seconds) {
+    if (typeof seconds !== "number" || !Number.isFinite(seconds)) {
+      throw new TypeError(ui.invalidTime);
+    }
+    time = Math.max(0, Math.min(duration, seconds));
+    // Restore every property we own before deriving the requested state.
+    for (const [key, elements] of targets) {
+      for (const element of elements) {
+        element.style.opacity = key.startsWith("pulse-") ? "0" : "1";
+        element.style.transform = "none";
+        if (key.startsWith("edge-")) element.style.strokeDashoffset = "0";
+        if (key.startsWith("pulse-")) {
+          element.setAttribute("cx", "0");
+          element.setAttribute("cy", "0");
+        }
+      }
+    }
+    arrows.forEach(element => { element.style.opacity = "1"; });
+    labels.forEach(element => { element.style.opacity = "1"; });
+    for (const beat of specification.beats) {
+      const p = progress(time, beat);
+      for (const element of targets.get(beat.target) || []) {
+        if (beat.effect === "reveal") {
+          const eased = 1 - (1 - p) ** 3;
+          element.style.opacity = String(eased);
+          element.style.transform = `translateY(${8 * (1 - eased)}px)`;
+        } else if (beat.effect === "draw") {
+          element.style.strokeDashoffset = String(1 - smooth(p));
+        } else if (beat.effect === "flow" && p > 0 && p < 1) {
+          const geometry = pulsePaths.get(element);
+          if (geometry) {
+            const point = geometry.path.getPointAtLength(geometry.length * p);
+            element.setAttribute("cx", String(point.x));
+            element.setAttribute("cy", String(point.y));
+            element.style.opacity = "1";
+          }
+        }
+      }
+      if (beat.effect === "draw") {
+        const alpha = String(clamp((time - beat.start - beat.duration) / .12));
+        arrows.filter(element => element.dataset.arrowFor === beat.target)
+          .forEach(element => { element.style.opacity = alpha; });
+        labels.filter(element => element.dataset.edgeLabelFor === beat.target)
+          .forEach(element => { element.style.opacity = alpha; });
+      }
+    }
+    slider.value = String(time);
+    const current = formatSeconds(time), total = formatSeconds(duration);
+    slider.setAttribute("aria-valuetext", ui.timeAria.replace("{time}", current).replace("{duration}", total));
+    clock.textContent = `${current} / ${total} s`;
+  }
+
+  function pause() {
+    playing = false;
+    cancelAnimationFrame(animationFrame);
+    playButton.textContent = ui.play;
+    playButton.setAttribute("aria-label", time >= duration ? ui.playFromStart : ui.playAnimation);
+    status.textContent = preference.matches ? ui.reducedMotion :
+      time >= duration ? ui.complete : ui.paused;
+  }
+
+  function renderAt(seconds) {
+    applyAt(seconds);
+    pause();
+  }
+
+  function showStatic() {
+    renderAt(duration);
+  }
+
+  function tick(now) {
+    if (!playing) return;
+    applyAt((now - origin) / 1000);
+    if (time >= duration) pause();
+    else animationFrame = requestAnimationFrame(tick);
+  }
+
+  function play() {
+    if (preference.matches) {
+      showStatic();
+      return;
+    }
+    if (playing) return;
+    if (time >= duration) applyAt(0);
+    origin = performance.now() - time * 1000;
+    playing = true;
+    playButton.textContent = ui.pause;
+    playButton.setAttribute("aria-label", ui.pauseAnimation);
+    status.textContent = ui.playing;
+    animationFrame = requestAnimationFrame(tick);
+  }
+
+  function preferenceChanged() {
+    if (preference.matches) showStatic();
+    else pause();
+    playButton.disabled = preference.matches;
+  }
+
+  playButton.addEventListener("click", () => playing ? pause() : play());
+  overviewButton.addEventListener("click", showStatic);
+  slider.addEventListener("input", () => renderAt(Number(slider.value)));
+  preference.addEventListener("change", preferenceChanged);
+  window.addEventListener("beforeprint", showStatic);
+  document.addEventListener("visibilitychange", () => { if (document.hidden) pause(); });
+  window.infographic = Object.freeze({durationSeconds: duration, renderAt, showStatic, play, pause,
+    getTime: () => time, isPlaying: () => playing});
+  showStatic();
+  preferenceChanged();
+})();
+</script>
+</body>
+</html>

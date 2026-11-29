@@ -1,0 +1,21 @@
+name: Feature request
+description: Propose a focused improvement with an example task.
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Task and obstacle
+      description: Who is the infographic for, what must it explain, and what is difficult today?
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Desired result
+      description: Include a small example and how you would assess whether it works.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Current workaround or alternatives

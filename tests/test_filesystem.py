@@ -14,7 +14,8 @@ class FilesystemTests(unittest.TestCase):
         self.root = Path(self.tmp.name)
         self.store = FileArtifactStore()
         self.files = {"static.svg": "original", "manifest.json": json.dumps({
-            "generator": "animated-svg-infographics", "artifacts": [{"path": "static.svg"}]})}
+            "generator": "animated-svg-infographics", "format_version": 1,
+            "artifacts": [{"path": "static.svg"}]})}
 
     def test_existing_work_is_not_silently_replaced(self):
         out = self.root / "out"

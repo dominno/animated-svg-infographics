@@ -1,0 +1,40 @@
+{
+  "artifacts": [
+    {
+      "bytes": 12480,
+      "path": "animated.svg",
+      "sha256": "81cc26ec3dc8bfa495071bdf0082dc2e905cd2210791a1b85582ecd64211747a"
+    },
+    {
+      "bytes": 33125,
+      "path": "index.html",
+      "sha256": "c357f34a84a231be1677466657f2a758801ead19ad90d2ea2f2a3a48c5d4fc71"
+    },
+    {
+      "bytes": 1599,
+      "path": "scene.json",
+      "sha256": "ee2cfa39c0f6e0a50ebf0421b7741cc70d1be9a649e3ebfafe9b5f73e16e469b"
+    },
+    {
+      "bytes": 9222,
+      "path": "static.svg",
+      "sha256": "9779f39f39c6e91fb0f09cf675a03b36d551df1d8fb58886df6df66d45b7f9a0"
+    },
+    {
+      "bytes": 1087,
+      "path": "validation.json",
+      "sha256": "a39866e4394b91ca4ea1f00f321123cd7155c39431597b21c454386b7ef46a9d"
+    }
+  ],
+  "canvas": {
+    "height": 850,
+    "width": 1120
+  },
+  "duration_seconds": 4.5,
+  "format_version": 1,
+  "generator": "animated-svg-infographics",
+  "layout": "process",
+  "scene_sha256": "ee2cfa39c0f6e0a50ebf0421b7741cc70d1be9a649e3ebfafe9b5f73e16e469b",
+  "title": "Od zgłoszenia do zatwierdzonego rozwiązania",
+  "version": "0.2.0"
+}

@@ -1,4 +1,50 @@
-# Initial verification
+# Verification record
+
+## 0.2.0 implementation — 2026-11-29
+
+The audit follow-up preserves the pure core, the two existing ports, and the
+SVG/HTML/filesystem/browser adapters. The scene and bundle remain format 1;
+browser reports now use format 2. These are development-snapshot results, not
+a claim that every release gate passed.
+
+| Check | Observed result |
+| --- | --- |
+| Python 3.12.14 suite | **89 collected: 87 passed, 2 skipped.** The two opt-in tests require real Chromium; they were not run locally. |
+| Architecture | Import-direction, import-cycle, pure-core, thin-entry-point, and independent-port-substitution checks passed. |
+| Contracts and schema | New ID, per-node source, escaping, XML/Unicode, manifest version, SVG language, license, schema/default/limit regressions passed. Optional `jsonschema` checks ran with 4.26.0. |
+| Inspector rules | Negative observations for missing/empty/duplicate inventories, missing or frozen tokens, bounds, and collisions passed against production predicates. Input hash/change regressions passed. These are not browser measurements. |
+| Player | Actual `player.js` ran in Node DOM harnesses; seek/control/reduced-motion and Play accessible-label regressions passed. No browser paint was inferred. |
+| Static SVG measurements | Inkscape 1.4 rendered **11 accepted scenes × 2 layouts = 22 images**. Measured zero label–label or label–card overlaps, node-text overflows, and clipped text. Three oversized-word/label probes were explicitly rejected. See [layout evidence](verification/0.2.0-layout.json). |
+| Visual review | Opened architecture wide/compact, parallel and feedback cases, long PL/EN labels, and selected final GIF frames. Long routes still require following their endpoints; dense layouts intentionally grow taller. |
+| README GIF | `python3 tools/render_demo.py --force` completed. Decoded result: **1120 × 770, 85 encoded frames, 83 distinct frames, 6400 ms**, 219251 bytes. Overview, reveal, drawing, and visible flow-token frames were opened. The [preview report](images/process-preview.json) records input/output hashes and tool versions. |
+| Skill metadata | Skill-creator's `quick_validate.py` passed. Relative documentation links were checked for existing targets. |
+| Skills CLI | **1.9.0** installed the canonical package in an isolated consuming directory with `--copy` for Codex, Claude Code, and Cursor. Installed directories were real directories, not symlinks. |
+| Copied runtime | Installed launcher `doctor`, Polish `init`, and `build` succeeded under `python3 -I -S`, with site-packages disabled. All six artifacts were produced. |
+| Fresh agent exercise | A new agent used the skill without implementation context to build the requested Polish product workflow. Validation/build and the actual Inkscape static review succeeded; no blocking authoring-instruction gap was found. |
+| Final independent code review | A separate reviewer checked the changed inspector, negative browser tests, preview tool, installation contract, and CI wiring. Both corruption mutations matched the real generated HTML. No blocking defect was identified; Chromium execution was not claimed. |
+| Chromium | **Not run.** Playwright 1.62.0 could import, but its Chromium executable was absent. `inspect` returned exit 3 with input hashes, no measured checks/frames, and unchanged input integrity; see [actual report](verification/0.2.0-browser-not-run.json). A remote browser could not access the local preview. |
+| CI | Configuration now includes schema parity, Linux/Windows Python checks, four real Chromium example inspections, missing-node/frozen-token regressions, and a pinned Skills CLI copy-install smoke test. Configuration is not an execution result; see the recorded run status below or in Actions. |
+
+The runtime supports Python 3.10+; this local host ran 3.12.14. Other matrix
+environments still require a completed CI run. The developer GIF tool used Node
+24.22.3, Inkscape 1.4, and Pillow 13.0.0 (Python 3.11+); it samples production-player
+states and does not prove Chromium animation behavior.
+
+### Remaining release gates
+
+Run the configured Chromium suite and inspect its actual frames, including the
+SVG-as-image captures. Restore hosted runner availability if account restrictions
+still prevent jobs from starting. Verify a functioning confidential security-report
+channel. No tag or GitHub Release is implied by the source version `0.2.0`.
+The [release policy](releases.md) and [audit follow-up](audit-followup.md) identify
+these boundaries explicitly.
+
+Build-time `validation.json` deliberately remains deterministic with browser and
+visual status `not_run`. External observations are recorded here and in separate
+hash-bound reports, not backfilled into those build files. Static Inkscape results
+do not establish browser, assistive-technology, image-host, or factual correctness.
+
+## Initial implementation — 2026-11-28
 
 Verification date: **2026-11-28**. These results describe the initial implementation;
 later changes should repeat the relevant checks.

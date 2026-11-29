@@ -21,7 +21,7 @@ def _unique_object(pairs):
     result = {}
     for key, value in pairs:
         if key in result:
-            raise SceneError(f"Duplicate JSON field: {key}")
+            raise SceneError(f"Duplicate JSON field: {key!a}")
         result[key] = value
     return result
 

@@ -20,6 +20,12 @@ Some player contract checks use Node.js when available and report a skip when it
 is unavailable. That harness tests interaction state, not browser paint. Real
 browser measurements use the optional Playwright adapter.
 
+For the complete developer suite, install the pinned optional dependencies in a
+virtual environment with `python -m pip install -r requirements-dev.txt`.
+JSON Schema parity checks report a skip without `jsonschema`; real browser
+regressions are opt-in and additionally require the matching Chromium binary.
+The generation CLI remains usable with the Python standard library alone.
+
 ## Put changes in the owning layer
 
 | Change | Primary location |
@@ -83,7 +89,7 @@ When browser inspection is available:
 
 ```sh
 python3 -m venv .venv
-.venv/bin/python -m pip install playwright
+.venv/bin/python -m pip install playwright==1.62.0
 .venv/bin/python -m playwright install chromium
 .venv/bin/python "$ASVG_SKILL_DIR/scripts/asvg.py" inspect out/contribution/index.html --out qa/contribution
 ```
@@ -92,6 +98,17 @@ Read `browser-report.json` and inspect the saved images. Check the static overvi
 arrow directions, feedback routes, wide and compact text, transitions, final state,
 and reduced motion. Exercise play/pause and seek backward and forward. State which
 checks actually ran; a missing dependency or uninspected screenshot is not a pass.
+Reports include the captured input hashes, inspector version, frame hashes, and a
+final input-integrity check. Keep them with the exact bundle inspected.
+
+Run the two real-browser negative regressions after installing Chromium:
+
+```sh
+ASVG_BROWSER_TESTS=1 .venv/bin/python -m unittest tests.test_browser_integration -v
+```
+
+These remove an expected node and freeze a visible pulse in generated HTML; the
+inspector must reject both. They are skipped in the default stdlib-only suite.
 
 The [manual evaluation cases](.claude/skills/animated-svg-infographics/assets/evaluations.json)
 cover representative agent tasks and failure handling. They are a review checklist,
@@ -122,3 +139,9 @@ Keep credentials, unrelated private project information, and transient local
 outputs out of contributions. Generated documentation examples should have an
 editable source and be regenerated from it. Preserve license notices when adding
 third-party material and identify its origin.
+
+The README GIF has a [documented rebuild command](docs/preview.md). For versions,
+release gates, and rollback, see [releases](docs/releases.md). Use
+[support](SUPPORT.md) for ordinary questions and [the security policy](SECURITY.md)
+for sensitive reports. Contributions are distributed under this repository's MIT
+license; retain required notices and do not submit material you cannot license.

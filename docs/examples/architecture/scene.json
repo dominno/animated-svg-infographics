@@ -1,0 +1,76 @@
+{
+  "description": "A browser sends requests to an API. The API uses a cache, a database, and a worker for background work.",
+  "duration": 4,
+  "edges": [
+    {
+      "from": "browser",
+      "id": "browser-api",
+      "label": "Request",
+      "to": "api"
+    },
+    {
+      "from": "api",
+      "id": "api-cache",
+      "label": "Lookup",
+      "to": "cache"
+    },
+    {
+      "from": "api",
+      "id": "api-database",
+      "label": "Read/write",
+      "to": "database"
+    },
+    {
+      "from": "api",
+      "id": "api-worker",
+      "label": "Task",
+      "to": "worker"
+    },
+    {
+      "from": "worker",
+      "id": "worker-database",
+      "label": "Result",
+      "to": "database"
+    }
+  ],
+  "height": 640,
+  "language": "en",
+  "layout": "architecture",
+  "nodes": [
+    {
+      "detail": "Shows the interface and sends requests.",
+      "evidence": "illustrative",
+      "id": "browser",
+      "label": "Browser"
+    },
+    {
+      "detail": "Validates requests and coordinates data access.",
+      "evidence": "illustrative",
+      "id": "api",
+      "label": "API"
+    },
+    {
+      "detail": "Keeps reusable responses.",
+      "evidence": "illustrative",
+      "id": "cache",
+      "label": "Cache"
+    },
+    {
+      "detail": "Stores durable records.",
+      "evidence": "illustrative",
+      "id": "database",
+      "label": "Database"
+    },
+    {
+      "detail": "Performs background tasks.",
+      "evidence": "illustrative",
+      "id": "worker",
+      "label": "Worker"
+    }
+  ],
+  "sources": [],
+  "theme": "blueprint",
+  "title": "Illustrative application architecture",
+  "version": 1,
+  "width": 1120
+}

@@ -16,7 +16,7 @@ def _record(value, allowed, path):
         raise SceneError(path + ' must be an object')
     unknown = set(value) - allowed
     if unknown:
-        raise SceneError(path + ' has unknown fields: ' + ', '.join(sorted(map(str, unknown))))
+        raise SceneError(path + ' has unknown fields: ' + ', '.join(sorted(map(ascii, unknown))))
     return value
 
 
@@ -28,8 +28,8 @@ def _text(value, path, limit, empty=False, multiline=False):
     for char in value:
         if multiline and char == '\n':
             continue
-        if unicodedata.category(char) in ('Cc', 'Cf', 'Cs'):
-            raise SceneError(path + ' contains a control or invalid Unicode character')
+        if unicodedata.category(char) in ('Cc', 'Cf', 'Cs') or char in ('\ufffe', '\uffff'):
+            raise SceneError(path + ' contains a control or invalid XML/Unicode character')
     return value
 
 

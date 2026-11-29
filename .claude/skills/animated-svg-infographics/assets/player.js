@@ -98,10 +98,8 @@
   }
 
   function renderAt(seconds) {
-    pause();
     applyAt(seconds);
-    status.textContent = preference.matches ? ui.reducedMotion :
-      time >= duration ? ui.complete : ui.paused;
+    pause();
   }
 
   function showStatic() {

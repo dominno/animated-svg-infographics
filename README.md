@@ -3,7 +3,8 @@
 # Animated SVG Infographics
 
 Looping GIF preview of the included review workflow: stages appear, connections
-are drawn, and flow follows the review and correction paths.
+are drawn, and flow highlights the review and correction paths. The two outcomes
+are alternatives shown in one overview, not one execution of the workflow.
 [Static overview](docs/images/process.svg) · [Animated SVG](docs/examples/process/animated.svg)
 
 An installable agent skill for creating small, readable SVG infographics, with an
@@ -37,13 +38,16 @@ intended destination; see the [compatibility guide](.claude/skills/animated-svg-
 From the project where your coding agent will work:
 
 ```sh
-npx skills add dominno/animated-svg-infographics --list
-npx skills add dominno/animated-svg-infographics --skill animated-svg-infographics -a claude-code -a codex -a cursor
+npx skills@1.9.0 add dominno/animated-svg-infographics --list
+npx skills@1.9.0 add dominno/animated-svg-infographics --skill animated-svg-infographics -a claude-code -a codex -a cursor
 ```
 
 Choose the agents you use; add `-g` for installation across projects. The installer
-has its own Node.js and network requirements. The installed infographic runtime
+requires Node.js 22.20+ and network access. The installed infographic runtime
 requires Python 3.10+ and uses the standard library for generation and validation.
+Use `--copy` if your platform does not support symlinks. See
+[installation and rollback](.claude/skills/animated-svg-infographics/references/installation.md)
+for PowerShell commands and [source snapshots](docs/releases.md) for a pinned commit.
 
 The canonical package is
 [`.claude/skills/animated-svg-infographics`](.claude/skills/animated-svg-infographics).
@@ -124,7 +128,10 @@ Unknown fields, duplicate IDs, missing endpoints, unsupported values, invalid
 text, and content that cannot fit the supported layout are rejected. Labels wrap
 without silent truncation. Input is data, so scene fields cannot supply executable
 scripts or arbitrary SVG. Read the [scene schema](.claude/skills/animated-svg-infographics/references/scene-schema.md)
-for the complete authoring contract.
+for the complete authoring contract and
+[JSON Schema](.claude/skills/animated-svg-infographics/assets/scene.schema.json)
+for editor completion. The CLI remains authoritative for references, Unicode,
+file size, and whether both wide and compact compositions fit.
 
 ### Record the evidence status
 
@@ -134,8 +141,11 @@ for the complete authoring contract.
 | `user-provided` | Content supplied by the user, without an assertion of independent verification. |
 | `sourced` | One or more `source_ids` refer to source records containing a title and HTTP(S) URL. |
 
-The HTML player's content-status section exposes these markers; SVG metadata and
-the JSON records preserve them. Source URLs are never fetched during generation.
+The HTML player's content-status section exposes these markers and source links
+for each node; SVG metadata and the JSON records preserve them. Descriptions,
+evidence markers, and source records are not a visible SVG citation footer.
+Put essential qualifications in visible node details or an accompanying caption.
+Source URLs are never fetched during generation.
 A resolved source ID establishes a reference, not the truth of its associated
 claim. Verify numbers, units, dates, and source support separately.
 
@@ -149,6 +159,11 @@ claim. Verify numbers, units, dates, and source support separately.
 | `polish` | [Polish workflow](.claude/skills/animated-svg-infographics/assets/examples/polish.json) | Diacritics, longer labels, wrapping, and feedback. |
 
 Use the template name with `init --template`. All included scenes are illustrative.
+Built overviews: [process](docs/examples/process/static.svg),
+[architecture](docs/examples/architecture/static.svg),
+[comparison](docs/examples/comparison/static.svg), and
+[Polish workflow](docs/examples/polish/static.svg). Each example directory also
+contains the animated SVG, HTML player, scene, and build records.
 
 ## Inspect the rendered output
 
@@ -157,16 +172,19 @@ from the standard-library runtime:
 
 ```sh
 python3 -m venv .venv
-.venv/bin/python -m pip install playwright
+.venv/bin/python -m pip install playwright==1.62.0
 .venv/bin/python -m playwright install chromium
 .venv/bin/python "$ASVG_SKILL_DIR/scripts/asvg.py" inspect out/process/index.html --out qa/process
 ```
 
-The inspector captures frames at wide and compact viewport sizes, checks text
-bounds and horizontal overflow, compares repeated timeline states after backward
-seeking, checks the reduced-motion overview, and records JavaScript errors and
-attempted external requests. Read `qa/process/browser-report.json` and open the
-captured images. Use a fresh inspection destination for each run.
+The inspector checks expected elements, text bounds, label collisions, horizontal
+overflow, backward seeking, reduced motion, and actual movement between sampled
+positions. It exercises standalone SVG and image embedding, records JavaScript
+errors and attempted external requests, and captures wide/compact frames. Reports
+identify their exact input files by SHA-256. Read
+`qa/process/browser-report.json` and open the captured images. Image embedding
+frames still require visual review; loading an image alone does not prove motion.
+Use a fresh inspection destination for each run.
 
 A successful structural check does not prove visual clarity. A captured image is
 not a visual review until someone inspects it. Missing Playwright or Chromium is
@@ -192,7 +210,8 @@ quality improvement for animated infographics.
 
 The current runtime produces SVG and HTML. Video/GIF export, narration, arbitrary
 SVG import, external icon retrieval, and multi-scene video composition are outside
-its implemented scope. The GIF above is a separately rendered documentation preview.
+its implemented scope. The GIF above is a separately rendered documentation
+preview; its [rebuild command and method](docs/preview.md) are included.
 
 ## Development
 
@@ -207,9 +226,21 @@ serve different purposes. See [CONTRIBUTING.md](CONTRIBUTING.md),
 [AGENTS.md](AGENTS.md), and the
 [task evaluation cases](.claude/skills/animated-svg-infographics/assets/evaluations.json).
 
-The [initial verification record](docs/verification.md) documents the 46 passing
-local tests, installation trial, static rendering review, and the runner restriction
-that prevented the initial GitHub browser job from starting.
+The [verification record](docs/verification.md) separates executed checks from
+unavailable browser or CI checks. Development dependencies are pinned in
+`requirements-dev.txt`; generation itself has no third-party runtime dependency.
+The [audit follow-up](docs/audit-followup.md) maps the reviewed gaps to changes,
+evidence, and remaining release gates.
+
+## Support and maintenance
+
+Use [Issues](https://github.com/dominno/animated-svg-infographics/issues) for
+questions, reproducible bugs, and focused feature requests. Read
+[SUPPORT.md](SUPPORT.md) and [CONTRIBUTING.md](CONTRIBUTING.md) before contributing.
+For security-sensitive reports, follow [SECURITY.md](SECURITY.md).
+Maintenance is best effort, with no response-time or long-term-support guarantee.
+The [release policy](docs/releases.md) describes versioning, source pinning,
+verification gates, updates, and rollback.
 
 ## References and license
 
@@ -219,4 +250,6 @@ and the skill repository organization of
 [dominno/claude-executor-queue](https://github.com/dominno/claude-executor-queue).
 Those projects retain their own licenses and capabilities.
 
-This repository's code is available under the [MIT license](LICENSE).
+This repository's code is available under the [MIT license](LICENSE). Generated
+HTML retains the bundled player/style license notice. Your input content and its
+sources retain their own rights; the generator does not relicense them.

@@ -50,6 +50,20 @@ Motion should communicate order, direction, or attention. The renderer is a smal
 general infographic runtime, not a simulation of real process timings. Do not imply
 that an animation's duration measures latency, throughput, cost, or stage duration.
 
+The order of `nodes` determines introduction order; `edges` determines connection
+and pulse order. Every declared edge is shown. In the process example, `Accepted`
+and `Changes` describe alternative outcomes. Their consecutive highlights explain
+the available relationships, not a single case taking both branches. Describe this
+in the accompanying explanation whenever a viewer might infer conditional execution.
+
+Flow occupies approximately 26% of the timeline, shared across edges. At the
+12-edge limit, a two-second scene gives each pulse about 43 ms; even five seconds
+gives about 108 ms. These are scheduling facts, not validated perception thresholds.
+Start with five seconds for a dense graph, inspect early/middle/late flow frames,
+and use the seek control to inspect an individual edge. Split the explanation if
+direction or branch meaning is still hard to follow. Do not assert that every
+maximum-size scene is readable just because it validates.
+
 The HTML player starts at the complete overview. Playback is opt-in; the user can
 pause or seek. All visible timeline state is derived from absolute time, so a
 backward seek must not leave stale elements from later stages.

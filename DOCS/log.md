@@ -93,3 +93,48 @@ and its evidence artifact for the remote verification outcome.
 - Kept the installation commands and animated preview intact.
 - Verified the edited text, ran the existing test suite, and checked the diff
   before publishing this documentation-only change.
+
+## 2026-11-29 — Implement the council findings (0.2.0)
+
+- Kept the existing hexagonal dependency direction and two small ports. Added
+  shared bundle constants in the pure core and browser-specific acceptance rules
+  beside the browser adapter; no framework or installed runtime dependency added.
+- Reserved connector lanes, separated parallel paths and arrowheads, prevented
+  measured label/card collisions in the reviewed cases, and made width estimates
+  conservative for wide letters and Unicode. Oversized unbreakable text fails
+  explicitly. Dense scenes grow vertically within the existing height contract.
+- Fixed edge/label SVG ID collisions, node-to-source HTML mapping, unsafe display
+  of unknown/duplicate JSON keys, invalid XML text, strict manifest-version checks,
+  SVG language attributes, and Play accessible-label synchronization. Generated
+  HTML now retains the full license for its bundled player/style code.
+- Strengthened the inspector with complete scene-derived inventories, measured
+  movement at two active times, text/title/label bounds, collision checks, standalone
+  SVG and img observations, input/frame hashes, and an input-change guard. Image
+  embedding captures remain separate from automatic motion measurements.
+- Added the installed JSON Schema and full field/limit/default documentation,
+  source-visibility and alternative-branch guidance, dense-motion review guidance,
+  version-pinned installation, PowerShell/copy mode, upgrade/rollback instructions,
+  support/security policies, issue/PR templates, and a gated release process.
+- Added reproducible developer GIF tooling using the production player. Rebuilt
+  all four documentation bundles and the first README image. The final process
+  GIF is 1120 × 770, 85 frames (83 distinct), 6400 ms, 219251 bytes. Opened decoded
+  overview, reveal, drawing, and pulse frames. This is not Chromium execution.
+- Actual verification: Python 3.12.14 suite collected 89 tests, with 87 passing
+  and 2 explicitly skipped real-browser regressions; architecture, schema, CLI,
+  storage, copied-package, production-player, and inspector-rule tests passed.
+  Inkscape 1.4 produced 22 static renders with zero measured label collisions,
+  node-text overflows, or clipped text across 11 accepted scenes. Three oversized
+  text probes were rejected. Skill metadata validation and relative links passed.
+- Skills CLI 1.9.0 installed the canonical package in a fresh consuming directory
+  with --copy for Codex, Claude Code, and Cursor. The installed launcher completed
+  doctor, Polish init, and build under python -I -S without site-packages.
+- A fresh agent completed a Polish workflow authoring task using the skill; its
+  static render was reviewed. A separate final code review found no blocking
+  defect in the inspector, preview tooling, browser regressions, or CI wiring.
+- Chromium inspection returned not_run/exit 3 because its executable is absent.
+  The remote browser could not access the local preview. No browser pass is
+  asserted. CI now includes schema tests, browser corruption regressions, and a
+  pinned installer smoke test, but needs actual runner execution. A confidential
+  reporting route must also be verified before a supported public release.
+- Published evidence and per-finding status live in docs/verification.md and
+  docs/audit-followup.md. No stable tag/release is implied by the source version.

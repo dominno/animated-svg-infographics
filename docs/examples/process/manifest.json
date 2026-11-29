@@ -1,14 +1,14 @@
 {
   "artifacts": [
     {
-      "bytes": 12521,
+      "bytes": 12856,
       "path": "animated.svg",
-      "sha256": "a22e3fa6a6870f649a439dfe4f09c959c18bb5bf3d26b0f5431c2b39ab9f2960"
+      "sha256": "3e081c9b9436387a3ff97d23964379e5ab7c50ee2aedcec9ed1acd9ff0c09313"
     },
     {
-      "bytes": 31532,
+      "bytes": 33240,
       "path": "index.html",
-      "sha256": "e71a56ab7f1c44148bb568373c359193b545b5c472f9c0efcbf422a299cd177a"
+      "sha256": "e575567a9bce5039ced39ce609753252384df1f9b104aa2e682413026147c222"
     },
     {
       "bytes": 1564,
@@ -16,9 +16,9 @@
       "sha256": "26a3ef17ea7b9ead316817911be66db91d3a1e92d44aa6deafbeeaa78f31262f"
     },
     {
-      "bytes": 9102,
+      "bytes": 9379,
       "path": "static.svg",
-      "sha256": "e13401fb7e6fddbe6a08ba880f844156827d3fa482abd031b74cdf1e64061492"
+      "sha256": "c336e3238c4ad8ffd4de671c3dbbfbca730e18cd84207c460676dd28301a7c9d"
     },
     {
       "bytes": 1166,
@@ -27,7 +27,7 @@
     }
   ],
   "canvas": {
-    "height": 640,
+    "height": 770,
     "width": 1120
   },
   "duration_seconds": 4.0,
@@ -36,5 +36,5 @@
   "layout": "process",
   "scene_sha256": "26a3ef17ea7b9ead316817911be66db91d3a1e92d44aa6deafbeeaa78f31262f",
   "title": "From request to reviewed work",
-  "version": "0.1.0"
+  "version": "0.2.0"
 }

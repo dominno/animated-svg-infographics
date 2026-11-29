@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="asvg-root" class="asvg-svg" viewBox="0 0 1120 850" width="1120" height="850" lang="pl" xml:lang="pl" role="img" aria-labelledby="asvg-title asvg-desc" data-asvg-variant="asvg">
+<title id="asvg-title">Od zgłoszenia do zatwierdzonego rozwiązania</title>
+<desc id="asvg-desc">Przykładowy proces z polskimi znakami, dłuższymi etykietami i powrotem do poprawy rozwiązania po przeglądzie.</desc>
+<metadata>{&quot;description&quot;: &quot;Przykładowy proces z polskimi znakami, dłuższymi etykietami i powrotem do poprawy rozwiązania po przeglądzie.&quot;, &quot;duration&quot;: 4.5, &quot;edges&quot;: [{&quot;from_id&quot;: &quot;zgloszenie&quot;, &quot;id&quot;: &quot;zgloszenie-przygotowanie&quot;, &quot;label&quot;: &quot;&quot;, &quot;to_id&quot;: &quot;przygotowanie&quot;}, {&quot;from_id&quot;: &quot;przygotowanie&quot;, &quot;id&quot;: &quot;przygotowanie-przeglad&quot;, &quot;label&quot;: &quot;&quot;, &quot;to_id&quot;: &quot;przeglad&quot;}, {&quot;from_id&quot;: &quot;przeglad&quot;, &quot;id&quot;: &quot;przeglad-przekazanie&quot;, &quot;label&quot;: &quot;Akceptacja&quot;, &quot;to_id&quot;: &quot;przekazanie&quot;}, {&quot;from_id&quot;: &quot;przeglad&quot;, &quot;id&quot;: &quot;przeglad-przygotowanie&quot;, &quot;label&quot;: &quot;Do poprawy&quot;, &quot;to_id&quot;: &quot;przygotowanie&quot;}], &quot;height&quot;: 640, &quot;language&quot;: &quot;pl&quot;, &quot;layout&quot;: &quot;process&quot;, &quot;nodes&quot;: [{&quot;detail&quot;: &quot;Zapisz oczekiwany rezultat i kryteria odbioru.&quot;, &quot;evidence&quot;: &quot;illustrative&quot;, &quot;id&quot;: &quot;zgloszenie&quot;, &quot;label&quot;: &quot;Zgłoszenie klienta&quot;, &quot;source_ids&quot;: []}, {&quot;detail&quot;: &quot;Wprowadź zmianę i sprawdź jej zachowanie.&quot;, &quot;evidence&quot;: &quot;illustrative&quot;, &quot;id&quot;: &quot;przygotowanie&quot;, &quot;label&quot;: &quot;Przygotowanie rozwiązania&quot;, &quot;source_ids&quot;: []}, {&quot;detail&quot;: &quot;Zweryfikuj działanie, czytelność i zgodność z opisem.&quot;, &quot;evidence&quot;: &quot;illustrative&quot;, &quot;id&quot;: &quot;przeglad&quot;, &quot;label&quot;: &quot;Niezależny przegląd&quot;, &quot;source_ids&quot;: []}, {&quot;detail&quot;: &quot;Udostępnij sprawdzone rozwiązanie i potrzebne wskazówki.&quot;, &quot;evidence&quot;: &quot;illustrative&quot;, &quot;id&quot;: &quot;przekazanie&quot;, &quot;label&quot;: &quot;Gotowe do przekazania&quot;, &quot;source_ids&quot;: []}], &quot;sources&quot;: [], &quot;theme&quot;: &quot;light&quot;, &quot;title&quot;: &quot;Od zgłoszenia do zatwierdzonego rozwiązania&quot;, &quot;width&quot;: 1120}</metadata>
+<style>
+#asvg-root{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;color:#17253e}
+#asvg-root .asvg-background{fill:#f7f9fd}
+#asvg-root text{fill:#17253e}
+#asvg-root .asvg-title{font-size:28px;font-weight:650;letter-spacing:-0.5px}
+#asvg-root .asvg-eyebrow{font-size:10px;font-weight:600;letter-spacing:1.6px;fill:#53637b}
+#asvg-root .asvg-header-rule{stroke:#cbd5e4;stroke-width:1}
+#asvg-root .asvg-node-box{fill:#ffffff;stroke:#cbd5e4;stroke-width:1.5}
+#asvg-root .asvg-label{font-size:18px;font-weight:600}
+#asvg-root .asvg-detail{font-size:14px;fill:#53637b}
+#asvg-root .asvg-edge{fill:none;stroke:#7c8da7;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0}
+#asvg-root .asvg-arrow{fill:#7c8da7}
+#asvg-root .asvg-edge-label{font-size:13px;font-weight:500;fill:#53637b;stroke:#f7f9fd;stroke-width:5;stroke-linejoin:round;paint-order:stroke}
+#asvg-root .asvg-pulse{fill:#2856cf;stroke:#ffffff;stroke-width:2;opacity:0}
+@keyframes asvg-reveal{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes asvg-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes asvg-fade{from{opacity:0}to{opacity:1}}
+#asvg-node-zgloszenie{animation:asvg-reveal 0.36s 0s 1 both ease-out}
+#asvg-node-przygotowanie{animation:asvg-reveal 0.36s 0.36s 1 both ease-out}
+#asvg-node-przeglad{animation:asvg-reveal 0.36s 0.72s 1 both ease-out}
+#asvg-node-przekazanie{animation:asvg-reveal 0.36s 1.08s 1 both ease-out}
+#asvg-path-zgloszenie-przygotowanie{animation:asvg-draw 0.405s 1.575s 1 both ease-in-out}
+#asvg-head-zgloszenie-przygotowanie,#asvg-edge-label-zgloszenie-przygotowanie{animation:asvg-fade .12s 1.98s 1 both}
+#asvg-path-przygotowanie-przeglad{animation:asvg-draw 0.405s 1.7325s 1 both ease-in-out}
+#asvg-head-przygotowanie-przeglad,#asvg-edge-label-przygotowanie-przeglad{animation:asvg-fade .12s 2.1375s 1 both}
+#asvg-path-przeglad-przekazanie{animation:asvg-draw 0.405s 1.89s 1 both ease-in-out}
+#asvg-head-przeglad-przekazanie,#asvg-edge-label-przeglad-przekazanie{animation:asvg-fade .12s 2.295s 1 both}
+#asvg-path-przeglad-przygotowanie{animation:asvg-draw 0.405s 2.0475s 1 both ease-in-out}
+#asvg-head-przeglad-przygotowanie,#asvg-edge-label-przeglad-przygotowanie{animation:asvg-fade .12s 2.4525s 1 both}
+@keyframes asvg-flow-pulse-zgloszenie-przygotowanie{0%{transform:translate(290.6667px,304px);opacity:0}0.1%{opacity:1}99.9%{opacity:1}100%{transform:translate(394.6667px,304px);opacity:0}}
+#asvg-pulse-zgloszenie-przygotowanie{animation:asvg-flow-pulse-zgloszenie-przygotowanie 0.2925s 2.7s 1 both linear}
+@keyframes asvg-flow-pulse-przygotowanie-przeglad{0%{transform:translate(653.3333px,304px);opacity:0}0.1%{opacity:1}99.9%{opacity:1}100%{transform:translate(757.3333px,304px);opacity:0}}
+#asvg-pulse-przygotowanie-przeglad{animation:asvg-flow-pulse-przygotowanie-przeglad 0.2925s 2.9925s 1 both linear}
+@keyframes asvg-flow-pulse-przeglad-przekazanie{0%{transform:translate(777.3333px,382px);opacity:0}0.1%{opacity:1}2.3786%{transform:translate(777.3333px,414px);opacity:1}22.3489%{transform:translate(1046px,414px);opacity:1}31.8632%{transform:translate(1046px,542px);opacity:1}97.6214%{transform:translate(161.3333px,542px);opacity:1}99.9%{opacity:1}100%{transform:translate(161.3333px,574px);opacity:0}}
+#asvg-pulse-przeglad-przekazanie{animation:asvg-flow-pulse-przeglad-przekazanie 0.2925s 3.285s 1 both linear}
+@keyframes asvg-flow-pulse-przeglad-przygotowanie{0%{transform:translate(777.3333px,382px);opacity:0}0.1%{opacity:1}5.7371%{transform:translate(777.3333px,446px);opacity:1}30.3586%{transform:translate(1052px,446px);opacity:1}52.9482%{transform:translate(1052px,194px);opacity:1}97.1315%{transform:translate(559.1111px,194px);opacity:1}99.9%{opacity:1}100%{transform:translate(559.1111px,226px);opacity:0}}
+#asvg-pulse-przeglad-przygotowanie{animation:asvg-flow-pulse-przeglad-przygotowanie 0.2925s 3.5775s 1 both linear}
+@media(prefers-reduced-motion:reduce){#asvg-root *{animation:none!important}#asvg-root .asvg-node,#asvg-root .asvg-arrow,#asvg-root .asvg-edge-label{opacity:1!important;transform:none!important}#asvg-root .asvg-edge{stroke-dashoffset:0!important}#asvg-root .asvg-pulse{opacity:0!important}}</style>
+<rect class="asvg-background" width="1120" height="850"/>
+<text class="asvg-eyebrow" x="32" y="20">PROCES / INFOGRAFIKA SVG</text>
+<text class="asvg-title"><tspan x="32" y="48">Od zgłoszenia do zatwierdzonego rozwiązania</tspan></text>
+<path class="asvg-header-rule" d="M32 72H1088"/>
+<g id="asvg-connections">
+<path id="asvg-path-zgloszenie-przygotowanie" class="asvg-edge" data-motion-target="edge-zgloszenie-przygotowanie" pathLength="1" d="M290.6667 304 L394.6667 304"/>
+<polygon id="asvg-head-zgloszenie-przygotowanie" class="asvg-arrow" data-arrow-for="edge-zgloszenie-przygotowanie" points="394.6667,304 385.6667,308 385.6667,300"/>
+<path id="asvg-path-przygotowanie-przeglad" class="asvg-edge" data-motion-target="edge-przygotowanie-przeglad" pathLength="1" d="M653.3333 304 L757.3333 304"/>
+<polygon id="asvg-head-przygotowanie-przeglad" class="asvg-arrow" data-arrow-for="edge-przygotowanie-przeglad" points="757.3333,304 748.3333,308 748.3333,300"/>
+<path id="asvg-path-przeglad-przekazanie" class="asvg-edge" data-motion-target="edge-przeglad-przekazanie" pathLength="1" d="M777.3333 382 L777.3333 414 L1046 414 L1046 542 L161.3333 542 L161.3333 574"/>
+<polygon id="asvg-head-przeglad-przekazanie" class="asvg-arrow" data-arrow-for="edge-przeglad-przekazanie" points="161.3333,574 157.3333,565 165.3333,565"/>
+<text id="asvg-edge-label-przeglad-przekazanie" class="asvg-edge-label" data-edge-label-for="edge-przeglad-przekazanie" x="911.6667" y="406" text-anchor="middle">Akceptacja</text>
+<path id="asvg-path-przeglad-przygotowanie" class="asvg-edge" data-motion-target="edge-przeglad-przygotowanie" pathLength="1" d="M777.3333 382 L777.3333 446 L1052 446 L1052 194 L559.1111 194 L559.1111 226"/>
+<polygon id="asvg-head-przeglad-przygotowanie" class="asvg-arrow" data-arrow-for="edge-przeglad-przygotowanie" points="559.1111,226 555.1111,217 563.1111,217"/>
+<text id="asvg-edge-label-przeglad-przygotowanie" class="asvg-edge-label" data-edge-label-for="edge-przeglad-przygotowanie" x="914.6667" y="438" text-anchor="middle">Do poprawy</text>
+</g>
+<g id="asvg-nodes">
+<g id="asvg-node-zgloszenie" class="asvg-node" data-node-id="zgloszenie" data-motion-target="node-zgloszenie" aria-label="Zgłoszenie klienta: Zapisz oczekiwany rezultat i kryteria odbioru.">
+<rect data-node-box="" class="asvg-node-box" x="32" y="226" width="258.6667" height="156" rx="12"/>
+<text class="asvg-label" data-node-text=""><tspan x="52" y="264">Zgłoszenie klienta</tspan></text>
+<text class="asvg-detail" data-node-text=""><tspan x="52" y="298">Zapisz oczekiwany</tspan><tspan x="52" y="318">rezultat i kryteria</tspan><tspan x="52" y="338">odbioru.</tspan></text>
+</g>
+<g id="asvg-node-przygotowanie" class="asvg-node" data-node-id="przygotowanie" data-motion-target="node-przygotowanie" aria-label="Przygotowanie rozwiązania: Wprowadź zmianę i sprawdź jej zachowanie.">
+<rect data-node-box="" class="asvg-node-box" x="394.6667" y="226" width="258.6667" height="156" rx="12"/>
+<text class="asvg-label" data-node-text=""><tspan x="414.6667" y="264">Przygotowanie</tspan><tspan x="414.6667" y="288">rozwiązania</tspan></text>
+<text class="asvg-detail" data-node-text=""><tspan x="414.6667" y="322">Wprowadź zmianę i</tspan><tspan x="414.6667" y="342">sprawdź jej</tspan><tspan x="414.6667" y="362">zachowanie.</tspan></text>
+</g>
+<g id="asvg-node-przeglad" class="asvg-node" data-node-id="przeglad" data-motion-target="node-przeglad" aria-label="Niezależny przegląd: Zweryfikuj działanie, czytelność i zgodność z opisem.">
+<rect data-node-box="" class="asvg-node-box" x="757.3333" y="226" width="258.6667" height="156" rx="12"/>
+<text class="asvg-label" data-node-text=""><tspan x="777.3333" y="264">Niezależny</tspan><tspan x="777.3333" y="288">przegląd</tspan></text>
+<text class="asvg-detail" data-node-text=""><tspan x="777.3333" y="322">Zweryfikuj działanie,</tspan><tspan x="777.3333" y="342">czytelność i zgodność z</tspan><tspan x="777.3333" y="362">opisem.</tspan></text>
+</g>
+<g id="asvg-node-przekazanie" class="asvg-node" data-node-id="przekazanie" data-motion-target="node-przekazanie" aria-label="Gotowe do przekazania: Udostępnij sprawdzone rozwiązanie i potrzebne wskazówki.">
+<rect data-node-box="" class="asvg-node-box" x="32" y="574" width="258.6667" height="156" rx="12"/>
+<text class="asvg-label" data-node-text=""><tspan x="52" y="612">Gotowe do</tspan><tspan x="52" y="636">przekazania</tspan></text>
+<text class="asvg-detail" data-node-text=""><tspan x="52" y="670">Udostępnij sprawdzone</tspan><tspan x="52" y="690">rozwiązanie i potrzebne</tspan><tspan x="52" y="710">wskazówki.</tspan></text>
+</g>
+</g>
+<circle id="asvg-pulse-zgloszenie-przygotowanie" class="asvg-pulse" data-motion-target="pulse-zgloszenie-przygotowanie" data-path-target="edge-zgloszenie-przygotowanie" cx="0" cy="0" r="5" opacity="0" aria-hidden="true"/>
+<circle id="asvg-pulse-przygotowanie-przeglad" class="asvg-pulse" data-motion-target="pulse-przygotowanie-przeglad" data-path-target="edge-przygotowanie-przeglad" cx="0" cy="0" r="5" opacity="0" aria-hidden="true"/>
+<circle id="asvg-pulse-przeglad-przekazanie" class="asvg-pulse" data-motion-target="pulse-przeglad-przekazanie" data-path-target="edge-przeglad-przekazanie" cx="0" cy="0" r="5" opacity="0" aria-hidden="true"/>
+<circle id="asvg-pulse-przeglad-przygotowanie" class="asvg-pulse" data-motion-target="pulse-przeglad-przygotowanie" data-path-target="edge-przeglad-przygotowanie" cx="0" cy="0" r="5" opacity="0" aria-hidden="true"/>
+</svg>

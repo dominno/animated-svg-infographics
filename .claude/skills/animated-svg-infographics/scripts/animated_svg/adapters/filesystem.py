@@ -5,6 +5,7 @@ import shutil
 import tempfile
 from pathlib import Path
 from typing import Mapping, Tuple
+from ..core.contracts import FORMAT_VERSION, GENERATOR
 from ..core.models import SceneError
 
 
@@ -60,10 +61,16 @@ class FileArtifactStore:
             raise SceneError("--force requires a regular managed output directory")
         try:
             manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+            if (type(manifest["format_version"]) is not int
+                    or manifest["format_version"] != FORMAT_VERSION):
+                raise SceneError("--force requires manifest format_version to be the integer "
+                                 + str(FORMAT_VERSION))
             managed = {item["path"] for item in manifest["artifacts"]} | {"manifest.json"}
+        except SceneError:
+            raise
         except (OSError, ValueError, TypeError, KeyError) as exc:
             raise SceneError("--force requires an intact generated manifest.json") from exc
-        if manifest.get("generator") != "animated-svg-infographics" or set(artifacts) != managed:
+        if manifest.get("generator") != GENERATOR or set(artifacts) != managed:
             raise SceneError("--force refuses an unrecognized bundle or mismatched artifact set")
         for name in artifacts:
             path = destination / name

@@ -1,0 +1,69 @@
+# Versions, source snapshots, and releases
+
+The current implementation identifies itself as **0.2.0**. Scene format and bundle
+format remain **1**; they are separate contracts from the generator version.
+A version string in source is not evidence that a GitHub Release, tag, or successful
+CI run exists. Consult the actual [releases](https://github.com/dominno/animated-svg-infographics/releases)
+and [verification record](verification.md).
+
+## Source snapshots
+
+Use the full commit recorded with a verification report when reproducing a build.
+The documentation install command follows the repository's default branch; the
+installer version is pinned independently. To pin the source too:
+
+```sh
+npx skills@1.9.0 add dominno/animated-svg-infographics@FULL_COMMIT_SHA --skill animated-svg-infographics -a codex
+```
+
+Replace the placeholder with the reviewed full commit. A follow-up documentation
+entry can identify an implementation commit without requiring a self-referential
+commit hash inside that commit. Preserve the generated manifest and the inspector
+report to identify the resulting artifact bytes.
+
+## Version policy
+
+Use `0.x.y` while the interface is evolving. A patch fixes defects or documentation
+without deliberately changing accepted scene semantics. A minor version introduces
+features or deliberate compatibility changes, documented with migration notes.
+Do not promise stable geometry or byte-identical output across generator versions.
+Scene and manifest format changes need explicit migration/compatibility decisions;
+never make `--force` silently rewrite an unknown bundle format.
+
+Source revision, Python/font environment, and dependency versions matter for
+rendered appearance. Core generation has no third-party runtime dependency.
+Optional developer dependencies are pinned in `requirements-dev.txt`; the
+[GIF method](preview.md) records renderer/tool versions and input hashes.
+
+## Release procedure
+
+1. Review the diff for hexagonal dependency direction, SOLID, DRY, and KISS.
+   Keep core logic pure and optional browser/export tooling at the boundaries.
+2. Update the generator version, release notes, and affected authoring references.
+   Explain compatibility changes and migrations.
+3. Run the unit/contract/schema suite and copied-package checks on the supported
+   Python/OS matrix. Run `git diff --check`.
+4. Build and inspect all four examples in Chromium. Review wide/compact, static,
+   intermediate, final, reduced-motion, and image-embedding frames. Exercise
+   backward seek, controls, missing targets, and a frozen flow token.
+5. Rebuild the README GIF and verify its decoded frames. Record the source commit,
+   tools, exact outcomes, and any unavailable checks in `verification.md` and
+   `DOCS/log.md`. Do not mark an unavailable check passed.
+6. Smoke-test installation with the pinned Skills CLI in an empty project,
+   including copy mode. Verify a working confidential security reporting route.
+7. Only after these gates pass, create the matching immutable `vX.Y.Z` tag and
+   GitHub Release on the reviewed commit. Publish concise changes, migration
+   notes, verification evidence, and known limitations. Never move a published tag.
+
+When a required gate is unavailable, deliver a documented development snapshot;
+do not label it a fully verified stable release. GitHub Actions jobs that never
+start do not validate code. Fix the runner/account restriction separately from
+code defects, then rerun the exact commit.
+
+## Update and rollback
+
+See [installation](../.claude/skills/animated-svg-infographics/references/installation.md)
+for exact commands. Save the old full commit, review changes, install the new
+revision, and build into a fresh directory. Roll back by reinstalling the prior
+commit with the same agents/scope and rebuilding the scene. Input files remain
+under user control; restore them from their own version history if required.

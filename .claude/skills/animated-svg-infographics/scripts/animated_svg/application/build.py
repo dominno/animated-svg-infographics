@@ -6,15 +6,13 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Mapping, Tuple
 from .. import __version__
+from ..core.contracts import FORMAT_VERSION, GENERATOR
 from ..core.layout import layout_scene
 from ..core.models import SceneError
 from ..core.timeline import build_timeline
 from ..core.validation import parse_scene
 from ..port.artifact_store import ArtifactStore
 from ..port.renderer import Renderer
-
-GENERATOR = "animated-svg-infographics"
-FORMAT_VERSION = 1
 
 
 def json_text(value: object) -> str:

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" id="asvg-root" class="asvg-svg" viewBox="0 0 1120 640" width="1120" height="640" role="img" aria-labelledby="asvg-title asvg-desc" data-asvg-variant="asvg">
+<svg xmlns="http://www.w3.org/2000/svg" id="asvg-root" class="asvg-svg" viewBox="0 0 1120 770" width="1120" height="770" lang="en" xml:lang="en" role="img" aria-labelledby="asvg-title asvg-desc" data-asvg-variant="asvg">
 <title id="asvg-title">From request to reviewed work</title>
 <desc id="asvg-desc">An illustrative workflow in which review can return an implementation for changes before it is ready.</desc>
 <metadata>{&quot;description&quot;: &quot;An illustrative workflow in which review can return an implementation for changes before it is ready.&quot;, &quot;duration&quot;: 4.0, &quot;edges&quot;: [{&quot;from_id&quot;: &quot;request&quot;, &quot;id&quot;: &quot;request-plan&quot;, &quot;label&quot;: &quot;&quot;, &quot;to_id&quot;: &quot;plan&quot;}, {&quot;from_id&quot;: &quot;plan&quot;, &quot;id&quot;: &quot;plan-build&quot;, &quot;label&quot;: &quot;&quot;, &quot;to_id&quot;: &quot;build&quot;}, {&quot;from_id&quot;: &quot;build&quot;, &quot;id&quot;: &quot;build-review&quot;, &quot;label&quot;: &quot;&quot;, &quot;to_id&quot;: &quot;review&quot;}, {&quot;from_id&quot;: &quot;review&quot;, &quot;id&quot;: &quot;review-ready&quot;, &quot;label&quot;: &quot;Accepted&quot;, &quot;to_id&quot;: &quot;ready&quot;}, {&quot;from_id&quot;: &quot;review&quot;, &quot;id&quot;: &quot;review-build&quot;, &quot;label&quot;: &quot;Changes&quot;, &quot;to_id&quot;: &quot;build&quot;}], &quot;height&quot;: 640, &quot;language&quot;: &quot;en&quot;, &quot;layout&quot;: &quot;process&quot;, &quot;nodes&quot;: [{&quot;detail&quot;: &quot;Describe the expected outcome.&quot;, &quot;evidence&quot;: &quot;illustrative&quot;, &quot;id&quot;: &quot;request&quot;, &quot;label&quot;: &quot;Request&quot;, &quot;source_ids&quot;: []}, {&quot;detail&quot;: &quot;Choose a small, testable change.&quot;, &quot;evidence&quot;: &quot;illustrative&quot;, &quot;id&quot;: &quot;plan&quot;, &quot;label&quot;: &quot;Plan&quot;, &quot;source_ids&quot;: []}, {&quot;detail&quot;: &quot;Create the change and check its behavior.&quot;, &quot;evidence&quot;: &quot;illustrative&quot;, &quot;id&quot;: &quot;build&quot;, &quot;label&quot;: &quot;Implement&quot;, &quot;source_ids&quot;: []}, {&quot;detail&quot;: &quot;Compare the result with the acceptance criteria.&quot;, &quot;evidence&quot;: &quot;illustrative&quot;, &quot;id&quot;: &quot;review&quot;, &quot;label&quot;: &quot;Review&quot;, &quot;source_ids&quot;: []}, {&quot;detail&quot;: &quot;Share the reviewed result.&quot;, &quot;evidence&quot;: &quot;illustrative&quot;, &quot;id&quot;: &quot;ready&quot;, &quot;label&quot;: &quot;Ready&quot;, &quot;source_ids&quot;: []}], &quot;sources&quot;: [], &quot;theme&quot;: &quot;light&quot;, &quot;title&quot;: &quot;From request to reviewed work&quot;, &quot;width&quot;: 1120}</metadata>
@@ -17,49 +17,49 @@
 #asvg-root .asvg-edge-label{font-size:13px;font-weight:500;fill:#53637b;stroke:#f7f9fd;stroke-width:5;stroke-linejoin:round;paint-order:stroke}
 #asvg-root .asvg-pulse{fill:#2856cf;stroke:#ffffff;stroke-width:2;opacity:0}
 </style>
-<rect class="asvg-background" width="1120" height="640"/>
+<rect class="asvg-background" width="1120" height="770"/>
 <text class="asvg-eyebrow" x="32" y="20">PROCESS / SVG INFOGRAPHIC</text>
 <text class="asvg-title"><tspan x="32" y="48">From request to reviewed work</tspan></text>
 <path class="asvg-header-rule" d="M32 72H1088"/>
 <g id="asvg-connections">
-<path id="asvg-edge-request-plan" class="asvg-edge" data-motion-target="edge-request-plan" pathLength="1" d="M296 201 L392 201"/>
-<polygon id="asvg-head-request-plan" class="asvg-arrow" data-arrow-for="edge-request-plan" points="392,201 383,205 383,197"/>
-<path id="asvg-edge-plan-build" class="asvg-edge" data-motion-target="edge-plan-build" pathLength="1" d="M656 201 L752 201"/>
-<polygon id="asvg-head-plan-build" class="asvg-arrow" data-arrow-for="edge-plan-build" points="752,201 743,205 743,197"/>
-<path id="asvg-edge-build-review" class="asvg-edge" data-motion-target="edge-build-review" pathLength="1" d="M884 257 L884 281 L1042 281 L1042 321 L164 321 L164 345"/>
-<polygon id="asvg-head-build-review" class="asvg-arrow" data-arrow-for="edge-build-review" points="164,345 160,336 168,336"/>
-<path id="asvg-edge-review-ready" class="asvg-edge" data-motion-target="edge-review-ready" pathLength="1" d="M296 401 L392 401"/>
-<polygon id="asvg-head-review-ready" class="asvg-arrow" data-arrow-for="edge-review-ready" points="392,401 383,405 383,397"/>
-<text id="asvg-edge-label-review-ready" class="asvg-edge-label" data-edge-label-for="edge-review-ready" x="344" y="393" text-anchor="middle">Accepted</text>
-<path id="asvg-edge-review-build" class="asvg-edge" data-motion-target="edge-review-build" pathLength="1" d="M164 457 L164 487 L1050 487 L1050 115 L884 115 L884 145"/>
-<polygon id="asvg-head-review-build" class="asvg-arrow" data-arrow-for="edge-review-build" points="884,145 880,136 888,136"/>
-<text id="asvg-edge-label-review-build" class="asvg-edge-label" data-edge-label-for="edge-review-build" x="607" y="479" text-anchor="middle">Changes</text>
+<path id="asvg-path-request-plan" class="asvg-edge" data-motion-target="edge-request-plan" pathLength="1" d="M290.6667 282 L394.6667 282"/>
+<polygon id="asvg-head-request-plan" class="asvg-arrow" data-arrow-for="edge-request-plan" points="394.6667,282 385.6667,286 385.6667,278"/>
+<path id="asvg-path-plan-build" class="asvg-edge" data-motion-target="edge-plan-build" pathLength="1" d="M653.3333 282 L757.3333 282"/>
+<polygon id="asvg-head-plan-build" class="asvg-arrow" data-arrow-for="edge-plan-build" points="757.3333,282 748.3333,286 748.3333,278"/>
+<path id="asvg-path-build-review" class="asvg-edge" data-motion-target="edge-build-review" pathLength="1" d="M777.3333 338 L777.3333 370 L1046 370 L1046 466 L161.3333 466 L161.3333 530"/>
+<polygon id="asvg-head-build-review" class="asvg-arrow" data-arrow-for="edge-build-review" points="161.3333,530 157.3333,521 165.3333,521"/>
+<path id="asvg-path-review-ready" class="asvg-edge" data-motion-target="edge-review-ready" pathLength="1" d="M290.6667 586 L394.6667 586"/>
+<polygon id="asvg-head-review-ready" class="asvg-arrow" data-arrow-for="edge-review-ready" points="394.6667,586 385.6667,590 385.6667,582"/>
+<text id="asvg-edge-label-review-ready" class="asvg-edge-label" data-edge-label-for="edge-review-ready" x="342.6667" y="578" text-anchor="middle">Accepted</text>
+<path id="asvg-path-review-build" class="asvg-edge" data-motion-target="edge-review-build" pathLength="1" d="M52 642 L52 706 L1058 706 L1058 194 L921.7778 194 L921.7778 226"/>
+<polygon id="asvg-head-review-build" class="asvg-arrow" data-arrow-for="edge-review-build" points="921.7778,226 917.7778,217 925.7778,217"/>
+<text id="asvg-edge-label-review-build" class="asvg-edge-label" data-edge-label-for="edge-review-build" x="555" y="698" text-anchor="middle">Changes</text>
 </g>
 <g id="asvg-nodes">
 <g id="asvg-node-request" class="asvg-node" data-node-id="request" data-motion-target="node-request" aria-label="Request: Describe the expected outcome.">
-<rect data-node-box="" class="asvg-node-box" x="32" y="145" width="264" height="112" rx="12"/>
-<text class="asvg-label" data-node-text=""><tspan x="52" y="183">Request</tspan></text>
-<text class="asvg-detail" data-node-text=""><tspan x="52" y="217">Describe the expected</tspan><tspan x="52" y="237">outcome.</tspan></text>
+<rect data-node-box="" class="asvg-node-box" x="32" y="226" width="258.6667" height="112" rx="12"/>
+<text class="asvg-label" data-node-text=""><tspan x="52" y="264">Request</tspan></text>
+<text class="asvg-detail" data-node-text=""><tspan x="52" y="298">Describe the expected</tspan><tspan x="52" y="318">outcome.</tspan></text>
 </g>
 <g id="asvg-node-plan" class="asvg-node" data-node-id="plan" data-motion-target="node-plan" aria-label="Plan: Choose a small, testable change.">
-<rect data-node-box="" class="asvg-node-box" x="392" y="145" width="264" height="112" rx="12"/>
-<text class="asvg-label" data-node-text=""><tspan x="412" y="183">Plan</tspan></text>
-<text class="asvg-detail" data-node-text=""><tspan x="412" y="217">Choose a small, testable</tspan><tspan x="412" y="237">change.</tspan></text>
+<rect data-node-box="" class="asvg-node-box" x="394.6667" y="226" width="258.6667" height="112" rx="12"/>
+<text class="asvg-label" data-node-text=""><tspan x="414.6667" y="264">Plan</tspan></text>
+<text class="asvg-detail" data-node-text=""><tspan x="414.6667" y="298">Choose a small,</tspan><tspan x="414.6667" y="318">testable change.</tspan></text>
 </g>
 <g id="asvg-node-build" class="asvg-node" data-node-id="build" data-motion-target="node-build" aria-label="Implement: Create the change and check its behavior.">
-<rect data-node-box="" class="asvg-node-box" x="752" y="145" width="264" height="112" rx="12"/>
-<text class="asvg-label" data-node-text=""><tspan x="772" y="183">Implement</tspan></text>
-<text class="asvg-detail" data-node-text=""><tspan x="772" y="217">Create the change and</tspan><tspan x="772" y="237">check its behavior.</tspan></text>
+<rect data-node-box="" class="asvg-node-box" x="757.3333" y="226" width="258.6667" height="112" rx="12"/>
+<text class="asvg-label" data-node-text=""><tspan x="777.3333" y="264">Implement</tspan></text>
+<text class="asvg-detail" data-node-text=""><tspan x="777.3333" y="298">Create the change and</tspan><tspan x="777.3333" y="318">check its behavior.</tspan></text>
 </g>
 <g id="asvg-node-review" class="asvg-node" data-node-id="review" data-motion-target="node-review" aria-label="Review: Compare the result with the acceptance criteria.">
-<rect data-node-box="" class="asvg-node-box" x="32" y="345" width="264" height="112" rx="12"/>
-<text class="asvg-label" data-node-text=""><tspan x="52" y="383">Review</tspan></text>
-<text class="asvg-detail" data-node-text=""><tspan x="52" y="417">Compare the result with the</tspan><tspan x="52" y="437">acceptance criteria.</tspan></text>
+<rect data-node-box="" class="asvg-node-box" x="32" y="530" width="258.6667" height="112" rx="12"/>
+<text class="asvg-label" data-node-text=""><tspan x="52" y="568">Review</tspan></text>
+<text class="asvg-detail" data-node-text=""><tspan x="52" y="602">Compare the result with</tspan><tspan x="52" y="622">the acceptance criteria.</tspan></text>
 </g>
 <g id="asvg-node-ready" class="asvg-node" data-node-id="ready" data-motion-target="node-ready" aria-label="Ready: Share the reviewed result.">
-<rect data-node-box="" class="asvg-node-box" x="392" y="345" width="264" height="112" rx="12"/>
-<text class="asvg-label" data-node-text=""><tspan x="412" y="383">Ready</tspan></text>
-<text class="asvg-detail" data-node-text=""><tspan x="412" y="417">Share the reviewed result.</tspan></text>
+<rect data-node-box="" class="asvg-node-box" x="394.6667" y="530" width="258.6667" height="112" rx="12"/>
+<text class="asvg-label" data-node-text=""><tspan x="414.6667" y="568">Ready</tspan></text>
+<text class="asvg-detail" data-node-text=""><tspan x="414.6667" y="602">Share the reviewed</tspan><tspan x="414.6667" y="622">result.</tspan></text>
 </g>
 </g>
 <circle id="asvg-pulse-request-plan" class="asvg-pulse" data-motion-target="pulse-request-plan" data-path-target="edge-request-plan" cx="0" cy="0" r="5" opacity="0" aria-hidden="true"/>
