@@ -4,7 +4,7 @@ Fictional security operations center. Network particles, event counts and respon
 
 **Demonstrates:** Security monitoring and response. Theme: `dark`. Animation: 12 seconds.
 
-[Editable scene](scene.json) · [Example gallery](../README.md)
+[MP4 video](animation.mp4) · [Editable scene](scene.json) · [Example gallery](../README.md)
 
 From the repository root:
 

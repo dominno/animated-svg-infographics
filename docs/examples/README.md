@@ -4,23 +4,23 @@ Twelve reproducible examples for the same scene model and generator. The ten add
 
 ## Ready-made showcases
 
-- [Aurora showcase](bento-showcase/): [animation](bento-showcase/animated.svg) and [HTML player](bento-showcase/index.html).
-- [Animated trends](trend/): [animation](trend/animated.svg) and [HTML player](trend/index.html).
+- [Aurora showcase](bento-showcase/): [animation](bento-showcase/animated.svg) · [HTML player](bento-showcase/index.html) · [MP4](bento-showcase/animation.mp4).
+- [Animated trends](trend/): [animation](trend/animated.svg) · [HTML player](trend/index.html) · [MP4](trend/animation.mp4).
 
 ## Ten additional editable examples
 
-| Example | Use case | Theme | Panels |
-| --- | --- | --- | ---: |
-| [Agent collaboration / network](ai-agent-orchestration/) | Architecture and AI agent coordination | aurora | 6 |
-| [RAG / from source to answer](rag-knowledge-pipeline/) | Retrieval-augmented generation | dark | 5 |
-| [Software delivery / CI and CD](delivery-pipeline/) | Continuous delivery and quality gates | editorial | 6 |
-| [SaaS growth / operating metrics](saas-growth/) | SaaS analytics dashboard | dark | 5 |
-| [Security operations / triage](cybersecurity-operations/) | Security monitoring and response | dark | 6 |
-| [E-commerce / conversion journey](ecommerce-funnel/) | Marketing and sales funnel | editorial | 5 |
-| [Clean energy / daily balance](renewable-energy/) | Renewable energy dashboard | aurora | 6 |
-| [Supply chain / from order to delivery](supply-chain/) | Logistics and operations | editorial | 5 |
-| [Product roadmap / from idea to release](product-roadmap/) | Product strategy and project planning | aurora | 6 |
-| [Blockchain / transaction lifecycle](blockchain-network/) | Blockchain network concepts | aurora | 6 |
+| Example | Use case | Theme | Panels | Video |
+| --- | --- | --- | ---: | --- |
+| [Agent collaboration / network](ai-agent-orchestration/) | Architecture and AI agent coordination | aurora | 6 | [MP4](ai-agent-orchestration/animation.mp4) |
+| [RAG / from source to answer](rag-knowledge-pipeline/) | Retrieval-augmented generation | dark | 5 | [MP4](rag-knowledge-pipeline/animation.mp4) |
+| [Software delivery / CI and CD](delivery-pipeline/) | Continuous delivery and quality gates | editorial | 6 | [MP4](delivery-pipeline/animation.mp4) |
+| [SaaS growth / operating metrics](saas-growth/) | SaaS analytics dashboard | dark | 5 | [MP4](saas-growth/animation.mp4) |
+| [Security operations / triage](cybersecurity-operations/) | Security monitoring and response | dark | 6 | [MP4](cybersecurity-operations/animation.mp4) |
+| [E-commerce / conversion journey](ecommerce-funnel/) | Marketing and sales funnel | editorial | 5 | [MP4](ecommerce-funnel/animation.mp4) |
+| [Clean energy / daily balance](renewable-energy/) | Renewable energy dashboard | aurora | 6 | [MP4](renewable-energy/animation.mp4) |
+| [Supply chain / from order to delivery](supply-chain/) | Logistics and operations | editorial | 5 | [MP4](supply-chain/animation.mp4) |
+| [Product roadmap / from idea to release](product-roadmap/) | Product strategy and project planning | aurora | 6 | [MP4](product-roadmap/animation.mp4) |
+| [Blockchain / transaction lifecycle](blockchain-network/) | Blockchain network concepts | aurora | 6 | [MP4](blockchain-network/animation.mp4) |
 
 ## Build and preview all examples
 
@@ -34,7 +34,7 @@ Open `out/examples/index.html`. Each example has its own responsive HTML player,
 
 ## MP4 videos
 
-[Download example videos from GitHub Actions](https://github.com/dominno/animated-svg-infographics/actions/workflows/export-mp4.yml). Open a successful run and select the desired `mp4-<example>` artifact. Each contains the MP4 and an encoding report. Artifacts expire after 90 days; videos are generated rather than committed to Git.
+Each of the 12 examples includes a ready-made `animation.mp4` in its directory. Download it directly using the links above; no GitHub Actions run or account is required. The videos use H.264 at 30 FPS with a one-second final hold. They are illustrative, silent examples.
 
 For local export, build the gallery first and follow the [MP4 instructions](../guide.md#export-mp4-optional).
 

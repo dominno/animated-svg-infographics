@@ -4,7 +4,7 @@ Fictional daily energy snapshot. Generation totals are internally consistent but
 
 **Demonstrates:** Renewable energy dashboard. Theme: `aurora`. Animation: 12 seconds.
 
-[Editable scene](scene.json) · [Example gallery](../README.md)
+[MP4 video](animation.mp4) · [Editable scene](scene.json) · [Example gallery](../README.md)
 
 From the repository root:
 

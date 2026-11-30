@@ -4,7 +4,7 @@ Illustrative e-commerce funnel using a single fictional cohort; counts are not m
 
 **Demonstrates:** Marketing and sales funnel. Theme: `editorial`. Animation: 12 seconds.
 
-[Editable scene](scene.json) · [Example gallery](../README.md)
+[MP4 video](animation.mp4) · [Editable scene](scene.json) · [Example gallery](../README.md)
 
 From the repository root:
 

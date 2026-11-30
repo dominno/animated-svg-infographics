@@ -4,7 +4,7 @@ Conceptual RAG pipeline. Counts and retrieval score are synthetic; the graphic i
 
 **Demonstrates:** Retrieval-augmented generation. Theme: `dark`. Animation: 12 seconds.
 
-[Editable scene](scene.json) · [Example gallery](../README.md)
+[MP4 video](animation.mp4) · [Editable scene](scene.json) · [Example gallery](../README.md)
 
 From the repository root:
 

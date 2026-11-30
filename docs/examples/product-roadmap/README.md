@@ -4,7 +4,7 @@ Conceptual product roadmap. Progress and task counts are fictional planning exam
 
 **Demonstrates:** Product strategy and project planning. Theme: `aurora`. Animation: 12 seconds.
 
-[Editable scene](scene.json) · [Example gallery](../README.md)
+[MP4 video](animation.mp4) · [Editable scene](scene.json) · [Example gallery](../README.md)
 
 From the repository root:
 

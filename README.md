@@ -4,7 +4,7 @@
 
 Create polished, **animated vector infographics** with Claude Code, Codex or Cursor. Describe what you want to explain; the skill builds editable scene data, a portable SVG animation and an interactive HTML player. Generation runs offline, with no API key.
 
-[**Animated SVG demo**](docs/examples/bento-showcase/animated.svg) · [**Interactive player**](docs/examples/bento-showcase/index.html) · [Static preview](docs/examples/bento-showcase/static.svg)
+[**Animated SVG demo**](docs/examples/bento-showcase/animated.svg) · [**Interactive player**](docs/examples/bento-showcase/index.html) · [Static preview](docs/examples/bento-showcase/static.svg) · [MP4 video](docs/examples/bento-showcase/animation.mp4)
 
 *The showcase contains illustrative values. Its 12-second choreography is intentionally calm, with independently animated panels and a readable final state.*
 
@@ -63,9 +63,9 @@ Open `infographic/index.html`. Its output directory contains:
 
 Build the complete offline gallery with `python tools/build_examples.py`, then open `out/examples/index.html`.
 
-[**Download MP4 videos from GitHub Actions**](https://github.com/dominno/animated-svg-infographics/actions/workflows/export-mp4.yml) — select a successful run and download an example artifact.
+**Ready-to-use MP4 videos:** all 12 examples include a downloadable `animation.mp4` directly in the repository. No account, workflow run or installation required. See the [video gallery](docs/examples/README.md).
 
-For more about creating scenes, animations, output formats and optional GIF export, read the [user guide](docs/guide.md). The [visual guide](docs/diagrams/README.md) explains the workflow.
+For more about creating scenes, animations, output formats and optional GIF / MP4 export, read the [user guide](docs/guide.md). The [visual guide](docs/diagrams/README.md) explains the workflow.
 
 ## Project information
 

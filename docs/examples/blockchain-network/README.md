@@ -4,7 +4,7 @@ Conceptual transaction flow and distributed node clusters. No real chain, throug
 
 **Demonstrates:** Blockchain network concepts. Theme: `aurora`. Animation: 12 seconds.
 
-[Editable scene](scene.json) · [Example gallery](../README.md)
+[MP4 video](animation.mp4) · [Editable scene](scene.json) · [Example gallery](../README.md)
 
 From the repository root:
 
