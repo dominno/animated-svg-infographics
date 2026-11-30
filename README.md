@@ -1,18 +1,18 @@
-![A slowly animated Aurora infographic with a particle network, charts, counters, and colorful bento panels](docs/images/advanced-bento-smooth.gif)
+![Living AI agent diagram with moving directional streams and animated node accents](docs/examples/living-agent-hub/preview.gif)
 
 # Animated SVG Infographics
 
 Create polished, **animated vector infographics** with Claude Code, Codex or Cursor. Describe what you want to explain; the skill builds editable scene data, a portable SVG animation and an interactive HTML player. Generation runs offline, with no API key.
 
-[**Animated SVG demo**](docs/examples/bento-showcase/animated.svg) · [**Interactive player**](docs/examples/bento-showcase/index.html) · [Static preview](docs/examples/bento-showcase/static.svg) · [MP4 video](docs/examples/bento-showcase/animation.mp4)
+[**Living SVG demo**](docs/examples/living-agent-hub/animated.svg) · [**Interactive player**](docs/examples/living-agent-hub/index.html) · [Static preview](docs/examples/living-agent-hub/static.svg) · [MP4 video](docs/examples/living-agent-hub/animation.mp4)
 
-*The showcase contains illustrative values. Its 12-second choreography is intentionally calm, with independently animated panels and a readable final state.*
+*The showcase contains illustrative values. Its 12-second loop keeps every node visible while arrows and decorative accents move continuously.*
 
 ## Living diagrams (new default)
 
 All nodes and arrows are visible immediately. Moving dashes and packets show directional flow; independent spinning, pulsing and floating accents run together in a loop. Labels remain fixed. The responsive HTML player starts the loop, supports pause/seek and respects reduced-motion preferences.
 
-[Explore ten living diagrams](docs/examples/README.md#living-diagrams) · [Editable agent hub scene](docs/examples/living-agent-hub/scene.json)
+[Explore ten living diagrams](docs/examples/README.md#living-diagrams) · [Living agent hub SVG](docs/examples/living-agent-hub/animated.svg) · [Download MP4](docs/examples/living-agent-hub/animation.mp4)
 
 ## What you can build
 
@@ -69,7 +69,7 @@ Open `infographic/index.html`. Its output directory contains:
 
 Build the complete offline gallery with `python tools/build_examples.py`, then open `out/examples/index.html`.
 
-**Ready-to-use MP4 videos:** the 12 original examples include a downloadable `animation.mp4` directly in the repository. No account, workflow run or installation required. See the [video gallery](docs/examples/README.md).
+**Ready-to-use MP4 videos:** all 22 examples include a downloadable `animation.mp4` directly in the repository. No account, workflow run or installation required. See the [video gallery](docs/examples/README.md).
 
 For more about creating scenes, animations, output formats and optional GIF / MP4 export, read the [user guide](docs/guide.md). The [visual guide](docs/diagrams/README.md) explains the workflow.
 

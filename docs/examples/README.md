@@ -6,18 +6,18 @@ Twenty-two reproducible examples for the same scene model and generator. The ten
 
 All elements are present from the first frame, with continuous directional streams and animated node accents.
 
-| Example | Source |
-| --- | --- |
-| [AI agent control plane](living-agent-hub/) | [Scene](living-agent-hub/scene.json) |
-| [RAG / context retrieval](living-rag/) | [Scene](living-rag/scene.json) |
-| [Continuous delivery / quality gates](living-cicd/) | [Scene](living-cicd/scene.json) |
-| [Continuous improvement / PDCA](living-pdca/) | [Scene](living-pdca/scene.json) |
-| [Event streaming / fan-out](living-event-stream/) | [Scene](living-event-stream/scene.json) |
-| [Renewable energy / microgrid](living-energy-grid/) | [Scene](living-energy-grid/scene.json) |
-| [Order journey / fulfillment](living-order-journey/) | [Scene](living-order-journey/scene.json) |
-| [Incident response / feedback](living-incident-loop/) | [Scene](living-incident-loop/scene.json) |
-| [IoT telemetry / edge to cloud](living-iot/) | [Scene](living-iot/scene.json) |
-| [Learning system / feedback loop](living-learning-loop/) | [Scene](living-learning-loop/scene.json) |
+| Example | Source | Animated SVG | MP4 |
+| --- | --- | --- | --- |
+| [AI agent control plane](living-agent-hub/) | [Scene](living-agent-hub/scene.json) | [SVG](living-agent-hub/animated.svg) | [MP4](living-agent-hub/animation.mp4) |
+| [RAG / context retrieval](living-rag/) | [Scene](living-rag/scene.json) | [SVG](living-rag/animated.svg) | [MP4](living-rag/animation.mp4) |
+| [Continuous delivery / quality gates](living-cicd/) | [Scene](living-cicd/scene.json) | [SVG](living-cicd/animated.svg) | [MP4](living-cicd/animation.mp4) |
+| [Continuous improvement / PDCA](living-pdca/) | [Scene](living-pdca/scene.json) | [SVG](living-pdca/animated.svg) | [MP4](living-pdca/animation.mp4) |
+| [Event streaming / fan-out](living-event-stream/) | [Scene](living-event-stream/scene.json) | [SVG](living-event-stream/animated.svg) | [MP4](living-event-stream/animation.mp4) |
+| [Renewable energy / microgrid](living-energy-grid/) | [Scene](living-energy-grid/scene.json) | [SVG](living-energy-grid/animated.svg) | [MP4](living-energy-grid/animation.mp4) |
+| [Order journey / fulfillment](living-order-journey/) | [Scene](living-order-journey/scene.json) | [SVG](living-order-journey/animated.svg) | [MP4](living-order-journey/animation.mp4) |
+| [Incident response / feedback](living-incident-loop/) | [Scene](living-incident-loop/scene.json) | [SVG](living-incident-loop/animated.svg) | [MP4](living-incident-loop/animation.mp4) |
+| [IoT telemetry / edge to cloud](living-iot/) | [Scene](living-iot/scene.json) | [SVG](living-iot/animated.svg) | [MP4](living-iot/animation.mp4) |
+| [Learning system / feedback loop](living-learning-loop/) | [Scene](living-learning-loop/scene.json) | [SVG](living-learning-loop/animated.svg) | [MP4](living-learning-loop/animation.mp4) |
 
 ## Original finite reveal showcases
 
@@ -51,7 +51,7 @@ Open `out/examples/index.html`. Each example has its own responsive HTML player,
 
 ## MP4 videos
 
-Each of the 12 original examples includes a ready-made `animation.mp4` in its directory. Download it directly using the links above; no GitHub Actions run or account is required. The videos use H.264 at 30 FPS with a one-second final hold. They are illustrative, silent examples.
+Each of the 22 examples includes a ready-made `animation.mp4` in its directory. Download it directly using the links above; no GitHub Actions run or account is required. All videos use H.264 at 30 FPS. Living videos have 360 frames and no final hold for repeat playback; original reveal videos have a one-second final hold. They are illustrative, silent examples.
 
 For local export, build the gallery first and follow the [MP4 instructions](../guide.md#export-mp4-optional).
 
