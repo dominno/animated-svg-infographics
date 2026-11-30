@@ -46,6 +46,10 @@ def render(html: Path, output: Path, *, fps=18, width=720, hold=1.8, crossfade=.
             page.on('pageerror',lambda error:errors.append(str(error)))
             page.set_content(raw.decode('utf-8'),wait_until='load')
             page.evaluate('document.fonts.ready')
+            # This preview captures only the wide SVG. Remove the hidden compact
+            # variant to avoid seeking and painting hundreds of duplicate CSS
+            # animations on every frame. The actual generated HTML is untouched.
+            page.evaluate("document.querySelector('.asvg-compact')?.remove()")
             duration=page.evaluate('window.infographic.durationSeconds')
             if not isinstance(duration,(int,float)) or not 2 <= duration <= 12:
                 raise ValueError('Invalid scene duration')
@@ -62,7 +66,7 @@ def render(html: Path, output: Path, *, fps=18, width=720, hold=1.8, crossfade=.
                     out_height=round(frame.height*width/frame.width)
                     frame=frame.resize((width,out_height),Image.Resampling.LANCZOS)
                     frames.append(frame)
-                if i%45==0 or i==count-1:
+                if i%30==0 or i==count-1:
                     print(f'Chromium: {i+1}/{count} frames at {sec:.2f}s',flush=True)
             if errors:
                 raise ValueError('JavaScript errors: '+str(errors))
@@ -75,7 +79,27 @@ def render(html: Path, output: Path, *, fps=18, width=720, hold=1.8, crossfade=.
     palette_samples=Image.new('RGB',(width,frames[0].height*4))
     for slot,index in enumerate((0,len(frames)//3,2*len(frames)//3,len(frames)-1)):
         palette_samples.paste(frames[index],(0,slot*frames[0].height))
-    palette=palette_samples.quantize(colors=96,method=Image.Quantize.MEDIANCUT)
+    # A frame-wide median-cut palette is dominated by dark card pixels and
+    # can erase the distinctive cyan/violet/pink nodes. Reserve accent hues
+    # before adding the sampled color distribution. This is one global,
+    # deterministic palette shared by all frames (no frame-to-frame flicker).
+    base_palette = palette_samples.quantize(colors=210, method=Image.Quantize.MEDIANCUT)
+    base = base_palette.getpalette()
+    sampled_colors = [tuple(base[i*3:i*3+3]) for i in range(210)]
+    brand = ("#45e0f5", "#aa8bff", "#fc86b8", "#ffca73", "#65e6bb",
+             "#ff9b7a", "#f0f7ff", "#a9b9d1", "#33476d", "#121a2e", "#080e1e")
+    reserved = []
+    for value in brand:
+        rgb = tuple(int(value[i:i+2], 16) for i in (1, 3, 5))
+        for factor in (.52, .75, 1, 1.17):
+            reserved.append(tuple(min(255, round(channel*factor)) for channel in rgb))
+    colors = []
+    for color in reserved + sampled_colors:
+        if color not in colors:
+            colors.append(color)
+    colors = (colors[:256] + [(0, 0, 0)] * 256)[:256]
+    palette = Image.new('P', (1, 1))
+    palette.putpalette([channel for color in colors for channel in color])
     indexed=[im.quantize(palette=palette,dither=Image.Dither.NONE) for im in out_frames]
     centis=[round((i+1)*100/fps)-round(i*100/fps) for i in range(len(indexed))]
     delays=[value*10 for value in centis]

@@ -175,8 +175,8 @@ def parse_v2(data):
     title = _string(item.get("title"), "title", 90)
     description = _string(item.get("description", ""), "description", 300, True)
     theme = item.get("theme", "editorial")
-    if theme not in ("editorial", "dark"):
-        raise SceneV2Error("theme must be editorial or dark")
+    if theme not in ("editorial", "dark", "aurora"):
+        raise SceneV2Error("theme must be editorial, dark or aurora")
     duration = _number(item.get("duration", 7), "duration", 2, 12)
     width = _number(item.get("width", 1440), "width", 960, 2400, True)
     layout = _record(item.get("layout"), ("type", "columns", "gap", "padding", "row_height"), "layout")

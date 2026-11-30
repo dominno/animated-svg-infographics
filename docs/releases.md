@@ -1,11 +1,19 @@
 # Versions, source snapshots, and releases
 
-The current implementation identifies itself as **0.6.1**. **Input scene formats
+The current implementation identifies itself as **0.7.0**. **Input scene formats
 1 and 2** are supported; the generated **bundle manifest format remains 1**.
 These contracts are versioned separately from the generator version.
 A version string in source is not evidence that a GitHub Release, tag, or successful
 CI run exists. Consult the actual [releases](https://github.com/dominno/animated-svg-infographics/releases)
 and [verification record](verification.md).
+
+## 0.7.0 — Aurora visual showcase (development snapshot)
+
+- Adds an opt-in `aurora` theme for rich Scene v2 infographics. No changes to the Scene v1 contract or the two runtime ports.
+- Redesigns the advanced showcase with layered dark cards, branded gradient accents, vivid charts, a network legend, and mobile-readable typography.
+- Rebuilds the 12-second animated SVG, static SVG, responsive HTML, and the 200-frame looping README GIF from the editable showcase scene.
+- GIF quality now preserves saturated accent colors using a shared palette with reserved brand swatches; the 720×446 GIF is about 2.73 MB.
+- Includes focused regression tests and real Chromium desktop/mobile inspection. Full hosted release gates remain pending; this is not a tagged stable release. See [visual verification](verification-0.7.0.md).
 
 ## 0.6.1 — slower, smoother advanced README preview (development snapshot)
 

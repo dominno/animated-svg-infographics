@@ -1,6 +1,6 @@
 # Rebuild the README GIF previews
 
-## Advanced slow bento — current README first image (0.6.1)
+## Advanced Aurora bento — current README first image (0.7.0 development)
 
 The first README image is [`docs/images/advanced-bento-smooth.gif`](images/advanced-bento-smooth.gif).
 It is a **720 × 446 px** preview sampled from the actual
@@ -9,8 +9,10 @@ a **12-second scene** sampled at **18 FPS** (217 requested states,
 200 decoded GIF frames), with a 400 ms opening hold, an 1800 ms final
 reading hold and an 11-frame crossfade back to the start.
 Its decoded loop lasts **14.87 seconds** and the committed file uses
-about **1.35 MB**, thanks to 96 shared palette colors and GIF disposal=1
-with optimized delta frames. The crossfade is documentation-only;
+about **2.73 MB**, with a shared 256-color palette that reserves the vivid
+Aurora accents and optimized inter-frame differences. Color fidelity takes
+priority over forcing the previous 1.35-MB palette, which washed out charts
+and the network. The preview has 200 decoded frames. The crossfade is documentation-only;
 the standalone SVG plays once and retains its full ending state.
 
 Rebuild from the **canonical, editable source scene**:
@@ -24,6 +26,12 @@ python3 tools/render_readme_showcase.py \
 ```
 
 The developer-only preview tool depends on Playwright, Chromium and Pillow.
+When sampling the wide SVG, it removes the hidden compact copy from the
+**temporary preview DOM** to avoid painting duplicate animations; this does
+not change the generated HTML, SVG source, or timeline. The optimized GIF
+uses a deterministic palette with reserved cyan, violet, pink, gold, and mint
+colors. Regenerate the GIF and inspect actual frames before committing.
+
 It reuses the installed GIF adapter's trusted-bundle verification before
 loading any HTML; it samples the **real** player's CSS animation positions
 and does not implement a second interpolation engine. The run writes

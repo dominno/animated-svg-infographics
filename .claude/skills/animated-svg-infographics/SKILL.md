@@ -39,7 +39,8 @@ bento dashboards, many moving particles, multiple independent chart/card
 animations or a visual composition similar to an editorial infographic.
 
 For Scene v2 read [bento authoring](references/bento-v2.md) and start from
-`assets/examples/bento.json`. For an advanced *slow, smooth* infographic,
+`assets/examples/bento.json`. For a premium high-contrast infographic, choose Scene v2 theme `aurora`.
+For an advanced *slow, smooth* infographic,
 prefer `assets/examples/bento-showcase.json`: its 12-second narrative uses
 deliberate overlapping motion, longer particle reveals, and incremental
 counter updates. Preserve the static complete overview. Its version-2 input defines 1–12 bounded

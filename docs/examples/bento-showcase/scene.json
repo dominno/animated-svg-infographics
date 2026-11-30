@@ -85,7 +85,7 @@
       "target": "milestones"
     }
   ],
-  "description": "A calm, twelve-second seven-panel introduction to an illustrative developer ecosystem. All figures are fictional.",
+  "description": "A visual journey through seven connected systems. All values are illustrative, not live metrics.",
   "duration": 12.0,
   "layout": {
     "columns": 12,
@@ -129,7 +129,7 @@
         "row_span": 2
       },
       "id": "network",
-      "title": "01  Ecosystem • connected components",
+      "title": "01  Connected intelligence",
       "type": "network"
     },
     {
@@ -150,7 +150,7 @@
         "row_span": 1
       },
       "id": "skills",
-      "title": "02  Building blocks",
+      "title": "02  The building blocks",
       "type": "tiles"
     },
     {
@@ -189,7 +189,7 @@
         "row_span": 1
       },
       "id": "activity",
-      "title": "03  Weekly activity",
+      "title": "03  Creative momentum",
       "type": "bars"
     },
     {
@@ -221,7 +221,7 @@
         "row_span": 1
       },
       "id": "distribution",
-      "title": "04  Example composition",
+      "title": "04  Ecosystem balance",
       "type": "donut"
     },
     {
@@ -237,7 +237,7 @@
         "row_span": 1
       },
       "id": "completion",
-      "title": "05  Quality gate",
+      "title": "05  Delivery confidence",
       "type": "progress"
     },
     {
@@ -252,7 +252,7 @@
         "row_span": 1
       },
       "id": "counter",
-      "title": "06  Example total",
+      "title": "06  Sample signal count",
       "type": "counter"
     },
     {
@@ -271,12 +271,12 @@
         "row_span": 1
       },
       "id": "milestones",
-      "title": "07  Delivery workflow",
+      "title": "07  From idea to launch",
       "type": "list"
     }
   ],
-  "theme": "editorial",
-  "title": "Developer Ecosystem in Motion",
+  "theme": "aurora",
+  "title": "AI Ecosystem / Motion Atlas",
   "version": 2,
   "width": 1440
 }

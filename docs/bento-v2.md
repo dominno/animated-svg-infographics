@@ -2,6 +2,12 @@
 
 Scene v2 adds **multi-panel editorial infographics** with independently timed SVG animations. It does **not** replace Scene v1's process, architecture and comparison diagrams. Both versions use the same thin CLI and existing renderer/artifact-store ports; the pure Python core owns validation, panel geometry, deterministic particle coordinates and animation schedules.
 
+## Visual themes
+
+Choose `editorial` for a restrained light document style, `dark` for a neutral dark surface, or **`aurora`** for the premium dark showcase with scoped SVG gradients, luminous network clusters, bold data accents and numbered panels. The theme changes presentation only: source values, timelines, panel inventory, and validation rules remain the same. All effects are self-contained in SVG, without downloaded images or fonts.
+
+The [Aurora showcase](examples/bento-showcase/animated.svg) and [mobile/desktop HTML player](examples/bento-showcase/index.html) use fictional metrics and a deliberately paced 12-second animation.
+
 ## See it
 
 - [Slow advanced showcase GIF](images/advanced-bento-smooth.gif) — current

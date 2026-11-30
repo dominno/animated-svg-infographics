@@ -308,3 +308,13 @@ and its evidence artifact for the remote verification outcome.
   GitHub Actions run 46325516891 ended with failure before any steps in checked
   Chromium and Python 3.10 jobs. Source pin added to releases.md; full
   hosted verification and public-release gates remain open.
+
+## 2026-11-30 — Aurora visual redesign (0.7.0 development)
+
+- Responded to review that the advanced README infographic lacked visual appeal.
+- Added opt-in `aurora` theme to the pure v2 validator and versioned JSON Schema; prior editorial/dark scenes remain unchanged.
+- Redesigned the seven-panel showcase using self-contained gradients, subtle glows, numbered header chips and color-coded data without user-supplied scripts or external image/font assets.
+- Preserved the exact seven panels, 214 generated points, 300 links, and 12-second animation; removed misleading hardcoded header metrics by deriving them from source data.
+- Inspected wide and compact frames with Chromium, fixed subtitle/branding overlaps, and recorded a passing Scene v2 inspector result with six frames and no reported JavaScript errors or blocked requests.
+- Kept 18 FPS and 200 decoded GIF frames. Improved GIF color fidelity with a single reserved-accent palette rather than desaturating the animation to save bytes; final preview 720×446, 14.87 seconds, 2,726,435 bytes.
+- Local focused tests collected 25 cases: 24 passed, 1 skipped browser opt-in. Complete hosted CI matrix remains a release gate. Kept first README image as GIF and main README focused on usage rather than change history.

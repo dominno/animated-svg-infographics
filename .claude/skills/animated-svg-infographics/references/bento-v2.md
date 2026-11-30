@@ -2,6 +2,10 @@
 
 Use Scene v2 when the brief requests a multi-panel infographic with independently moving charts, networks, numbers, cards, and decorative points. For a small process, architecture or comparison graph, continue using v1; do not silently migrate it.
 
+## Theme selection
+
+Scene v2 accepts `editorial`, `dark`, and **`aurora`**. For a vivid, high-contrast portfolio-style bento infographic, choose `aurora`: luminous cluster accents, layered dark panels and a consistent palette. This affects rendering, not the underlying numbers or the domain timeline. Avoid claiming illustrative data is live or sourced. Keep the complete static fallback readable.
+
 ## Author from the example
 
 For advanced **calm and smooth** README-style dashboards, start with

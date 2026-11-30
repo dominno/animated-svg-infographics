@@ -1,23 +1,18 @@
-# Advanced animated bento showcase — deliberately paced
+# Aurora showcase — animated infographic
 
-This standalone **Scene v2** sample illustrates seven coordinated panels: a network of 214 fictional particles with 300 fictional links, tiles, bars, a ring chart, a progress indicator, a count-up and a workflow list. **All numbers and relationships are illustrative; no live GitHub or Anthropic account data is represented.**
+A complete, **illustrative** seven-panel SVG infographic demonstrating the optional `aurora` Scene v2 theme: layered midnight surfaces, neon chart accents, color-coded clusters, a 214-point/300-link network and a deliberately slow 12-second animation. The numbers are synthetic sample values, not live account statistics.
 
-- [Animated SVG](animated.svg): 12-second finite, script-free SVG animation.
-- [Static SVG](static.svg): complete motion-free overview.
-- [Interactive HTML](index.html): native SVG playback and timeline seeking, with a mobile layout.
-- [scene.json](scene.json): editable authoring input. The canonical source is [`assets/examples/bento-showcase.json`](../../../.claude/skills/animated-svg-infographics/assets/examples/bento-showcase.json).
-- [manifest.json](manifest.json): SHA-256 integrity identities for all generated text artifacts.
-- [README GIF](../../images/advanced-bento-smooth.gif): 720 px, 18 fps sampling, approximately 14.87 seconds with deliberate holds and a gentle loop transition.
+[Animated SVG](animated.svg) · [Static fallback](static.svg) · [Interactive player](index.html) · [Editable scene](scene.json) · [README GIF](../../images/advanced-bento-smooth.gif)
 
-The GIF is a developer-only rendering of **actual player states in Chromium**, rather than a pre-rendered illustration of what the system might do. The GIF contains a short crossfade between the final and first state, which is not part of the one-shot SVG. Visual review and exact browser behavior in other host applications still require destination-specific checks.
+The full-resolution SVG uses CSS-only motion, without external assets or runtime network requests. The HTML player supports play, pause, seeking and a mobile layout. The README GIF is sampled from this exact generated HTML at 18 FPS and adds a short reading hold and a crossfade for looping; this crossfade is not part of the one-shot SVG.
 
 To regenerate from a repository checkout:
 
-```sh
+```bash
 ASVG=.claude/skills/animated-svg-infographics/scripts/asvg.py
-python3 "$ASVG" build .claude/skills/animated-svg-infographics/assets/examples/bento-showcase.json --out qa/showcase
-python3 tools/render_readme_showcase.py --html qa/showcase/index.html \
+python3 "$ASVG" build .claude/skills/animated-svg-infographics/assets/examples/bento-showcase.json --out out/showcase
+python3 tools/render_readme_showcase.py --html out/showcase/index.html \
   --out docs/images/advanced-bento-smooth.gif --fps 18 --width 720
 ```
 
-The GIF command requires Pillow, Playwright and Chromium, and verifies that the generated HTML matches the trusted installed renderer before running scripts in Chromium.
+GIF conversion and browser inspection are optional dependencies. Source hashes are recorded in [manifest.json](manifest.json); browser inspection remains separate from deterministic build validation.

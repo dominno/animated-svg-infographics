@@ -20,6 +20,9 @@ PALETTES = {
     "dark": {"background": "#121722", "card": "#202735", "ink": "#f6f1e8",
              "subtle": "#bbc4cd", "stroke": "#d6dde4", "soft": "#445160",
              "colors": ("#fba47c", "#75b4cc", "#b0c986", "#fbd185", "#cba5ea", "#9ec9ad")},
+    "aurora": {"background": "#080e1e", "card": "#131d35", "ink": "#f0f7ff",
+               "subtle": "#a9b9d1", "stroke": "#364665", "soft": "#304260",
+               "colors": ("#45e0f5", "#aa8bff", "#fc86b8", "#ffca73", "#65e6bb", "#ff9b7a")},
 }
 
 
@@ -42,9 +45,24 @@ def render_panel_content(box, palette, prefix, animated):
     usable_width = width - 32
     ink, muted, colors = palette["ink"], palette["subtle"], palette["colors"]
     parts = []
+    aurora = palette is PALETTES["aurora"]
     # Stable class names for data-local effects; panel-level motion remains separate.
     if kind == "network":
         pts, links = network_geometry(panel, usable_width, body_height)
+        if aurora:
+            # Static, clipped glows sit behind the geometry; the CSS animation
+            # still acts on the exact same 214 points and links.
+            for i, (cx, cy, radius) in enumerate(((usable_width*.29,body_height*.43,body_height*.48),
+                                                   (usable_width*.70,body_height*.52,body_height*.41),
+                                                   (usable_width*.48,body_height*.77,body_height*.30))):
+                parts.append(f'<circle cx="{n(cx+16)}" cy="{n(cy+body_top)}" '
+                             f'r="{n(radius)}" fill="url(#{prefix}-network-glow-{i})" opacity=".8"/>')
+            if width > 510:
+                for i, cluster in enumerate(data["clusters"]):
+                    lx = 23 + i * min(128, (width - 38)/len(data["clusters"]))
+                    parts.append(f'<circle cx="{n(lx)}" cy="69" r="3" fill="{colors[i % len(colors)]}"/>')
+                    parts.append(f'<text x="{n(lx+9)}" y="72" font-size="10" '
+                                 f'fill="{muted}" font-weight="550">{xml(cluster["label"].upper())}</text>')
         parts.append(f'<g transform="translate(16 {body_top})">')
         for i, (src, dst) in enumerate(links):
             ax, ay, ga = pts[src]
@@ -52,7 +70,10 @@ def render_panel_content(box, palette, prefix, animated):
             parts.append(f'<path id="{pid}-link-{i}" class="v2-link" pathLength="1" '
                          f'd="M{n(ax)} {n(ay)} L{n(bx)} {n(by)}" stroke="{palette["soft"]}"/>' )
         for i, (x, y, group) in enumerate(pts):
-            radius = 2.2 + (i % 7 == 0) * 1.3
+            radius = (2.9 + (i % 11 == 0) * 2.0) if aurora else (2.2 + (i % 7 == 0) * 1.3)
+            if aurora and i % 19 == 0:
+                parts.append(f'<circle cx="{n(x)}" cy="{n(y)}" r="{n(radius*2.7)}" '
+                             f'fill="{colors[group % len(colors)]}" opacity=".13"/>')
             parts.append(f'<circle id="{pid}-particle-{i}" class="v2-particle" '
                          f'cx="{n(x)}" cy="{n(y)}" r="{n(radius)}" fill="{colors[group % len(colors)]}"/>')
         parts.append('</g>')
@@ -66,6 +87,12 @@ def render_panel_content(box, palette, prefix, animated):
         chart_h = chart_bottom - chart_top
         cell = usable_width / count
         maximum = max((item["value"] for item in seq), default=1) or 1
+        if aurora:
+            for frac in (.25, .5, .75):
+                yy = chart_bottom - chart_h * frac
+                parts.append(f'<path d="M16 {n(yy)} H{n(width-16)}" '
+                             f'stroke="{palette["soft"]}" stroke-width=".7" '
+                             f'opacity=".7" stroke-dasharray="3 6"/>')
         for i, item in enumerate(seq):
             bar_w = min(36, cell * .48)
             val_h = max(4, chart_h * item["value"] / maximum)
@@ -73,6 +100,10 @@ def render_panel_content(box, palette, prefix, animated):
             y = chart_bottom - val_h
             parts.append(f'<rect id="{pid}-bar-{i}" class="v2-grow" x="{n(x)}" y="{n(y)}" '
                          f'width="{n(bar_w)}" height="{n(val_h)}" rx="4" fill="{colors[i % len(colors)]}"/>')
+            if aurora:
+                parts.append(f'<text x="{n(x+bar_w/2)}" y="{n(max(body_top+8,y-8))}" '
+                             f'text-anchor="middle" font-size="10" font-weight="700" '
+                             f'fill="{colors[i%len(colors)]}">{n(item["value"])}</text>')
             parts.append(f'<text x="{n(x+bar_w/2)}" y="{n(height-11)}" text-anchor="middle" '
                          f'font-size="10" fill="{muted}">{xml(item["label"])}</text>')
     elif kind == "donut":
@@ -82,6 +113,10 @@ def render_panel_content(box, palette, prefix, animated):
         center_y = body_top + body_height * .48
         circumference = 2 * math.pi * radius
         acc = 0
+        if aurora:
+            parts.append(f'<circle cx="{n(center_x)}" cy="{n(center_y)}" '
+                         f'r="{n(radius+10)}" fill="none" stroke="{palette["soft"]}" '
+                         f'stroke-width=".7" opacity=".65"/>')
         parts.append(f'<circle cx="{n(center_x)}" cy="{n(center_y)}" r="{n(radius)}" fill="none" '
                      f'stroke="{palette["soft"]}" stroke-width="15"/>')
         for i, item in enumerate(data["segments"]):
@@ -173,16 +208,25 @@ def render_panel_content(box, palette, prefix, animated):
         tile_w = (usable_width - (cols - 1)*9) / cols
         for i, label in enumerate(seq):
             x, y = 16 + (i%cols)*(tile_w+9), body_top+5+(i//cols)*(tile_h+8)
+            tile_fill = "#1c2a48" if aurora else palette["card"]
             parts.append(f'<g id="{pid}-tile-{i}" class="v2-tile"><rect x="{n(x)}" y="{n(y)}" '
                          f'width="{n(tile_w)}" height="{n(tile_h)}" rx="8" '
-                         f'fill="{palette["card"]}" stroke="{palette["soft"]}"/>')
-            parts.append(textblock(label, x+7, y+tile_h/2+4, tile_w-14, 11, ink, "650", lines=2))
+                         f'fill="{tile_fill}" stroke="{palette["soft"]}"/>')
+            if aurora:
+                parts.append(f'<rect x="{n(x+6)}" y="{n(y+8)}" width="4" '
+                             f'height="{n(max(10,tile_h-16))}" rx="2" '
+                             f'fill="{colors[i % len(colors)]}" opacity=".9"/>')
+            parts.append(textblock(label, x+(14 if aurora else 7), y+tile_h/2+4,
+                                   tile_w-(21 if aurora else 14), 11, ink, "650", lines=2))
             parts.append('</g>')
     elif kind in ("list", "text"):
         seq = data["items"] if kind == "list" else [data["body"]]
         if len(seq) > 7 and body_height < 250:
             raise SceneV2Error(f"{panel.id} needs more height for list items")
         row_h = min(31, body_height / max(1,len(seq)))
+        if aurora and kind == "list" and len(seq) > 1:
+            parts.append(f'<path d="M23 {n(body_top+13)} V{n(body_top+13+(len(seq)-1)*row_h)}" '
+                         f'stroke="{palette["soft"]}" stroke-width="2"/>')
         for i, item in enumerate(seq):
             y = body_top + 17 + i*row_h
             parts.append(f'<circle cx="23" cy="{n(y-4)}" r="3" fill="{colors[i%len(colors)]}"/>')
@@ -202,7 +246,8 @@ class BentoSvgRenderer:
         bg, ink, muted = palette["background"], palette["ink"], palette["subtle"]
         css = [f'#{p}-root{{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}}',
                f'#{p}-root text{{font-family:inherit}}',
-               f'#{p}-root .v2-link{{fill:none;stroke-width:.7;opacity:.6}}']
+               f'#{p}-root .v2-link{{fill:none;stroke-width:{.85 if scene.theme == "aurora" else .7};'
+               f'opacity:{.42 if scene.theme == "aurora" else .6}}}']
         if self.animated:
             css += [f'@keyframes {p}-fade{{from{{opacity:0}}to{{opacity:1}}}}',
                     f'@keyframes {p}-rise{{from{{opacity:0;transform:translateY(17px)}}to{{opacity:1;transform:translateY(0)}}}}',
@@ -222,7 +267,44 @@ class BentoSvgRenderer:
                  f'<title id="{p}-title">{xml(scene.title)}</title>',
                  f'<desc id="{p}-desc">{xml(scene.description or "Illustrative rich infographic with multiple animated panels.")}</desc>',
                  f'<rect width="{composition.width}" height="{composition.height}" fill="{bg}"/>']
-        header_size = 27 if composition.compact else 38
+        if scene.theme == "aurora":
+            # Gradient IDs are scoped to this SVG instance: the wide and
+            # compact variants coexist in one HTML document.
+            defs = f'''<defs>
+            <linearGradient id="{p}-backdrop" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#0c142b"/><stop offset=".58" stop-color="#080f22"/>
+              <stop offset="1" stop-color="#11122d"/>
+            </linearGradient>
+            <linearGradient id="{p}-card" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#192540"/><stop offset="1" stop-color="#111a2e"/>
+            </linearGradient>
+            <linearGradient id="{p}-card-network" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#151e38"/><stop offset=".6" stop-color="#121d33"/>
+              <stop offset="1" stop-color="#11182c"/>
+            </linearGradient>
+            <linearGradient id="{p}-hero-accent" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#45e0f5"/><stop offset=".52" stop-color="#aa8bff"/>
+              <stop offset="1" stop-color="#fc86b8"/>
+            </linearGradient>
+            <radialGradient id="{p}-hero-halo"><stop stop-color="#6844a7" stop-opacity=".36"/>
+              <stop offset="1" stop-color="#6844a7" stop-opacity="0"/></radialGradient>
+            <radialGradient id="{p}-network-glow-0"><stop stop-color="#7e69ec" stop-opacity=".32"/>
+              <stop offset="1" stop-color="#7e69ec" stop-opacity="0"/></radialGradient>
+            <radialGradient id="{p}-network-glow-1"><stop stop-color="#30dce8" stop-opacity=".22"/>
+              <stop offset="1" stop-color="#30dce8" stop-opacity="0"/></radialGradient>
+            <radialGradient id="{p}-network-glow-2"><stop stop-color="#ffaf5d" stop-opacity=".16"/>
+              <stop offset="1" stop-color="#ffaf5d" stop-opacity="0"/></radialGradient>
+            </defs>'''
+            parts.append(defs)
+            parts.append(f'<rect width="{composition.width}" height="{composition.height}" '
+                         f'fill="url(#{p}-backdrop)"/>')
+            parts.append(f'<circle cx="{n(composition.width*.76)}" cy="20" '
+                         f'r="{n(composition.width*.43)}" '
+                         f'fill="url(#{p}-hero-halo)" opacity=".7"/>')
+            if not composition.compact:
+                parts.append(f'<path d="M{scene.padding} 112 H{composition.width-scene.padding}" '
+                             f'stroke="url(#{p}-hero-accent)" opacity=".30" stroke-width="1"/>')
+        header_size = 27 if composition.compact else (42 if scene.theme == "aurora" else 38)
         parts.append(textblock(scene.title, 18 if composition.compact else scene.padding,
                                43 if composition.compact else 47,
                                composition.width - 44, header_size, ink, "800",
@@ -236,20 +318,66 @@ class BentoSvgRenderer:
                                subtitle_y, composition.width - 40,
                                13 if composition.compact else 17,
                                muted, lines=8 if composition.compact else 2, step=19))
-        parts.append(f'<text x="{composition.width-18}" y="25" text-anchor="end" '
-                     f'font-size="11" fill="{muted}">SCENE V2 · BENTO</text>')
-        for box in composition.panels:
+        if scene.theme != "aurora":
+            parts.append(f'<text x="{composition.width-18}" y="25" text-anchor="end" '
+                         f'font-size="11" fill="{muted}">SCENE V2 · BENTO</text>')
+        if scene.theme == "aurora":
+            # Small brand mark and an accent rail make the hero legible without
+            # relying on any external icon or font asset.
+            hero_x = 18 if composition.compact else scene.padding
+            parts.append(f'<rect x="{hero_x}" y="6" width="21" height="4" rx="2" '
+                         f'fill="url(#{p}-hero-accent)"/>')
+            if not composition.compact:
+                parts.append(f'<rect x="{n(composition.width-276)}" y="13" width="244" height="27" '
+                             f'rx="13.5" fill="#1c2743" stroke="#344767" stroke-width=".9"/>')
+                parts.append(f'<circle cx="{n(composition.width-257)}" cy="26" r="4" fill="#65e6bb"/>')
+                particle_count = sum(sum(c["count"] for c in item.data["clusters"])
+                                     for item in scene.panels if item.kind == "network")
+                badge = (f"{len(scene.panels)} PANELS / {particle_count} NODES / "
+                         f"{n(scene.duration)} SEC")
+                parts.append(f'<text x="{n(composition.width-243)}" y="30" font-size="10.5" '
+                             f'letter-spacing=".7" font-weight="700" fill="#b9cbeb">'
+                             f'{xml(badge)}</text>')
+            underline_y = (subtitle_y + len(wrap_lines_v2(scene.description,
+                           composition.width - 40, 13, 8))*19 + 10) if composition.compact else 100
+            parts.append(f'<rect x="{hero_x}" y="{n(underline_y)}" '
+                         f'width="{75 if composition.compact else 116}" height="3.5" '
+                         f'rx="1.75" fill="url(#{p}-hero-accent)"/>')
+        for panel_index, box in enumerate(composition.panels):
             panel = box.panel
             x,y,w,h = box.x,box.y,box.width,box.height
             pid = f"{p}-{panel.id}"
             parts.append(f'<g transform="translate({n(x)} {n(y)})"><g id="{pid}" class="v2-panel" '
                          f'data-panel-id="{panel.id}" data-panel-type="{panel.kind}">')
-            parts.append(f'<rect x="0.75" y="0.75" width="{n(w-1.5)}" height="{n(h-1.5)}" '
-                         f'rx="13" fill="{palette["card"]}" stroke="{palette["stroke"]}" stroke-width="1.6"/>')
-            parts.append(f'<rect x="0" y="0" width="{n(w)}" height="4" rx="2" '
-                         f'fill="{palette["colors"][sum(map(ord,panel.id)) % 6]}"/>')
-            parts.append(textblock(panel.title, 16, 29, w-32, 13 if composition.compact else 15, ink, "750", lines=2))
-            parts.append(f'<path d="M13 44 H{n(w-13)}" stroke="{palette["soft"]}" stroke-width="1"/>')
+            if scene.theme == "aurora":
+                accent = palette["colors"][panel_index % len(palette["colors"])]
+                bg_id = f"{p}-card-network" if panel.kind == "network" else f"{p}-card"
+                # Cheap vector shadow; avoid a filter across hundreds of animated nodes.
+                parts.append(f'<rect x="2" y="5" width="{n(w-3)}" height="{n(h-6)}" '
+                             f'rx="19" fill="#020715" opacity=".40"/>')
+                parts.append(f'<rect x=".75" y=".75" width="{n(w-1.5)}" height="{n(h-1.5)}" '
+                             f'rx="18" fill="url(#{bg_id})" stroke="{palette["stroke"]}" stroke-width="1.15"/>')
+                # Short color rail plus a subtle status pill instead of a thick top bar.
+                parts.append(f'<rect x="17" y="0" width="{n(min(106,w*.27))}" height="3" '
+                             f'rx="1.5" fill="{accent}"/>')
+                heading = panel.title.split("  ", 1)
+                idx = heading[0] if len(heading)>1 and heading[0].isdigit() else "•"
+                title = heading[1] if len(heading)>1 and heading[0].isdigit() else panel.title
+                parts.append(f'<rect x="16" y="15" width="29" height="23" rx="7" '
+                             f'fill="{accent}" fill-opacity=".14" stroke="{accent}" stroke-opacity=".5"/>')
+                parts.append(f'<text x="30.5" y="31" text-anchor="middle" font-size="11" '
+                             f'font-weight="800" fill="{accent}">{xml(idx)}</text>')
+                parts.append(textblock(title, 54, 31, w-70,
+                                       12 if composition.compact else 14, ink, "750", lines=2))
+                parts.append(f'<path d="M16 49 H{n(w-16)}" stroke="{palette["soft"]}" '
+                             f'opacity=".70" stroke-width=".8"/>')
+            else:
+                parts.append(f'<rect x="0.75" y="0.75" width="{n(w-1.5)}" height="{n(h-1.5)}" '
+                             f'rx="13" fill="{palette["card"]}" stroke="{palette["stroke"]}" stroke-width="1.6"/>')
+                parts.append(f'<rect x="0" y="0" width="{n(w)}" height="4" rx="2" '
+                             f'fill="{palette["colors"][sum(map(ord,panel.id)) % 6]}"/>')
+                parts.append(textblock(panel.title, 16, 29, w-32, 13 if composition.compact else 15, ink, "750", lines=2))
+                parts.append(f'<path d="M13 44 H{n(w-13)}" stroke="{palette["soft"]}" stroke-width="1"/>')
             parts.append(render_panel_content(box, palette, p, self.animated))
             parts.append('</g></g>')
         parts.append(f'<text x="{scene.padding if not composition.compact else 16}" y="{composition.height-12}" '
@@ -358,14 +486,16 @@ class BentoHtmlRenderer:
         wide = BentoSvgRenderer(True, "wide2").render(composition)
         compact = BentoSvgRenderer(True, "compact2").render(layout_v2(scene, compact=True))
         transcript = '\n'.join(panel_transcript(p) for p in scene.panels)
+        button_bg = "#33476d" if scene.theme == "aurora" else "#292721"
+        button_focus = "#45e0f5" if scene.theme == "aurora" else "#618994"
         return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{xml(scene.title)}</title><style>
 body{{margin:0;color:{PALETTES[scene.theme]["ink"]};background:{PALETTES[scene.theme]["background"]};font:16px/1.5 system-ui,sans-serif}}
 main{{max-width:1480px;margin:auto;padding:16px}}.asvg-wide svg,.asvg-compact svg{{width:100%;height:auto;display:block}}
 .asvg-compact{{display:none}}.controls{{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:18px auto;max-width:760px}}
-.controls button{{padding:10px 15px;min-height:44px;background:#292721;color:#fff;border:0;border-radius:8px;font:inherit;cursor:pointer}}
-.controls input{{flex:1;min-width:100px}}.controls button:disabled{{opacity:.45}}button:focus-visible,input:focus-visible{{outline:3px solid #618994;outline-offset:3px}}
+.controls button{{padding:10px 15px;min-height:44px;background:{button_bg};color:#fff;border:0;border-radius:8px;font:inherit;cursor:pointer}}
+.controls input{{flex:1;min-width:100px}}.controls button:disabled{{opacity:.45}}button:focus-visible,input:focus-visible{{outline:3px solid {button_focus};outline-offset:3px}}
 .sr-only{{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}}
 @media(max-width:780px){{.asvg-wide{{display:none}}.asvg-compact{{display:block}}main{{padding:5px}}}}
 @media print{{.controls{{display:none}}}}

@@ -10,7 +10,7 @@
     "version": {"const": 2},
     "title": {"type": "string", "minLength": 1, "maxLength": 90},
     "description": {"type": "string", "maxLength": 300, "default": ""},
-    "theme": {"enum": ["editorial", "dark"], "default": "editorial"},
+    "theme": {"enum": ["editorial", "dark", "aurora"], "default": "editorial"},
     "duration": {"type": "number", "minimum": 2, "maximum": 12, "default": 7},
     "width": {"type": "integer", "minimum": 960, "maximum": 2400, "default": 1440},
     "layout": {

@@ -6,11 +6,11 @@
 
 [Watch the full animated SVG](docs/examples/bento-showcase/animated.svg) · [Open the HTML player](docs/examples/bento-showcase/index.html) · [View the static SVG](docs/examples/bento-showcase/static.svg)
 
-*The demo shows fictional data. Its animation is deliberately paced, with independent panel motion and a readable final overview.*
+*The demo uses fictional values and the **Aurora** design theme: luminous network clusters, color-coded charts, layered dark cards, and calm, independently timed motion. The complete overview remains readable without animation.*
 
 ## What it can create
 
-- **Rich bento infographics** with animated charts, sparklines, counters, progress bars, cards, and particle networks.
+- **Rich bento infographics** with animated charts, sparklines, counters, progress bars, cards, particle networks, and editorial, dark, or Aurora styling.
 - **Process and architecture diagrams** with animated connections, flow indicators, and review loops.
 - **Editable, repeatable output** from declarative JSON scenes rather than hand-written SVG animation code.
 - **Responsive HTML playback** with play/pause, seeking, and a compact layout.
