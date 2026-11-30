@@ -4,6 +4,8 @@ The installed skill has three complete editable templates in `assets/examples/`:
 
 ## Scene-level fields
 
+Optional `labels` `{lang, eyebrow, footer}` replace the generated chrome texts: `lang` is a language tag (for example `pl`) set on the SVG root and the player `<html>`; `eyebrow` (top-right, not drawn in the aurora theme) and `footer` are plain strings of up to 80 characters, and an empty string omits that element. Absent fields keep the English defaults (`ANIMATED INFOGRAPHIC`, `ILLUSTRATIVE · VECTOR · NO EXTERNAL ASSETS`), so a scene without `labels` renders exactly as before. A scene built from verified figures should set its own `footer`. An empty `description` still falls back to the default `<desc>`; a non-empty one is always used.
+
 | Field | Contract |
 | --- | --- |
 | `version` | Integer 1 |

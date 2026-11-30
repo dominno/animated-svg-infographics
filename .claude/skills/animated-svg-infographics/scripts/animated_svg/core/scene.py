@@ -140,6 +140,14 @@ class BentoMotion:
 
 
 @dataclass(frozen=True)
+class SceneLabels:
+    """Fixed texts of the generated chrome; defaults reproduce the original English output."""
+    lang: str = "en"
+    eyebrow: str = "ANIMATED INFOGRAPHIC"
+    footer: str = "ILLUSTRATIVE · VECTOR · NO EXTERNAL ASSETS"
+
+
+@dataclass(frozen=True)
 class BentoScene:
     title: str
     description: str
@@ -154,6 +162,7 @@ class BentoScene:
     animations: Tuple[BentoMotion, ...]
     playback: str = "once"
     style: Any = None
+    labels: SceneLabels = SceneLabels()
 
 
 @dataclass(frozen=True)
@@ -174,8 +183,24 @@ class BentoComposition:
     compact: bool
 
 
+LANG = re.compile(r"[a-z]{2,3}(-[A-Za-z0-9]{2,8})*")
+
+
+def _labels(value):
+    if value is None:
+        return SceneLabels()
+    item = _record(value, ("lang", "eyebrow", "footer"), "labels")
+    default = SceneLabels()
+    lang = item.get("lang", default.lang)
+    if not isinstance(lang, str) or not LANG.fullmatch(lang) or len(lang) > 35:
+        raise SceneError("labels.lang must be a language tag such as en or pl-PL")
+    return SceneLabels(lang,
+                       _string(item.get("eyebrow", default.eyebrow), "labels.eyebrow", 80, True),
+                       _string(item.get("footer", default.footer), "labels.footer", 80, True))
+
+
 def parse_scene(data):
-    item = _record(data, ("version", "title", "description", "theme", "duration", "width", "layout", "panels", "animations", "playback", "style"), "scene")
+    item = _record(data, ("version", "title", "description", "theme", "duration", "width", "layout", "panels", "animations", "playback", "style", "labels"), "scene")
     if type(item.get("version")) is not int or item["version"] != 1:
         raise SceneError("scene version must be integer 1")
     playback = item.get("playback", "once")
@@ -272,7 +297,8 @@ def parse_scene(data):
                     f"{motion.target} has conflicting panel-level opacity effects: "
                     f"{by_target[motion.target]} and {motion.effect}")
             by_target[motion.target] = motion.effect
-    scene = BentoScene(title, description, theme, duration, width, columns, gap, padding, row_height, tuple(panels), tuple(animations), playback, style)
+    scene = BentoScene(title, description, theme, duration, width, columns, gap, padding, row_height, tuple(panels), tuple(animations), playback, style,
+                       _labels(item.get("labels")))
     layout_scene(scene)
     layout_scene(scene, compact=True)
     return scene

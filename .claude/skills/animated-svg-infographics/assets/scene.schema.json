@@ -25,6 +25,27 @@
       "maxLength": 300,
       "default": ""
     },
+    "labels": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "lang": {
+          "type": "string",
+          "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$",
+          "default": "en"
+        },
+        "eyebrow": {
+          "type": "string",
+          "maxLength": 80,
+          "default": "ANIMATED INFOGRAPHIC"
+        },
+        "footer": {
+          "type": "string",
+          "maxLength": 80,
+          "default": "ILLUSTRATIVE \u00b7 VECTOR \u00b7 NO EXTERNAL ASSETS"
+        }
+      }
+    },
     "theme": {
       "enum": [
         "editorial",

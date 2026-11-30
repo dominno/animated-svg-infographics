@@ -142,6 +142,82 @@ class BentoAdapterTests(unittest.TestCase):
                 self.assertEqual(len(value), item["bytes"])
 
 
+class LabelsTests(unittest.TestCase):
+    def labelled(self, **labels):
+        data = scene()
+        data["labels"] = labels
+        return data
+
+    def test_valid_labels_parse(self):
+        parsed = parse_scene(self.labelled(lang="pl", eyebrow="KARTA DANYCH", footer="Dane zweryfikowane"))
+        self.assertEqual(parsed.labels.lang, "pl")
+        self.assertEqual(parsed.labels.eyebrow, "KARTA DANYCH")
+        self.assertEqual(parsed.labels.footer, "Dane zweryfikowane")
+
+    def test_partial_labels_keep_defaults(self):
+        parsed = parse_scene(self.labelled(lang="pl-PL"))
+        self.assertEqual(parsed.labels.eyebrow, "ANIMATED INFOGRAPHIC")
+        self.assertEqual(parse_scene(scene()).labels.lang, "en")
+
+    def test_bad_labels_are_refused(self):
+        for bad in ({"lang": "polish"}, {"lang": "p"}, {"lang": "pl_PL"}, {"lang": 1},
+                    {"eyebrow": "x" * 81}, {"footer": "x" * 81}, {"footer": 5},
+                    {"eyebrow": "bad\x00"}, {"colour": "red"}):
+            with self.assertRaises(SceneError, msg=str(bad)):
+                parse_scene(self.labelled(**bad))
+        data = scene()
+        data["labels"] = "pl"
+        with self.assertRaises(SceneError):
+            parse_scene(data)
+
+    def test_boundary_length_80_is_accepted(self):
+        parse_scene(self.labelled(eyebrow="x" * 80, footer="y" * 80))
+
+    def test_polish_labels_render_everywhere(self):
+        comp = layout_scene(parse_scene(self.labelled(
+            lang="pl", eyebrow="KARTA <DANYCH>", footer="Źródło & dane")))
+        for source in (SvgRenderer().render(comp), SvgRenderer(True).render(comp)):
+            root = ET.fromstring(source)
+            self.assertEqual(root.get("lang"), "pl")
+            self.assertEqual(root.get("{http://www.w3.org/XML/1998/namespace}lang"), "pl")
+            self.assertIn("KARTA &lt;DANYCH&gt;", source)
+            self.assertIn("Źródło &amp; dane", source)
+            self.assertNotIn("ILLUSTRATIVE", source)
+            self.assertNotIn("ANIMATED INFOGRAPHIC", source)
+        html = HtmlRenderer().render(comp)
+        self.assertIn('<html lang="pl">', html)
+        self.assertNotIn('lang="en"', html)
+
+    def test_empty_labels_omit_elements(self):
+        comp = layout_scene(parse_scene(self.labelled(eyebrow="", footer="")))
+        source = SvgRenderer().render(comp)
+        ET.fromstring(source)
+        self.assertNotIn("ILLUSTRATIVE", source)
+        self.assertNotIn("ANIMATED INFOGRAPHIC", source)
+
+    def test_description_wins_and_default_description_kept(self):
+        data = scene()
+        data["description"] = ""
+        self.assertIn("Illustrative rich infographic", SvgRenderer().render(layout_scene(parse_scene(data))))
+        data["description"] = "Opis własny"
+        data["labels"] = {"lang": "pl"}
+        self.assertIn(">Opis własny</desc>", SvgRenderer().render(layout_scene(parse_scene(data))))
+
+    def test_default_labels_leave_stored_examples_byte_identical(self):
+        for name in ("bento-showcase", "trend"):
+            folder = ROOT / "docs" / "examples" / name
+            comp = layout_scene(parse_scene(json.loads((folder / "scene.json").read_text(encoding="utf-8"))))
+            self.assertEqual(SvgRenderer().render(comp), (folder / "static.svg").read_text(encoding="utf-8"), name)
+            self.assertEqual(SvgRenderer(True).render(comp), (folder / "animated.svg").read_text(encoding="utf-8"), name)
+            self.assertEqual(HtmlRenderer().render(comp), (folder / "index.html").read_text(encoding="utf-8"), name)
+
+    def test_schema_declares_labels(self):
+        schema = json.loads((SKILL / "assets" / "scene.schema.json").read_text(encoding="utf-8"))
+        labels = schema["properties"]["labels"]
+        self.assertFalse(labels["additionalProperties"])
+        self.assertEqual(set(labels["properties"]), {"lang", "eyebrow", "footer"})
+
+
 @unittest.skipUnless(os.environ.get("ASVG_SCENE_BROWSER_TESTS") == "1",
                      "Opt-in Chromium real-browser inspection")
 class BentoBrowserTests(unittest.TestCase):

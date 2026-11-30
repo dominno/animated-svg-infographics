@@ -261,7 +261,7 @@ class SvgRenderer:
                     f'#{p}-root .scene-grow{{transform-box:fill-box;transform-origin:center bottom}}',
                     f'#{p}-root .scene-grow-x{{transform-box:fill-box;transform-origin:left center}}']
         parts = [f'<svg xmlns="http://www.w3.org/2000/svg" id="{p}-root" class="asvg-bento-svg" '
-                 f'data-asvg-scene="{p}" lang="en" xml:lang="en" role="img" '
+                 f'data-asvg-scene="{p}" lang="{xml(scene.labels.lang)}" xml:lang="{xml(scene.labels.lang)}" role="img" '
                  f'aria-labelledby="{p}-title {p}-desc" '
                  f'width="{composition.width}" height="{composition.height}" '
                  f'viewBox="0 0 {composition.width} {composition.height}">',
@@ -323,9 +323,9 @@ class SvgRenderer:
                                subtitle_y, composition.width - 40,
                                13 if composition.compact else 17,
                                muted, lines=8 if composition.compact else 2, step=19))
-        if scene.theme != "aurora":
+        if scene.theme != "aurora" and scene.labels.eyebrow:
             parts.append(f'<text x="{composition.width-18}" y="25" text-anchor="end" '
-                         f'font-size="11" fill="{muted}">ANIMATED INFOGRAPHIC</text>')
+                         f'font-size="11" fill="{muted}">{xml(scene.labels.eyebrow)}</text>')
         if scene.theme == "aurora":
             # Small brand mark and an accent rail make the hero legible without
             # relying on any external icon or font asset.
@@ -398,8 +398,9 @@ class SvgRenderer:
             else:
                 parts.append(render_panel_content(box, palette, p, self.animated))
             parts.append('</g></g>')
-        parts.append(f'<text x="{scene.padding if not composition.compact else 16}" y="{composition.height-12}" '
-                     f'font-size="11" fill="{muted}">ILLUSTRATIVE · VECTOR · NO EXTERNAL ASSETS</text>')
+        if scene.labels.footer:
+            parts.append(f'<text x="{scene.padding if not composition.compact else 16}" y="{composition.height-12}" '
+                         f'font-size="11" fill="{muted}">{xml(scene.labels.footer)}</text>')
         if self.animated:
             by_panel = {box.panel.id: box for box in composition.panels}
             for a in scene.animations:
@@ -512,7 +513,7 @@ class HtmlRenderer:
         button_bg = "#33476d" if scene.theme == "aurora" else "#292721"
         button_focus = "#45e0f5" if scene.theme == "aurora" else "#618994"
         return f'''<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="{xml(scene.labels.lang)}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{xml(scene.title)}</title><style>
 body{{margin:0;color:{palette["ink"]};background:{palette["background"]};font:16px/1.5 system-ui,sans-serif}}
 main{{max-width:1480px;margin:auto;padding:16px}}.asvg-wide svg,.asvg-compact svg{{width:100%;height:auto;display:block}}
