@@ -21,3 +21,12 @@
 - Performance benchmarks for very large scenes, all SVG image hosts, all browsers and assistive technologies are not implied by the focused Chromium checks.
 - Scene statistics and depicted performance are illustrative. No live GitHub/Anthropic statistics are claimed.
 - The repo remains under its existing visibility setting until explicitly changed.
+
+## GitHub Actions after the Aurora redesign
+
+Implementation commit [`a37e38dc82f1afed11ec7e7b6628946c1484a222`](https://github.com/dominno/animated-svg-infographics/commit/a37e38dc82f1afed11ec7e7b6628946c1484a222)
+triggered [Actions run 46327790491](https://github.com/dominno/animated-svg-infographics/actions/runs/46327790491).
+The run completed with failure, but explicit step inspections for both Chromium and
+Skills CLI installer jobs returned **zero executed steps**. It supplied no hosted
+test result, so the local 24-pass / 1-skip result and Chromium observations above
+remain independent and the stable-release gate stays open.

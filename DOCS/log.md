@@ -318,3 +318,8 @@ and its evidence artifact for the remote verification outcome.
 - Inspected wide and compact frames with Chromium, fixed subtitle/branding overlaps, and recorded a passing Scene v2 inspector result with six frames and no reported JavaScript errors or blocked requests.
 - Kept 18 FPS and 200 decoded GIF frames. Improved GIF color fidelity with a single reserved-accent palette rather than desaturating the animation to save bytes; final preview 720×446, 14.87 seconds, 2,726,435 bytes.
 - Local focused tests collected 25 cases: 24 passed, 1 skipped browser opt-in. Complete hosted CI matrix remains a release gate. Kept first README image as GIF and main README focused on usage rather than change history.
+
+- Aurora implementation commit a37e38dc82f1afed11ec7e7b6628946c1484a222 verified on main. README
+  points to the exact new 2,726,435-byte GIF and updated SVG/HTML artifacts.
+  Hosted workflow 46327790491 failed before any executable steps in checked
+  Chromium and installer jobs; no hosted verification pass claimed.
