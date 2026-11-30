@@ -1,0 +1,227 @@
+{
+  "version": 1,
+  "title": "Agent collaboration / network",
+  "description": "Conceptual agent ecosystem. Clusters and activity counts are illustrative, not live traffic.",
+  "theme": "aurora",
+  "duration": 12,
+  "width": 1440,
+  "layout": {
+    "type": "bento",
+    "columns": 12,
+    "gap": 16,
+    "padding": 26,
+    "row_height": 230
+  },
+  "panels": [
+    {
+      "id": "agents",
+      "type": "network",
+      "title": "01  Agent collaboration",
+      "grid": {
+        "col": 1,
+        "row": 1,
+        "col_span": 8,
+        "row_span": 2
+      },
+      "data": {
+        "clusters": [
+          {
+            "label": "Planner",
+            "count": 24
+          },
+          {
+            "label": "Builders",
+            "count": 46
+          },
+          {
+            "label": "Reviewers",
+            "count": 28
+          },
+          {
+            "label": "Tools",
+            "count": 20
+          }
+        ],
+        "links": 166,
+        "seed": 217
+      }
+    },
+    {
+      "id": "roles",
+      "type": "tiles",
+      "title": "02  Agent responsibilities",
+      "grid": {
+        "col": 9,
+        "row": 1,
+        "col_span": 4,
+        "row_span": 1
+      },
+      "data": {
+        "items": [
+          "Plan",
+          "Build",
+          "Review",
+          "Test",
+          "Tools",
+          "Report"
+        ]
+      }
+    },
+    {
+      "id": "handoffs",
+      "type": "list",
+      "title": "03  Task handoff",
+      "grid": {
+        "col": 9,
+        "row": 2,
+        "col_span": 4,
+        "row_span": 1
+      },
+      "data": {
+        "items": [
+          "Plan tasks",
+          "Assign work",
+          "Verify output",
+          "Report result"
+        ]
+      }
+    },
+    {
+      "id": "work",
+      "type": "bars",
+      "title": "04  Sample task counts",
+      "grid": {
+        "col": 1,
+        "row": 3,
+        "col_span": 5,
+        "row_span": 1
+      },
+      "data": {
+        "items": [
+          {
+            "label": "Plan",
+            "value": 12
+          },
+          {
+            "label": "Build",
+            "value": 28
+          },
+          {
+            "label": "Review",
+            "value": 16
+          },
+          {
+            "label": "Test",
+            "value": 24
+          }
+        ]
+      }
+    },
+    {
+      "id": "coverage",
+      "type": "progress",
+      "title": "05  Review progress",
+      "grid": {
+        "col": 6,
+        "row": 3,
+        "col_span": 4,
+        "row_span": 1
+      },
+      "data": {
+        "value": 78,
+        "maximum": 100,
+        "caption": "Illustrative completion"
+      }
+    },
+    {
+      "id": "done",
+      "type": "counter",
+      "title": "06  Tasks completed",
+      "grid": {
+        "col": 10,
+        "row": 3,
+        "col_span": 3,
+        "row_span": 1
+      },
+      "data": {
+        "value": 80,
+        "caption": "Synthetic completed tasks",
+        "suffix": ""
+      }
+    }
+  ],
+  "animations": [
+    {
+      "target": "agents",
+      "effect": "fade",
+      "start": 0,
+      "duration": 1.3
+    },
+    {
+      "target": "agents",
+      "effect": "stagger",
+      "start": 0.25,
+      "duration": 8
+    },
+    {
+      "target": "agents",
+      "effect": "draw",
+      "start": 1.3,
+      "duration": 7
+    },
+    {
+      "target": "roles",
+      "effect": "rise",
+      "start": 1,
+      "duration": 1.4
+    },
+    {
+      "target": "roles",
+      "effect": "stagger",
+      "start": 2,
+      "duration": 4
+    },
+    {
+      "target": "handoffs",
+      "effect": "rise",
+      "start": 2.5,
+      "duration": 1.6
+    },
+    {
+      "target": "work",
+      "effect": "rise",
+      "start": 4,
+      "duration": 1.4
+    },
+    {
+      "target": "work",
+      "effect": "grow",
+      "start": 5,
+      "duration": 4.7
+    },
+    {
+      "target": "coverage",
+      "effect": "rise",
+      "start": 5,
+      "duration": 1.5
+    },
+    {
+      "target": "coverage",
+      "effect": "grow",
+      "start": 6,
+      "duration": 4.5
+    },
+    {
+      "target": "done",
+      "effect": "rise",
+      "start": 6,
+      "duration": 1.4
+    },
+    {
+      "target": "done",
+      "effect": "count-up",
+      "start": 7,
+      "duration": 4
+    }
+  ]
+}

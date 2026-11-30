@@ -1,0 +1,183 @@
+{
+  "version": 1,
+  "title": "SaaS growth / operating metrics",
+  "description": "Synthetic SaaS operating metrics. Values are examples, not financial forecasts or actual results.",
+  "theme": "dark",
+  "duration": 12,
+  "width": 1440,
+  "layout": {
+    "type": "bento",
+    "columns": 12,
+    "gap": 16,
+    "padding": 26,
+    "row_height": 230
+  },
+  "panels": [
+    {
+      "id": "mrr",
+      "type": "counter",
+      "title": "01  Monthly recurring revenue",
+      "grid": {
+        "col": 1,
+        "row": 1,
+        "col_span": 6,
+        "row_span": 1
+      },
+      "data": {
+        "value": 42000,
+        "caption": "Synthetic USD monthly revenue",
+        "suffix": " USD"
+      }
+    },
+    {
+      "id": "accounts",
+      "type": "counter",
+      "title": "02  Active accounts",
+      "grid": {
+        "col": 7,
+        "row": 1,
+        "col_span": 6,
+        "row_span": 1
+      },
+      "data": {
+        "value": 350,
+        "caption": "Example active subscriptions",
+        "suffix": ""
+      }
+    },
+    {
+      "id": "revenue",
+      "type": "sparkline",
+      "title": "03  Revenue trend (USD k)",
+      "grid": {
+        "col": 1,
+        "row": 2,
+        "col_span": 8,
+        "row_span": 2
+      },
+      "data": {
+        "points": [
+          18,
+          19,
+          21,
+          24,
+          24,
+          26,
+          29,
+          30,
+          34,
+          36,
+          39,
+          42
+        ],
+        "caption": "12 synthetic monthly values"
+      }
+    },
+    {
+      "id": "plans",
+      "type": "donut",
+      "title": "04  Account mix",
+      "grid": {
+        "col": 9,
+        "row": 2,
+        "col_span": 4,
+        "row_span": 1
+      },
+      "data": {
+        "segments": [
+          {
+            "label": "Basic",
+            "value": 60
+          },
+          {
+            "label": "Pro",
+            "value": 30
+          },
+          {
+            "label": "Team",
+            "value": 10
+          }
+        ],
+        "center": "100%"
+      }
+    },
+    {
+      "id": "retention",
+      "type": "progress",
+      "title": "05  Monthly retention",
+      "grid": {
+        "col": 9,
+        "row": 3,
+        "col_span": 4,
+        "row_span": 1
+      },
+      "data": {
+        "value": 95,
+        "maximum": 100,
+        "caption": "Synthetic cohort retention"
+      }
+    }
+  ],
+  "animations": [
+    {
+      "target": "mrr",
+      "effect": "rise",
+      "start": 0,
+      "duration": 1.5
+    },
+    {
+      "target": "mrr",
+      "effect": "count-up",
+      "start": 1,
+      "duration": 5.5
+    },
+    {
+      "target": "accounts",
+      "effect": "rise",
+      "start": 0.7,
+      "duration": 1.5
+    },
+    {
+      "target": "accounts",
+      "effect": "count-up",
+      "start": 1.7,
+      "duration": 5.5
+    },
+    {
+      "target": "revenue",
+      "effect": "rise",
+      "start": 2,
+      "duration": 1.8
+    },
+    {
+      "target": "revenue",
+      "effect": "draw",
+      "start": 3,
+      "duration": 7
+    },
+    {
+      "target": "plans",
+      "effect": "rise",
+      "start": 3.8,
+      "duration": 1.4
+    },
+    {
+      "target": "plans",
+      "effect": "grow",
+      "start": 4.8,
+      "duration": 5.2
+    },
+    {
+      "target": "retention",
+      "effect": "rise",
+      "start": 5.5,
+      "duration": 1.5
+    },
+    {
+      "target": "retention",
+      "effect": "grow",
+      "start": 6.5,
+      "duration": 4.5
+    }
+  ]
+}

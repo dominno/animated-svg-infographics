@@ -1,0 +1,238 @@
+{
+  "version": 1,
+  "title": "Security operations / triage",
+  "description": "Fictional security operations center. Network particles, event counts and response progress are illustrative.",
+  "theme": "dark",
+  "duration": 12,
+  "width": 1440,
+  "layout": {
+    "type": "bento",
+    "columns": 12,
+    "gap": 16,
+    "padding": 26,
+    "row_height": 230
+  },
+  "panels": [
+    {
+      "id": "signals",
+      "type": "network",
+      "title": "01  Monitoring surface",
+      "grid": {
+        "col": 1,
+        "row": 1,
+        "col_span": 7,
+        "row_span": 2
+      },
+      "data": {
+        "clusters": [
+          {
+            "label": "Endpoints",
+            "count": 38
+          },
+          {
+            "label": "Identity",
+            "count": 24
+          },
+          {
+            "label": "Network",
+            "count": 35
+          },
+          {
+            "label": "Cloud",
+            "count": 25
+          }
+        ],
+        "links": 148,
+        "seed": 701
+      }
+    },
+    {
+      "id": "alerts",
+      "type": "bars",
+      "title": "02  Open alerts by severity",
+      "grid": {
+        "col": 8,
+        "row": 1,
+        "col_span": 5,
+        "row_span": 1
+      },
+      "data": {
+        "items": [
+          {
+            "label": "Info",
+            "value": 48
+          },
+          {
+            "label": "Low",
+            "value": 26
+          },
+          {
+            "label": "Medium",
+            "value": 12
+          },
+          {
+            "label": "High",
+            "value": 4
+          }
+        ]
+      }
+    },
+    {
+      "id": "response",
+      "type": "list",
+      "title": "03  Response workflow",
+      "grid": {
+        "col": 8,
+        "row": 2,
+        "col_span": 5,
+        "row_span": 1
+      },
+      "data": {
+        "items": [
+          "Detect signal",
+          "Triage alert",
+          "Contain issue",
+          "Review findings"
+        ]
+      }
+    },
+    {
+      "id": "investigated",
+      "type": "counter",
+      "title": "04  Alerts investigated",
+      "grid": {
+        "col": 1,
+        "row": 3,
+        "col_span": 4,
+        "row_span": 1
+      },
+      "data": {
+        "value": 90,
+        "caption": "Synthetic historical count",
+        "suffix": ""
+      }
+    },
+    {
+      "id": "closure",
+      "type": "progress",
+      "title": "05  Case resolution",
+      "grid": {
+        "col": 5,
+        "row": 3,
+        "col_span": 4,
+        "row_span": 1
+      },
+      "data": {
+        "value": 80,
+        "maximum": 100,
+        "caption": "Example closure rate"
+      }
+    },
+    {
+      "id": "mix",
+      "type": "donut",
+      "title": "06  Alert sources",
+      "grid": {
+        "col": 9,
+        "row": 3,
+        "col_span": 4,
+        "row_span": 1
+      },
+      "data": {
+        "segments": [
+          {
+            "label": "Host",
+            "value": 45
+          },
+          {
+            "label": "Cloud",
+            "value": 25
+          },
+          {
+            "label": "Auth",
+            "value": 20
+          },
+          {
+            "label": "Net",
+            "value": 10
+          }
+        ],
+        "center": "100%"
+      }
+    }
+  ],
+  "animations": [
+    {
+      "target": "signals",
+      "effect": "fade",
+      "start": 0,
+      "duration": 1.4
+    },
+    {
+      "target": "signals",
+      "effect": "stagger",
+      "start": 0.2,
+      "duration": 8
+    },
+    {
+      "target": "signals",
+      "effect": "draw",
+      "start": 1.3,
+      "duration": 7.2
+    },
+    {
+      "target": "alerts",
+      "effect": "rise",
+      "start": 1.1,
+      "duration": 1.4
+    },
+    {
+      "target": "alerts",
+      "effect": "grow",
+      "start": 2,
+      "duration": 5
+    },
+    {
+      "target": "response",
+      "effect": "rise",
+      "start": 3.2,
+      "duration": 1.7
+    },
+    {
+      "target": "investigated",
+      "effect": "rise",
+      "start": 4.4,
+      "duration": 1.4
+    },
+    {
+      "target": "investigated",
+      "effect": "count-up",
+      "start": 5.5,
+      "duration": 5
+    },
+    {
+      "target": "closure",
+      "effect": "rise",
+      "start": 5,
+      "duration": 1.4
+    },
+    {
+      "target": "closure",
+      "effect": "grow",
+      "start": 6,
+      "duration": 5
+    },
+    {
+      "target": "mix",
+      "effect": "rise",
+      "start": 5.7,
+      "duration": 1.4
+    },
+    {
+      "target": "mix",
+      "effect": "grow",
+      "start": 6.7,
+      "duration": 4.3
+    }
+  ]
+}

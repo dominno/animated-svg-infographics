@@ -1,0 +1,198 @@
+{
+  "version": 1,
+  "title": "Product roadmap / from idea to release",
+  "description": "Conceptual product roadmap. Progress and task counts are fictional planning examples.",
+  "theme": "aurora",
+  "duration": 12,
+  "width": 1440,
+  "layout": {
+    "type": "bento",
+    "columns": 12,
+    "gap": 16,
+    "padding": 26,
+    "row_height": 230
+  },
+  "panels": [
+    {
+      "id": "discover",
+      "type": "list",
+      "title": "01  Discover",
+      "grid": {
+        "col": 1,
+        "row": 1,
+        "col_span": 6,
+        "row_span": 1
+      },
+      "data": {
+        "items": [
+          "Interview users",
+          "Map pain points",
+          "Prioritize needs"
+        ]
+      }
+    },
+    {
+      "id": "design",
+      "type": "tiles",
+      "title": "02  Design",
+      "grid": {
+        "col": 7,
+        "row": 1,
+        "col_span": 6,
+        "row_span": 1
+      },
+      "data": {
+        "items": [
+          "Research",
+          "Prototype",
+          "Test",
+          "Refine"
+        ]
+      }
+    },
+    {
+      "id": "build",
+      "type": "bars",
+      "title": "03  Work by area (tasks)",
+      "grid": {
+        "col": 1,
+        "row": 2,
+        "col_span": 7,
+        "row_span": 1
+      },
+      "data": {
+        "items": [
+          {
+            "label": "UX",
+            "value": 8
+          },
+          {
+            "label": "API",
+            "value": 12
+          },
+          {
+            "label": "Web",
+            "value": 16
+          },
+          {
+            "label": "QA",
+            "value": 10
+          }
+        ]
+      }
+    },
+    {
+      "id": "release",
+      "type": "list",
+      "title": "04  Launch checklist",
+      "grid": {
+        "col": 8,
+        "row": 2,
+        "col_span": 5,
+        "row_span": 1
+      },
+      "data": {
+        "items": [
+          "Pilot release",
+          "Collect feedback",
+          "Review metrics",
+          "Plan next cycle"
+        ]
+      }
+    },
+    {
+      "id": "delivery",
+      "type": "progress",
+      "title": "05  Task completion",
+      "grid": {
+        "col": 1,
+        "row": 3,
+        "col_span": 6,
+        "row_span": 1
+      },
+      "data": {
+        "value": 50,
+        "maximum": 100,
+        "caption": "23 of 46 example tasks"
+      }
+    },
+    {
+      "id": "remaining",
+      "type": "counter",
+      "title": "06  Tasks remaining",
+      "grid": {
+        "col": 7,
+        "row": 3,
+        "col_span": 6,
+        "row_span": 1
+      },
+      "data": {
+        "value": 23,
+        "caption": "Fictional backlog snapshot",
+        "suffix": ""
+      }
+    }
+  ],
+  "animations": [
+    {
+      "target": "discover",
+      "effect": "rise",
+      "start": 0,
+      "duration": 2
+    },
+    {
+      "target": "design",
+      "effect": "rise",
+      "start": 1.5,
+      "duration": 1.5
+    },
+    {
+      "target": "design",
+      "effect": "stagger",
+      "start": 2.2,
+      "duration": 4.5
+    },
+    {
+      "target": "build",
+      "effect": "rise",
+      "start": 3,
+      "duration": 1.5
+    },
+    {
+      "target": "build",
+      "effect": "grow",
+      "start": 4,
+      "duration": 5
+    },
+    {
+      "target": "release",
+      "effect": "rise",
+      "start": 5,
+      "duration": 2
+    },
+    {
+      "target": "delivery",
+      "effect": "rise",
+      "start": 6,
+      "duration": 1.5
+    },
+    {
+      "target": "delivery",
+      "effect": "grow",
+      "start": 7,
+      "duration": 4
+    },
+    {
+      "target": "remaining",
+      "effect": "rise",
+      "start": 7,
+      "duration": 1.5
+    },
+    {
+      "target": "remaining",
+      "effect": "count-up",
+      "start": 8,
+      "duration": 3
+    }
+  ]
+}

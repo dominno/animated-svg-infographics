@@ -1,0 +1,226 @@
+{
+  "version": 1,
+  "title": "Clean energy / daily balance",
+  "description": "Fictional daily energy snapshot. Generation totals are internally consistent but do not describe a real grid.",
+  "theme": "aurora",
+  "duration": 12,
+  "width": 1440,
+  "layout": {
+    "type": "bento",
+    "columns": 12,
+    "gap": 16,
+    "padding": 26,
+    "row_height": 230
+  },
+  "panels": [
+    {
+      "id": "generation",
+      "type": "bars",
+      "title": "01  Energy by source (MWh)",
+      "grid": {
+        "col": 1,
+        "row": 1,
+        "col_span": 8,
+        "row_span": 2
+      },
+      "data": {
+        "items": [
+          {
+            "label": "Solar",
+            "value": 360
+          },
+          {
+            "label": "Wind",
+            "value": 240
+          },
+          {
+            "label": "Hydro",
+            "value": 120
+          },
+          {
+            "label": "Other",
+            "value": 80
+          }
+        ]
+      }
+    },
+    {
+      "id": "mix",
+      "type": "donut",
+      "title": "02  Generation mix",
+      "grid": {
+        "col": 9,
+        "row": 1,
+        "col_span": 4,
+        "row_span": 1
+      },
+      "data": {
+        "segments": [
+          {
+            "label": "Solar",
+            "value": 45
+          },
+          {
+            "label": "Wind",
+            "value": 30
+          },
+          {
+            "label": "Hydro",
+            "value": 15
+          },
+          {
+            "label": "Other",
+            "value": 10
+          }
+        ],
+        "center": "100%"
+      }
+    },
+    {
+      "id": "storage",
+      "type": "progress",
+      "title": "03  Battery charge",
+      "grid": {
+        "col": 9,
+        "row": 2,
+        "col_span": 4,
+        "row_span": 1
+      },
+      "data": {
+        "value": 68,
+        "maximum": 100,
+        "caption": "Illustrative state of charge"
+      }
+    },
+    {
+      "id": "total",
+      "type": "counter",
+      "title": "04  Daily output",
+      "grid": {
+        "col": 1,
+        "row": 3,
+        "col_span": 4,
+        "row_span": 1
+      },
+      "data": {
+        "value": 800,
+        "caption": "Sum of example sources",
+        "suffix": " MWh"
+      }
+    },
+    {
+      "id": "renewable",
+      "type": "progress",
+      "title": "05  Renewable share",
+      "grid": {
+        "col": 5,
+        "row": 3,
+        "col_span": 4,
+        "row_span": 1
+      },
+      "data": {
+        "value": 90,
+        "maximum": 100,
+        "caption": "720 of 800 example MWh"
+      }
+    },
+    {
+      "id": "demand",
+      "type": "sparkline",
+      "title": "06  Demand profile (MW)",
+      "grid": {
+        "col": 9,
+        "row": 3,
+        "col_span": 4,
+        "row_span": 1
+      },
+      "data": {
+        "points": [
+          22,
+          19,
+          20,
+          30,
+          40,
+          38,
+          46,
+          34
+        ],
+        "caption": "Illustrative intraday demand"
+      }
+    }
+  ],
+  "animations": [
+    {
+      "target": "generation",
+      "effect": "rise",
+      "start": 0,
+      "duration": 1.5
+    },
+    {
+      "target": "generation",
+      "effect": "grow",
+      "start": 1,
+      "duration": 7
+    },
+    {
+      "target": "mix",
+      "effect": "rise",
+      "start": 1.5,
+      "duration": 1.4
+    },
+    {
+      "target": "mix",
+      "effect": "grow",
+      "start": 2.6,
+      "duration": 5.8
+    },
+    {
+      "target": "storage",
+      "effect": "rise",
+      "start": 2.5,
+      "duration": 1.4
+    },
+    {
+      "target": "storage",
+      "effect": "grow",
+      "start": 3.5,
+      "duration": 5.5
+    },
+    {
+      "target": "total",
+      "effect": "rise",
+      "start": 4.5,
+      "duration": 1.5
+    },
+    {
+      "target": "total",
+      "effect": "count-up",
+      "start": 5.5,
+      "duration": 5
+    },
+    {
+      "target": "renewable",
+      "effect": "rise",
+      "start": 5,
+      "duration": 1.5
+    },
+    {
+      "target": "renewable",
+      "effect": "grow",
+      "start": 6,
+      "duration": 5
+    },
+    {
+      "target": "demand",
+      "effect": "rise",
+      "start": 5.8,
+      "duration": 1.5
+    },
+    {
+      "target": "demand",
+      "effect": "draw",
+      "start": 7,
+      "duration": 4
+    }
+  ]
+}

@@ -59,6 +59,8 @@ jobs:
             python "$skill/scripts/asvg.py" inspect "qa/$example/index.html" --out "qa/$example-browser"
           done
           python "$skill/scripts/asvg.py" export qa/trend/index.html --format gif --out qa/trend.gif --fps 8 --width 720
+      - name: Build complete example gallery
+        run: python tools/build_examples.py --out qa/gallery
       - name: Preserve actual inspection evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4

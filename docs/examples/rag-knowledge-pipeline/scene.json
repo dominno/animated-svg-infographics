@@ -1,0 +1,187 @@
+{
+  "version": 1,
+  "title": "RAG / from source to answer",
+  "description": "Conceptual RAG pipeline. Counts and retrieval score are synthetic; the graphic is not a performance benchmark.",
+  "theme": "dark",
+  "duration": 12,
+  "width": 1440,
+  "layout": {
+    "type": "bento",
+    "columns": 12,
+    "gap": 16,
+    "padding": 26,
+    "row_height": 230
+  },
+  "panels": [
+    {
+      "id": "sources",
+      "type": "tiles",
+      "title": "01  Collect sources",
+      "grid": {
+        "col": 1,
+        "row": 1,
+        "col_span": 5,
+        "row_span": 1
+      },
+      "data": {
+        "items": [
+          "PDF",
+          "Web",
+          "Wiki",
+          "Docs",
+          "Tables",
+          "Notes"
+        ]
+      }
+    },
+    {
+      "id": "index",
+      "type": "network",
+      "title": "02  Embed and index",
+      "grid": {
+        "col": 6,
+        "row": 1,
+        "col_span": 7,
+        "row_span": 2
+      },
+      "data": {
+        "clusters": [
+          {
+            "label": "Chunks",
+            "count": 40
+          },
+          {
+            "label": "Topics",
+            "count": 30
+          },
+          {
+            "label": "Index",
+            "count": 36
+          }
+        ],
+        "links": 120,
+        "seed": 82
+      }
+    },
+    {
+      "id": "retrieve",
+      "type": "list",
+      "title": "03  Retrieve context",
+      "grid": {
+        "col": 1,
+        "row": 2,
+        "col_span": 5,
+        "row_span": 1
+      },
+      "data": {
+        "items": [
+          "Embed query",
+          "Find candidates",
+          "Rank passages",
+          "Select context"
+        ]
+      }
+    },
+    {
+      "id": "score",
+      "type": "bars",
+      "title": "04  Example retrieval score",
+      "grid": {
+        "col": 1,
+        "row": 3,
+        "col_span": 5,
+        "row_span": 1
+      },
+      "data": {
+        "items": [
+          {
+            "label": "Doc A",
+            "value": 92
+          },
+          {
+            "label": "Doc B",
+            "value": 81
+          },
+          {
+            "label": "Doc C",
+            "value": 66
+          },
+          {
+            "label": "Doc D",
+            "value": 41
+          }
+        ]
+      }
+    },
+    {
+      "id": "answer",
+      "type": "text",
+      "title": "05  Compose the answer",
+      "grid": {
+        "col": 6,
+        "row": 3,
+        "col_span": 7,
+        "row_span": 1
+      },
+      "data": {
+        "body": "Use retrieved context, cite sources and state uncertainty."
+      }
+    }
+  ],
+  "animations": [
+    {
+      "target": "sources",
+      "effect": "rise",
+      "start": 0,
+      "duration": 1.5
+    },
+    {
+      "target": "sources",
+      "effect": "stagger",
+      "start": 0.7,
+      "duration": 3
+    },
+    {
+      "target": "index",
+      "effect": "fade",
+      "start": 1.4,
+      "duration": 1.5
+    },
+    {
+      "target": "index",
+      "effect": "stagger",
+      "start": 1.8,
+      "duration": 6.8
+    },
+    {
+      "target": "index",
+      "effect": "draw",
+      "start": 2.8,
+      "duration": 6
+    },
+    {
+      "target": "retrieve",
+      "effect": "rise",
+      "start": 3.1,
+      "duration": 1.8
+    },
+    {
+      "target": "score",
+      "effect": "rise",
+      "start": 5,
+      "duration": 1.5
+    },
+    {
+      "target": "score",
+      "effect": "grow",
+      "start": 6,
+      "duration": 4.3
+    },
+    {
+      "target": "answer",
+      "effect": "rise",
+      "start": 9,
+      "duration": 2
+    }
+  ]
+}

@@ -59,6 +59,10 @@ Open `infographic/index.html`. Its output directory contains:
 | **Aurora showcase** | [Animation](docs/examples/bento-showcase/animated.svg) · [Player](docs/examples/bento-showcase/index.html) | Particle network and seven independently moving panels |
 | **Animated trends** | [Animation](docs/examples/trend/animated.svg) · [Player](docs/examples/trend/index.html) | Sparkline, bars, progress and counter |
 
+[**Explore all 12 examples →**](docs/examples/README.md) — AI agent orchestration, RAG, CI/CD, SaaS growth, cybersecurity, e-commerce, energy, supply chain, product roadmaps and blockchain.
+
+Build the complete offline gallery with `python tools/build_examples.py`, then open `out/examples/index.html`.
+
 For more about creating scenes, animations, output formats and optional GIF export, read the [user guide](docs/guide.md). The [visual guide](docs/diagrams/README.md) explains the workflow.
 
 ## Project information

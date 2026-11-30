@@ -1,0 +1,194 @@
+{
+  "version": 1,
+  "title": "Supply chain / from order to delivery",
+  "description": "Conceptual distribution workflow with synthetic shipments and regional volumes. Not live logistics data.",
+  "theme": "editorial",
+  "duration": 12,
+  "width": 1440,
+  "layout": {
+    "type": "bento",
+    "columns": 12,
+    "gap": 16,
+    "padding": 26,
+    "row_height": 230
+  },
+  "panels": [
+    {
+      "id": "network",
+      "type": "network",
+      "title": "01  Distribution network",
+      "grid": {
+        "col": 1,
+        "row": 1,
+        "col_span": 8,
+        "row_span": 2
+      },
+      "data": {
+        "clusters": [
+          {
+            "label": "Suppliers",
+            "count": 18
+          },
+          {
+            "label": "Warehouses",
+            "count": 24
+          },
+          {
+            "label": "Carriers",
+            "count": 30
+          },
+          {
+            "label": "Retail",
+            "count": 38
+          }
+        ],
+        "links": 150,
+        "seed": 496
+      }
+    },
+    {
+      "id": "workflow",
+      "type": "list",
+      "title": "02  Shipment stages",
+      "grid": {
+        "col": 9,
+        "row": 1,
+        "col_span": 4,
+        "row_span": 1
+      },
+      "data": {
+        "items": [
+          "Receive order",
+          "Pick and pack",
+          "Dispatch",
+          "Confirm delivery"
+        ]
+      }
+    },
+    {
+      "id": "regions",
+      "type": "bars",
+      "title": "03  Shipments by region",
+      "grid": {
+        "col": 9,
+        "row": 2,
+        "col_span": 4,
+        "row_span": 1
+      },
+      "data": {
+        "items": [
+          {
+            "label": "North",
+            "value": 240
+          },
+          {
+            "label": "South",
+            "value": 160
+          },
+          {
+            "label": "East",
+            "value": 210
+          },
+          {
+            "label": "West",
+            "value": 190
+          }
+        ]
+      }
+    },
+    {
+      "id": "volume",
+      "type": "counter",
+      "title": "04  Shipment total",
+      "grid": {
+        "col": 1,
+        "row": 3,
+        "col_span": 6,
+        "row_span": 1
+      },
+      "data": {
+        "value": 800,
+        "caption": "Sum of example regions",
+        "suffix": ""
+      }
+    },
+    {
+      "id": "ontime",
+      "type": "progress",
+      "title": "05  On-time delivery",
+      "grid": {
+        "col": 7,
+        "row": 3,
+        "col_span": 6,
+        "row_span": 1
+      },
+      "data": {
+        "value": 94,
+        "maximum": 100,
+        "caption": "Illustrative delivery rate"
+      }
+    }
+  ],
+  "animations": [
+    {
+      "target": "network",
+      "effect": "fade",
+      "start": 0,
+      "duration": 1.4
+    },
+    {
+      "target": "network",
+      "effect": "stagger",
+      "start": 0.3,
+      "duration": 7.5
+    },
+    {
+      "target": "network",
+      "effect": "draw",
+      "start": 1.7,
+      "duration": 7
+    },
+    {
+      "target": "workflow",
+      "effect": "rise",
+      "start": 1.8,
+      "duration": 1.5
+    },
+    {
+      "target": "regions",
+      "effect": "rise",
+      "start": 3.4,
+      "duration": 1.5
+    },
+    {
+      "target": "regions",
+      "effect": "grow",
+      "start": 4.5,
+      "duration": 5
+    },
+    {
+      "target": "volume",
+      "effect": "rise",
+      "start": 4.8,
+      "duration": 1.5
+    },
+    {
+      "target": "volume",
+      "effect": "count-up",
+      "start": 6,
+      "duration": 5
+    },
+    {
+      "target": "ontime",
+      "effect": "rise",
+      "start": 6,
+      "duration": 1.5
+    },
+    {
+      "target": "ontime",
+      "effect": "grow",
+      "start": 7,
+      "duration": 4
+    }
+  ]
+}

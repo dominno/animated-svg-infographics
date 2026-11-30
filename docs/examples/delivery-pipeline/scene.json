@@ -1,0 +1,216 @@
+{
+  "version": 1,
+  "title": "Software delivery / CI and CD",
+  "description": "Illustrative software delivery workflow. All run counts, times and test percentages are fictional.",
+  "theme": "editorial",
+  "duration": 12,
+  "width": 1440,
+  "layout": {
+    "type": "bento",
+    "columns": 12,
+    "gap": 16,
+    "padding": 26,
+    "row_height": 230
+  },
+  "panels": [
+    {
+      "id": "stages",
+      "type": "tiles",
+      "title": "01  The delivery pipeline",
+      "grid": {
+        "col": 1,
+        "row": 1,
+        "col_span": 12,
+        "row_span": 1
+      },
+      "data": {
+        "items": [
+          "Commit",
+          "Build",
+          "Test",
+          "Scan",
+          "Deploy",
+          "Observe"
+        ]
+      }
+    },
+    {
+      "id": "runs",
+      "type": "bars",
+      "title": "02  Stage duration (min)",
+      "grid": {
+        "col": 1,
+        "row": 2,
+        "col_span": 7,
+        "row_span": 1
+      },
+      "data": {
+        "items": [
+          {
+            "label": "Build",
+            "value": 3
+          },
+          {
+            "label": "Unit",
+            "value": 4
+          },
+          {
+            "label": "E2E",
+            "value": 7
+          },
+          {
+            "label": "Scan",
+            "value": 2
+          },
+          {
+            "label": "Deploy",
+            "value": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "checks",
+      "type": "list",
+      "title": "03  Release gates",
+      "grid": {
+        "col": 8,
+        "row": 2,
+        "col_span": 5,
+        "row_span": 1
+      },
+      "data": {
+        "items": [
+          "Tests pass",
+          "Review changes",
+          "Scan artifacts",
+          "Approve release"
+        ]
+      }
+    },
+    {
+      "id": "tests",
+      "type": "progress",
+      "title": "04  Test pass rate",
+      "grid": {
+        "col": 1,
+        "row": 3,
+        "col_span": 4,
+        "row_span": 1
+      },
+      "data": {
+        "value": 98,
+        "maximum": 100,
+        "caption": "49 of 50 example tests"
+      }
+    },
+    {
+      "id": "deploys",
+      "type": "counter",
+      "title": "05  Deployments",
+      "grid": {
+        "col": 5,
+        "row": 3,
+        "col_span": 4,
+        "row_span": 1
+      },
+      "data": {
+        "value": 24,
+        "caption": "Sample monthly total",
+        "suffix": ""
+      }
+    },
+    {
+      "id": "lead",
+      "type": "sparkline",
+      "title": "06  Lead time (min)",
+      "grid": {
+        "col": 9,
+        "row": 3,
+        "col_span": 4,
+        "row_span": 1
+      },
+      "data": {
+        "points": [
+          45,
+          42,
+          38,
+          40,
+          30,
+          27,
+          25,
+          22
+        ],
+        "caption": "Synthetic release series"
+      }
+    }
+  ],
+  "animations": [
+    {
+      "target": "stages",
+      "effect": "rise",
+      "start": 0,
+      "duration": 1.5
+    },
+    {
+      "target": "stages",
+      "effect": "stagger",
+      "start": 0.5,
+      "duration": 4.8
+    },
+    {
+      "target": "runs",
+      "effect": "rise",
+      "start": 2,
+      "duration": 1.5
+    },
+    {
+      "target": "runs",
+      "effect": "grow",
+      "start": 3,
+      "duration": 5
+    },
+    {
+      "target": "checks",
+      "effect": "rise",
+      "start": 3.4,
+      "duration": 1.6
+    },
+    {
+      "target": "tests",
+      "effect": "rise",
+      "start": 4.8,
+      "duration": 1.5
+    },
+    {
+      "target": "tests",
+      "effect": "grow",
+      "start": 6,
+      "duration": 4.8
+    },
+    {
+      "target": "deploys",
+      "effect": "rise",
+      "start": 5.5,
+      "duration": 1.5
+    },
+    {
+      "target": "deploys",
+      "effect": "count-up",
+      "start": 6.5,
+      "duration": 4.5
+    },
+    {
+      "target": "lead",
+      "effect": "rise",
+      "start": 6,
+      "duration": 1.4
+    },
+    {
+      "target": "lead",
+      "effect": "draw",
+      "start": 7,
+      "duration": 4
+    }
+  ]
+}

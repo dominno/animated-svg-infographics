@@ -4,7 +4,7 @@ Animated SVG Infographics turns an editable JSON **scene** into a responsive HTM
 
 ## Choose an example
 
-Start with the [Aurora showcase](examples/bento-showcase/) for a colorful multi-panel infographic or the [trend dashboard](examples/trend/) for a compact chart-based composition. All example values are fictional.
+Start with the [Aurora showcase](examples/bento-showcase/) for a colorful multi-panel infographic or the [trend dashboard](examples/trend/) for a compact chart-based composition. Or browse the [complete gallery](examples/README.md) with ten additional use cases. Build all examples using `python tools/build_examples.py` and open `out/examples/index.html`. All example values are fictional.
 
 ## Create your infographic
 

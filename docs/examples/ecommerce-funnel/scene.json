@@ -1,0 +1,194 @@
+{
+  "version": 1,
+  "title": "E-commerce / conversion journey",
+  "description": "Illustrative e-commerce funnel using a single fictional cohort; counts are not measured campaign results.",
+  "theme": "editorial",
+  "duration": 12,
+  "width": 1440,
+  "layout": {
+    "type": "bento",
+    "columns": 12,
+    "gap": 16,
+    "padding": 26,
+    "row_height": 230
+  },
+  "panels": [
+    {
+      "id": "reach",
+      "type": "counter",
+      "title": "01  Store visits",
+      "grid": {
+        "col": 1,
+        "row": 1,
+        "col_span": 6,
+        "row_span": 1
+      },
+      "data": {
+        "value": 10000,
+        "caption": "Example campaign cohort",
+        "suffix": ""
+      }
+    },
+    {
+      "id": "orders",
+      "type": "counter",
+      "title": "02  Completed orders",
+      "grid": {
+        "col": 7,
+        "row": 1,
+        "col_span": 6,
+        "row_span": 1
+      },
+      "data": {
+        "value": 300,
+        "caption": "Orders from the same cohort",
+        "suffix": ""
+      }
+    },
+    {
+      "id": "funnel",
+      "type": "bars",
+      "title": "03  Funnel stage counts",
+      "grid": {
+        "col": 1,
+        "row": 2,
+        "col_span": 8,
+        "row_span": 2
+      },
+      "data": {
+        "items": [
+          {
+            "label": "Visits",
+            "value": 10000
+          },
+          {
+            "label": "Product",
+            "value": 5000
+          },
+          {
+            "label": "Cart",
+            "value": 1200
+          },
+          {
+            "label": "Checkout",
+            "value": 600
+          },
+          {
+            "label": "Order",
+            "value": 300
+          }
+        ]
+      }
+    },
+    {
+      "id": "channels",
+      "type": "donut",
+      "title": "04  Visit sources",
+      "grid": {
+        "col": 9,
+        "row": 2,
+        "col_span": 4,
+        "row_span": 1
+      },
+      "data": {
+        "segments": [
+          {
+            "label": "Search",
+            "value": 40
+          },
+          {
+            "label": "Social",
+            "value": 30
+          },
+          {
+            "label": "Direct",
+            "value": 20
+          },
+          {
+            "label": "Email",
+            "value": 10
+          }
+        ],
+        "center": "100%"
+      }
+    },
+    {
+      "id": "conversion",
+      "type": "progress",
+      "title": "05  Visit-to-order rate",
+      "grid": {
+        "col": 9,
+        "row": 3,
+        "col_span": 4,
+        "row_span": 1
+      },
+      "data": {
+        "value": 3,
+        "maximum": 100,
+        "caption": "300 orders / 10,000 visits"
+      }
+    }
+  ],
+  "animations": [
+    {
+      "target": "reach",
+      "effect": "rise",
+      "start": 0,
+      "duration": 1.4
+    },
+    {
+      "target": "reach",
+      "effect": "count-up",
+      "start": 0.7,
+      "duration": 5
+    },
+    {
+      "target": "orders",
+      "effect": "rise",
+      "start": 1,
+      "duration": 1.5
+    },
+    {
+      "target": "orders",
+      "effect": "count-up",
+      "start": 2,
+      "duration": 5.5
+    },
+    {
+      "target": "funnel",
+      "effect": "rise",
+      "start": 2,
+      "duration": 1.5
+    },
+    {
+      "target": "funnel",
+      "effect": "grow",
+      "start": 3,
+      "duration": 6.5
+    },
+    {
+      "target": "channels",
+      "effect": "rise",
+      "start": 4,
+      "duration": 1.4
+    },
+    {
+      "target": "channels",
+      "effect": "grow",
+      "start": 5,
+      "duration": 5
+    },
+    {
+      "target": "conversion",
+      "effect": "rise",
+      "start": 7,
+      "duration": 1.5
+    },
+    {
+      "target": "conversion",
+      "effect": "grow",
+      "start": 8,
+      "duration": 3
+    }
+  ]
+}
