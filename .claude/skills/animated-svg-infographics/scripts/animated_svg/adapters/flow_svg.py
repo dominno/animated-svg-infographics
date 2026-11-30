@@ -2,6 +2,27 @@
 import math
 from ..core.flow import flow_geometry
 
+# Fixed semantic vector primitives; input data can select only an enum.
+GLYPHS = {
+    "person": '<circle cx="0" cy="-4" r="3"/><path d="M-7 8v-2a7 7 0 0 1 14 0v2"/>',
+    "gear": '<circle r="5"/><path d="M0-10v4M0 6v4M-10 0h4M6 0h4M-7-7l3 3M7 7l-3-3M-7 7l3-3M7-7l-3 3"/>',
+    "chip": '<rect x="-7" y="-7" width="14" height="14" rx="2"/><path d="M-4-10v3M4-10v3M-4 7v3M4 7v3M-10-4h3M-10 4h3M7-4h3M7 4h3"/><rect x="-2.5" y="-2.5" width="5" height="5"/>',
+    "database": '<ellipse cy="-6" rx="8" ry="3"/><path d="M-8-6v12a8 3 0 0 0 16 0V-6M-8 0a8 3 0 0 0 16 0"/>',
+    "cloud": '<path d="M-8 7a5 5 0 0 1-1-10 7 7 0 0 1 13-2 6 6 0 0 1 2 12z"/>',
+    "document": '<rect x="-7" y="-10" width="14" height="20" rx="2"/><path d="M-4-4h8M-4 0h8M-4 4h5"/>',
+    "check": '<path d="M-8 0l5 5 11-11"/>',
+    "lock": '<rect x="-7" y="-1" width="14" height="11" rx="2"/><path d="M-4-1v-4a4 4 0 0 1 8 0v4M0 3v3"/>',
+    "box": '<path d="M-9-5 0-10 9-5 9 5 0 10-9 5zM-9-5 0 0 9-5M0 0v10"/>',
+    "bolt": '<path d="M2-10-7 2h7l-2 8L8-2H1z"/>',
+    "sun": '<circle r="4"/><path d="M0-10v3M0 7v3M-10 0h3M7 0h3M-7-7l2 2M7 7l-2-2M-7 7l2-2M7-7l-2 2"/>',
+    "wind": '<path d="M-10-4h13a3 3 0 1 0-3-3M-10 1h17a3 3 0 1 1-3 3M-10 6h7"/>',
+    "eye": '<path d="M-10 0Q0-12 10 0 0 12-10 0z"/><circle r="3"/>',
+    "chart": '<path d="M-9-8v16H9M-5 4v-4M0 4v-8M5 4v-12"/>',
+    "arrow": '<path d="M-9 0H9M3-6 9 0 3 6"/>',
+    "target": '<circle r="9"/><circle r="5"/><circle r="1"/>',
+    "dot": '<circle r="3"/>',
+}
+
 
 def render_flow(box, palette, prefix, animated, compact, duration, n, xml, textblock):
     data = box.panel.data
@@ -11,9 +32,10 @@ def render_flow(box, palette, prefix, animated, compact, duration, n, xml, textb
     parts, css = [], []
     if animated:
         css.extend((
-            f'@keyframes {pid}-stream{{from{{stroke-dashoffset:0}}to{{stroke-dashoffset:-24}}}}',
+            f'@keyframes {pid}-stream{{from{{stroke-dashoffset:0}}to{{stroke-dashoffset:-96}}}}',
+            f'@keyframes {pid}-packet{{from{{stroke-dashoffset:0}}to{{stroke-dashoffset:-100}}}}',
             f'@keyframes {pid}-spin{{from{{transform:rotate(0deg)}}to{{transform:rotate(360deg)}}}}',
-            f'@keyframes {pid}-pulse{{0%,100%{{opacity:.85;transform:scale(1)}}50%{{opacity:.45;transform:scale(1.13)}}}}',
+            f'@keyframes {pid}-pulse{{0%,100%{{opacity:.85;transform:scale(1)}}50%{{opacity:.45;transform:scale(1.18)}}}}',
             f'@keyframes {pid}-blink{{0%,100%{{opacity:1}}50%{{opacity:.35}}}}',
             f'@keyframes {pid}-float{{0%,100%{{transform:translateY(0)}}50%{{transform:translateY(-4px)}}}}',
             f'@keyframes {pid}-edgepulse{{0%,100%{{opacity:.95}}50%{{opacity:.4}}}}',
@@ -35,13 +57,14 @@ def render_flow(box, palette, prefix, animated, compact, duration, n, xml, textb
                      f'<polygon points="{tip}" fill="{color}"/>')
         motion = edge.get("motion", "flow")
         if animated and motion != "none":
+            dash = 'pathLength="100" stroke-dasharray="1.8 98.2"' if motion == "packet" else 'stroke-dasharray="7 17"'
             parts.append(f'<path id="{eid}" data-living-motion="{motion}" d="{path}" fill="none" '
                          f'stroke="{color}" stroke-width="3.3" stroke-linecap="round" '
-                         f'stroke-linejoin="round" stroke-dasharray="7 17"/>')
+                         f'stroke-linejoin="round" {dash}/>')
             period = duration / edge.get("cycles", 2)
-            effect = "stream" if motion == "flow" else "edgepulse"
-            css.append(f'#{eid}{{animation:{pid}-{effect} {n(period)}s '
-                       f'{n(-period * (i % 5) / 5)}s infinite {"linear" if motion == "flow" else "ease-in-out"}}}')
+            effect = {"flow": "stream", "packet": "packet", "pulse": "edgepulse"}[motion]
+            css.append(f'#{eid}{{animation:{pid}-{effect} {period:.9f}s '
+                       f'{-period * (i % 5) / 5:.9f}s infinite {"linear" if motion in ("flow", "packet") else "ease-in-out"}}}')
         parts.append('</g>')
     for i, (key, node) in enumerate(nodes.items()):
         item = node.data
@@ -54,23 +77,29 @@ def render_flow(box, palette, prefix, animated, compact, duration, n, xml, textb
         if shape == "card":
             parts.append(f'<rect x="{n(x-w/2)}" y="{n(y-h/2)}" width="{n(w)}" height="{n(h)}" '
                          f'rx="12" fill="{palette["card"]}" stroke="{color}" stroke-opacity=".7" stroke-width="1.5"/>')
-        cy = y - 15
+        scale = 1 if compact else 1.55
+        cy = y - (15 if compact else 20)
+        radius = 13 * scale
         if shape == "diamond":
-            diamond = f"{n(x)},{n(cy-13)} {n(x+13)},{n(cy)} {n(x)},{n(cy+13)} {n(x-13)},{n(cy)}"
+            diamond = f"{n(x)},{n(cy-radius)} {n(x+radius)},{n(cy)} {n(x)},{n(cy+radius)} {n(x-radius)},{n(cy)}"
             parts.append(f'<polygon points="{diamond}" fill="{color}" fill-opacity=".20" stroke="{color}" stroke-width="1.6"/>')
         else:
-            parts.append(f'<circle cx="{n(x)}" cy="{n(cy)}" r="13" fill="{color}" fill-opacity=".18" stroke="{color}" stroke-width="1.4"/>')
-        parts.append(f'<circle cx="{n(x)}" cy="{n(cy)}" r="4" fill="{color}"/>')
+            parts.append(f'<circle cx="{n(x)}" cy="{n(cy)}" r="{n(radius)}" fill="{color}" fill-opacity=".18" stroke="{color}" stroke-width="1.4"/>')
+        glyph = GLYPHS[item.get("icon", "dot")]
+        parts.append(f'<g transform="translate({n(x)} {n(cy)}) scale({n(scale)})" '
+                     f'fill="none" stroke="{color}" stroke-width="1.6" stroke-linecap="round" '
+                     f'stroke-linejoin="round">{glyph}</g>')
         mark = f"{nid}-mark"
-        parts.append(f'<circle id="{mark}" data-living-motion="{motion}" cx="{n(x)}" cy="{n(cy)}" r="18" '
-                     f'fill="none" stroke="{color}" stroke-width="1.8" stroke-dasharray="19 9 3 12" opacity=".85"/>')
+        parts.append(f'<circle id="{mark}" data-living-motion="{motion}" cx="{n(x)}" cy="{n(cy)}" r="{n(18*scale)}" '
+                     f'fill="none" stroke="{color}" stroke-width="{n(1.8*scale)}" stroke-dasharray="{n(19*scale)} {n(9*scale)} {n(3*scale)} {n(12*scale)}" opacity=".85"/>')
         if animated and motion != "none":
             period = duration / item.get("cycles", 2)
             css.append(f'#{mark}{{transform-box:fill-box;transform-origin:center;'
-                       f'animation:{pid}-{motion} {n(period)}s {n(-period*(i%4)/4)}s infinite '
+                       f'animation:{pid}-{motion} {period:.9f}s {-period*(i%4)/4:.9f}s infinite '
                        f'{"linear" if motion == "spin" else "ease-in-out"}}}')
         if shape != "card":
-            parts.append(f'<rect x="{n(x-w/2)}" y="{n(y+4)}" width="{n(w)}" height="32" rx="8" fill="{palette["card"]}"/>')
-        parts.append('<g text-anchor="middle">'+textblock(item["label"], x, y+15, w-14, 12, ink,
-                                                        "650", lines=2, step=14)+'</g></g>')
+            parts.append(f'<rect x="{n(x-w/2)}" y="{n(y+(4 if compact else 12))}" width="{n(w)}" height="{32 if compact else 42}" rx="8" fill="{palette["card"]}"/>')
+        parts.append('<g text-anchor="middle">'+textblock(item["label"], x, y+(15 if compact else 29), w-14,
+                                                        12 if compact else 18, ink, "650", lines=2,
+                                                        step=14 if compact else 19)+'</g></g>')
     return "\n".join(parts), css

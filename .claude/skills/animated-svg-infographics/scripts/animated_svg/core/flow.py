@@ -4,8 +4,10 @@ import math
 from .scene import SceneError, _record, _number, _id, _items, _string, wrap_lines
 
 NODE_MOTIONS = ("none", "spin", "pulse", "blink", "float")
-EDGE_MOTIONS = ("none", "flow", "pulse")
+EDGE_MOTIONS = ("none", "flow", "packet", "pulse")
 SHAPES = ("card", "circle", "diamond")
+ICONS = ("dot", "person", "gear", "chip", "database", "cloud", "document", "check",
+         "lock", "box", "bolt", "sun", "wind", "eye", "chart", "arrow", "target")
 
 
 def validate_flow(data, path):
@@ -17,7 +19,7 @@ def validate_flow(data, path):
     for i, node in enumerate(_items(data.get("nodes"), path + ".nodes", 2, 12)):
         p = f"{path}.nodes[{i}]"
         _record(node, ("id", "label", "col", "row", "mobile_col", "mobile_row",
-                       "shape", "motion", "cycles", "accent"), p)
+                       "shape", "motion", "cycles", "accent", "icon"), p)
         identifier = _id(node.get("id"), p + ".id")
         _string(node.get("label"), p + ".label", 30)
         desktop = (_number(node.get("col"), p + ".col", 1, cols, True),
@@ -31,6 +33,8 @@ def validate_flow(data, path):
         mobile_used.add(mobile)
         if node.get("shape", "card") not in SHAPES or node.get("motion", "none") not in NODE_MOTIONS:
             raise SceneError(p + ": invalid node shape or motion")
+        if node.get("icon", "dot") not in ICONS:
+            raise SceneError(p + ": invalid built-in icon")
         _number(node.get("cycles", 2), p + ".cycles", 1, 12, True)
         _number(node.get("accent", 0), p + ".accent", 0, 5, True)
     pairs = set()
@@ -121,14 +125,14 @@ def flow_geometry(data, width, height, compact):
     rows = int(data["mobile_rows"] if compact else data["rows"])
     top, side, bottom = 67, 16, 15
     cell_w, cell_h = (width - 2 * side) / cols, (height - top - bottom) / rows
-    nw, nh = min(178, cell_w - 32), 76
+    nw, nh = (min(178, cell_w - 32), 76) if compact else (min(222, cell_w - 48), 110)
     if nw < 105 or cell_h < nh + 24:
         raise SceneError("Flow grid is too small: enlarge the panel or reduce its rows/columns")
     nodes = {}
     for item in data["nodes"]:
         col = item["mobile_col" if compact else "col"]
         row = item["mobile_row" if compact else "row"]
-        wrap_lines(item["label"], nw - 14, 12, 2)
+        wrap_lines(item["label"], nw - 14, 12 if compact else 18, 2)
         nodes[item["id"]] = Node(item, side + (col - .5) * cell_w,
                                 top + (row - .5) * cell_h, nw, nh)
     xs = [side + i * cell_w for i in range(cols + 1)]

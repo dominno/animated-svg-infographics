@@ -13,8 +13,9 @@ from ..core.scene import SceneError
 from .gif_export import _trusted_html
 
 
-def sample_times(duration, fps):
-    return [min(duration, index / fps) for index in range(math.ceil(duration * fps) + 1)]
+def sample_times(duration, fps, loop=False):
+    count = math.ceil(duration * fps)
+    return [min(duration, index / fps) for index in range(count if loop else count + 1)]
 
 
 def validate_options(destination, fps, hold_seconds, max_width):
@@ -61,6 +62,7 @@ def export_mp4(html: Path, destination: Path, fps: int = 30, hold_seconds: float
     if destination.exists() and not overwrite:
         raise SceneError("Output exists: use --force to replace it")
     source = _trusted_html(html)
+    loop = json.loads((html.parent / "scene.json").read_bytes()).get("playback", "once") == "loop"
     ffmpeg, ffprobe = shutil.which("ffmpeg"), shutil.which("ffprobe")
     if not ffmpeg or not ffprobe:
         raise SceneError("MP4 requires FFmpeg and ffprobe on PATH")
@@ -98,7 +100,7 @@ def export_mp4(html: Path, destination: Path, fps: int = 30, hold_seconds: float
                     if not dimensions or dimensions["width"] <= 0 or dimensions["height"] <= 0:
                         raise SceneError("Invalid SVG bounds")
                     width = min(max_width, int(dimensions["width"])) // 2 * 2
-                    times = sample_times(duration, fps)
+                    times = sample_times(duration, fps, loop=loop and hold_seconds == 0)
                     if len(times) * dimensions["width"] * dimensions["height"] > 1_600_000_000:
                         raise SceneError("MP4 capture exceeds frame budget: reduce fps")
                     for index, seconds in enumerate(times):

@@ -292,6 +292,27 @@
           "type": "integer",
           "minimum": 0,
           "maximum": 5
+        },
+        "icon": {
+          "enum": [
+            "dot",
+            "person",
+            "gear",
+            "chip",
+            "database",
+            "cloud",
+            "document",
+            "check",
+            "lock",
+            "box",
+            "bolt",
+            "sun",
+            "wind",
+            "eye",
+            "chart",
+            "arrow",
+            "target"
+          ]
         }
       }
     },
@@ -313,7 +334,8 @@
           "enum": [
             "none",
             "flow",
-            "pulse"
+            "pulse",
+            "packet"
           ]
         },
         "cycles": {

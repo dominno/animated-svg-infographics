@@ -333,8 +333,12 @@ class SvgRenderer:
                 parts.append(f'<circle cx="{n(composition.width-257)}" cy="26" r="4" fill="#65e6bb"/>')
                 particle_count = sum(sum(c["count"] for c in item.data["clusters"])
                                      for item in scene.panels if item.kind == "network")
-                badge = (f"{len(scene.panels)} PANELS / {particle_count} NODES / "
-                         f"{n(scene.duration)} SEC")
+                if scene.playback == "loop":
+                    node_count = sum(len(item.data["nodes"]) for item in scene.panels if item.kind == "flow")
+                    badge = f"{node_count} NODES / CONTINUOUS LOOP"
+                else:
+                    badge = (f"{len(scene.panels)} PANELS / {particle_count} NODES / "
+                             f"{n(scene.duration)} SEC")
                 parts.append(f'<text x="{n(composition.width-243)}" y="30" font-size="10.5" '
                              f'letter-spacing=".7" font-weight="700" fill="#b9cbeb">'
                              f'{xml(badge)}</text>')

@@ -20,6 +20,9 @@ class Mp4Tests(unittest.TestCase):
         self.assertEqual(times[-1], 12)
         self.assertEqual(times[1], 1 / 30)
         self.assertEqual(sample_times(2.01, 30)[-1], 2.01)
+        loop = sample_times(12, 30, loop=True)
+        self.assertEqual(len(loop), 360)
+        self.assertEqual(loop[-1], 359 / 30)
 
     def test_invalid_options(self):
         for path, fps, hold, width in [
