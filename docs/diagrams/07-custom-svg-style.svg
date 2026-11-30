@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="1387" viewBox="0 0 390 1387" role="img" aria-labelledby="title description">
+<title id="title">DESIGN YOUR OWN SVG STYLE</title>
+<desc id="description">A reusable scene combines semantic layout, vector geometry and restrained motion. 1: Choose a visual identity. Blueprint, organic, orbital or an original direction. 2: Define design tokens. Custom hex palette, background pattern, frame and ring. 3: Draw a vector pictogram. Circles, ellipses, rectangles, polygons or Bézier paths. 4: Encode bounded geometry. Use motif arrays in a centered 20 × 20 icon space. 5: Compose the diagram. Choose explicit nodes, arrows and simultaneous motion. 6: Validate and build. Generate SVG and HTML from the same editable source. 7: Inspect and share. Check both layouts; optionally export GIF or MP4 locally</desc>
+<rect x="0" y="0" width="390" height="1387" fill="#f8fafc"/>
+<rect x="0" y="0" width="390" height="8" fill="#2563eb"/>
+<text font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#2563eb"><tspan x="18" y="35">SVG INFOGRAPHICS</tspan></text>
+<text font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="750" fill="#0f172a"><tspan x="18" y="66">DESIGN YOUR OWN SVG</tspan><tspan x="18" y="96">STYLE</tspan></text>
+<text font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="400" fill="#475569"><tspan x="18" y="144">A reusable scene combines semantic</tspan><tspan x="18" y="167">layout, vector geometry and</tspan><tspan x="18" y="190">restrained motion</tspan></text>
+<g aria-label="Choose a visual identity: Blueprint, organic, orbital or an original direction">
+<rect x="18" y="232" width="354" height="115" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="18" y="232" width="6" height="115" rx="3" fill="#2563eb"/>
+<circle cx="46" cy="266" r="17" fill="#dbeafe"/>
+<text x="46" y="272" text-anchor="middle" fill="#1e40af" font-family="system-ui,sans-serif" font-size="15" font-weight="700">1</text>
+<text font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18" font-weight="650" fill="#0f172a"><tspan x="84" y="268">Choose a visual identity</tspan></text>
+<text font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="400" fill="#475569"><tspan x="84" y="303">Blueprint, organic, orbital or</tspan><tspan x="84" y="324">an original direction</tspan></text>
+</g>
+<path d="M195 350 V378" fill="none" stroke="#64748b" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M189 371 L195 378 L201 371" fill="none" stroke="#64748b" stroke-width="2.5" stroke-linejoin="round"/>
+<g aria-label="Define design tokens: Custom hex palette, background pattern, frame and ring">
+<rect x="18" y="386" width="354" height="136" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="18" y="386" width="6" height="136" rx="3" fill="#7c3aed"/>
+<circle cx="46" cy="420" r="17" fill="#dbeafe"/>
+<text x="46" y="426" text-anchor="middle" fill="#1e40af" font-family="system-ui,sans-serif" font-size="15" font-weight="700">2</text>
+<text font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18" font-weight="650" fill="#0f172a"><tspan x="84" y="422">Define design tokens</tspan></text>
+<text font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="400" fill="#475569"><tspan x="84" y="457">Custom hex palette,</tspan><tspan x="84" y="478">background pattern, frame and</tspan><tspan x="84" y="499">ring</tspan></text>
+</g>
+<path d="M195 525 V553" fill="none" stroke="#64748b" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M189 546 L195 553 L201 546" fill="none" stroke="#64748b" stroke-width="2.5" stroke-linejoin="round"/>
+<g aria-label="Draw a vector pictogram: Circles, ellipses, rectangles, polygons or Bézier paths">
+<rect x="18" y="561" width="354" height="115" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="18" y="561" width="6" height="115" rx="3" fill="#7c3aed"/>
+<circle cx="46" cy="595" r="17" fill="#dbeafe"/>
+<text x="46" y="601" text-anchor="middle" fill="#1e40af" font-family="system-ui,sans-serif" font-size="15" font-weight="700">3</text>
+<text font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18" font-weight="650" fill="#0f172a"><tspan x="84" y="597">Draw a vector pictogram</tspan></text>
+<text font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="400" fill="#475569"><tspan x="84" y="632">Circles, ellipses, rectangles,</tspan><tspan x="84" y="653">polygons or Bézier paths</tspan></text>
+</g>
+<path d="M195 679 V707" fill="none" stroke="#64748b" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M189 700 L195 707 L201 700" fill="none" stroke="#64748b" stroke-width="2.5" stroke-linejoin="round"/>
+<g aria-label="Encode bounded geometry: Use motif arrays in a centered 20 × 20 icon space">
+<rect x="18" y="715" width="354" height="115" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="18" y="715" width="6" height="115" rx="3" fill="#7c3aed"/>
+<circle cx="46" cy="749" r="17" fill="#dbeafe"/>
+<text x="46" y="755" text-anchor="middle" fill="#1e40af" font-family="system-ui,sans-serif" font-size="15" font-weight="700">4</text>
+<text font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18" font-weight="650" fill="#0f172a"><tspan x="84" y="751">Encode bounded geometry</tspan></text>
+<text font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="400" fill="#475569"><tspan x="84" y="786">Use motif arrays in a centered</tspan><tspan x="84" y="807">20 × 20 icon space</tspan></text>
+</g>
+<path d="M195 833 V861" fill="none" stroke="#64748b" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M189 854 L195 861 L201 854" fill="none" stroke="#64748b" stroke-width="2.5" stroke-linejoin="round"/>
+<g aria-label="Compose the diagram: Choose explicit nodes, arrows and simultaneous motion">
+<rect x="18" y="869" width="354" height="115" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="18" y="869" width="6" height="115" rx="3" fill="#7c3aed"/>
+<circle cx="46" cy="903" r="17" fill="#dbeafe"/>
+<text x="46" y="909" text-anchor="middle" fill="#1e40af" font-family="system-ui,sans-serif" font-size="15" font-weight="700">5</text>
+<text font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18" font-weight="650" fill="#0f172a"><tspan x="84" y="905">Compose the diagram</tspan></text>
+<text font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="400" fill="#475569"><tspan x="84" y="940">Choose explicit nodes, arrows</tspan><tspan x="84" y="961">and simultaneous motion</tspan></text>
+</g>
+<path d="M195 987 V1015" fill="none" stroke="#64748b" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M189 1008 L195 1015 L201 1008" fill="none" stroke="#64748b" stroke-width="2.5" stroke-linejoin="round"/>
+<g aria-label="Validate and build: Generate SVG and HTML from the same editable source">
+<rect x="18" y="1023" width="354" height="115" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="18" y="1023" width="6" height="115" rx="3" fill="#7c3aed"/>
+<circle cx="46" cy="1057" r="17" fill="#dbeafe"/>
+<text x="46" y="1063" text-anchor="middle" fill="#1e40af" font-family="system-ui,sans-serif" font-size="15" font-weight="700">6</text>
+<text font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18" font-weight="650" fill="#0f172a"><tspan x="84" y="1059">Validate and build</tspan></text>
+<text font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="400" fill="#475569"><tspan x="84" y="1094">Generate SVG and HTML from</tspan><tspan x="84" y="1115">the same editable source</tspan></text>
+</g>
+<path d="M195 1141 V1169" fill="none" stroke="#64748b" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M189 1162 L195 1169 L201 1162" fill="none" stroke="#64748b" stroke-width="2.5" stroke-linejoin="round"/>
+<g aria-label="Inspect and share: Check both layouts; optionally export GIF or MP4 locally">
+<rect x="18" y="1177" width="354" height="115" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="18" y="1177" width="6" height="115" rx="3" fill="#16a34a"/>
+<circle cx="46" cy="1211" r="17" fill="#dbeafe"/>
+<text x="46" y="1217" text-anchor="middle" fill="#1e40af" font-family="system-ui,sans-serif" font-size="15" font-weight="700">7</text>
+<text font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18" font-weight="650" fill="#0f172a"><tspan x="84" y="1213">Inspect and share</tspan></text>
+<text font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="400" fill="#475569"><tspan x="84" y="1248">Check both layouts; optionally</tspan><tspan x="84" y="1269">export GIF or MP4 locally</tspan></text>
+</g>
+<text font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="500" fill="#64748b"><tspan x="18" y="1347">Arrows show explanation order, not elapsed</tspan><tspan x="18" y="1365">time.</tspan></text>
+</svg>

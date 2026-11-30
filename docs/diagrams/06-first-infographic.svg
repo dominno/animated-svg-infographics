@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="390" height="1334" viewBox="0 0 390 1334" role="img" aria-labelledby="title description">
 <title id="title">YOUR FIRST INFOGRAPHIC</title>
-<desc id="description">Install once, prompt an agent, inspect the output, share with care. 1: Install skill. npx skills@1.9.0 add dominno/animated-svg-infographics. 2: Describe the diagram. Ask Claude Code, Codex or Cursor for a small scene. 3: Create scene.json. Review names, relationships and evidence markers. 4: Validate. python asvg.py validate scene.json. 5: Build. python asvg.py build scene.json --out output. 6: Inspect. Open static.svg and index.html; optional Chromium QA. 7: Share. Choose SVG/HTML and include any required caveats</desc>
+<desc id="description">Install once, prompt an agent, inspect the output, share with care. 1: Install skill. npx skills@1.9.0 add dominno/animated-svg-infographics. 2: Describe the diagram. Ask for a living diagram, chart or custom SVG visual identity. 3: Create scene.json. Choose topology, panel types, style, icons and motion. 4: Validate. python asvg.py validate scene.json. 5: Build. python asvg.py build scene.json --out output. 6: Inspect. Open static.svg and index.html; optional Chromium QA. 7: Share. Choose SVG, HTML, GIF or MP4; keep the editable scene</desc>
 <rect x="0" y="0" width="390" height="1334" fill="#f8fafc"/>
 <rect x="0" y="0" width="390" height="8" fill="#2563eb"/>
 <text font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#2563eb"><tspan x="18" y="35">SVG INFOGRAPHICS</tspan></text>
@@ -16,23 +16,23 @@
 </g>
 <path d="M195 318 V346" fill="none" stroke="#64748b" stroke-width="2.5" stroke-linecap="round"/>
 <path d="M189 339 L195 346 L201 339" fill="none" stroke="#64748b" stroke-width="2.5" stroke-linejoin="round"/>
-<g aria-label="Describe the diagram: Ask Claude Code, Codex or Cursor for a small scene">
+<g aria-label="Describe the diagram: Ask for a living diagram, chart or custom SVG visual identity">
 <rect x="18" y="354" width="354" height="115" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
 <rect x="18" y="354" width="6" height="115" rx="3" fill="#7c3aed"/>
 <circle cx="46" cy="388" r="17" fill="#dbeafe"/>
 <text x="46" y="394" text-anchor="middle" fill="#1e40af" font-family="system-ui,sans-serif" font-size="15" font-weight="700">2</text>
 <text font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18" font-weight="650" fill="#0f172a"><tspan x="84" y="390">Describe the diagram</tspan></text>
-<text font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="400" fill="#475569"><tspan x="84" y="425">Ask Claude Code, Codex or</tspan><tspan x="84" y="446">Cursor for a small scene</tspan></text>
+<text font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="400" fill="#475569"><tspan x="84" y="425">Ask for a living diagram, chart</tspan><tspan x="84" y="446">or custom SVG visual identity</tspan></text>
 </g>
 <path d="M195 472 V500" fill="none" stroke="#64748b" stroke-width="2.5" stroke-linecap="round"/>
 <path d="M189 493 L195 500 L201 493" fill="none" stroke="#64748b" stroke-width="2.5" stroke-linejoin="round"/>
-<g aria-label="Create scene.json: Review names, relationships and evidence markers">
+<g aria-label="Create scene.json: Choose topology, panel types, style, icons and motion">
 <rect x="18" y="508" width="354" height="115" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
 <rect x="18" y="508" width="6" height="115" rx="3" fill="#7c3aed"/>
 <circle cx="46" cy="542" r="17" fill="#dbeafe"/>
 <text x="46" y="548" text-anchor="middle" fill="#1e40af" font-family="system-ui,sans-serif" font-size="15" font-weight="700">3</text>
 <text font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18" font-weight="650" fill="#0f172a"><tspan x="84" y="544">Create scene.json</tspan></text>
-<text font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="400" fill="#475569"><tspan x="84" y="579">Review names, relationships</tspan><tspan x="84" y="600">and evidence markers</tspan></text>
+<text font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="400" fill="#475569"><tspan x="84" y="579">Choose topology, panel types,</tspan><tspan x="84" y="600">style, icons and motion</tspan></text>
 </g>
 <path d="M195 626 V654" fill="none" stroke="#64748b" stroke-width="2.5" stroke-linecap="round"/>
 <path d="M189 647 L195 654 L201 647" fill="none" stroke="#64748b" stroke-width="2.5" stroke-linejoin="round"/>
@@ -66,13 +66,13 @@
 </g>
 <path d="M195 1088 V1116" fill="none" stroke="#64748b" stroke-width="2.5" stroke-linecap="round"/>
 <path d="M189 1109 L195 1116 L201 1109" fill="none" stroke="#64748b" stroke-width="2.5" stroke-linejoin="round"/>
-<g aria-label="Share: Choose SVG/HTML and include any required caveats">
+<g aria-label="Share: Choose SVG, HTML, GIF or MP4; keep the editable scene">
 <rect x="18" y="1124" width="354" height="115" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
 <rect x="18" y="1124" width="6" height="115" rx="3" fill="#16a34a"/>
 <circle cx="46" cy="1158" r="17" fill="#dbeafe"/>
 <text x="46" y="1164" text-anchor="middle" fill="#1e40af" font-family="system-ui,sans-serif" font-size="15" font-weight="700">7</text>
 <text font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18" font-weight="650" fill="#0f172a"><tspan x="84" y="1160">Share</tspan></text>
-<text font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="400" fill="#475569"><tspan x="84" y="1195">Choose SVG/HTML and include</tspan><tspan x="84" y="1216">any required caveats</tspan></text>
+<text font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="400" fill="#475569"><tspan x="84" y="1195">Choose SVG, HTML, GIF or MP4;</tspan><tspan x="84" y="1216">keep the editable scene</tspan></text>
 </g>
 <text font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="500" fill="#64748b"><tspan x="18" y="1294">Arrows show explanation order, not elapsed</tspan><tspan x="18" y="1312">time.</tspan></text>
 </svg>

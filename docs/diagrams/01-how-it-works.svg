@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="390" height="1467" viewBox="0 0 390 1467" role="img" aria-labelledby="title description">
 <title id="title">HOW THE SKILL WORKS</title>
-<desc id="description">From a natural-language request to a reviewable SVG infographic. 1: Brief. Audience, purpose, labels, and evidence. 2: AI agent + SKILL.md. Turn the brief into an explicit storyboard. 3: scene.json. Editable nodes, edges, source references. 4: Validation. Schema, graph, text and responsive fit. 5: Core layout + timeline. Deterministic geometry and animation beats. 6: Renderer adapters. Standalone SVG and responsive HTML. 7: Quality checks. Structural, browser and visual statuses. 8: Deliver. Files, editable scene, validation and caveats</desc>
+<desc id="description">From a natural-language request to a reviewable SVG infographic. 1: Brief. Audience, purpose, labels, and evidence. 2: AI agent + SKILL.md. Choose the composition, visual identity and motion. 3: scene.json. Editable nodes, edges, values, style and timing. 4: Validation. Schema, graph, text and responsive fit. 5: Core layout + timeline. Deterministic geometry, directed routes and playback. 6: Renderer adapters. Standalone SVG, responsive HTML and optional media. 7: Quality checks. Structural, browser and visual statuses. 8: Deliver. Files, editable scene, validation and caveats</desc>
 <rect x="0" y="0" width="390" height="1467" fill="#f8fafc"/>
 <rect x="0" y="0" width="390" height="8" fill="#2563eb"/>
 <text font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#2563eb"><tspan x="18" y="35">SVG INFOGRAPHICS</tspan></text>
@@ -16,23 +16,23 @@
 </g>
 <path d="M195 297 V325" fill="none" stroke="#64748b" stroke-width="2.5" stroke-linecap="round"/>
 <path d="M189 318 L195 325 L201 318" fill="none" stroke="#64748b" stroke-width="2.5" stroke-linejoin="round"/>
-<g aria-label="AI agent + SKILL.md: Turn the brief into an explicit storyboard">
+<g aria-label="AI agent + SKILL.md: Choose the composition, visual identity and motion">
 <rect x="18" y="333" width="354" height="115" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
 <rect x="18" y="333" width="6" height="115" rx="3" fill="#7c3aed"/>
 <circle cx="46" cy="367" r="17" fill="#dbeafe"/>
 <text x="46" y="373" text-anchor="middle" fill="#1e40af" font-family="system-ui,sans-serif" font-size="15" font-weight="700">2</text>
 <text font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18" font-weight="650" fill="#0f172a"><tspan x="84" y="369">AI agent + SKILL.md</tspan></text>
-<text font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="400" fill="#475569"><tspan x="84" y="404">Turn the brief into an explicit</tspan><tspan x="84" y="425">storyboard</tspan></text>
+<text font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="400" fill="#475569"><tspan x="84" y="404">Choose the composition, visual</tspan><tspan x="84" y="425">identity and motion</tspan></text>
 </g>
 <path d="M195 451 V479" fill="none" stroke="#64748b" stroke-width="2.5" stroke-linecap="round"/>
 <path d="M189 472 L195 479 L201 472" fill="none" stroke="#64748b" stroke-width="2.5" stroke-linejoin="round"/>
-<g aria-label="scene.json: Editable nodes, edges, source references">
+<g aria-label="scene.json: Editable nodes, edges, values, style and timing">
 <rect x="18" y="487" width="354" height="115" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
 <rect x="18" y="487" width="6" height="115" rx="3" fill="#7c3aed"/>
 <circle cx="46" cy="521" r="17" fill="#dbeafe"/>
 <text x="46" y="527" text-anchor="middle" fill="#1e40af" font-family="system-ui,sans-serif" font-size="15" font-weight="700">3</text>
 <text font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18" font-weight="650" fill="#0f172a"><tspan x="84" y="523">scene.json</tspan></text>
-<text font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="400" fill="#475569"><tspan x="84" y="558">Editable nodes, edges, source</tspan><tspan x="84" y="579">references</tspan></text>
+<text font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="400" fill="#475569"><tspan x="84" y="558">Editable nodes, edges, values,</tspan><tspan x="84" y="579">style and timing</tspan></text>
 </g>
 <path d="M195 605 V633" fill="none" stroke="#64748b" stroke-width="2.5" stroke-linecap="round"/>
 <path d="M189 626 L195 633 L201 626" fill="none" stroke="#64748b" stroke-width="2.5" stroke-linejoin="round"/>
@@ -46,23 +46,23 @@
 </g>
 <path d="M195 759 V787" fill="none" stroke="#64748b" stroke-width="2.5" stroke-linecap="round"/>
 <path d="M189 780 L195 787 L201 780" fill="none" stroke="#64748b" stroke-width="2.5" stroke-linejoin="round"/>
-<g aria-label="Core layout + timeline: Deterministic geometry and animation beats">
+<g aria-label="Core layout + timeline: Deterministic geometry, directed routes and playback">
 <rect x="18" y="795" width="354" height="115" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
 <rect x="18" y="795" width="6" height="115" rx="3" fill="#7c3aed"/>
 <circle cx="46" cy="829" r="17" fill="#dbeafe"/>
 <text x="46" y="835" text-anchor="middle" fill="#1e40af" font-family="system-ui,sans-serif" font-size="15" font-weight="700">5</text>
 <text font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18" font-weight="650" fill="#0f172a"><tspan x="84" y="831">Core layout + timeline</tspan></text>
-<text font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="400" fill="#475569"><tspan x="84" y="866">Deterministic geometry and</tspan><tspan x="84" y="887">animation beats</tspan></text>
+<text font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="400" fill="#475569"><tspan x="84" y="866">Deterministic geometry,</tspan><tspan x="84" y="887">directed routes and playback</tspan></text>
 </g>
 <path d="M195 913 V941" fill="none" stroke="#64748b" stroke-width="2.5" stroke-linecap="round"/>
 <path d="M189 934 L195 941 L201 934" fill="none" stroke="#64748b" stroke-width="2.5" stroke-linejoin="round"/>
-<g aria-label="Renderer adapters: Standalone SVG and responsive HTML">
+<g aria-label="Renderer adapters: Standalone SVG, responsive HTML and optional media">
 <rect x="18" y="949" width="354" height="115" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
 <rect x="18" y="949" width="6" height="115" rx="3" fill="#7c3aed"/>
 <circle cx="46" cy="983" r="17" fill="#dbeafe"/>
 <text x="46" y="989" text-anchor="middle" fill="#1e40af" font-family="system-ui,sans-serif" font-size="15" font-weight="700">6</text>
 <text font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18" font-weight="650" fill="#0f172a"><tspan x="84" y="985">Renderer adapters</tspan></text>
-<text font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="400" fill="#475569"><tspan x="84" y="1020">Standalone SVG and responsive</tspan><tspan x="84" y="1041">HTML</tspan></text>
+<text font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="400" fill="#475569"><tspan x="84" y="1020">Standalone SVG, responsive</tspan><tspan x="84" y="1041">HTML and optional media</tspan></text>
 </g>
 <path d="M195 1067 V1095" fill="none" stroke="#64748b" stroke-width="2.5" stroke-linecap="round"/>
 <path d="M189 1088 L195 1095 L201 1088" fill="none" stroke="#64748b" stroke-width="2.5" stroke-linejoin="round"/>

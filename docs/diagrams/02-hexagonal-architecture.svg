@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="390" height="1112" viewBox="0 0 390 1112" role="img" aria-labelledby="title description">
 <title id="title">HEXAGONAL ARCHITECTURE</title>
-<desc id="description">Responsibilities, not stages; see the dependency graph in architecture.md. 1: CLI (composition root). Wires the use case to concrete adapters. 2: Application use case. Orchestrates validation, rendering and bundles. 3: Renderer + storage ports. Small protocols defined around domain values. 4: Pure core. Scene, validation, layout, absolute-time beats. 5: SVG / HTML / filesystem. Adapters implement rendering and persistence. 6: Optional browser inspector. Observes output; never required for building</desc>
+<desc id="description">Responsibilities, not stages; see the dependency graph in architecture.md. 1: CLI (composition root). Wires the use case to concrete adapters. 2: Application use case. Orchestrates validation, rendering and bundles. 3: Renderer + storage ports. Small protocols defined around domain values. 4: Pure core. Scene, style, validation, flow routing and timing. 5: SVG / HTML / filesystem. Adapters implement rendering and persistence. 6: Optional browser / media adapters. Inspect real frames; export GIF or MP4 locally</desc>
 <rect x="0" y="0" width="390" height="1112" fill="#f8fafc"/>
 <rect x="0" y="0" width="390" height="8" fill="#2563eb"/>
 <text font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#2563eb"><tspan x="18" y="35">SVG INFOGRAPHICS</tspan></text>
@@ -30,13 +30,13 @@
 <text font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18" font-weight="650" fill="#0f172a"><tspan x="84" y="513">Renderer + storage ports</tspan></text>
 <text font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="400" fill="#475569"><tspan x="84" y="548">Small protocols defined around</tspan><tspan x="84" y="569">domain values</tspan></text>
 </g>
-<g aria-label="Pure core: Scene, validation, layout, absolute-time beats">
+<g aria-label="Pure core: Scene, style, validation, flow routing and timing">
 <rect x="18" y="611" width="354" height="115" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
 <rect x="18" y="611" width="6" height="115" rx="3" fill="#2563eb"/>
 <circle cx="46" cy="645" r="17" fill="#dbeafe"/>
 <text x="46" y="651" text-anchor="middle" fill="#1e40af" font-family="system-ui,sans-serif" font-size="15" font-weight="700">4</text>
 <text font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18" font-weight="650" fill="#0f172a"><tspan x="84" y="647">Pure core</tspan></text>
-<text font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="400" fill="#475569"><tspan x="84" y="682">Scene, validation, layout,</tspan><tspan x="84" y="703">absolute-time beats</tspan></text>
+<text font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="400" fill="#475569"><tspan x="84" y="682">Scene, style, validation, flow</tspan><tspan x="84" y="703">routing and timing</tspan></text>
 </g>
 <g aria-label="SVG / HTML / filesystem: Adapters implement rendering and persistence">
 <rect x="18" y="745" width="354" height="115" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
@@ -46,13 +46,13 @@
 <text font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18" font-weight="650" fill="#0f172a"><tspan x="84" y="781">SVG / HTML / filesystem</tspan></text>
 <text font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="400" fill="#475569"><tspan x="84" y="816">Adapters implement rendering</tspan><tspan x="84" y="837">and persistence</tspan></text>
 </g>
-<g aria-label="Optional browser inspector: Observes output; never required for building">
+<g aria-label="Optional browser / media adapters: Inspect real frames; export GIF or MP4 locally">
 <rect x="18" y="879" width="354" height="138" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
 <rect x="18" y="879" width="6" height="138" rx="3" fill="#2563eb"/>
 <circle cx="46" cy="913" r="17" fill="#dbeafe"/>
 <text x="46" y="919" text-anchor="middle" fill="#1e40af" font-family="system-ui,sans-serif" font-size="15" font-weight="700">6</text>
-<text font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18" font-weight="650" fill="#0f172a"><tspan x="84" y="915">Optional browser</tspan><tspan x="84" y="938">inspector</tspan></text>
-<text font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="400" fill="#475569"><tspan x="84" y="973">Observes output; never</tspan><tspan x="84" y="994">required for building</tspan></text>
+<text font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18" font-weight="650" fill="#0f172a"><tspan x="84" y="915">Optional browser / media</tspan><tspan x="84" y="938">adapters</tspan></text>
+<text font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="400" fill="#475569"><tspan x="84" y="973">Inspect real frames; export</tspan><tspan x="84" y="994">GIF or MP4 locally</tspan></text>
 </g>
 <text font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="500" fill="#64748b"><tspan x="18" y="1072">Roles, not a dependency sequence. See</tspan><tspan x="18" y="1090">architecture.md.</tspan></text>
 </svg>

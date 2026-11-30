@@ -70,6 +70,15 @@ jobs:
             if [[ "$example" == bento-showcase || "$example" == trend ]]; then continue; fi
             python "$skill/scripts/asvg.py" inspect "$player" --out "qa/$example-browser"
           done
+      - name: Inspect custom SVG styles
+        shell: bash
+        run: |
+          skill=.claude/skills/animated-svg-infographics
+          for source in "$skill"/assets/styles/*.json; do
+            name="$(basename "$source" .json)"
+            python "$skill/scripts/asvg.py" build "$source" --out "qa/style-$name"
+            python "$skill/scripts/asvg.py" inspect "qa/style-$name/index.html" --out "qa/style-$name-browser"
+          done
       - name: Preserve actual inspection evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4

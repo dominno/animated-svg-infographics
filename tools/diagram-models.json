@@ -10,11 +10,11 @@
       ],
       [
         "AI agent + SKILL.md",
-        "Turn the brief into an explicit storyboard"
+        "Choose the composition, visual identity and motion"
       ],
       [
         "scene.json",
-        "Editable nodes, edges, source references"
+        "Editable nodes, edges, values, style and timing"
       ],
       [
         "Validation",
@@ -22,11 +22,11 @@
       ],
       [
         "Core layout + timeline",
-        "Deterministic geometry and animation beats"
+        "Deterministic geometry, directed routes and playback"
       ],
       [
         "Renderer adapters",
-        "Standalone SVG and responsive HTML"
+        "Standalone SVG, responsive HTML and optional media"
       ],
       [
         "Quality checks",
@@ -57,21 +57,21 @@
       ],
       [
         "Pure core",
-        "Scene, validation, layout, absolute-time beats"
+        "Scene, style, validation, flow routing and timing"
       ],
       [
         "SVG / HTML / filesystem",
         "Adapters implement rendering and persistence"
       ],
       [
-        "Optional browser inspector",
-        "Observes output; never required for building"
+        "Optional browser / media adapters",
+        "Inspect real frames; export GIF or MP4 locally"
       ]
     ]
   },
   "03-output-formats": {
-    "title": "ONE SCENE, THREE OUTPUTS",
-    "subtitle": "Independent delivery formats generated from the same semantic scene",
+    "title": "ONE SCENE, MULTIPLE OUTPUTS",
+    "subtitle": "Core SVG/HTML bundle and optional local GIF or MP4",
     "kind": "comparison",
     "cards": [
       [
@@ -88,7 +88,7 @@
       ],
       [
         "scene.json",
-        "Editable declarative input; preserves sources"
+        "Editable content, style, geometry and motion"
       ],
       [
         "manifest.json",
@@ -97,37 +97,41 @@
       [
         "validation.json",
         "Structural pass; browser and review not_run until tested"
+      ],
+      [
+        "GIF / MP4",
+        "Optional local animated preview or video"
       ]
     ]
   },
   "04-animation-timeline": {
-    "title": "ANIMATION TIMELINE",
-    "subtitle": "A finite sequence derived from one deterministic absolute-time model",
-    "kind": "flow",
+    "title": "TWO ANIMATION MODES",
+    "subtitle": "Choose continuous motion or a finite reveal; both use the same scene format",
+    "kind": "comparison",
     "cards": [
       [
-        "0.00s — Reveal",
-        "Introduce the nodes in reading order"
+        "Living diagram — loop",
+        "All nodes, labels and arrows visible from the first frame"
       ],
       [
-        "0.35 × duration — Draw",
-        "Connect nodes with directed lines"
+        "Concurrent motion",
+        "Flow dashes, moving packets, rotating and pulsing accents"
       ],
       [
-        "0.60 × duration — Flow",
-        "Show a moving pulse for each declared edge"
+        "Finite timeline — once",
+        "Reveal, line drawing, growth and count-up within 2–12 seconds"
       ],
       [
-        "Final — Overview",
-        "Leave every object and relationship visible"
-      ],
-      [
-        "HTML player",
-        "Seek to any time; reconstruct exact state"
+        "Playback controls",
+        "Pause, seek or review the overview in responsive HTML"
       ],
       [
         "Reduced motion",
-        "Show full static context without movement"
+        "Complete static context; no movement"
+      ],
+      [
+        "Local media export",
+        "A loop with no final hold or a finite video with an optional hold"
       ]
     ]
   },
@@ -177,11 +181,11 @@
       ],
       [
         "Describe the diagram",
-        "Ask Claude Code, Codex or Cursor for a small scene"
+        "Ask for a living diagram, chart or custom SVG visual identity"
       ],
       [
         "Create scene.json",
-        "Review names, relationships and evidence markers"
+        "Choose topology, panel types, style, icons and motion"
       ],
       [
         "Validate",
@@ -197,7 +201,42 @@
       ],
       [
         "Share",
-        "Choose SVG/HTML and include any required caveats"
+        "Choose SVG, HTML, GIF or MP4; keep the editable scene"
+      ]
+    ]
+  },
+  "07-custom-svg-style": {
+    "title": "DESIGN YOUR OWN SVG STYLE",
+    "subtitle": "A reusable scene combines semantic layout, vector geometry and restrained motion",
+    "kind": "flow",
+    "cards": [
+      [
+        "Choose a visual identity",
+        "Blueprint, organic, orbital or an original direction"
+      ],
+      [
+        "Define design tokens",
+        "Custom hex palette, background pattern, frame and ring"
+      ],
+      [
+        "Draw a vector pictogram",
+        "Circles, ellipses, rectangles, polygons or Bézier paths"
+      ],
+      [
+        "Encode bounded geometry",
+        "Use motif arrays in a centered 20 × 20 icon space"
+      ],
+      [
+        "Compose the diagram",
+        "Choose explicit nodes, arrows and simultaneous motion"
+      ],
+      [
+        "Validate and build",
+        "Generate SVG and HTML from the same editable source"
+      ],
+      [
+        "Inspect and share",
+        "Check both layouts; optionally export GIF or MP4 locally"
       ]
     ]
   }
