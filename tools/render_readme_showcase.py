@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Sample the actual Scene v2 HTML player into a smooth README GIF.
+"""Sample the actual canonical HTML player into a smooth README GIF.
 
 Only optional developer tools: Playwright, Chromium and Pillow. No duplicate
 motion engine. The final poster is held and crossfades into the first frame.
@@ -34,7 +34,7 @@ def render(html: Path, output: Path, *, fps=18, width=720, hold=1.8, crossfade=.
     from animated_svg.adapters.gif_export import _trusted_html
     raw = _trusted_html(html)
     if b'id="bento-player"' not in raw:
-        raise ValueError('Expected a trusted generated Scene v2 HTML player')
+        raise ValueError('Expected a trusted generated canonical HTML player')
     frames=[]
     errors=[]
     with sync_playwright() as pw:

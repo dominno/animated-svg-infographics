@@ -1,29 +1,29 @@
 {
   "artifacts": [
     {
-      "bytes": 105145,
+      "bytes": 106888,
       "path": "animated.svg",
-      "sha256": "b738ce0f273a0c80b5e16e61106119bd7b52d3bff5277549513c2f7af85c32ae"
+      "sha256": "989dedbfdd47746e0611c10091bf28e699bd514e1eee5bbeb08d4571c2c84776"
     },
     {
-      "bytes": 217812,
+      "bytes": 221298,
       "path": "index.html",
-      "sha256": "66305ce032153a3fe9c7a7321a9d92affff0f85ce3f2273fbc7ea3a8ed586262"
+      "sha256": "d2089ed1b48d6d9481c22360ceca7e6f5efc4b100c6761c54310d7bbb99d5b84"
     },
     {
       "bytes": 5308,
       "path": "scene.json",
-      "sha256": "91da776d6300bde3c43368ddc680193bf16814f2f9cb199db664f7265cf476b8"
+      "sha256": "73d16ab72640894f3202a3b0ebe9055547600d9413a128dbedb6a8060453c9b2"
     },
     {
-      "bytes": 76623,
+      "bytes": 78246,
       "path": "static.svg",
-      "sha256": "1f2927fe02695ea674a5e01f6ccca8d2349195560f7c9a69298ce866c215c58d"
+      "sha256": "5e91604c6ae517e399edffc8bd1953b7f3d826487617911a9f04ff59ded4b285"
     },
     {
-      "bytes": 658,
+      "bytes": 655,
       "path": "validation.json",
-      "sha256": "4dd30c9c12b7807e9b14065f8b4f22128baf9caeb99ed5e2a8fe5a4cc7a67d2e"
+      "sha256": "14283e603d9aca7ed4030d652910a7731651530b4dcc2048151561a17e8dc58f"
     }
   ],
   "canvas": {
@@ -34,8 +34,8 @@
   "format_version": 1,
   "generator": "animated-svg-infographics",
   "layout": "bento",
-  "scene_sha256": "91da776d6300bde3c43368ddc680193bf16814f2f9cb199db664f7265cf476b8",
-  "scene_version": 2,
+  "scene_sha256": "73d16ab72640894f3202a3b0ebe9055547600d9413a128dbedb6a8060453c9b2",
+  "scene_version": 1,
   "title": "AI Ecosystem / Motion Atlas",
-  "version": "0.7.0"
+  "version": "0.8.0"
 }

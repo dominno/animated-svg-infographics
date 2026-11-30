@@ -85,7 +85,7 @@ function renderDocSvg(d){
  out.push(textLines(footerLines,margin,height-22-(footerLines.length-1)*18,13,"500","#64748b",18),`</svg>\n`);
  return out.join("\n");
 }
-const models=JSON.parse(fs.readFileSync(path.join(root,"docs/diagrams/models.json"),"utf8"));
+const models=JSON.parse(fs.readFileSync(path.join(root,"tools/diagram-models.json"),"utf8"));
 const check=process.argv.includes("--check");
 let stale=0;
 for(const [name,scene] of Object.entries(models)){

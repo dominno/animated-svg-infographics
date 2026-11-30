@@ -1,9 +1,8 @@
-"""Output presentation is replaceable without changing the domain."""
-from typing import Protocol, Tuple
-from ..core.models import Beat, Composition
+"""Render a validated, immutable composition into a self-contained artifact."""
+from typing import Protocol
+
+from ..core.scene import BentoComposition
 
 
 class Renderer(Protocol):
-    def render(self, composition: Composition, beats: Tuple[Beat, ...]) -> str:
-        """Return a complete self-contained document."""
-        ...
+    def render(self, composition: BentoComposition) -> str: ...

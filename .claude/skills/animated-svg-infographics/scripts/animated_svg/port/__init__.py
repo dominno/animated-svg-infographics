@@ -1,1 +1,1 @@
-"""Small contracts at the application boundary."""
+"""Outbound ports for rendering and persistence."""

@@ -1,100 +1,83 @@
-"""Build a validated, reproducible bundle through injected boundary objects."""
+"""Scene application use case; adapters injected through the existing ports."""
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Mapping
 import hashlib
 import json
 import xml.etree.ElementTree as ET
-from dataclasses import dataclass
-from pathlib import Path
-from typing import Mapping, Tuple
+
+from ..core.scene import parse_scene, layout_scene, SceneError
+from ..core.contracts import GENERATOR, FORMAT_VERSION
 from .. import __version__
-from ..core.contracts import FORMAT_VERSION, GENERATOR
-from ..core.layout import layout_scene
-from ..core.models import SceneError
-from ..core.timeline import build_timeline
-from ..core.validation import parse_scene
-from ..port.artifact_store import ArtifactStore
-from ..port.renderer import Renderer
 
 
-def json_text(value: object) -> str:
+def as_json(value):
     return json.dumps(value, ensure_ascii=False, indent=2, sort_keys=True, allow_nan=False) + "\n"
 
 
-def document_hash(value: str) -> str:
+def digest(value):
     return hashlib.sha256(value.encode("utf-8")).hexdigest()
 
 
-def _check_svg(document: str, name: str) -> None:
+def validate_svg(document):
     try:
         root = ET.fromstring(document)
     except ET.ParseError as exc:
-        raise SceneError(f"{name}: invalid SVG: {exc}") from exc
+        raise SceneError(f"Invalid SVG: {exc}") from exc
     if root.tag != "{http://www.w3.org/2000/svg}svg":
-        raise SceneError(f"{name}: expected SVG namespace")
-    ids = [element.attrib["id"] for element in root.iter() if "id" in element.attrib]
-    if len(ids) != len(set(ids)):
-        raise SceneError(f"{name}: duplicate SVG identifiers")
+        raise SceneError("SVG namespace is missing")
+    ids = set()
     for element in root.iter():
-        if element.tag.rsplit("}", 1)[-1] in {"script", "foreignObject"}:
-            raise SceneError(f"{name}: executable content is not allowed in portable SVG")
-        for attr, value in element.attrib.items():
-            local = attr.rsplit("}", 1)[-1]
-            if local.lower().startswith("on"):
-                raise SceneError(f"{name}: event handler is not allowed")
-            if local in {"href", "src"} and not value.startswith("#"):
-                raise SceneError(f"{name}: external resource is not allowed")
+        tag = element.tag.rsplit("}", 1)[-1]
+        if tag in ("script", "foreignObject"):
+            raise SceneError("Executable SVG content is forbidden")
+        identifier = element.attrib.get("id")
+        if identifier in ids:
+            raise SceneError(f"Duplicate SVG ID: {identifier}")
+        if identifier:
+            ids.add(identifier)
+        for name, value in element.attrib.items():
+            attr = name.rsplit("}", 1)[-1]
+            if attr.lower().startswith("on") or (attr in ("href", "src") and not value.startswith("#")):
+                raise SceneError("Unsafe SVG attribute")
 
 
 @dataclass(frozen=True)
-class BuildResult:
-    paths: Tuple[Path, ...]
+class BentoResult:
+    paths: tuple
     manifest: dict
     validation: dict
 
 
-def build_bundle(data: dict, destination: Path, renderers: Mapping[str, Renderer],
-                 store: ArtifactStore, overwrite: bool = False) -> BuildResult:
-    """Validate and render everything before asking the store to write anything."""
+def build_bundle(data: dict, destination: Path, renderers: Mapping, store, overwrite=False):
+    """One renderer port and one artifact-store port for the canonical scene."""
     expected = {"static.svg", "animated.svg", "index.html"}
     if set(renderers) != expected:
-        raise SceneError("Build requires static.svg, animated.svg, and index.html renderers")
+        raise SceneError("Scene requires static.svg, animated.svg and index.html renderers")
     scene = parse_scene(data)
     composition = layout_scene(scene)
-    beats = build_timeline(composition)
-    artifacts = {name: renderers[name].render(composition, beats) for name in sorted(renderers)}
+    artifacts = {name: renderers[name].render(composition) for name in sorted(renderers)}
     for name in ("static.svg", "animated.svg"):
-        _check_svg(artifacts[name], name)
-    artifacts["scene.json"] = json_text(data)
+        validate_svg(artifacts[name])
+    artifacts["scene.json"] = as_json(data)
     validation = {
         "format_version": FORMAT_VERSION,
         "generator": GENERATOR,
-        "structural": {
-            "status": "passed",
-            "checks": ["scene schema", "graph references", "layout constraints",
-                       "SVG XML", "unique SVG IDs", "portable SVG content"],
-        },
-        "browser": {"status": "not_run", "reason": "Run asvg.py inspect index.html --out qa"},
-        "visual_review": {"status": "not_run", "reason": "Inspect actual rendered frames"},
-        "factual_support": {
-            "status": "not_verified",
-            "reason": "Source references are validated structurally; their support is not verified automatically",
-            "nodes": [{"id": node.id, "status": node.evidence, "source_ids": list(node.source_ids)}
-                      for node in scene.nodes],
-        },
+        "scene_version": 1,
+        "structural": {"status": "passed", "checks": ["scene", "panel bounds", "typed animations", "SVG XML", "unique SVG IDs"]},
+        "browser": {"status": "not_run", "reason": "Run asvg.py inspect bundle/index.html --out qa"},
+        "visual_review": {"status": "not_run", "reason": "Inspect actual wide, mobile and animated frames"},
+        "factual_support": {"status": "not_verified", "reason": "Scene labels and numeric values are illustrative or user-provided; no automated fact checking"},
     }
-    artifacts["validation.json"] = json_text(validation)
+    artifacts["validation.json"] = as_json(validation)
     manifest = {
-        "format_version": FORMAT_VERSION,
-        "generator": GENERATOR,
-        "version": __version__,
-        "scene_sha256": document_hash(artifacts["scene.json"]),
-        "title": scene.title,
-        "layout": scene.layout,
-        "duration_seconds": scene.duration,
+        "format_version": FORMAT_VERSION, "generator": GENERATOR, "version": __version__,
+        "scene_version": 1, "title": scene.title, "layout": "bento",
+        "scene_sha256": digest(artifacts["scene.json"]),
         "canvas": {"width": composition.width, "height": composition.height},
-        "artifacts": [{"path": name, "sha256": document_hash(content),
-                       "bytes": len(content.encode("utf-8"))}
+        "duration_seconds": scene.duration,
+        "artifacts": [{"path": name, "sha256": digest(content), "bytes": len(content.encode("utf-8"))}
                       for name, content in sorted(artifacts.items())],
     }
-    artifacts["manifest.json"] = json_text(manifest)
-    paths = store.write_bundle(destination, artifacts, overwrite=overwrite)
-    return BuildResult(paths, manifest, validation)
+    artifacts["manifest.json"] = as_json(manifest)
+    return BentoResult(store.write_bundle(destination, artifacts, overwrite=overwrite), manifest, validation)

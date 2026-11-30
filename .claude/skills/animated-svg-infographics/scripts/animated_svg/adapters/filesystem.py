@@ -1,12 +1,13 @@
-"""Local persistence with exclusive creation and explicit managed replacement."""
+"""Atomic managed bundle persistence; no network and no implicit overwrite."""
 import json
 import os
 import shutil
 import tempfile
 from pathlib import Path
 from typing import Mapping, Tuple
+
 from ..core.contracts import FORMAT_VERSION, GENERATOR
-from ..core.models import SceneError
+from ..core.scene import SceneError
 
 
 class FileArtifactStore:
@@ -27,7 +28,7 @@ class FileArtifactStore:
         try:
             fd = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
         except FileExistsError as exc:
-            raise SceneError(f"Another writer owns {lock}; inspect the owner before removing a stale lock") from exc
+            raise SceneError(f"Another writer owns {lock}; inspect before removing a stale lock") from exc
         stage = None
         try:
             with os.fdopen(fd, "w", encoding="utf-8") as stream:
@@ -42,8 +43,7 @@ class FileArtifactStore:
                 stage.rename(destination)
                 stage = None
             else:
-                # Each generated file is replaced atomically. Unrelated files stay intact.
-                # This is not a multi-file transaction; the manifest is installed last.
+                # Install the manifest last; an existing bundle is not a multi-file transaction.
                 for name in sorted(artifacts, key=lambda item: item == "manifest.json"):
                     os.replace(stage / name, destination / name)
             return tuple(destination / name for name in sorted(artifacts))
@@ -61,17 +61,15 @@ class FileArtifactStore:
             raise SceneError("--force requires a regular managed output directory")
         try:
             manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-            if (type(manifest["format_version"]) is not int
-                    or manifest["format_version"] != FORMAT_VERSION):
-                raise SceneError("--force requires manifest format_version to be the integer "
-                                 + str(FORMAT_VERSION))
+            if type(manifest["format_version"]) is not int or manifest["format_version"] != FORMAT_VERSION:
+                raise SceneError("--force requires supported integer manifest format_version")
             managed = {item["path"] for item in manifest["artifacts"]} | {"manifest.json"}
         except SceneError:
             raise
         except (OSError, ValueError, TypeError, KeyError) as exc:
             raise SceneError("--force requires an intact generated manifest.json") from exc
         if manifest.get("generator") != GENERATOR or set(artifacts) != managed:
-            raise SceneError("--force refuses an unrecognized bundle or mismatched artifact set")
+            raise SceneError("--force refuses unrecognized bundle or mismatched artifacts")
         for name in artifacts:
             path = destination / name
             if path.is_symlink() or (path.exists() and not path.is_file()):

@@ -1,185 +1,205 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:animated-svg-infographics:scene:v1",
-  "title": "Animated SVG Infographics scene v1",
-  "description": "Editor validation for scene v1. Run the CLI to validate the reference graph, comparison semantics, and text and geometry in both wide and compact layouts. Source references describe supplied material; they do not establish factual support.",
-  "$comment": "Associate this schema externally in the editor; scene objects do not accept a $schema property. The CLI also checks the 1 MB input limit, duplicate JSON keys, finite numbers, the complete Unicode character policy, and HTTP(S) URL parsing. JSON Schema considers 1.0 an integer; the CLI requires version to be the JSON integer 1. Defaults are annotations and are applied by the CLI, not by JSON Schema validation.",
+  "$id": "urn:animated-svg-infographics:scene",
+  "title": "Animated SVG infographic scene",
+  "description": "Editor schema for the sole supported scene format; CLI validation is authoritative.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["version", "title", "nodes"],
+  "required": [
+    "version",
+    "title",
+    "layout",
+    "panels"
+  ],
   "properties": {
     "version": {
-      "type": "integer",
-      "const": 1,
-      "description": "Required format version. Write 1, without a decimal point or exponent."
+      "const": 1
     },
     "title": {
-      "$ref": "#/$defs/singleLine",
+      "type": "string",
       "minLength": 1,
-      "maxLength": 180,
-      "pattern": "\\S",
-      "description": "Nonblank title; it must also fit the compact canvas."
+      "maxLength": 90
     },
     "description": {
-      "$ref": "#/$defs/multiline",
-      "maxLength": 1600,
-      "default": "",
-      "description": "Context displayed in HTML and stored in SVG accessibility text and metadata. Newlines are allowed."
-    },
-    "layout": {
       "type": "string",
-      "enum": ["process", "architecture", "comparison"],
-      "default": "process",
-      "description": "Comparison has parallel options and accepts no edges; the CLI checks this rule."
+      "maxLength": 300,
+      "default": ""
     },
     "theme": {
-      "type": "string",
-      "enum": ["light", "dark", "blueprint"],
-      "default": "light"
-    },
-    "width": {
-      "type": "integer",
-      "minimum": 360,
-      "maximum": 3840,
-      "default": 1120,
-      "description": "Wide canvas width in pixels. The compact variant is always 360 px wide."
-    },
-    "height": {
-      "type": "integer",
-      "minimum": 240,
-      "maximum": 4096,
-      "default": 640,
-      "description": "Minimum canvas height in pixels; layout can increase it to preserve content."
+      "enum": [
+        "editorial",
+        "dark",
+        "aurora"
+      ],
+      "default": "editorial"
     },
     "duration": {
       "type": "number",
       "minimum": 2,
-      "maximum": 5,
-      "default": 4,
-      "description": "Finite animation duration in seconds."
+      "maximum": 12,
+      "default": 7
     },
-    "language": {
-      "type": "string",
-      "enum": ["en", "pl"],
-      "default": "en"
+    "width": {
+      "type": "integer",
+      "minimum": 960,
+      "maximum": 2400,
+      "default": 1440
     },
-    "nodes": {
+    "layout": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "const": "bento"
+        },
+        "columns": {
+          "type": "integer",
+          "minimum": 4,
+          "maximum": 12,
+          "default": 12
+        },
+        "gap": {
+          "type": "integer",
+          "minimum": 8,
+          "maximum": 36,
+          "default": 16
+        },
+        "padding": {
+          "type": "integer",
+          "minimum": 12,
+          "maximum": 72,
+          "default": 26
+        },
+        "row_height": {
+          "type": "integer",
+          "minimum": 150,
+          "maximum": 360,
+          "default": 215
+        }
+      }
+    },
+    "panels": {
       "type": "array",
       "minItems": 1,
-      "maxItems": 8,
-      "items": {"$ref": "#/$defs/node"},
-      "description": "Ordered content cards. Node IDs must be unique; the CLI checks uniqueness by ID."
-    },
-    "edges": {
-      "type": "array",
       "maxItems": 12,
-      "default": [],
-      "items": {"$ref": "#/$defs/edge"},
-      "description": "Connections in narrative order. Pulses visit every edge in array order, including alternative branches; this is an overview, not a conditional simulation. The CLI checks distinct edge IDs, known endpoints, no self-connections, and layout constraints."
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "type",
+          "title",
+          "grid",
+          "data"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/identifier"
+          },
+          "type": {
+            "enum": [
+              "network",
+              "bars",
+              "donut",
+              "counter",
+              "progress",
+              "tiles",
+              "list",
+              "text",
+              "sparkline"
+            ]
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 56
+          },
+          "grid": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "col",
+              "row"
+            ],
+            "properties": {
+              "col": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 12
+              },
+              "row": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 8
+              },
+              "col_span": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 12,
+                "default": 1
+              },
+              "row_span": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 4,
+                "default": 1
+              }
+            }
+          },
+          "data": {
+            "type": "object",
+            "description": "Type-dependent contract enforced by parse_v2; see bento-v2.md."
+          }
+        }
+      }
     },
-    "sources": {
+    "animations": {
       "type": "array",
+      "maxItems": 60,
       "default": [],
-      "items": {"$ref": "#/$defs/source"},
-      "description": "Supplied references. There is no separate item-count limit; the CLI checks unique source IDs and the total input byte limit."
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "target",
+          "effect",
+          "start",
+          "duration"
+        ],
+        "properties": {
+          "target": {
+            "$ref": "#/$defs/identifier"
+          },
+          "effect": {
+            "enum": [
+              "fade",
+              "rise",
+              "pulse",
+              "stagger",
+              "draw",
+              "grow",
+              "count-up"
+            ]
+          },
+          "start": {
+            "type": "number",
+            "minimum": 0
+          },
+          "duration": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
+        }
+      }
     }
   },
   "$defs": {
-    "singleLine": {
-      "type": "string",
-      "not": {"pattern": "[\\u0000-\\u001f\\u007f-\\u009f\\ufffe\\uffff]"},
-      "description": "Single-line text without control characters, U+FFFE, or U+FFFF. The CLI additionally rejects Unicode format characters (category Cf) and isolated surrogate code points. Surrogate ranges are not used in this schema's regular expressions so validators using UTF-16 code units preserve valid supplementary Unicode text."
-    },
-    "multiline": {
-      "type": "string",
-      "not": {"pattern": "[\\u0000-\\u0009\\u000b-\\u001f\\u007f-\\u009f\\ufffe\\uffff]"},
-      "description": "Text with optional LF newlines; other control characters, U+FFFE, and U+FFFF are rejected. The CLI additionally rejects Unicode format characters (category Cf) and isolated surrogate code points."
-    },
     "identifier": {
-      "$ref": "#/$defs/singleLine",
-      "minLength": 1,
-      "maxLength": 40,
-      "pattern": "^[a-z][a-z0-9-]{0,39}$",
-      "description": "Lowercase ASCII identifier beginning with a letter."
-    },
-    "node": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": ["id", "label"],
-      "properties": {
-        "id": {"$ref": "#/$defs/identifier"},
-        "label": {
-          "$ref": "#/$defs/singleLine",
-          "minLength": 1,
-          "maxLength": 120,
-          "pattern": "\\S",
-          "description": "Nonblank card title; text must fit both delivery layouts."
-        },
-        "detail": {
-          "$ref": "#/$defs/multiline",
-          "maxLength": 360,
-          "default": "",
-          "description": "Optional card text. Newlines are allowed; text must fit both delivery layouts."
-        },
-        "evidence": {
-          "type": "string",
-          "enum": ["illustrative", "user-provided", "sourced"],
-          "default": "illustrative",
-          "description": "Author-declared status. Sourced means references were supplied, not fact-checked."
-        },
-        "source_ids": {
-          "type": "array",
-          "items": {"$ref": "#/$defs/identifier"},
-          "uniqueItems": true,
-          "default": [],
-          "description": "Source IDs attached to this card, in displayed order. The CLI checks that each ID exists."
-        }
-      },
-      "if": {
-        "required": ["evidence"],
-        "properties": {"evidence": {"const": "sourced"}}
-      },
-      "then": {
-        "required": ["source_ids"],
-        "properties": {"source_ids": {"minItems": 1}}
-      }
-    },
-    "edge": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": ["id", "from", "to"],
-      "properties": {
-        "id": {"$ref": "#/$defs/identifier"},
-        "from": {"$ref": "#/$defs/identifier"},
-        "to": {"$ref": "#/$defs/identifier"},
-        "label": {
-          "$ref": "#/$defs/singleLine",
-          "maxLength": 40,
-          "default": "",
-          "description": "Optional connection label; the CLI checks whether it can fit without collisions."
-        }
-      }
-    },
-    "source": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": ["id", "title", "url"],
-      "properties": {
-        "id": {"$ref": "#/$defs/identifier"},
-        "title": {
-          "$ref": "#/$defs/singleLine",
-          "minLength": 1,
-          "maxLength": 200,
-          "pattern": "\\S"
-        },
-        "url": {
-          "$ref": "#/$defs/singleLine",
-          "minLength": 1,
-          "maxLength": 2048,
-          "pattern": "^[Hh][Tt][Tt][Pp][Ss]?://\\S+$",
-          "description": "Absolute HTTP(S) URL without whitespace or credentials. The CLI also validates hostname, credentials, IPv6 brackets, and port syntax; no network lookup or factual verification occurs."
-        }
-      }
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{0,39}$"
     }
   }
 }

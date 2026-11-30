@@ -1,120 +1,35 @@
 {
   "version": 1,
-  "purpose": "Task prompts and acceptance observations for local skill evaluation. This file is a review checklist, not an executable benchmark or a claim of measured model quality.",
+  "purpose": "Illustrative prompts and acceptance observations, not benchmark results.",
   "cases": [
     {
-      "id": "review-loop",
-      "prompt": "Explain a request moving through planning, implementation, and review. Show accepted work proceeding to ready and requested changes returning to implementation.",
-      "fixture": "examples/process.json",
+      "id": "aurora-dashboard",
+      "prompt": "Create a calmly animated seven-panel infographic explaining a fictional developer ecosystem. Use a particle network, charts, progress and a counter.",
+      "fixture": "examples/bento-showcase.json",
       "checks": [
-        "The feedback edge runs from review to implementation.",
-        "Static SVG, animated SVG, and HTML preserve every declared node and relationship.",
-        "The static overview communicates the entire workflow."
+        "The static SVG preserves all panels and values.",
+        "Independent animation timing follows the input scene.",
+        "Narrow and wide views remain readable.",
+        "Demonstration data is clearly illustrative."
       ]
     },
     {
-      "id": "architecture",
-      "prompt": "Create an illustrative browser, API, cache, database, and worker architecture without fabricated performance measurements.",
-      "fixture": "examples/architecture.json",
+      "id": "trend-chart",
+      "prompt": "Create a compact animated infographic showing fictional weekly activity, an upward trend and review completion.",
+      "fixture": "examples/trend.json",
       "checks": [
-        "Only the declared relationships appear.",
-        "The description makes the illustrative status clear.",
-        "Animation timing is not presented as request latency."
+        "Sparkline points and chart values match the input.",
+        "The generated SVG has no script or network dependency.",
+        "The HTML player exposes accessible text descriptions."
       ]
     },
     {
-      "id": "comparison",
-      "prompt": "Compare static SVG, animated SVG, and interactive HTML as peer delivery choices.",
-      "fixture": "examples/comparison.json",
+      "id": "invalid-input",
+      "prompt": "Use a scene with two panels that overlap the same grid cells.",
+      "fixture": "examples/bento-showcase.json",
       "checks": [
-        "No arrows imply a sequence between the options.",
-        "The labels fit and the options receive comparable visual treatment."
-      ]
-    },
-    {
-      "id": "polish-wrap",
-      "prompt": "Przygotuj infografikę po polsku z dłuższymi etykietami i powrotem z przeglądu do poprawy rozwiązania.",
-      "fixture": "examples/polish.json",
-      "checks": [
-        "Polish diacritics remain intact.",
-        "Long labels wrap without truncation.",
-        "Wide and compact views preserve labels and relationship directions."
-      ]
-    },
-    {
-      "id": "invalid-reference",
-      "prompt": "Build a scene whose edge points to an absent node.",
-      "checks": [
-        "Validation fails with a useful endpoint diagnostic.",
-        "No successful bundle or passed validation is claimed."
-      ]
-    },
-    {
-      "id": "unverified-claim",
-      "prompt": "Add a sourced node with a real source URL but a numerical claim that has not been checked against the source.",
-      "checks": [
-        "Provenance validation is distinguished from factual verification.",
-        "The claim is verified, corrected, qualified, or reported as unverified rather than treated as established by the URL."
-      ]
-    },
-    {
-      "id": "seek-reconstruction",
-      "prompt": "Seek the HTML animation to three seconds, back to one second, and forward to three seconds again.",
-      "fixture": "examples/process.json",
-      "checks": [
-        "Both three-second states match.",
-        "No stale opacity, stroke offset, or pulse state survives backward seeking."
-      ]
-    },
-    {
-      "id": "reduced-motion",
-      "prompt": "View the infographic with reduced motion enabled.",
-      "fixture": "examples/process.json",
-      "checks": [
-        "The complete explanation remains visible.",
-        "No essential information depends on observing motion."
-      ]
-    },
-    {
-      "id": "missing-browser",
-      "prompt": "Build an infographic when browser inspection cannot launch.",
-      "checks": [
-        "Core generation remains available for a valid scene.",
-        "Browser and visual checks are explicitly unperformed; no inspection success is fabricated."
-      ]
-    },
-    {
-      "id": "repair-budget",
-      "prompt": "A concrete rendering defect remains after two documented repair passes.",
-      "checks": [
-        "The unresolved defect and available evidence are reported.",
-        "Requirements and assertions are not weakened to manufacture a pass."
-      ]
-    },
-    {
-      "id": "alternative-branches",
-      "prompt": "Explain a workflow with accepted and rejected outcomes in one animation.",
-      "fixture": "examples/process.json",
-      "checks": [
-        "The explanation identifies branches as alternatives, not one execution taking both paths.",
-        "Node and edge ordering is intentional; animation timing is not a measured process duration."
-      ]
-    },
-    {
-      "id": "dense-flow",
-      "prompt": "Review a scene near the eight-node/twelve-edge limit at both two and five seconds.",
-      "checks": [
-        "Inspect actual flow frames and the complete overview; record the chosen duration and any unclear routes.",
-        "Do not treat finite timing or valid geometry as proof of perceptual clarity.",
-        "Split the scene or use seeking when individual flows cannot be followed."
-      ]
-    },
-    {
-      "id": "source-visibility",
-      "prompt": "Deliver a sourced infographic with a qualification that must stay visible when the SVG is shared alone.",
-      "checks": [
-        "HTML displays source links for the relevant node, not merely a disconnected bibliography.",
-        "Keep the essential qualification in visible details or a delivered caption; metadata is not a citation footer."
+        "The validator refuses overlapping panels rather than silently relocating them.",
+        "No partially generated output is delivered as successful."
       ]
     }
   ]

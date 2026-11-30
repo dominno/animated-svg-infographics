@@ -1,6 +1,6 @@
-"""Pure, deterministic Scene v2 contracts, bento placement and motion timeline.
+"""Pure, deterministic Scene contracts, bento placement and motion timeline.
 
-No network, filesystem, browser, or rendering dependencies. Scene v1 is unchanged.
+No network, filesystem, browser, or rendering dependencies. Scenes are pure data; no legacy format is loaded.
 """
 from dataclasses import dataclass
 from math import isfinite
@@ -9,7 +9,7 @@ import unicodedata
 from typing import Any, Tuple
 
 
-class SceneV2Error(ValueError):
+class SceneError(ValueError):
     """An invalid or unrenderable rich infographic scene."""
 
 
@@ -24,46 +24,46 @@ SUPPORTED = {
 
 def _record(value, keys, path):
     if not isinstance(value, dict):
-        raise SceneV2Error(f"{path} must be an object")
+        raise SceneError(f"{path} must be an object")
     extra = set(value) - set(keys)
     if extra:
-        raise SceneV2Error(f"{path} has unknown fields: {', '.join(sorted(map(ascii, extra)))}")
+        raise SceneError(f"{path} has unknown fields: {', '.join(sorted(map(ascii, extra)))}")
     return value
 
 
 def _number(value, path, low, high, integer=False):
     if (type(value) not in (int, float) or not isfinite(value)
             or not low <= value <= high or (integer and int(value) != value)):
-        raise SceneV2Error(f"{path} must be {'an integer' if integer else 'a number'} in [{low}, {high}]")
+        raise SceneError(f"{path} must be {'an integer' if integer else 'a number'} in [{low}, {high}]")
     return int(value) if integer else float(value)
 
 
 def _string(value, path, limit=120, allow_empty=False):
     if not isinstance(value, str) or len(value) > limit or (not allow_empty and not value.strip()):
-        raise SceneV2Error(f"{path} must be {'a' if allow_empty else 'a nonempty'} string up to {limit} chars")
+        raise SceneError(f"{path} must be {'a' if allow_empty else 'a nonempty'} string up to {limit} chars")
     for char in value:
         code = ord(char)
         if (code < 32 or 0x7F <= code <= 0x9F or 0xD800 <= code <= 0xDFFF
                 or code in (0xFFFE, 0xFFFF) or unicodedata.category(char) in ("Cf", "Cs")):
-            raise SceneV2Error(f"{path} contains invalid XML/Unicode content")
+            raise SceneError(f"{path} contains invalid XML/Unicode content")
     return value
 
 
 def _id(value, path):
     if not isinstance(value, str) or not ID.fullmatch(value):
-        raise SceneV2Error(f"{path} must be a lowercase ASCII slug (max 40 chars)")
+        raise SceneError(f"{path} must be a lowercase ASCII slug (max 40 chars)")
     return value
 
 
 def _items(value, path, low, high):
     if not isinstance(value, list) or not low <= len(value) <= high:
-        raise SceneV2Error(f"{path} must contain {low}–{high} items")
+        raise SceneError(f"{path} must contain {low}–{high} items")
     return value
 
 
 def _data(kind, value, path):
     if not isinstance(value, dict):
-        raise SceneV2Error(f"{path} must be an object")
+        raise SceneError(f"{path} must be an object")
     keys = {
         "network": {"clusters", "links", "seed"}, "bars": {"items"},
         "donut": {"segments", "center"}, "counter": {"value", "suffix", "caption"},
@@ -79,7 +79,7 @@ def _data(kind, value, path):
             _string(c.get("label"), f"{path}.clusters[{i}].label", 25)
             total += _number(c.get("count"), f"{path}.clusters[{i}].count", 1, 80, True)
         if total > 240:
-            raise SceneV2Error("network cannot exceed 240 points")
+            raise SceneError("network cannot exceed 240 points")
         _number(value.get("links", min(total * 2, 300)), path + ".links", 0, 400, True)
         _number(value.get("seed", 21), path + ".seed", 0, 1_000_000, True)
     elif kind in ("bars", "donut"):
@@ -90,7 +90,7 @@ def _data(kind, value, path):
             _string(entry.get("label"), f"{path}.{key}[{i}].label", 10 if kind == "bars" else 28)
             _number(entry.get("value"), f"{path}.{key}[{i}].value", 0, 1_000_000)
         if kind == "donut" and sum(item["value"] for item in seq) <= 0:
-            raise SceneV2Error("donut values must have positive total")
+            raise SceneError("donut values must have positive total")
         if kind == "donut":
             _string(value.get("center", ""), path + ".center", 20, True)
     elif kind == "sparkline":
@@ -168,20 +168,20 @@ class BentoComposition:
     compact: bool
 
 
-def parse_v2(data):
+def parse_scene(data):
     item = _record(data, ("version", "title", "description", "theme", "duration", "width", "layout", "panels", "animations"), "scene")
-    if type(item.get("version")) is not int or item["version"] != 2:
-        raise SceneV2Error("scene version must be integer 2")
+    if type(item.get("version")) is not int or item["version"] != 1:
+        raise SceneError("scene version must be integer 1")
     title = _string(item.get("title"), "title", 90)
     description = _string(item.get("description", ""), "description", 300, True)
     theme = item.get("theme", "editorial")
     if theme not in ("editorial", "dark", "aurora"):
-        raise SceneV2Error("theme must be editorial, dark or aurora")
+        raise SceneError("theme must be editorial, dark or aurora")
     duration = _number(item.get("duration", 7), "duration", 2, 12)
     width = _number(item.get("width", 1440), "width", 960, 2400, True)
     layout = _record(item.get("layout"), ("type", "columns", "gap", "padding", "row_height"), "layout")
     if layout.get("type") != "bento":
-        raise SceneV2Error("layout.type must be bento")
+        raise SceneError("layout.type must be bento")
     columns = _number(layout.get("columns", 12), "layout.columns", 4, 12, True)
     gap = _number(layout.get("gap", 16), "layout.gap", 8, 36, True)
     padding = _number(layout.get("padding", 26), "layout.padding", 12, 72, True)
@@ -194,11 +194,11 @@ def parse_v2(data):
         p = _record(obj, ("id", "type", "title", "grid", "data"), pth)
         pid = _id(p.get("id"), pth + ".id")
         if pid in ids:
-            raise SceneV2Error(f"duplicate panel id {pid}")
+            raise SceneError(f"duplicate panel id {pid}")
         ids.add(pid)
         kind = p.get("type")
         if kind not in TYPES:
-            raise SceneV2Error(f"{pth}.type must be one of {', '.join(sorted(TYPES))}")
+            raise SceneError(f"{pth}.type must be one of {', '.join(sorted(TYPES))}")
         panel_title = _string(p.get("title"), pth + ".title", 56)
         g = _record(p.get("grid"), ("col", "row", "col_span", "row_span"), pth + ".grid")
         col = _number(g.get("col"), pth + ".grid.col", 1, columns, True)
@@ -206,10 +206,10 @@ def parse_v2(data):
         col_span = _number(g.get("col_span", 1), pth + ".grid.col_span", 1, columns, True)
         row_span = _number(g.get("row_span", 1), pth + ".grid.row_span", 1, 4, True)
         if col + col_span - 1 > columns or row + row_span - 1 > 8:
-            raise SceneV2Error(f"{pth}.grid exceeds bento bounds")
+            raise SceneError(f"{pth}.grid exceeds bento bounds")
         cells = {(x, y) for x in range(col, col + col_span) for y in range(row, row + row_span)}
         if used & cells:
-            raise SceneV2Error(f"{pth}.grid overlaps another panel")
+            raise SceneError(f"{pth}.grid overlaps another panel")
         used.update(cells)
         panels.append(BentoPanel(pid, kind, panel_title, col, row, col_span, row_span, _data(kind, p.get("data"), pth + ".data")))
     animations = []
@@ -220,18 +220,18 @@ def parse_v2(data):
         target = _id(a.get("target"), pth + ".target")
         effect = a.get("effect")
         if effect not in EFFECTS:
-            raise SceneV2Error(f"{pth}.effect is unsupported")
+            raise SceneError(f"{pth}.effect is unsupported")
         target_panel = next((p for p in panels if p.id == target), None)
         if not target_panel:
-            raise SceneV2Error(f"{pth}.target references unknown panel")
+            raise SceneError(f"{pth}.target references unknown panel")
         if effect in SUPPORTED and target_panel.kind not in SUPPORTED[effect]:
-            raise SceneV2Error(f"{effect} is incompatible with {target_panel.kind}")
+            raise SceneError(f"{effect} is incompatible with {target_panel.kind}")
         start = _number(a.get("start"), pth + ".start", 0, duration)
         length = _number(a.get("duration"), pth + ".duration", .1, duration)
         if start + length > duration + 1e-8:
-            raise SceneV2Error(f"{pth} extends past scene duration")
+            raise SceneError(f"{pth} extends past scene duration")
         if (target, effect) in pairs:
-            raise SceneV2Error(f"{pth} duplicates target/effect")
+            raise SceneError(f"{pth} duplicates target/effect")
         pairs.add((target, effect))
         animations.append(BentoMotion(target, effect, start, length))
     # Parent-level opacity animations all own the same CSS properties. The
@@ -241,23 +241,23 @@ def parse_v2(data):
     for motion in animations:
         if motion.effect in ("fade", "rise", "pulse"):
             if motion.target in by_target:
-                raise SceneV2Error(
+                raise SceneError(
                     f"{motion.target} has conflicting panel-level opacity effects: "
                     f"{by_target[motion.target]} and {motion.effect}")
             by_target[motion.target] = motion.effect
     scene = BentoScene(title, description, theme, duration, width, columns, gap, padding, row_height, tuple(panels), tuple(animations))
-    layout_v2(scene)
-    layout_v2(scene, compact=True)
+    layout_scene(scene)
+    layout_scene(scene, compact=True)
     return scene
 
 
-def wrap_lines_v2(value, width, size, maximum=3):
+def wrap_lines(value, width, size, maximum=3):
     """One text-fit contract shared by validation and both SVG variants."""
     space = max(8, int(width / (size * .59)))
     lines, current = [], ""
     for word in str(value).split():
         if len(word) > space:
-            raise SceneV2Error(f"Unbreakable text will not fit: {word!r}")
+            raise SceneError(f"Unbreakable text will not fit: {word!r}")
         candidate = (current + " " + word).strip()
         if len(candidate) > space and current:
             lines.append(current)
@@ -267,44 +267,44 @@ def wrap_lines_v2(value, width, size, maximum=3):
     if current:
         lines.append(current)
     if len(lines) > maximum:
-        raise SceneV2Error(f"Too much text for panel: {value!r}; shorten or enlarge")
+        raise SceneError(f"Too much text for panel: {value!r}; shorten or enlarge")
     return lines
 
 
 def _check_text_fit(composition):
     scene = composition.scene
     compact = composition.compact
-    wrap_lines_v2(scene.title, composition.width - 44, 27 if compact else 38, 2 if compact else 1)
+    wrap_lines(scene.title, composition.width - 44, 27 if compact else 38, 2 if compact else 1)
     # Descriptions are authored claims/caveats, never replace them with a
     # generic message on narrow screens. The compact header grows to fit.
-    wrap_lines_v2(scene.description, composition.width - 40,
+    wrap_lines(scene.description, composition.width - 40,
                   13 if compact else 17, 8 if compact else 2)
     for box in composition.panels:
         p, w = box.panel, box.width
-        wrap_lines_v2(p.title, w - 32, 13 if compact else 15, 2)
+        wrap_lines(p.title, w - 32, 13 if compact else 15, 2)
         if p.kind == "donut":
             for seg in p.data["segments"][:4]:
-                wrap_lines_v2(seg["label"], w * .26 - 10, 11, 1)
+                wrap_lines(seg["label"], w * .26 - 10, 11, 1)
         elif p.kind == "tiles":
             count = len(p.data["items"])
             cols = min(3, count)
             cellw = (w - 32 - (cols - 1) * 9) / cols
             for label in p.data["items"]:
-                wrap_lines_v2(label, cellw - 14, 11, 2)
+                wrap_lines(label, cellw - 14, 11, 2)
         elif p.kind in ("list", "text"):
             values = p.data["items"] if p.kind == "list" else [p.data["body"]]
             for value in values:
-                wrap_lines_v2(value, w - 52, 13, 2)
+                wrap_lines(value, w - 52, 13, 2)
         elif p.kind in ("counter", "progress", "sparkline"):
-            wrap_lines_v2(p.data.get("caption", ""), w - 32, 13, 2)
+            wrap_lines(p.data.get("caption", ""), w - 32, 13, 2)
 
 
-def layout_v2(scene, compact=False):
+def layout_scene(scene, compact=False):
     if compact:
         width = 390
         x = 14
-        title_lines = wrap_lines_v2(scene.title, width - 44, 27, 2)
-        subtitle_lines = wrap_lines_v2(scene.description, width - 40, 13, 8)
+        title_lines = wrap_lines(scene.title, width - 44, 27, 2)
+        subtitle_lines = wrap_lines(scene.description, width - 40, 13, 8)
         subtitle_y = max(90, 43 + (len(title_lines) - 1) * 29 + 35)
         y = max(146, subtitle_y + max(0, len(subtitle_lines) - 1) * 19 + 39)
         positions = []
@@ -317,7 +317,7 @@ def layout_v2(scene, compact=False):
         width = scene.width
         step = (width - 2 * scene.padding - scene.gap * (scene.columns - 1)) / scene.columns
         if step < 25:
-            raise SceneV2Error("bento grid columns are too narrow")
+            raise SceneError("bento grid columns are too narrow")
         positions = [PlacedPanel(panel,
                     scene.padding + (panel.col - 1) * (step + scene.gap),
                     130 + (panel.row - 1) * (scene.row_height + scene.gap),
@@ -327,7 +327,7 @@ def layout_v2(scene, compact=False):
         height = max(410, 160 + max((p.row + p.row_span - 1 for p in scene.panels), default=1) * (scene.row_height + scene.gap) - scene.gap + 40)
     for p in positions:
         if p.width < 160 or p.height < 130:
-            raise SceneV2Error(f"panel {p.panel.id} cannot fit readable content")
+            raise SceneError(f"panel {p.panel.id} cannot fit readable content")
     composition = BentoComposition(scene, tuple(positions), width, int(height), compact)
     _check_text_fit(composition)
     return composition

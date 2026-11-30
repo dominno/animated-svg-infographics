@@ -1,11 +1,7 @@
-# Development instructions
+# Engineering guidelines
 
-Use Python 3.10+ standard library for the installed runtime. Optional Playwright belongs at the browser adapter boundary. Keep all installed resources under `.claude/skills/animated-svg-infographics`; `.agents/skills/animated-svg-infographics` is an alias, not a second implementation.
+Use Hexagonal Architecture, SOLID where applicable, DRY and KISS. The domain owns validation, geometry and timelines. The application orchestrates the renderer and artifact-store ports. Adapters handle SVG, HTML, the browser and optional GIF conversion. The CLI is the composition root.
 
-Keep domain models, scene validation, layout, and timeline logic pure. Ports depend only on domain values; application use cases depend on core and ports; adapters implement ports; CLI composes concrete adapters. Do not import the CLI or adapters into the core or application.
+This repository is greenfield and supports **one** scene format and one generation pipeline. Do not reintroduce a legacy scene renderer, compatibility dispatch, duplicate animation engines, databases or an additional dependency-injection framework.
 
-Use SOLID where it improves these boundaries, reuse scene geometry across outputs, and prefer small functions over speculative frameworks. Test observable behavior and regression risks. Run `python3 -m unittest discover -s tests -v` and `git diff --check` before committing. Run optional browser checks when Chromium is available and report unavailable checks honestly.
-
-Preserve factual sources and distinguish structural validation, browser checks, and visual review. Do not weaken a test, fabricate observations, or infer citation support from a URL being present. Keep research claims separate from local engineering adaptations.
-
-Document development and actual verification in `DOCS/log.md`. Do not add unrelated private project names, user data, credentials, external telemetry, or automatic network calls to generated files.
+Tests must verify observable behavior; distinguish structural, browser and visual review results. Keep public `docs/` limited to user-facing guides, diagrams and examples. Avoid storing internal notes, client data, secrets, telemetry and private project references in the repository. Never claim a check passed if it was not run.

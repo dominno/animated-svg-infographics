@@ -9,10 +9,10 @@
   },
   "format_version": 1,
   "generator": "animated-svg-infographics",
-  "scene_version": 2,
+  "scene_version": 1,
   "structural": {
     "checks": [
-      "scene v2",
+      "scene",
       "panel bounds",
       "typed animations",
       "SVG XML",

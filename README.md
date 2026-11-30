@@ -1,93 +1,69 @@
-![Advanced animated SVG infographic with a particle network, charts, counters, and seven independently animated panels](docs/images/advanced-bento-smooth.gif)
+![A slowly animated Aurora infographic with a particle network, charts, counters, and colorful bento panels](docs/images/advanced-bento-smooth.gif)
 
 # Animated SVG Infographics
 
-**Create polished, animated SVG infographics with an AI coding agent.** Turn a prompt into an editable scene, a portable SVG animation, and an interactive HTML player. Build everything locally with Python; no API key or hosted service is required.
+Create polished, **animated vector infographics** with Claude Code, Codex or Cursor. Describe what you want to explain; the skill builds editable scene data, a portable SVG animation and an interactive HTML player. Generation runs offline, with no API key.
 
-[Watch the full animated SVG](docs/examples/bento-showcase/animated.svg) · [Open the HTML player](docs/examples/bento-showcase/index.html) · [View the static SVG](docs/examples/bento-showcase/static.svg)
+[**Animated SVG demo**](docs/examples/bento-showcase/animated.svg) · [**Interactive player**](docs/examples/bento-showcase/index.html) · [Static preview](docs/examples/bento-showcase/static.svg)
 
-*The demo uses fictional values and the **Aurora** design theme: luminous network clusters, color-coded charts, layered dark cards, and calm, independently timed motion. The complete overview remains readable without animation.*
+*The showcase contains illustrative values. Its 12-second choreography is intentionally calm, with independently animated panels and a readable final state.*
 
-## What it can create
+## What you can build
 
-- **Rich bento infographics** with animated charts, sparklines, counters, progress bars, cards, particle networks, and editorial, dark, or Aurora styling.
-- **Process and architecture diagrams** with animated connections, flow indicators, and review loops.
-- **Editable, repeatable output** from declarative JSON scenes rather than hand-written SVG animation code.
-- **Responsive HTML playback** with play/pause, seeking, and a compact layout.
-- **Static SVG fallbacks** and optional GIF export.
-
-Animations use bounded, validated effects, and important content stays visible without motion. Scene v1 supports small diagrams; Scene v2 supports independently animated multi-panel infographics.
+- **Bento dashboards:** animated networks, charts, sparklines, counters, progress, cards and lists.
+- **Visual explanations:** stages, relationships and workflows arranged in a flexible grid.
+- **Self-contained output:** static SVG, CSS-animated SVG and interactive HTML with mobile layout.
+- **Reproducible scenes:** declarative JSON input, validation, explicit source hashes and optional GIF export.
 
 ## Install
 
-Install the skill into a project for Claude Code, Codex, or Cursor:
+From the project in which you use your coding agent:
 
 ```bash
 npx skills@1.9.0 add dominno/animated-svg-infographics --skill animated-svg-infographics -a claude-code -a codex -a cursor --copy
 ```
 
-Requires **Node.js 22.20+** for the installer and **Python 3.10+** for the generator. See the [installation guide](.claude/skills/animated-svg-infographics/references/installation.md) for other installation options.
+The installer requires Node.js 22.20+. Generation requires Python 3.10+ and its standard library. See [installation](.claude/skills/animated-svg-infographics/references/installation.md) for other options.
 
-### Ask your agent
+## Ask your agent
 
-> Use animated-svg-infographics to create a polished, slowly animated bento infographic explaining an AI software workflow. Include a particle network, a chart, a counter, and a progress indicator. Deliver the animated SVG, static SVG, editable scene, and HTML player.
+> Create a polished, slowly animated infographic showing a software delivery workflow. Use a bento layout with a network, a chart, a progress indicator and a counter. Use fictional demonstration values, preserve a complete static overview and deliver the editable scene, animated SVG and interactive HTML player.
 
-The skill helps the agent structure the scene, validate it, generate the outputs, and report which checks were actually performed.
+The skill guides the agent through authoring, validation, generation and honest verification of the outputs.
 
-## Try it without an agent
-
-Clone the repository and generate the advanced showcase:
+## Try it directly
 
 ```bash
 git clone https://github.com/dominno/animated-svg-infographics.git
 cd animated-svg-infographics
 
-python3 .claude/skills/animated-svg-infographics/scripts/asvg.py init --template bento-showcase --output showcase.json
-python3 .claude/skills/animated-svg-infographics/scripts/asvg.py validate showcase.json --json
-python3 .claude/skills/animated-svg-infographics/scripts/asvg.py build showcase.json --out out/showcase
+python3 .claude/skills/animated-svg-infographics/scripts/asvg.py init --template bento-showcase --output scene.json
+python3 .claude/skills/animated-svg-infographics/scripts/asvg.py validate scene.json --json
+python3 .claude/skills/animated-svg-infographics/scripts/asvg.py build scene.json --out infographic
 ```
 
-Open `out/showcase/index.html` in your browser. The generated bundle includes:
+Open `infographic/index.html`. Its output directory contains:
 
 | File | Purpose |
 | --- | --- |
-| `animated.svg` | Portable, script-free SVG animation |
-| `static.svg` | Complete, motion-free overview |
-| `index.html` | Self-contained HTML player with playback controls |
-| `scene.json` | Editable source for future changes |
-| `manifest.json`, `validation.json` | Artifact hashes and structural verification status |
+| `animated.svg` | Standalone, script-free SVG animation |
+| `static.svg` | Complete motion-free overview |
+| `index.html` | Responsive HTML player with play/pause and seeking |
+| `scene.json` | Editable infographic source |
+| `manifest.json`, `validation.json` | Artifact hashes and structural-check status |
 
-Building SVG and HTML uses only the Python standard library. Browser inspection and GIF conversion are **optional** and require separate dependencies; see the [usage and compatibility guide](.claude/skills/animated-svg-infographics/references/compatibility.md).
+## Explore examples
 
-## Examples
-
-| Example | Preview | Best for |
+| Example | Preview | Demonstrates |
 | --- | --- | --- |
-| **Advanced bento showcase** | [Animated SVG](docs/examples/bento-showcase/animated.svg) · [HTML](docs/examples/bento-showcase/index.html) | Multi-panel dashboards and independent motion |
-| **Trend dashboard** | [Animated SVG](docs/examples/trend/animated.svg) · [HTML](docs/examples/trend/index.html) | Sparklines, charts, progress, counters |
-| **Review workflow** | [Animated SVG](docs/examples/process/animated.svg) · [HTML](docs/examples/process/index.html) | Step-by-step processes and feedback loops |
-| **Application architecture** | [Animated SVG](docs/examples/architecture/animated.svg) · [HTML](docs/examples/architecture/index.html) | Components and directed relationships |
-| **Comparison** | [Static SVG](docs/examples/comparison/static.svg) · [HTML](docs/examples/comparison/index.html) | Side-by-side options |
+| **Aurora showcase** | [Animation](docs/examples/bento-showcase/animated.svg) · [Player](docs/examples/bento-showcase/index.html) | Particle network and seven independently moving panels |
+| **Animated trends** | [Animation](docs/examples/trend/animated.svg) · [Player](docs/examples/trend/index.html) | Sparkline, bars, progress and counter |
 
-Every example has an editable scene. See the [visual guide](docs/diagrams/README.md) for diagrams explaining how the skill works.
+For more about creating scenes, animations, output formats and optional GIF export, read the [user guide](docs/guide.md). The [visual guide](docs/diagrams/README.md) explains the workflow.
 
-## Under the hood
+## Project information
 
-The Python implementation follows **Hexagonal Architecture, SOLID, DRY, and KISS**:
+- [How it works](docs/architecture.md) · [Contributing](CONTRIBUTING.md)
+- [Support](SUPPORT.md) · [Security](SECURITY.md) · [MIT license](LICENSE)
 
-`Scene JSON → validation → layout + timeline → SVG / HTML adapters → verification`
-
-The core keeps scene rules and animation timing separate from files, browsers, and rendering adapters. Inputs are validated as data, and the renderer does not execute user-supplied scripts.
-
-For technical details, use the dedicated guides:
-
-- [Scene v2 and bento authoring](docs/bento-v2.md) · [Scene v1 schema](.claude/skills/animated-svg-infographics/references/scene-schema.md)
-- [Architecture](docs/architecture.md) · [Preview generation](docs/preview.md)
-- [Contributing](CONTRIBUTING.md) · [Support](SUPPORT.md) · [Security](SECURITY.md)
-- [Versions and release notes](docs/releases.md) · [Verification status](docs/verification-0.6.1.md)
-
-**Project status:** Development release. A valid generated scene does not automatically mean visual, factual, or cross-browser verification passed; the verification reports record those checks separately.
-
-## License
-
-[MIT](LICENSE). Generated content remains subject to its own input and source rights.
+This is an actively developed project. Structural validation does not establish factual accuracy or visual quality in every browser; inspect the resulting graphics before publishing them.
