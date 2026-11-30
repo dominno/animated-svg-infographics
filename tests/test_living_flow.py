@@ -4,6 +4,7 @@ import unittest
 import xml.etree.ElementTree as ET
 from tests.support import ROOT, SKILL
 from animated_svg.core.scene import parse_scene, layout_scene, SceneError
+from animated_svg.core.flow import flow_geometry
 from animated_svg.adapters.svg import SvgRenderer, HtmlRenderer, LOOP_PLAYER_SCRIPT
 from animated_svg.application.build import validate_svg
 
@@ -11,6 +12,44 @@ from animated_svg.application.build import validate_svg
 class LivingFlowTests(unittest.TestCase):
     def source(self):
         return json.loads((SKILL / "assets/examples/living-workflow.json").read_text(encoding="utf-8"))
+
+    def edge_paths(self, data, compact):
+        box = layout_scene(parse_scene(data), compact=compact).panels[0]
+        return flow_geometry(box.panel.data, box.width, box.height, compact)[1]
+
+    def shared_stretch(self, first, second):
+        for a, b in zip(first, first[1:]):
+            for c, d in zip(second, second[1:]):
+                for axis in (0, 1):
+                    other = 1 - axis
+                    if not (abs(a[axis] - b[axis]) < 1e-6 and abs(c[axis] - d[axis]) < 1e-6
+                            and abs(a[axis] - c[axis]) < 1e-6):
+                        continue
+                    low = max(min(a[other], b[other]), min(c[other], d[other]))
+                    high = min(max(a[other], b[other]), max(c[other], d[other]))
+                    if high - low > 1e-6:
+                        return True
+        return False
+
+    def test_different_edges_never_share_a_collinear_stretch(self):
+        data = json.loads((ROOT / "tests/fixtures/flow-return-loop.json").read_text(encoding="utf-8"))
+        edges = data["panels"][0]["data"]["edges"]
+        for compact in (False, True):
+            with self.subTest(compact=compact):
+                paths = self.edge_paths(data, compact)
+                for i in range(len(paths)):
+                    for j in range(i + 1, len(paths)):
+                        self.assertFalse(self.shared_stretch(paths[i], paths[j]),
+                                         f"{edges[i]['from']}->{edges[i]['to']} overlaps {edges[j]['from']}->{edges[j]['to']}")
+
+    def test_unavoidable_edge_overlap_is_a_readable_error(self):
+        data = {"columns": 2, "rows": 1, "mobile_rows": 2,
+                "nodes": [{"id": "a", "label": "A", "col": 1, "row": 1, "mobile_col": 1, "mobile_row": 1},
+                          {"id": "b", "label": "B", "col": 2, "row": 1, "mobile_col": 1, "mobile_row": 2}],
+                "edges": [{"from": "a", "to": "b"}, {"from": "b", "to": "a"},
+                          {"from": "a", "to": "b"}, {"from": "b", "to": "a"}]}
+        with self.assertRaisesRegex(SceneError, r"Edge b to a overlaps edge a to b"):
+            flow_geometry(data, 1392, 300, False)
 
     def test_examples_are_visible_directed_and_continuous(self):
         paths = sorted((ROOT / "docs/examples").glob("living-*/scene.json"))

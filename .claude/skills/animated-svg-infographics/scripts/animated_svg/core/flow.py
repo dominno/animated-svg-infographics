@@ -93,14 +93,35 @@ def _boundary(node, toward, padding):
     return (node.x + dx * scale, node.y + dy * scale)
 
 
-def _route(source, target, others, xlanes, ylanes):
+def _overlap(a, b, c, d, tolerance=1e-6):
+    """True when segments a-b and c-d are collinear and share a stretch of non-zero length."""
+    for axis in (0, 1):
+        other = 1 - axis
+        if (abs(a[axis] - b[axis]) < tolerance and abs(c[axis] - d[axis]) < tolerance
+                and abs(a[axis] - c[axis]) < tolerance):
+            low = max(min(a[other], b[other]), min(c[other], d[other]))
+            high = min(max(a[other], b[other]), max(c[other], d[other]))
+            if high - low > tolerance:
+                return True
+    return False
+
+
+def _clash(points, routed):
+    """Name of the first already-routed edge that shares a collinear stretch with points, else None."""
+    for name, other in routed:
+        if any(_overlap(u, v, w, z) for u, v in zip(points, points[1:]) for w, z in zip(other, other[1:])):
+            return name
+    return None
+
+
+def _route(source, target, others, xlanes, ylanes, routed=()):
     a, b = (source.x, source.y), (target.x, target.y)
     candidates = [[a, b], [a, (a[0], b[1]), b], [a, (b[0], a[1]), b]]
     candidates += [[a, (x, a[1]), (x, b[1]), b] for x in xlanes]
     candidates += [[a, (a[0], y), (b[0], y), b] for y in ylanes]
     candidates += [[a, (x, a[1]), (x, y), (b[0], y), b] for x in xlanes for y in ylanes]
     candidates += [[a, (a[0], y), (x, y), (x, b[1]), b] for x in xlanes for y in ylanes]
-    valid = []
+    valid, clashes = [], []
     for candidate in candidates:
         points = [candidate[0]]
         for point in candidate[1:]:
@@ -118,8 +139,15 @@ def _route(source, target, others, xlanes, ylanes):
         points[-1] = _boundary(target, points[-2], 7)
         if any(math.dist(u, v) < 3 for u, v in zip(points, points[1:])):
             continue
+        clash = _clash(points, routed)
+        if clash:
+            clashes.append(clash)
+            continue
         length = sum(math.dist(u, v) for u, v in zip(points, points[1:]))
         valid.append((length + 18 * (len(points) - 2), points))
+    if not valid and clashes:
+        raise SceneError(f"Edge {source.data['id']} to {target.data['id']} overlaps edge {clashes[0]} on "
+                         f"every possible route; change the grid or move a node")
     if not valid:
         raise SceneError(f"No clear route from {source.data['id']} to {target.data['id']}; change the grid")
     return min(valid, key=lambda x: x[0])[1]
@@ -142,9 +170,11 @@ def flow_geometry(data, width, height, compact):
                                 top + (row - .5) * cell_h, nw, nh)
     xs = [side + i * cell_w for i in range(cols + 1)]
     ys = [top + i * cell_h for i in range(rows + 1)]
-    paths = []
+    paths, routed = [], []
     for edge in data["edges"]:
         source, target = nodes[edge["from"]], nodes[edge["to"]]
         others = [node for key, node in nodes.items() if key not in (edge["from"], edge["to"])]
-        paths.append(_route(source, target, others, xs, ys))
+        path = _route(source, target, others, xs, ys, routed)
+        routed.append((f"{edge['from']} to {edge['to']}", path))
+        paths.append(path)
     return nodes, paths
