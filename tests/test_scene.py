@@ -29,7 +29,7 @@ class Store:
         dest = Path(dest)
         dest.mkdir(parents=True, exist_ok=True)
         for name, value in files.items():
-            (dest / name).write_text(value, encoding="utf-8")
+            (dest / name).write_bytes(value.encode("utf-8"))
         return tuple(dest / name for name in sorted(files))
 
 

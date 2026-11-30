@@ -32,8 +32,10 @@ class ArchitectureTests(unittest.TestCase):
 
     def test_one_docs_directory(self):
         root = SKILL.parents[2]
-        self.assertFalse((root / "DOCS").exists())
-        self.assertTrue((root / "docs").exists())
+        # Check actual directory entry names, not case-insensitive path lookup.
+        names = {path.name for path in root.iterdir() if path.is_dir()}
+        self.assertNotIn("DOCS", names)
+        self.assertIn("docs", names)
 
 
 if __name__ == "__main__":
