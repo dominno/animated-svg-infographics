@@ -1,13 +1,30 @@
 # Animated infographic gallery
 
-Twelve reproducible examples for the same scene model and generator. The ten additional examples cover different use cases, themes, bento layouts, and paced 12-second timelines. All numerical values are fictional; network clusters are conceptual rather than measured topology.
+Twenty-two reproducible examples for the same scene model and generator. The ten additional examples cover different use cases, themes, bento layouts, and paced 12-second timelines. All numerical values are fictional; network clusters are conceptual rather than measured topology.
 
-## Ready-made showcases
+## Living diagrams
+
+All elements are present from the first frame, with continuous directional streams and animated node accents.
+
+| Example | Source |
+| --- | --- |
+| [AI agent control plane](living-agent-hub/) | [Scene](living-agent-hub/scene.json) |
+| [RAG / context retrieval](living-rag/) | [Scene](living-rag/scene.json) |
+| [Continuous delivery / quality gates](living-cicd/) | [Scene](living-cicd/scene.json) |
+| [Continuous improvement / PDCA](living-pdca/) | [Scene](living-pdca/scene.json) |
+| [Event streaming / fan-out](living-event-stream/) | [Scene](living-event-stream/scene.json) |
+| [Renewable energy / microgrid](living-energy-grid/) | [Scene](living-energy-grid/scene.json) |
+| [Order journey / fulfillment](living-order-journey/) | [Scene](living-order-journey/scene.json) |
+| [Incident response / feedback](living-incident-loop/) | [Scene](living-incident-loop/scene.json) |
+| [IoT telemetry / edge to cloud](living-iot/) | [Scene](living-iot/scene.json) |
+| [Learning system / feedback loop](living-learning-loop/) | [Scene](living-learning-loop/scene.json) |
+
+## Original finite reveal showcases
 
 - [Aurora showcase](bento-showcase/): [animation](bento-showcase/animated.svg) · [HTML player](bento-showcase/index.html) · [MP4](bento-showcase/animation.mp4).
 - [Animated trends](trend/): [animation](trend/animated.svg) · [HTML player](trend/index.html) · [MP4](trend/animation.mp4).
 
-## Ten additional editable examples
+## Original chart and reveal examples
 
 | Example | Use case | Theme | Panels | Video |
 | --- | --- | --- | ---: | --- |
@@ -34,7 +51,7 @@ Open `out/examples/index.html`. Each example has its own responsive HTML player,
 
 ## MP4 videos
 
-Each of the 12 examples includes a ready-made `animation.mp4` in its directory. Download it directly using the links above; no GitHub Actions run or account is required. The videos use H.264 at 30 FPS with a one-second final hold. They are illustrative, silent examples.
+Each of the 12 original examples includes a ready-made `animation.mp4` in its directory. Download it directly using the links above; no GitHub Actions run or account is required. The videos use H.264 at 30 FPS with a one-second final hold. They are illustrative, silent examples.
 
 For local export, build the gallery first and follow the [MP4 instructions](../guide.md#export-mp4-optional).
 

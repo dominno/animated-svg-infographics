@@ -14,7 +14,7 @@ class SceneError(ValueError):
 
 
 ID = re.compile(r"[a-z][a-z0-9-]{0,39}\Z")
-TYPES = frozenset(("network", "bars", "donut", "counter", "progress", "tiles", "list", "text", "sparkline"))
+TYPES = frozenset(("network", "bars", "donut", "counter", "progress", "tiles", "list", "text", "sparkline", "flow"))
 EFFECTS = frozenset(("fade", "rise", "pulse", "stagger", "draw", "grow", "count-up"))
 SUPPORTED = {
     "stagger": ("network", "tiles"), "draw": ("network", "sparkline"),
@@ -64,6 +64,10 @@ def _items(value, path, low, high):
 def _data(kind, value, path):
     if not isinstance(value, dict):
         raise SceneError(f"{path} must be an object")
+    if kind == "flow":
+        from .flow import validate_flow
+        validate_flow(value, path)
+        return value
     keys = {
         "network": {"clusters", "links", "seed"}, "bars": {"items"},
         "donut": {"segments", "center"}, "counter": {"value", "suffix", "caption"},
@@ -148,6 +152,7 @@ class BentoScene:
     row_height: int
     panels: Tuple[BentoPanel, ...]
     animations: Tuple[BentoMotion, ...]
+    playback: str = "once"
 
 
 @dataclass(frozen=True)
@@ -169,9 +174,12 @@ class BentoComposition:
 
 
 def parse_scene(data):
-    item = _record(data, ("version", "title", "description", "theme", "duration", "width", "layout", "panels", "animations"), "scene")
+    item = _record(data, ("version", "title", "description", "theme", "duration", "width", "layout", "panels", "animations", "playback"), "scene")
     if type(item.get("version")) is not int or item["version"] != 1:
         raise SceneError("scene version must be integer 1")
+    playback = item.get("playback", "once")
+    if playback not in ("once", "loop"):
+        raise SceneError("playback must be once or loop")
     title = _string(item.get("title"), "title", 90)
     description = _string(item.get("description", ""), "description", 300, True)
     theme = item.get("theme", "editorial")
@@ -234,6 +242,20 @@ def parse_scene(data):
             raise SceneError(f"{pth} duplicates target/effect")
         pairs.add((target, effect))
         animations.append(BentoMotion(target, effect, start, length))
+    flows = [p for p in panels if p.kind == "flow"]
+    if flows and playback != "loop":
+        raise SceneError("Flow diagrams require playback: loop")
+    if playback == "loop":
+        if animations:
+            raise SceneError("Loop scenes cannot contain finite reveal tracks; use node/edge motion instead")
+        if not flows:
+            raise SceneError("Loop scenes require a flow diagram")
+        moving = [item for p in flows for item in p.data["nodes"] + p.data["edges"]
+                  if item.get("motion", "flow" if "from" in item else "none") != "none"]
+        if not moving:
+            raise SceneError("Loop scene must contain at least one moving node or edge")
+        if any(duration / item.get("cycles", 2) < 1 for item in moving):
+            raise SceneError("Continuous motion periods must be at least one second")
     # Parent-level opacity animations all own the same CSS properties. The
     # browser would otherwise silently let the last animation win, discarding
     # valid authoring intent. Reject rather than pretend both effects played.
@@ -245,7 +267,7 @@ def parse_scene(data):
                     f"{motion.target} has conflicting panel-level opacity effects: "
                     f"{by_target[motion.target]} and {motion.effect}")
             by_target[motion.target] = motion.effect
-    scene = BentoScene(title, description, theme, duration, width, columns, gap, padding, row_height, tuple(panels), tuple(animations))
+    scene = BentoScene(title, description, theme, duration, width, columns, gap, padding, row_height, tuple(panels), tuple(animations), playback)
     layout_scene(scene)
     layout_scene(scene, compact=True)
     return scene
@@ -282,7 +304,10 @@ def _check_text_fit(composition):
     for box in composition.panels:
         p, w = box.panel, box.width
         wrap_lines(p.title, w - 32, 13 if compact else 15, 2)
-        if p.kind == "donut":
+        if p.kind == "flow":
+            from .flow import flow_geometry
+            flow_geometry(p.data, box.width, box.height, compact)
+        elif p.kind == "donut":
             for seg in p.data["segments"][:4]:
                 wrap_lines(seg["label"], w * .26 - 10, 11, 1)
         elif p.kind == "tiles":
@@ -310,6 +335,9 @@ def layout_scene(scene, compact=False):
         positions = []
         for panel in scene.panels:
             h = 330 if panel.kind == "network" else 222 if panel.kind in ("bars", "tiles", "list", "sparkline") else 190
+            if panel.kind == "flow":
+                from .flow import mobile_height
+                h = mobile_height(panel.data)
             positions.append(PlacedPanel(panel, x, y, width - 28, h))
             y += h + 14
         height = y + 30

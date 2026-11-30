@@ -13,7 +13,7 @@ from ..application.build import build_bundle
 
 SKILL_DIR = Path(__file__).resolve().parents[3]
 MAX_INPUT_BYTES = 1_000_000
-TEMPLATES = ("bento-showcase", "trend")
+TEMPLATES = ("living-workflow", "bento-showcase", "trend")
 
 
 def _unique_object(pairs):
@@ -46,7 +46,7 @@ def parser():
     p.add_argument("--version", action="version", version=__version__)
     commands = p.add_subparsers(dest="command", required=True)
     init = commands.add_parser("init", help="Copy an editable example scene")
-    init.add_argument("--template", choices=TEMPLATES, default="bento-showcase")
+    init.add_argument("--template", choices=TEMPLATES, default="living-workflow")
     init.add_argument("--output", type=Path, required=True)
     validate = commands.add_parser("validate", help="Validate a scene and responsive composition")
     validate.add_argument("scene", type=Path)

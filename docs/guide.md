@@ -6,10 +6,16 @@ Animated SVG Infographics turns an editable JSON **scene** into a responsive HTM
 
 Start with the [Aurora showcase](examples/bento-showcase/) for a colorful multi-panel infographic or the [trend dashboard](examples/trend/) for a compact chart-based composition. Or browse the [complete gallery](examples/README.md) with ten additional use cases. Build all examples using `python tools/build_examples.py` and open `out/examples/index.html`. All example values are fictional.
 
+## Living diagrams / continuous motion
+
+Use `init --template living-workflow` (the default) for process and architecture diagrams. Set `playback: "loop"`, panel type `flow`, and `animations: []`. All labels and arrows stay visible. Node shapes: card, circle, diamond. Node motion: spin, pulse, blink (gentle brightness change), float, none. Edge motion: flow, pulse, none. The `cycles` field sets the whole number of cycles per scene duration, with a minimum one-second period. `col` and `row` specify desktop positions; `mobile_col` and `mobile_row` specify a two-column compact diagram. Nodes and edges are typed data, never executable code. Finite reveal tracks remain available in the original templates; they cannot be mixed into a continuous loop.
+
+The routing engine tries direct and orthogonal routes around unrelated node bounds; change the layout when no route fits. General edge-crossing elimination and arbitrary SVG imports are not supported. Review both layouts visually.
+
 ## Create your infographic
 
 ```bash
-python3 .claude/skills/animated-svg-infographics/scripts/asvg.py init --template bento-showcase --output scene.json
+python3 .claude/skills/animated-svg-infographics/scripts/asvg.py init --template living-workflow --output scene.json
 python3 .claude/skills/animated-svg-infographics/scripts/asvg.py validate scene.json --json
 python3 .claude/skills/animated-svg-infographics/scripts/asvg.py build scene.json --out output
 ```

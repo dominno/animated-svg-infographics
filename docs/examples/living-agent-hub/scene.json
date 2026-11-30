@@ -1,0 +1,153 @@
+{
+  "version": 1,
+  "title": "AI agent control plane",
+  "description": "Concurrent delegation, execution and feedback. Arrows are conceptual communication routes, not measured traffic.",
+  "theme": "aurora",
+  "playback": "loop",
+  "duration": 12,
+  "width": 1440,
+  "layout": {
+    "type": "bento",
+    "columns": 12,
+    "gap": 16,
+    "padding": 26,
+    "row_height": 192
+  },
+  "panels": [
+    {
+      "id": "system",
+      "type": "flow",
+      "title": "System overview / live motion",
+      "grid": {
+        "col": 1,
+        "row": 1,
+        "col_span": 12,
+        "row_span": 3
+      },
+      "data": {
+        "columns": 3,
+        "rows": 3,
+        "mobile_rows": 3,
+        "nodes": [
+          {
+            "id": "operator",
+            "label": "Operator",
+            "col": 2,
+            "row": 1,
+            "mobile_col": 1,
+            "mobile_row": 1,
+            "shape": "card",
+            "motion": "pulse",
+            "cycles": 3,
+            "accent": 0
+          },
+          {
+            "id": "planner",
+            "label": "Planner",
+            "col": 1,
+            "row": 2,
+            "mobile_col": 1,
+            "mobile_row": 2,
+            "shape": "circle",
+            "motion": "spin",
+            "cycles": 4,
+            "accent": 1
+          },
+          {
+            "id": "hub",
+            "label": "Orchestrator",
+            "col": 2,
+            "row": 2,
+            "mobile_col": 2,
+            "mobile_row": 2,
+            "shape": "diamond",
+            "motion": "spin",
+            "cycles": 2,
+            "accent": 2
+          },
+          {
+            "id": "workers",
+            "label": "Workers",
+            "col": 3,
+            "row": 2,
+            "mobile_col": 2,
+            "mobile_row": 1,
+            "shape": "circle",
+            "motion": "float",
+            "cycles": 3,
+            "accent": 3
+          },
+          {
+            "id": "review",
+            "label": "Reviewer",
+            "col": 1,
+            "row": 3,
+            "mobile_col": 1,
+            "mobile_row": 3,
+            "shape": "card",
+            "motion": "blink",
+            "cycles": 3,
+            "accent": 4
+          },
+          {
+            "id": "memory",
+            "label": "Shared memory",
+            "col": 3,
+            "row": 3,
+            "mobile_col": 2,
+            "mobile_row": 3,
+            "shape": "circle",
+            "motion": "pulse",
+            "cycles": 4,
+            "accent": 5
+          }
+        ],
+        "edges": [
+          {
+            "from": "operator",
+            "to": "hub",
+            "motion": "flow",
+            "cycles": 4
+          },
+          {
+            "from": "hub",
+            "to": "planner",
+            "motion": "flow",
+            "cycles": 6
+          },
+          {
+            "from": "hub",
+            "to": "workers",
+            "motion": "flow",
+            "cycles": 3
+          },
+          {
+            "from": "planner",
+            "to": "review",
+            "motion": "flow",
+            "cycles": 4
+          },
+          {
+            "from": "workers",
+            "to": "memory",
+            "motion": "pulse",
+            "cycles": 6
+          },
+          {
+            "from": "review",
+            "to": "memory",
+            "motion": "flow",
+            "cycles": 3
+          },
+          {
+            "from": "memory",
+            "to": "hub",
+            "motion": "flow",
+            "cycles": 4
+          }
+        ]
+      }
+    }
+  ],
+  "animations": []
+}

@@ -1,0 +1,123 @@
+{
+  "version": 1,
+  "title": "Event streaming / fan-out",
+  "description": "One broker distributes messages to independent consumers. Motion does not represent live rates.",
+  "theme": "dark",
+  "playback": "loop",
+  "duration": 12,
+  "width": 1440,
+  "layout": {
+    "type": "bento",
+    "columns": 12,
+    "gap": 16,
+    "padding": 26,
+    "row_height": 192
+  },
+  "panels": [
+    {
+      "id": "system",
+      "type": "flow",
+      "title": "System overview / live motion",
+      "grid": {
+        "col": 1,
+        "row": 1,
+        "col_span": 12,
+        "row_span": 3
+      },
+      "data": {
+        "columns": 3,
+        "rows": 3,
+        "mobile_rows": 3,
+        "nodes": [
+          {
+            "id": "apps",
+            "label": "Producers",
+            "col": 1,
+            "row": 2,
+            "mobile_col": 1,
+            "mobile_row": 2,
+            "shape": "card",
+            "motion": "pulse",
+            "cycles": 3,
+            "accent": 0
+          },
+          {
+            "id": "broker",
+            "label": "Event broker",
+            "col": 2,
+            "row": 2,
+            "mobile_col": 2,
+            "mobile_row": 2,
+            "shape": "circle",
+            "motion": "spin",
+            "cycles": 4,
+            "accent": 1
+          },
+          {
+            "id": "analytics",
+            "label": "Analytics",
+            "col": 3,
+            "row": 1,
+            "mobile_col": 2,
+            "mobile_row": 1,
+            "shape": "diamond",
+            "motion": "spin",
+            "cycles": 2,
+            "accent": 2
+          },
+          {
+            "id": "notify",
+            "label": "Notifications",
+            "col": 3,
+            "row": 2,
+            "mobile_col": 2,
+            "mobile_row": 3,
+            "shape": "circle",
+            "motion": "float",
+            "cycles": 3,
+            "accent": 3
+          },
+          {
+            "id": "storage",
+            "label": "Storage",
+            "col": 3,
+            "row": 3,
+            "mobile_col": 1,
+            "mobile_row": 3,
+            "shape": "card",
+            "motion": "blink",
+            "cycles": 3,
+            "accent": 4
+          }
+        ],
+        "edges": [
+          {
+            "from": "apps",
+            "to": "broker",
+            "motion": "flow",
+            "cycles": 4
+          },
+          {
+            "from": "broker",
+            "to": "analytics",
+            "motion": "flow",
+            "cycles": 6
+          },
+          {
+            "from": "broker",
+            "to": "notify",
+            "motion": "flow",
+            "cycles": 3
+          },
+          {
+            "from": "broker",
+            "to": "storage",
+            "motion": "flow",
+            "cycles": 4
+          }
+        ]
+      }
+    }
+  ],
+  "animations": []
+}

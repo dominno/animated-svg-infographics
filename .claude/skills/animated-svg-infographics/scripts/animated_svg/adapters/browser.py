@@ -62,7 +62,12 @@ def inspect_document(html: Path, destination: Path):
                           activeAnimations:document.getAnimations().length})""")
                         if sample["overflow"]:
                             issues.append(f"{width}px: horizontal overflow")
-                        if sample["activeAnimations"] < len(scene.animations):
+                        expected_motion = len(scene.animations)
+                        if scene.playback == "loop":
+                            expected_motion += sum(sum(item.get("motion", "flow" if "from" in item else "none") != "none"
+                                                       for item in p.data["nodes"] + p.data["edges"])
+                                                   for p in scene.panels if p.kind == "flow")
+                        if sample["activeAnimations"] < expected_motion:
                             issues.append(f"{width}px: not all animations have active DOM targets")
                         file = f"{width}-{step}.png"
                         screenshot = root.screenshot(path=str(destination / file), animations="allow")
@@ -70,8 +75,13 @@ def inspect_document(html: Path, destination: Path):
                                                  "time": round(t, 3), "width": width})
                     # Confirm the captured initial, middle and final frames differ.
                     local = report["frames"][-3:]
-                    if len({x["sha256"] for x in local}) < 2 and scene.animations:
+                    if len({x["sha256"] for x in local}) < 2 and (scene.animations or scene.playback == "loop"):
                         issues.append(f"{width}px: sampled images show no visible change")
+                if scene.playback == "loop":
+                    page.evaluate("window.infographic.renderAt(window.infographic.durationSeconds - 0.1); window.infographic.play()")
+                    page.wait_for_timeout(350)
+                    if not page.evaluate("window.infographic.isPlaying() && window.infographic.getTime() < window.infographic.durationSeconds - 0.1"):
+                        issues.append("Loop playback did not wrap and continue")
                 page.emulate_media(reduced_motion="reduce")
                 page.evaluate("window.infographic.showStatic()")
                 reduced = page.evaluate("""() => [...document.querySelectorAll('.asvg-compact .scene-counter-frame')]

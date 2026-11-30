@@ -8,6 +8,12 @@ Create polished, **animated vector infographics** with Claude Code, Codex or Cur
 
 *The showcase contains illustrative values. Its 12-second choreography is intentionally calm, with independently animated panels and a readable final state.*
 
+## Living diagrams (new default)
+
+All nodes and arrows are visible immediately. Moving dashes show directional flow; independent spinning, pulsing and floating accents run together in a loop. Labels remain fixed. The responsive HTML player starts the loop, supports pause/seek and respects reduced-motion preferences.
+
+[Explore ten living diagrams](docs/examples/README.md#living-diagrams) · [Editable agent hub scene](docs/examples/living-agent-hub/scene.json)
+
 ## What you can build
 
 - **Bento dashboards:** animated networks, charts, sparklines, counters, progress, cards and lists.
@@ -37,7 +43,7 @@ The skill guides the agent through authoring, validation, generation and honest 
 git clone https://github.com/dominno/animated-svg-infographics.git
 cd animated-svg-infographics
 
-python3 .claude/skills/animated-svg-infographics/scripts/asvg.py init --template bento-showcase --output scene.json
+python3 .claude/skills/animated-svg-infographics/scripts/asvg.py init --template living-workflow --output scene.json
 python3 .claude/skills/animated-svg-infographics/scripts/asvg.py validate scene.json --json
 python3 .claude/skills/animated-svg-infographics/scripts/asvg.py build scene.json --out infographic
 ```
@@ -59,11 +65,11 @@ Open `infographic/index.html`. Its output directory contains:
 | **Aurora showcase** | [Animation](docs/examples/bento-showcase/animated.svg) · [Player](docs/examples/bento-showcase/index.html) | Particle network and seven independently moving panels |
 | **Animated trends** | [Animation](docs/examples/trend/animated.svg) · [Player](docs/examples/trend/index.html) | Sparkline, bars, progress and counter |
 
-[**Explore all 12 examples →**](docs/examples/README.md) — AI agent orchestration, RAG, CI/CD, SaaS growth, cybersecurity, e-commerce, energy, supply chain, product roadmaps and blockchain.
+[**Explore all 22 examples →**](docs/examples/README.md) — AI agent orchestration, RAG, CI/CD, SaaS growth, cybersecurity, e-commerce, energy, supply chain, product roadmaps and blockchain.
 
 Build the complete offline gallery with `python tools/build_examples.py`, then open `out/examples/index.html`.
 
-**Ready-to-use MP4 videos:** all 12 examples include a downloadable `animation.mp4` directly in the repository. No account, workflow run or installation required. See the [video gallery](docs/examples/README.md).
+**Ready-to-use MP4 videos:** the 12 original examples include a downloadable `animation.mp4` directly in the repository. No account, workflow run or installation required. See the [video gallery](docs/examples/README.md).
 
 For more about creating scenes, animations, output formats and optional GIF / MP4 export, read the [user guide](docs/guide.md). The [visual guide](docs/diagrams/README.md) explains the workflow.
 

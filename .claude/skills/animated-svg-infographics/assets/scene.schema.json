@@ -109,7 +109,8 @@
               "tiles",
               "list",
               "text",
-              "sparkline"
+              "sparkline",
+              "flow"
             ]
           },
           "title": {
@@ -151,9 +152,27 @@
           },
           "data": {
             "type": "object",
-            "description": "Type-dependent contract enforced by parse_v2; see bento-v2.md."
+            "description": "Type-dependent contract enforced by parse_scene; see authoring.md."
           }
-        }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "flow"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "data": {
+                  "$ref": "#/$defs/flowData"
+                }
+              }
+            }
+          }
+        ]
       }
     },
     "animations": {
@@ -194,12 +213,159 @@
           }
         }
       }
+    },
+    "playback": {
+      "enum": [
+        "once",
+        "loop"
+      ],
+      "default": "once"
     }
   },
   "$defs": {
     "identifier": {
       "type": "string",
       "pattern": "^[a-z][a-z0-9-]{0,39}$"
+    },
+    "flowNode": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "label",
+        "col",
+        "row",
+        "mobile_col",
+        "mobile_row"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 30
+        },
+        "col": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "row": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4
+        },
+        "mobile_col": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2
+        },
+        "mobile_row": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8
+        },
+        "shape": {
+          "enum": [
+            "card",
+            "circle",
+            "diamond"
+          ]
+        },
+        "motion": {
+          "enum": [
+            "none",
+            "spin",
+            "pulse",
+            "blink",
+            "float"
+          ]
+        },
+        "cycles": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 12
+        },
+        "accent": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        }
+      }
+    },
+    "flowEdge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "from",
+        "to"
+      ],
+      "properties": {
+        "from": {
+          "$ref": "#/$defs/identifier"
+        },
+        "to": {
+          "$ref": "#/$defs/identifier"
+        },
+        "motion": {
+          "enum": [
+            "none",
+            "flow",
+            "pulse"
+          ]
+        },
+        "cycles": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 12
+        }
+      }
+    },
+    "flowData": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "columns",
+        "rows",
+        "mobile_rows",
+        "nodes",
+        "edges"
+      ],
+      "properties": {
+        "columns": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 5
+        },
+        "rows": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4
+        },
+        "mobile_rows": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8
+        },
+        "nodes": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 12,
+          "items": {
+            "$ref": "#/$defs/flowNode"
+          }
+        },
+        "edges": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 24,
+          "items": {
+            "$ref": "#/$defs/flowEdge"
+          }
+        }
+      }
     }
   }
 }

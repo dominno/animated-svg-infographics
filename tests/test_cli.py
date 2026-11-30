@@ -31,11 +31,11 @@ class CliTests(unittest.TestCase):
                 with self.assertRaises(SceneError):
                     parse_scene(dict(src, version=variant))
 
-    def test_one_schema_and_two_documented_examples(self):
+    def test_one_schema_and_three_documented_examples(self):
         schema = json.loads(SCHEMA.read_text())
         self.assertEqual(schema["properties"]["version"], {"const": 1})
         examples = {file.stem for file in (SKILL / "assets/examples").glob("*.json")}
-        self.assertEqual(examples, {"bento-showcase", "trend"})
+        self.assertEqual(examples, {"living-workflow", "bento-showcase", "trend"})
         for name in sorted(examples):
             with self.subTest(example=name):
                 parsed = parse_scene(json.loads((SKILL / "assets/examples" / (name + ".json")).read_text()))

@@ -378,7 +378,14 @@ class SvgRenderer:
                              f'fill="{palette["colors"][sum(map(ord,panel.id)) % 6]}"/>')
                 parts.append(textblock(panel.title, 16, 29, w-32, 13 if composition.compact else 15, ink, "750", lines=2))
                 parts.append(f'<path d="M13 44 H{n(w-13)}" stroke="{palette["soft"]}" stroke-width="1"/>')
-            parts.append(render_panel_content(box, palette, p, self.animated))
+            if panel.kind == "flow":
+                from .flow_svg import render_flow
+                graphic, motion_css = render_flow(box, palette, p, self.animated, composition.compact,
+                                                  scene.duration, n, xml, textblock)
+                parts.append(graphic)
+                css.extend(motion_css)
+            else:
+                parts.append(render_panel_content(box, palette, p, self.animated))
             parts.append('</g></g>')
         parts.append(f'<text x="{scene.padding if not composition.compact else 16}" y="{composition.height-12}" '
                      f'font-size="11" fill="{muted}">ILLUSTRATIVE · VECTOR · NO EXTERNAL ASSETS</text>')
@@ -459,6 +466,9 @@ def panel_transcript(panel):
         clusters = "; ".join(f"{item['label']}: {item['count']} points"
                              for item in data["clusters"])
         details = f"Clusters: {clusters}; links: {data.get('links', 'automatic')}"
+    elif kind == "flow":
+        labels = {item["id"]: item["label"] for item in data["nodes"]}
+        details = "; ".join(f"{labels[edge['from']]} → {labels[edge['to']]}" for edge in data["edges"])
     elif kind == "bars":
         details = "; ".join(f"{item['label']}: {item['value']}" for item in data["items"])
     elif kind == "donut":
@@ -486,6 +496,7 @@ class HtmlRenderer:
         wide = SvgRenderer(True, "wide2").render(composition)
         compact = SvgRenderer(True, "compact2").render(layout_scene(scene, compact=True))
         transcript = '\n'.join(panel_transcript(p) for p in scene.panels)
+        player_script = LOOP_PLAYER_SCRIPT if scene.playback == "loop" else PLAYER_SCRIPT
         button_bg = "#33476d" if scene.theme == "aurora" else "#292721"
         button_focus = "#45e0f5" if scene.theme == "aurora" else "#618994"
         return f'''<!doctype html>
@@ -507,7 +518,7 @@ main{{max-width:1480px;margin:auto;padding:16px}}.asvg-wide svg,.asvg-compact sv
 <p id="bento-status" role="status" aria-live="polite">Complete overview</p>
 <details><summary>Accessible panel descriptions</summary><p>{xml(scene.description)}</p><ul>{transcript}</ul></details>
 <noscript>The complete overview is available in static.svg. Interactive playback requires JavaScript.</noscript>
-</main><script>{PLAYER_SCRIPT}</script></body></html>'''
+</main><script>{player_script}</script></body></html>'''
 
 
 PLAYER_SCRIPT = r'''(() => {
@@ -556,3 +567,12 @@ window.infographic=Object.freeze({durationSeconds:duration,renderAt,showStatic,p
   getTime:()=>time,isPlaying:()=>playing});
 showStatic();preferenceChanged();
 })();'''
+
+# Preserve finite-player bytes for existing generated bundles.
+LOOP_PLAYER_SCRIPT = PLAYER_SCRIPT.replace(
+    'applyAt((now-epoch)/1000);\n  if (time >= duration) pause(); else frame=requestAnimationFrame(tick);}',
+    'applyAt(((now-epoch)/1000) % duration);\n  frame=requestAnimationFrame(tick);}'
+).replace(
+    'showStatic();preferenceChanged();',
+    'showStatic();preferenceChanged();if(!motionPreference.matches)play();'
+)

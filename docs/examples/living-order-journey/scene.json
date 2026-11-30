@@ -1,0 +1,141 @@
+{
+  "version": 1,
+  "title": "Order journey / fulfillment",
+  "description": "The order flows through payment, fulfillment and delivery, with a separate confirmation path.",
+  "theme": "editorial",
+  "playback": "loop",
+  "duration": 12,
+  "width": 1440,
+  "layout": {
+    "type": "bento",
+    "columns": 12,
+    "gap": 16,
+    "padding": 26,
+    "row_height": 230
+  },
+  "panels": [
+    {
+      "id": "system",
+      "type": "flow",
+      "title": "System overview / live motion",
+      "grid": {
+        "col": 1,
+        "row": 1,
+        "col_span": 12,
+        "row_span": 2
+      },
+      "data": {
+        "columns": 4,
+        "rows": 2,
+        "mobile_rows": 3,
+        "nodes": [
+          {
+            "id": "order",
+            "label": "Order",
+            "col": 1,
+            "row": 1,
+            "mobile_col": 1,
+            "mobile_row": 1,
+            "shape": "card",
+            "motion": "pulse",
+            "cycles": 3,
+            "accent": 0
+          },
+          {
+            "id": "pay",
+            "label": "Payment",
+            "col": 2,
+            "row": 1,
+            "mobile_col": 2,
+            "mobile_row": 1,
+            "shape": "circle",
+            "motion": "spin",
+            "cycles": 4,
+            "accent": 1
+          },
+          {
+            "id": "pick",
+            "label": "Pick & pack",
+            "col": 3,
+            "row": 1,
+            "mobile_col": 2,
+            "mobile_row": 2,
+            "shape": "diamond",
+            "motion": "spin",
+            "cycles": 2,
+            "accent": 2
+          },
+          {
+            "id": "ship",
+            "label": "Dispatch",
+            "col": 4,
+            "row": 1,
+            "mobile_col": 2,
+            "mobile_row": 3,
+            "shape": "circle",
+            "motion": "float",
+            "cycles": 3,
+            "accent": 3
+          },
+          {
+            "id": "notice",
+            "label": "Confirmation",
+            "col": 2,
+            "row": 2,
+            "mobile_col": 1,
+            "mobile_row": 2,
+            "shape": "card",
+            "motion": "blink",
+            "cycles": 3,
+            "accent": 4
+          },
+          {
+            "id": "delivery",
+            "label": "Delivery",
+            "col": 4,
+            "row": 2,
+            "mobile_col": 1,
+            "mobile_row": 3,
+            "shape": "circle",
+            "motion": "pulse",
+            "cycles": 4,
+            "accent": 5
+          }
+        ],
+        "edges": [
+          {
+            "from": "order",
+            "to": "pay",
+            "motion": "flow",
+            "cycles": 4
+          },
+          {
+            "from": "pay",
+            "to": "pick",
+            "motion": "flow",
+            "cycles": 6
+          },
+          {
+            "from": "pay",
+            "to": "notice",
+            "motion": "flow",
+            "cycles": 3
+          },
+          {
+            "from": "pick",
+            "to": "ship",
+            "motion": "flow",
+            "cycles": 4
+          },
+          {
+            "from": "ship",
+            "to": "delivery",
+            "motion": "pulse",
+            "cycles": 6
+          }
+        ]
+      }
+    }
+  ],
+  "animations": []
+}
