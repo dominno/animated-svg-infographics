@@ -1,18 +1,22 @@
 # Installation
 
-Use a local project with **Node.js 22.20+** for `npx skills` and **Python 3.10+** for infographic generation.
+From a project where you use a coding agent, with **Node.js 22.20+**:
 
 ```bash
 npx skills@1.9.0 add dominno/animated-svg-infographics --skill animated-svg-infographics -a claude-code -a codex -a cursor --copy
 ```
 
-The installed skill directory contains `SKILL.md`, `scripts/asvg.py`, reference docs and example scenes. Set `ASVG_SKILL_DIR` to that directory when running the CLI directly. You can also clone the repository and run the same CLI without an AI agent. The SVG/HTML generation path uses Python's standard library only.
+The installed directory contains SKILL.md, scripts/asvg.py, reference docs, three starting templates and three custom-style scene examples. Use **Python 3.10+** for generation; the SVG/HTML path needs only its standard library. Set ASVG_SKILL_DIR to the actual installed skill directory when running the CLI directly. You may instead clone the repository.
 
-For optional browser inspection and GIF output, install Playwright + Chromium; GIF output also needs Pillow:
+Open your coding agent in the project and ask it to use the skill with a description of the infographic. See [prompt examples](prompts.md) and [custom SVG design](custom-svg.md).
+
+## Optional local dependencies
 
 ```bash
 python3 -m pip install playwright Pillow
 python3 -m playwright install chromium
 ```
 
-Missing browser dependencies must be reported as `not_run`, not `passed`. `build` refuses to overwrite an existing destination; add `--force` only to intentionally replace a managed generated bundle. Keep source scene files outside the generated output folder.
+Playwright and Chromium enable browser inspection and media exports; Pillow is required for GIF. For MP4 additionally install FFmpeg with ffmpeg and ffprobe on PATH. No rendering API key or public GitHub Actions run is required. Missing optional dependencies must be reported honestly.
+
+Use new destinations by default. `build --force` intentionally replaces only recognized generated bundles. Keep authoring sources separate. For export recipes see [compatibility.md](compatibility.md).

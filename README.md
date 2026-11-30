@@ -1,81 +1,101 @@
-![Living AI agent diagram with moving directional streams and animated node accents](docs/examples/living-agent-hub/preview.gif)
+![Living AI agent diagram: data packets travel along arrows while node accents move independently](docs/examples/living-agent-hub/preview.gif)
 
 # Animated SVG Infographics
 
-Create polished, **animated vector infographics** with Claude Code, Codex or Cursor. Describe what you want to explain; the skill builds editable scene data, a portable SVG animation and an interactive HTML player. Generation runs offline, with no API key.
+Create **living infographics, animated diagrams and data dashboards** with Claude Code, Codex or Cursor. Describe your subject and the desired visual identity in natural language. The skill creates editable scene data and renders SVG and HTML locally, with optional GIF and MP4 export.
 
-[**Living SVG demo**](docs/examples/living-agent-hub/animated.svg) · [**Interactive player**](docs/examples/living-agent-hub/index.html) · [Static preview](docs/examples/living-agent-hub/static.svg) · [MP4 video](docs/examples/living-agent-hub/animation.mp4)
+[Animated SVG](docs/examples/living-agent-hub/animated.svg) · [HTML player](docs/examples/living-agent-hub/index.html) · [Static SVG](docs/examples/living-agent-hub/static.svg) · [MP4 video](docs/examples/living-agent-hub/animation.mp4)
 
-*The showcase contains illustrative values. Its 12-second loop keeps every node visible while arrows and decorative accents move continuously.*
+## What can I create?
 
-## Living diagrams (new default)
+| Composition | Best for | Motion |
+| --- | --- | --- |
+| **Living diagram** (default) | Architecture, workflows, data flows, feedback loops | Everything stays visible; arrows, packets and node accents move continuously. |
+| **Animated dashboard** | KPIs, comparisons, several related charts | Charts and panels animate on a finite timeline. |
+| **Animated trend** | A focused data-driven explanation | Lines draw, bars grow and numbers count up. |
 
-All nodes and arrows are visible immediately. Moving dashes and packets show directional flow; independent spinning, pulsing and floating accents run together in a loop. Labels remain fixed. The responsive HTML player starts the loop, supports pause/seek and respects reduced-motion preferences.
+Living diagrams use `loop` playback; dashboards and trends use `once`. Living diagrams can include static supporting panels. Every scene has a motion-free SVG.
 
-[Explore ten living diagrams](docs/examples/README.md#living-diagrams) · [Living agent hub SVG](docs/examples/living-agent-hub/animated.svg) · [Download MP4](docs/examples/living-agent-hub/animation.mp4)
+**Ten building blocks:** `flow`, `network`, `bars`, `donut`, `sparkline`, `counter`, `progress`, `tiles`, `list`, `text`.
 
-## What you can build
+**Living motion:** `flow` (moving dashes), `packet` (travelling impulses), `pulse`, `spin`, `blink`, `float`. Choose semantic vector icons, shapes and motion independently.
 
-- **Bento dashboards:** animated networks, charts, sparklines, counters, progress, cards and lists.
-- **Visual explanations:** stages, relationships and workflows arranged in a flexible grid.
-- **Self-contained output:** static SVG, CSS-animated SVG and interactive HTML with mobile layout.
-- **Reproducible scenes:** declarative JSON input, validation, explicit source hashes and optional GIF / MP4 export.
+[Complete catalog of types and effects](docs/guide.md#types-and-animation-modes)
+
+## Design your own graphic style
+
+Do not limit your infographic to the three preset themes (`aurora`, `dark`, `editorial`). Ask the agent to create a visual identity: blueprint, circuit board, retro technical drawing, botanical illustration, orbital diagram or something of your own.
+
+The scene supports custom hex palettes, SVG background patterns, panel frames, decorative rings and **your own vector pictograms**, composed of SVG circles, ellipses, rectangles, polygons, polylines and Bézier paths. Custom styles use the dark or editorial base. The renderer keeps custom geometry bounded and does not execute arbitrary SVG markup.
+
+[Create custom SVG motifs step by step](.claude/skills/animated-svg-infographics/references/custom-svg.md) · [Blueprint source](.claude/skills/animated-svg-infographics/assets/styles/blueprint.json) · [Botanical source](.claude/skills/animated-svg-infographics/assets/styles/botanical.json) · [Orbital source](.claude/skills/animated-svg-infographics/assets/styles/orbital.json)
 
 ## Install
 
-From the project in which you use your coding agent:
+In the project where you use your coding agent:
 
 ```bash
 npx skills@1.9.0 add dominno/animated-svg-infographics --skill animated-svg-infographics -a claude-code -a codex -a cursor --copy
 ```
 
-The installer requires Node.js 22.20+. Generation requires Python 3.10+ and its standard library. See [installation](.claude/skills/animated-svg-infographics/references/installation.md) for other options.
+Requirements: Node.js 22.20+ for installation; Python 3.10+ for generation. The core renderer uses only Python's standard library. No rendering API key or hosted render service is required.
 
-## Ask your agent
+## Use it
 
-> Create a polished, slowly animated infographic showing a software delivery workflow. Use a bento layout with a network, a chart, a progress indicator and a counter. Use fictional demonstration values, preserve a complete static overview and deliver the editable scene, animated SVG and interactive HTML player.
+Open your coding agent in the project and ask:
 
-The skill guides the agent through authoring, validation, generation and honest verification of the outputs.
+> Use the animated-svg-infographics skill. Create a living infographic showing how a user request travels through an AI orchestrator to specialist agents, a reviewer and shared memory. Keep all components visible from the first frame. Animate directional packets and spinning or pulsing node accents concurrently. Use a 12-second loop. Deliver editable JSON, animated SVG, static SVG and HTML.
 
-## Try it directly
+For a custom design:
+
+> Create a living diagram of a satellite communications system in a bespoke orbital SVG style. Design original vector icons using circles, ellipses and paths; use a midnight-purple palette, an orbital ring and a subtle dotted background. Animate packets along the communication routes. Do not use the default dashboard composition.
+
+For a data story:
+
+> Create a finite animated dashboard using a trend, bar chart, donut and KPI counter. Label fictional values as examples.
+
+[More ready-to-copy prompts](.claude/skills/animated-svg-infographics/references/prompts.md) · [Agent instructions](.claude/skills/animated-svg-infographics/SKILL.md)
+
+## Run without an AI agent
 
 ```bash
 git clone https://github.com/dominno/animated-svg-infographics.git
 cd animated-svg-infographics
-
-python3 .claude/skills/animated-svg-infographics/scripts/asvg.py init --template living-workflow --output scene.json
-python3 .claude/skills/animated-svg-infographics/scripts/asvg.py validate scene.json --json
-python3 .claude/skills/animated-svg-infographics/scripts/asvg.py build scene.json --out infographic
+ASVG=.claude/skills/animated-svg-infographics/scripts/asvg.py
+python3 "$ASVG" init --template living-workflow --output scene.json
+python3 "$ASVG" validate scene.json --json
+python3 "$ASVG" build scene.json --out infographic
 ```
 
-Open `infographic/index.html`. Its output directory contains:
+Open `infographic/index.html`. Edit the source and rebuild to change the scene. Other starting templates: `bento-showcase`, `trend`.
 
-| File | Purpose |
+| Output | Purpose |
 | --- | --- |
-| `animated.svg` | Standalone, script-free SVG animation |
+| `animated.svg` | Portable, script-free CSS animation |
 | `static.svg` | Complete motion-free overview |
-| `index.html` | Responsive HTML player with play/pause and seeking |
-| `scene.json` | Editable infographic source |
-| `manifest.json`, `validation.json` | Artifact hashes and structural-check status |
+| `index.html` | Responsive HTML player with pause, seeking and reduced-motion support |
+| `scene.json` | Editable scene |
+| `manifest.json`, `validation.json` | Artifact hashes and separate verification statuses |
+| GIF / MP4 | Optional local export, with additional dependencies |
 
 ## Explore examples
 
-| Example | Preview | Demonstrates |
-| --- | --- | --- |
-| **Aurora showcase** | [Animation](docs/examples/bento-showcase/animated.svg) · [Player](docs/examples/bento-showcase/index.html) | Particle network and seven independently moving panels |
-| **Animated trends** | [Animation](docs/examples/trend/animated.svg) · [Player](docs/examples/trend/index.html) | Sparkline, bars, progress and counter |
+There are **22 example scenes with ready-to-download MP4 videos**. No workflow run is needed to download them.
 
-[**Explore all 22 examples →**](docs/examples/README.md) — AI agent orchestration, RAG, CI/CD, SaaS growth, cybersecurity, e-commerce, energy, supply chain, product roadmaps and blockchain.
+| Example | Preview |
+| --- | --- |
+| [AI agent control plane](docs/examples/living-agent-hub/) | [SVG](docs/examples/living-agent-hub/animated.svg) · [MP4](docs/examples/living-agent-hub/animation.mp4) |
+| [RAG pipeline](docs/examples/living-rag/) | [SVG](docs/examples/living-rag/animated.svg) · [MP4](docs/examples/living-rag/animation.mp4) |
+| [PDCA feedback loop](docs/examples/living-pdca/) | [SVG](docs/examples/living-pdca/animated.svg) · [MP4](docs/examples/living-pdca/animation.mp4) |
+| [Energy microgrid](docs/examples/living-energy-grid/) | [SVG](docs/examples/living-energy-grid/animated.svg) · [MP4](docs/examples/living-energy-grid/animation.mp4) |
+| [Bento dashboard](docs/examples/bento-showcase/) | [SVG](docs/examples/bento-showcase/animated.svg) · [MP4](docs/examples/bento-showcase/animation.mp4) |
 
-Build the complete offline gallery with `python tools/build_examples.py`, then open `out/examples/index.html`.
+[**Browse the complete gallery →**](docs/examples/README.md)
 
-**Ready-to-use MP4 videos:** all 22 examples include a downloadable `animation.mp4` directly in the repository. No account, workflow run or installation required. See the [video gallery](docs/examples/README.md).
+## Documentation
 
-For more about creating scenes, animations, output formats and optional GIF / MP4 export, read the [user guide](docs/guide.md). The [visual guide](docs/diagrams/README.md) explains the workflow.
+[User guide](docs/guide.md) · [Scene reference](.claude/skills/animated-svg-infographics/references/authoring.md) · [Custom SVG design](.claude/skills/animated-svg-infographics/references/custom-svg.md) · [Prompt cookbook](.claude/skills/animated-svg-infographics/references/prompts.md) · [Installation](.claude/skills/animated-svg-infographics/references/installation.md) · [Output compatibility](.claude/skills/animated-svg-infographics/references/compatibility.md)
 
-## Project information
+[How it works](docs/architecture.md) · [Visual guide](docs/diagrams/README.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Support](SUPPORT.md) · [MIT license](LICENSE)
 
-- [How it works](docs/architecture.md) · [Contributing](CONTRIBUTING.md)
-- [Support](SUPPORT.md) · [Security](SECURITY.md) · [MIT license](LICENSE)
-
-This is an actively developed project. Structural validation does not establish factual accuracy or visual quality in every browser; inspect the resulting graphics before publishing them.
+The renderer uses a bounded scene model, not an arbitrary SVG editor. Validation does not certify source accuracy or visual quality. Inspect the finished scene before publishing.

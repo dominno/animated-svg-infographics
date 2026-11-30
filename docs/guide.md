@@ -1,71 +1,160 @@
 # User guide
 
-Animated SVG Infographics turns an editable JSON **scene** into a responsive HTML player, a self-contained SVG animation and a complete static overview.
+Create an animated vector infographic by describing the message, then choosing a suitable composition, visual identity and motion. The skill and CLI work with one editable JSON scene format. No hosted rendering service is needed.
 
-## Choose an example
+## Quick start with a coding agent
 
-Start with the [Aurora showcase](examples/bento-showcase/) for a colorful multi-panel infographic or the [trend dashboard](examples/trend/) for a compact chart-based composition. Or browse the [complete gallery](examples/README.md) with ten additional use cases. Build all examples using `python tools/build_examples.py` and open `out/examples/index.html`. All example values are fictional.
+1. [Install the skill](../.claude/skills/animated-svg-infographics/references/installation.md).
+2. Open Claude Code, Codex or Cursor in your project and ask it to use `animated-svg-infographics`.
+3. Describe what should be explained, the relationships or source data, the desired style and the output files.
+4. Open the generated `index.html` in a browser. Review the static diagram and motion; ask the agent to adjust the scene and rebuild it.
 
-## Living diagrams / continuous motion
+> Use the animated-svg-infographics skill to explain a CI/CD pipeline. Show source control, build, parallel tests and security checks, deployment and monitoring. Keep every element visible, use moving packets for data transfer and gently pulse the monitoring node. Use editorial colors and a 12-second loop. Deliver animated SVG, static SVG, HTML and editable JSON.
 
-Use `init --template living-workflow` (the default) for process and architecture diagrams. Set `playback: "loop"`, panel type `flow`, and `animations: []`. All labels and arrows stay visible. Node shapes: card, circle, diamond. Node motion: spin, pulse, blink (gentle brightness change), float, none. Edge motion: flow (moving dashes), packet (moving impulse), pulse, none. Built-in vector pictograms use the icon enum. The `cycles` field sets the whole number of cycles per scene duration, with a minimum one-second period. `col` and `row` specify desktop positions; `mobile_col` and `mobile_row` specify a two-column compact diagram. Nodes and edges are typed data, never executable code. Finite reveal tracks remain available in the original templates; they cannot be mixed into a continuous loop.
+You do not need to know JSON or write SVG by hand. The agent should select the template, author the scene, validate, build and inspect the outputs.
 
-The routing engine tries direct and orthogonal routes around unrelated node bounds; change the layout when no route fits. General edge-crossing elimination and arbitrary SVG imports are not supported. Review both layouts visually.
+[Copy more prompts for different compositions and formats](../.claude/skills/animated-svg-infographics/references/prompts.md).
 
-## Create your infographic
+## Types and animation modes
+
+A **template** is a starting scene, a **playback mode** determines how time behaves, a **panel type** determines the visual content, and a **style** determines the visual identity. These are separate choices.
+
+| Template | Playback | When to use |
+| --- | --- | --- |
+| `living-workflow` (default) | `loop` | Living directed diagrams; architecture, parallel work, routing, cycles |
+| `bento-showcase` | `once` | Multiple related visuals; dashboards and staged explanations |
+| `trend` | `once` | A compact data-driven chart explanation |
+
+In a living diagram, all arrows, icons and labels are already present when playback starts. Flow and decorative accents move independently. In finite playback, authored tracks run through a 2–12-second timeline and finish with the complete overview. A loop scene uses at least one moving `flow` panel and no finite tracks. Other panel types may be added as static supporting information. For a completely static deliverable, use `static.svg` from any scene.
+
+### All ten panel types
+
+| Panel type | What it shows | Example use |
+| --- | --- | --- |
+| `flow` | Explicit directed nodes and edges | API architecture, RAG, event streaming, feedback cycles |
+| `network` | Seeded particle clusters and generated links | Illustrative ecosystem, abstract relationships |
+| `bars` | Bar comparison | Sales by product, latency by stage |
+| `donut` | Segments of a whole | Budget or market composition |
+| `sparkline` | Compact ordered numerical series | Growth, traffic, change over time |
+| `counter` | Headline integer, optional suffix and caption | Users, orders, processed jobs |
+| `progress` | A value relative to its maximum | Completion, capacity, goal attainment |
+| `tiles` | Compact labeled cards | Features, categories, building blocks |
+| `list` | Short ordered content as supplied | Milestones, steps, takeaways |
+| `text` | Short explanatory text | Context, caveats, conclusions |
+
+Use `flow` when relationships must be exact. A `network` panel's generated links are illustrative, not evidence of actual topology. Data panels represent supplied values, not invented measurements.
+
+### Living-diagram motion
+
+All motion is local to the node accent or edge overlay, not the label or the whole diagram.
+
+| Effect | Applies to | Appearance |
+| --- | --- | --- |
+| `flow` | Edge | Dashes move in the direction of the arrow |
+| `packet` | Edge | A short impulse travels along a connection |
+| `pulse` | Node / edge | A node ring gently expands and dims, or an edge overlay changes brightness |
+| `spin` | Node | Decorative ring rotates |
+| `blink` | Node | Gentle periodic change in opacity |
+| `float` | Node | Decorative ring moves slightly up and down |
+| `none` | Node / edge | Element remains still |
+
+`cycles` sets the number of cycles per scene duration. For a 12-second scene, 4 cycles means a 3-second period. Keep each period at least one second. Motion can have different periods and automatically offset phases; elements move concurrently.
+
+Choose shapes `card`, `circle` or `diamond`, and one of the 17 built-in vector icons or your own motif. See the [complete icon and scene reference](../.claude/skills/animated-svg-infographics/references/authoring.md#living-flow-panels).
+
+### Finite animation effects
+
+These go in the scene's `animations` array with a panel ID target, effect, start time and duration.
+
+| Effect | Compatible panels |
+| --- | --- |
+| `fade`, `rise`, `pulse` | Any non-flow panel in finite playback |
+| `stagger` | `network`, `tiles` |
+| `draw` | `network`, `sparkline` |
+| `grow` | `bars`, `donut`, `progress` |
+| `count-up` | `counter` |
+
+Finite tracks can overlap when they animate distinct properties. Do not combine finite tracks with loop playback. The two uses of `pulse` are distinct: a finite panel track versus a continuous local node or edge effect.
+
+## Visual style and custom SVG motifs
+
+Three presets are available: `aurora` (vivid dark gradients), `dark` (subdued dark colors), and `editorial` (light muted colors).
+
+For a custom design, choose `dark` or `editorial` and supply the optional `style` object: hex color palette, background pattern, frame and ring treatment. For a custom pictogram replace the built-in node `icon` with `motif`, a list of typed SVG primitives. The renderer converts that geometry into SVG; it does not accept arbitrary markup. Pictograms remain static while their decorative rings move.
+
+The style examples are complete, editable scenes: [Blueprint](../.claude/skills/animated-svg-infographics/assets/styles/blueprint.json), [Botanical](../.claude/skills/animated-svg-infographics/assets/styles/botanical.json), [Orbital](../.claude/skills/animated-svg-infographics/assets/styles/orbital.json).
+
+**[Custom SVG design tutorial](../.claude/skills/animated-svg-infographics/references/custom-svg.md)** — how to define a palette, design your own vector geometry, convert an SVG path into typed coordinates, and extend the trusted renderer for more advanced artwork.
+
+For workflows, choose a chain, branching pipeline, fan-out, hub-and-spoke or feedback cycle. These are composition choices, not separate renderer types or CLI templates. Use the mobile grid explicitly to keep the graph readable on narrow screens. Do not simply recolor an unsuitable layout.
+
+## CLI quick start
+
+From a repository clone:
 
 ```bash
-python3 .claude/skills/animated-svg-infographics/scripts/asvg.py init --template living-workflow --output scene.json
-python3 .claude/skills/animated-svg-infographics/scripts/asvg.py validate scene.json --json
-python3 .claude/skills/animated-svg-infographics/scripts/asvg.py build scene.json --out output
+ASVG=.claude/skills/animated-svg-infographics/scripts/asvg.py
+python3 "$ASVG" doctor --json
+python3 "$ASVG" init --template living-workflow --output scene.json
+python3 "$ASVG" validate scene.json --json
+python3 "$ASVG" build scene.json --out output
 ```
 
-Edit `scene.json` to adjust the title, panels, layout, values, colors and animation times. The editor [JSON Schema](../.claude/skills/animated-svg-infographics/assets/scene.schema.json) helps with field completion; the CLI validator is authoritative. The internal `version` field identifies the input format — you do not need to choose between different scene engines.
+For an installed skill, use its actual `scripts/asvg.py` path. `init` without `--template` uses `living-workflow`. Use `bento-showcase` or `trend` to start a finite scene. The full contract is in the [scene reference](../.claude/skills/animated-svg-infographics/references/authoring.md), with an [editor JSON schema](../.claude/skills/animated-svg-infographics/assets/scene.schema.json). The CLI validator is authoritative.
 
-The layout supports up to 12 bounded panels, with a separate mobile arrangement. Supported panels are `network`, `bars`, `donut`, `counter`, `progress`, `tiles`, `list`, `text` and `sparkline`. Motion effects include `fade`, `rise`, `pulse`, `stagger`, `draw`, `grow` and `count-up`. The timeline is finite (2–12 seconds); effects can overlap when they animate different properties.
+To rebuild an existing managed output after editing its source:
 
-Themes: `aurora` (high-contrast colorful), `editorial` and `dark`. Always preserve the meaning of labels and numbers. Generated graphics do not retrieve or verify their underlying facts.
+```bash
+python3 "$ASVG" validate scene.json --json
+python3 "$ASVG" build scene.json --out output --force
+```
 
-## Preview and share
+Use a new output directory by default. Keep the source JSON outside the generated bundle. Do not hand-edit generated SVG or HTML if you need to rebuild or export it.
 
-Open `output/index.html` for play/pause, seeking, accessible panel descriptions and the responsive layout. Use `output/animated.svg` where CSS SVG animations are supported, and `output/static.svg` as a complete motion-free fallback. Reduced-motion preferences preserve the overview.
+## Preview and verify
 
-Use a new output directory by default. To intentionally rebuild a recognized bundle, add `--force`.
+- Open `output/index.html`: living scenes start looping unless reduced motion is enabled; finite scenes have play controls. Both support pause, seeking and the complete overview.
+- Use `output/animated.svg` where CSS SVG animations are supported, and `output/static.svg` as a motion-free fallback.
+- Verify labels, values, arrow directions, contrast, desktop and narrow-screen composition, and several moments in the animation.
 
-## Inspect with Chromium (optional)
+Optional Chromium inspection:
 
 ```bash
 python3 -m pip install playwright
 python3 -m playwright install chromium
-python3 .claude/skills/animated-svg-infographics/scripts/asvg.py inspect output/index.html --out qa
+python3 "$ASVG" inspect output/index.html --out qa
 ```
 
-The inspector samples desktop/mobile states, checks element inventories and captures frames. A build records browser and visual review as `not_run` until those checks actually happen. Open and inspect the captured frames; a successful browser run is not automatic human visual approval.
+The inspector samples desktop/mobile states, checks element inventories and motion, and captures frames. It does not replace factual or human visual review. Build reports mark browser and visual review `not_run`; inspect the separate browser report and images for actual results.
 
 ## Export GIF (optional)
+
+Install Playwright, Chromium and Pillow:
 
 ```bash
 python3 -m pip install playwright Pillow
 python3 -m playwright install chromium
-python3 .claude/skills/animated-svg-infographics/scripts/asvg.py export output/index.html --format gif --out infographic.gif --fps 12 --width 960
+python3 "$ASVG" export output/index.html --format gif --out infographic.gif --fps 16 --width 720 --hold 0
 ```
 
-GIF conversion accepts a complete, unmodified generated bundle containing `index.html`, `scene.json` and `manifest.json`. It verifies their identities and regenerates the player before executing code in Chromium. The exported GIF is a sampled preview; inspect the finished result and choose a suitable width/FPS for the publishing destination.
+This recipe is for a living diagram. The GIF defaults are 12 FPS, width up to 960 pixels and a 0.8-second final hold. For finite reveals, a final hold is useful. GIF has a limited palette; inspect the actual exported file.
 
 ## Export MP4 (optional)
 
-Install Playwright, Chromium and FFmpeg (`ffmpeg` and `ffprobe` on PATH, for example `brew install ffmpeg` on macOS).
+Install Playwright and Chromium as above, plus FFmpeg with `ffmpeg` and `ffprobe` on PATH (for example `brew install ffmpeg` on macOS).
 
 ```bash
-python -m pip install playwright
-python -m playwright install chromium
-python .claude/skills/animated-svg-infographics/scripts/asvg.py export output/index.html --format mp4 --out infographic.mp4
+python3 "$ASVG" export output/index.html --format mp4 --out infographic.mp4 --fps 30 --width 1280 --hold 0
 ```
 
-Defaults: H.264, 30 FPS, up to 1280 pixels wide, yuv420p, fast start, no audio, and a one-second final hold. Full-color frames are sampled from the trusted player directly, without conversion through GIF. The exporter checks the stream with ffprobe. Use `--fps`, `--width`, `--hold` and `--force` to customize. Inspect the result visually before publication.
+This records a living loop with no final hold. A 12-second scene at 30 FPS produces 360 frames; the viewer or social platform controls whether MP4 repeats. For finite scenes, omit `--hold 0` to use the default one-second final hold. MP4 defaults: H.264, 30 FPS, width up to 1280 pixels, yuv420p, fast start, no audio. The exporter checks encoded stream metadata using ffprobe.
 
-## Limits
+Both exporters accept an intact generated bundle only. They verify the HTML, scene and manifest and reproduce the expected player before running Chromium. They are local, optional operations. Do not deploy a public rendering endpoint to use the skill.
 
-Infographics are locally rendered and self-contained. Arbitrary SVG code, downloaded fonts/logos, external script injection, and narration are not supported. Data validation does not independently confirm the truth of source material. For implementation details, see [how it works](architecture.md).
+## Examples and limits
 
-For looping MP4 use `--hold 0` with a whole number of frames per cycle (12 seconds at 30 FPS = 360 frames). MP4 repeat playback is controlled by the viewing application.
+Browse the [22 examples and downloadable MP4s](examples/README.md). From a clone, build the complete local gallery with `python3 tools/build_examples.py` and open `out/examples/index.html`. The three additional custom-style sources are in the installed skill's assets.
+
+The renderer supports bounded grids, a maximum of 12 panels, 2–12 nodes and 1–24 edges per flow panel, and a 2–12-second scene duration. Grid and text-fit constraints can reduce practical capacity. Routing avoids unrelated node bounds but does not guarantee no edge crossings. It is not a general graph editor or an arbitrary SVG import/animation tool. External images, raw SVG/CSS/JavaScript inputs, narration and live-data fetching are not supported. Motion illustrates the supplied meaning; it is not a simulation of real traffic.
+
+[Scene reference](../.claude/skills/animated-svg-infographics/references/authoring.md) · [How it works](architecture.md) · [Visual guide](diagrams/README.md)

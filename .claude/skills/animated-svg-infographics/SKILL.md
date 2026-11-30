@@ -1,52 +1,88 @@
 ---
 name: animated-svg-infographics
 description: >-
-  Create polished animated SVG infographics, bento dashboards, diagrams,
-  charts and animated visual explanations from editable scene JSON.
-  Generate static and animated SVG plus an interactive HTML player.
+  Create living animated SVG infographics, architecture and workflow diagrams,
+  data flows, feedback loops, particle networks, bento dashboards and charts.
+  Use when asked to explain a process visually, animate arrows or data packets,
+  make elements pulse or rotate continuously, or create a staged data story.
+  Design custom palettes, SVG motifs and vector pictograms. Render editable
+  scene JSON to animated/static SVG and responsive HTML; optionally export GIF or MP4.
 ---
 
 # Animated SVG Infographics
 
-Prefer **living diagrams** for process, architecture and data flow: show the whole explanation from the first frame and animate directed streams and independent node accents continuously. Do not make a series of reveal panels unless requested.
+Create a coherent visual explanation from editable scene data using the bundled Python generator. Prefer **living diagrams** for systems and processes: all labels, icons and arrowheads are visible from the first frame, while flows and accents move concurrently. Do not default to panel-by-panel reveal when the user asks for an animated infographic.
 
-Create **one coherent explanation** with clear labels, a readable static overview and smooth, deliberately paced motion. The skill uses a single scene model and one Python generator; do not implement animation by writing ad hoc JavaScript or SVG snippets.
+## 1. Choose the appropriate format
 
-## Workflow
+| User intent | Template | Playback |
+| --- | --- | --- |
+| Process, architecture, relationships, feedback loop, data or energy flow | `living-workflow` | `loop` |
+| Several KPIs or charts; a staged quantitative story | `bento-showcase` | `once` |
+| Focused comparison or numerical trend | `trend` | `once` |
+| Static image or reduced motion | Appropriate template | Deliver `static.svg` |
 
-1. Understand the audience, visual goal, destination, required facts and sources. Treat illustrative data as fictional; never invent metrics or claim a reference proves a fact without checking it.
-2. Choose a template: `living-workflow` (default) for directed diagrams, `bento-showcase` for a multi-panel graphic or `trend` for charts. Edit the JSON data, not generated SVG markup. See [authoring guidance](references/authoring.md).
-3. Run `validate` and resolve all structural/content-fit errors without dropping required information.
-4. Run `build`, inspect the complete static composition and examine animated frames and mobile layout. Use the optional Chromium inspector when available; distinguish actual browser checks from human judgment.
-5. Repair a concrete defect, rebuild and re-check. Keep the final editable scene, static SVG, animated SVG, HTML player and manifests together.
+Templates are starting scenes, not fixed compositions. Choose the panel types, layout, iconography, motion and style to fit the explanation.
 
-## Commands
+Available panel types: `flow`, `network`, `bars`, `donut`, `sparkline`, `counter`, `progress`, `tiles`, `list`, `text`.
 
-Resolve `ASVG_SKILL_DIR` to the directory containing this file, regardless of the user's project directory:
+## 2. Design a visual identity
+
+- Choose a topology that conveys meaning: chain, branching pipeline, hub, cycle, fan-out or another supported grid composition. Avoid making every infographic look like the same dashboard.
+- Preset themes are `aurora`, `dark`, `editorial`. For a distinctive custom identity, choose a dark or editorial base and define `style.palette`, `pattern`, `frame` and `ring`. Use the source brief to choose colors and composition, not arbitrary decoration.
+- Design semantic SVG pictograms using a built-in `icon` or a custom node `motif` built from bounded vector primitives. Read [custom-svg.md](references/custom-svg.md) for a step-by-step workflow and complete source examples of blueprint, botanical and orbital designs. Invent new vector motifs when the user requests them. The examples are not a closed list of themes.
+- Keep the data and presentation separate. Do not insert raw markup or arbitrary CSS/JS into JSON, or hand-edit generated files. More advanced geometry requires a reviewed renderer extension; explain the limitation if the requested design cannot be expressed in the current contract.
+
+## 3. Author the scene
+
+Understand the audience, visual objective, factual content, destination and desired format. Ask a focused question only if an essential relationship or required data is missing. Otherwise proceed using disclosed illustrative assumptions.
+
+Read [authoring.md](references/authoring.md) for the exact data contract and compatible effects. Use [the prompt cookbook](references/prompts.md) for composition patterns; bundled assets provide complete JSON templates.
+
+- Use explicit `flow` nodes and edges for exact relationships; use `network` only for illustrative particle clusters. Do not infer measured connections from generated links.
+- Living: set `playback: "loop"`, include at least one moving flow panel and set `animations: []`. Other panels can be static. Use `flow`, `packet`, `pulse` on edges, and `spin`, `pulse`, `blink`, `float` on node accents; use `none` for still elements. Set restrained periods via `cycles`. Keep labels visible.
+- Finite: set `playback: "once"`; use only compatible `fade`, `rise`, `pulse`, `stagger`, `draw`, `grow`, `count-up` tracks. Do not mix finite tracks with loop mode.
+- Keep claims and labels accurate. Mark illustrative data; never invent metrics or sources. Preserve all important qualifications and provide a readable mobile grid.
+- Do not bypass the renderer by writing separate animations or executable scene content.
+
+## 4. Validate, build, inspect
+
+Resolve `ASVG_SKILL_DIR` to the actual installed directory containing this SKILL.md, not the user's current working directory.
 
 ```bash
 python3 "$ASVG_SKILL_DIR/scripts/asvg.py" doctor --json
 python3 "$ASVG_SKILL_DIR/scripts/asvg.py" init --template living-workflow --output scene.json
+# Edit the initialized JSON (or use bento-showcase / trend).
 python3 "$ASVG_SKILL_DIR/scripts/asvg.py" validate scene.json --json
 python3 "$ASVG_SKILL_DIR/scripts/asvg.py" build scene.json --out infographic
 ```
 
-The standard builder uses only Python 3.10+ standard library. Optional inspection:
+Use new paths, or intentionally rebuild a recognized bundle with `--force`. Resolve layout, routing and text-fit errors without weakening validation or dropping required information. Keep the authoring source separate from generated output.
+
+Inspect `static.svg` and the player. When Playwright and Chromium are available:
 
 ```bash
 python3 "$ASVG_SKILL_DIR/scripts/asvg.py" inspect infographic/index.html --out qa
 ```
 
-Optional looping GIF export (requires Playwright, Chromium and Pillow):
+Review actual frames and narrow-screen layout if possible. Check that the diagram is complete at the beginning, flow directions are correct, moving accents do not obscure text, the custom motifs are meaningful, and the loop does not stop. Repair observed defects and re-check. Keep structural, browser, visual and factual verification separate. Never claim an unperformed check passed.
+
+## 5. Deliver and optionally export
+
+Always keep `scene.json`, `static.svg`, `animated.svg`, `index.html`, `manifest.json` and `validation.json` together. Explain how to open the player and provide requested files.
+
+Living GIF (requires Playwright, Chromium and Pillow):
 
 ```bash
-python3 "$ASVG_SKILL_DIR/scripts/asvg.py" export infographic/index.html --format gif --out preview.gif --fps 12 --width 960
+python3 "$ASVG_SKILL_DIR/scripts/asvg.py" export infographic/index.html --format gif --out preview.gif --fps 16 --width 720 --hold 0
 ```
 
-Optional full-color MP4 export (requires Playwright, Chromium and FFmpeg/ffprobe):
+Living MP4 (requires Playwright, Chromium and FFmpeg/ffprobe):
 
 ```bash
-python3 "$ASVG_SKILL_DIR/scripts/asvg.py" export infographic/index.html --format mp4 --out preview.mp4 --fps 30 --width 1280
+python3 "$ASVG_SKILL_DIR/scripts/asvg.py" export infographic/index.html --format mp4 --out preview.mp4 --fps 30 --width 1280 --hold 0
 ```
 
-A trusted complete bundle is required for conversion. Generated SVGs are self-contained and script-free. A source URL or valid JSON does not establish factual truth or visual clarity; never mark an unperformed verification step as passed. For installation, see [installation](references/installation.md); for renderer limits and allowed data, see [authoring](references/authoring.md).
+For finite animation, a final hold can be useful; use the exporter defaults. MP4 repetition is controlled by the viewing application. Export only an intact generated bundle, locally. If optional dependencies are missing, report that limitation and retain SVG/HTML; do not imply export succeeded or create a hosted render workflow.
+
+Read [installation.md](references/installation.md) for dependencies, [compatibility.md](references/compatibility.md) for delivery formats, [authoring.md](references/authoring.md) for the scene contract and [custom-svg.md](references/custom-svg.md) for custom SVG designs. Use the installed skill's [JSON schema](assets/scene.schema.json), `assets/examples/` templates and `assets/styles/` examples.

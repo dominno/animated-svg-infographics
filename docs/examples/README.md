@@ -1,6 +1,6 @@
 # Animated infographic gallery
 
-Twenty-two reproducible examples for the same scene model and generator. The ten additional examples cover different use cases, themes, bento layouts, and paced 12-second timelines. All numerical values are fictional; network clusters are conceptual rather than measured topology.
+Twenty-two reproducible gallery examples with downloadable MP4s: ten living flow diagrams and twelve finite chart/reveal scenes. All numerical values are fictional; network clusters are conceptual rather than measured topology.
 
 ## Living diagrams
 
@@ -39,6 +39,12 @@ All elements are present from the first frame, with continuous directional strea
 | [Product roadmap / from idea to release](product-roadmap/) | Product strategy and project planning | aurora | 6 | [MP4](product-roadmap/animation.mp4) |
 | [Blockchain / transaction lifecycle](blockchain-network/) | Blockchain network concepts | aurora | 6 | [MP4](blockchain-network/animation.mp4) |
 
+## Custom style source examples
+
+In addition to the video gallery, the installed skill includes three original design sources: [Blueprint](../../.claude/skills/animated-svg-infographics/assets/styles/blueprint.json), [Botanical](../../.claude/skills/animated-svg-infographics/assets/styles/botanical.json) and [Orbital](../../.claude/skills/animated-svg-infographics/assets/styles/orbital.json). These are editable JSON recipes for custom SVG geometry and style, not additional ready-made videos.
+
+[Design your own SVG motif](../../.claude/skills/animated-svg-infographics/references/custom-svg.md).
+
 ## Build and preview all examples
 
 From the repository root, with Python 3.10+:
@@ -47,7 +53,7 @@ From the repository root, with Python 3.10+:
 python tools/build_examples.py
 ```
 
-Open `out/examples/index.html`. Each example has its own responsive HTML player, animated SVG, static SVG, editable scene, manifest and structural validation report. Use `--force` to rebuild recognized output bundles, or `--out PATH` for a new destination. The source scenes stay untouched. Generation uses the skill's existing CLI, without network access or API keys. The new source scenes are tracked in Git; generated previews can be built locally or downloaded from the CI artifact when available.
+Open `out/examples/index.html`. Each example has its own responsive HTML player, animated SVG, static SVG, editable scene, manifest and structural validation report. Use `--force` to rebuild recognized output bundles, or `--out PATH` for a new destination. The source scenes stay untouched. Generation uses the skill's existing CLI, without network access or API keys. The source scenes and MP4s are tracked in Git; the local gallery builder creates SVG/HTML for every gallery scene.
 
 ## MP4 videos
 
