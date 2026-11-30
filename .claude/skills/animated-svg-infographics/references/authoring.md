@@ -111,6 +111,10 @@ Save this as a source file such as `source.json`:
 
 The renderer tries direct and orthogonal routes around unrelated node bounds. It rejects layouts when no clear route fits. Node shapes affect decoration; labels and routing use bounded grid geometry. Edge crossings are possible. Free positions outside the grid, arbitrary SVG imports and cross-panel links are not supported. Use fewer nodes or larger panels where needed.
 
+## Layout export
+
+`asvg.py layout scene.json --json` validates the scene and prints, as sorted-key JSON, the canvas size and panel boxes for the `wide` and `compact` layouts. For each `flow` panel it adds `nodes` (`id`, `label`, top-left `x`/`y`, `width`, `height`, centre `cx`/`cy`, `shape`, `accent`, `icon` or `motif: true`) and `edges` (`from`, `to`, routed `points` as `[x, y]`, `arrow_end`, `motion`). The numbers come from the same geometry functions the renderer uses; flow coordinates are panel-local, panel boxes are canvas coordinates. Output is deterministic; an invalid scene exits with code 2 and the validator message on stderr.
+
 ## Custom graphics and style
 
 For original visual designs see [custom-svg.md](custom-svg.md). A scene-wide `style` controls custom palette, background pattern, frame and ring; individual flow nodes can define their own pictogram using typed SVG primitives in `motif`. The skill has three complete illustrative design sources in [assets/styles](../assets/styles/). Custom colors and motifs are validated before rendering. Do not embed raw SVG markup in the scene.

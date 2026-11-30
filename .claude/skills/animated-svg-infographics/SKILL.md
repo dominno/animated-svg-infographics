@@ -54,6 +54,7 @@ python3 "$ASVG_SKILL_DIR/scripts/asvg.py" doctor --json
 python3 "$ASVG_SKILL_DIR/scripts/asvg.py" init --template living-workflow --output scene.json
 # Edit the initialized JSON (or use bento-showcase / trend).
 python3 "$ASVG_SKILL_DIR/scripts/asvg.py" validate scene.json --json
+python3 "$ASVG_SKILL_DIR/scripts/asvg.py" layout scene.json --json   # optional: node, edge and panel geometry as JSON
 python3 "$ASVG_SKILL_DIR/scripts/asvg.py" build scene.json --out infographic
 ```
 

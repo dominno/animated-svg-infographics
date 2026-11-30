@@ -10,6 +10,7 @@ from ..core.scene import SceneError, parse_scene, layout_scene
 from ..adapters.filesystem import FileArtifactStore
 from ..adapters.svg import SvgRenderer, HtmlRenderer
 from ..application.build import build_bundle
+from ..application.layout import export_layout
 
 SKILL_DIR = Path(__file__).resolve().parents[3]
 MAX_INPUT_BYTES = 1_000_000
@@ -51,6 +52,9 @@ def parser():
     validate = commands.add_parser("validate", help="Validate a scene and responsive composition")
     validate.add_argument("scene", type=Path)
     validate.add_argument("--json", action="store_true")
+    layout = commands.add_parser("layout", help="Print node/edge/panel geometry of a scene as JSON")
+    layout.add_argument("scene", type=Path)
+    layout.add_argument("--json", action="store_true", help="Accepted for symmetry; output is always JSON")
     build = commands.add_parser("build", help="Build SVG, HTML, and manifest artifacts")
     build.add_argument("scene", type=Path)
     build.add_argument("--out", type=Path, required=True)
@@ -96,6 +100,8 @@ def main(argv=None):
                       "browser": "not_run", "visual_review": "not_run", "factual_support": "not_verified"}
             print(_json(report) if args.json else
                   f"PASS: {len(scene.panels)} panels, {len(scene.animations)} effects; browser and factual review not run")
+        elif args.command == "layout":
+            print(_json(export_layout(load_json(args.scene))))
         elif args.command == "build":
             result = build_bundle(load_json(args.scene), args.out,
                                   {"static.svg": SvgRenderer(False),
