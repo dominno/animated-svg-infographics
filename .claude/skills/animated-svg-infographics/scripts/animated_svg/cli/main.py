@@ -1,4 +1,4 @@
-"""Single-scene CLI: one validator, one builder, optional browser/GIF adapters."""
+"""Single-scene CLI: one validator, one builder, optional browser/media adapters."""
 import argparse
 import importlib.util
 import json
@@ -58,13 +58,13 @@ def parser():
     inspect = commands.add_parser("inspect", help="Optional Chromium validation")
     inspect.add_argument("html", type=Path)
     inspect.add_argument("--out", type=Path, required=True)
-    export = commands.add_parser("export", help="Optional trusted HTML-to-GIF export")
+    export = commands.add_parser("export", help="Optional trusted HTML-to-GIF or MP4 export")
     export.add_argument("html", type=Path)
-    export.add_argument("--format", choices=("gif",), default="gif")
+    export.add_argument("--format", choices=("gif", "mp4"), default="gif")
     export.add_argument("--out", type=Path, required=True)
-    export.add_argument("--fps", type=int, default=12)
-    export.add_argument("--width", type=int, default=960)
-    export.add_argument("--hold", type=float, default=.8)
+    export.add_argument("--fps", type=int, help="Defaults: GIF 12, MP4 30")
+    export.add_argument("--width", type=int, help="Defaults: GIF 960, MP4 1280")
+    export.add_argument("--hold", type=float, help="Final hold (GIF .8, MP4 1)")
     export.add_argument("--force", action="store_true")
     doctor = commands.add_parser("doctor", help="Report environment without installing dependencies")
     doctor.add_argument("--json", action="store_true")
@@ -111,10 +111,17 @@ def main(argv=None):
             print(_json(report))
             return {"passed": 0, "failed": 2, "not_run": 3}[report["status"]]
         elif args.command == "export":
-            from ..adapters.gif_export import export_gif
-            print(_json(export_gif(args.html, args.out, fps=args.fps,
-                                   hold_seconds=args.hold, overwrite=args.force,
-                                   max_width=args.width)))
+            if args.format == "mp4":
+                from ..adapters.mp4_export import export_mp4 as export_media
+                defaults = (30, 1280, 1.0)
+            else:
+                from ..adapters.gif_export import export_gif as export_media
+                defaults = (12, 960, .8)
+            fps = defaults[0] if args.fps is None else args.fps
+            width = defaults[1] if args.width is None else args.width
+            hold = defaults[2] if args.hold is None else args.hold
+            print(_json(export_media(args.html, args.out, fps=fps, hold_seconds=hold,
+                                     overwrite=args.force, max_width=width)))
         elif args.command == "doctor":
             report = {"version": __version__, "python": sys.version.split()[0],
                       "core": "available", "runtime_dependencies": "Python standard library only",

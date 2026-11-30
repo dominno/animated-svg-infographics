@@ -13,7 +13,7 @@ Create polished, **animated vector infographics** with Claude Code, Codex or Cur
 - **Bento dashboards:** animated networks, charts, sparklines, counters, progress, cards and lists.
 - **Visual explanations:** stages, relationships and workflows arranged in a flexible grid.
 - **Self-contained output:** static SVG, CSS-animated SVG and interactive HTML with mobile layout.
-- **Reproducible scenes:** declarative JSON input, validation, explicit source hashes and optional GIF export.
+- **Reproducible scenes:** declarative JSON input, validation, explicit source hashes and optional GIF / MP4 export.
 
 ## Install
 
@@ -62,6 +62,8 @@ Open `infographic/index.html`. Its output directory contains:
 [**Explore all 12 examples →**](docs/examples/README.md) — AI agent orchestration, RAG, CI/CD, SaaS growth, cybersecurity, e-commerce, energy, supply chain, product roadmaps and blockchain.
 
 Build the complete offline gallery with `python tools/build_examples.py`, then open `out/examples/index.html`.
+
+[**Download MP4 videos from GitHub Actions**](https://github.com/dominno/animated-svg-infographics/actions/workflows/export-mp4.yml) — select a successful run and download an example artifact.
 
 For more about creating scenes, animations, output formats and optional GIF export, read the [user guide](docs/guide.md). The [visual guide](docs/diagrams/README.md) explains the workflow.
 

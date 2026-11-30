@@ -32,6 +32,12 @@ python tools/build_examples.py
 
 Open `out/examples/index.html`. Each example has its own responsive HTML player, animated SVG, static SVG, editable scene, manifest and structural validation report. Use `--force` to rebuild recognized output bundles, or `--out PATH` for a new destination. The source scenes stay untouched. Generation uses the skill's existing CLI, without network access or API keys. The new source scenes are tracked in Git; generated previews can be built locally or downloaded from the CI artifact when available.
 
+## MP4 videos
+
+[Download example videos from GitHub Actions](https://github.com/dominno/animated-svg-infographics/actions/workflows/export-mp4.yml). Open a successful run and select the desired `mp4-<example>` artifact. Each contains the MP4 and an encoding report. Artifacts expire after 90 days; videos are generated rather than committed to Git.
+
+For local export, build the gallery first and follow the [MP4 instructions](../guide.md#export-mp4-optional).
+
 ## Optional browser inspection
 
 ```bash

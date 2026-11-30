@@ -41,4 +41,10 @@ Optional looping GIF export (requires Playwright, Chromium and Pillow):
 python3 "$ASVG_SKILL_DIR/scripts/asvg.py" export infographic/index.html --format gif --out preview.gif --fps 12 --width 960
 ```
 
+Optional full-color MP4 export (requires Playwright, Chromium and FFmpeg/ffprobe):
+
+```bash
+python3 "$ASVG_SKILL_DIR/scripts/asvg.py" export infographic/index.html --format mp4 --out preview.mp4 --fps 30 --width 1280
+```
+
 A trusted complete bundle is required for conversion. Generated SVGs are self-contained and script-free. A source URL or valid JSON does not establish factual truth or visual clarity; never mark an unperformed verification step as passed. For installation, see [installation](references/installation.md); for renderer limits and allowed data, see [authoring](references/authoring.md).

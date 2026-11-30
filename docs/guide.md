@@ -46,6 +46,18 @@ python3 .claude/skills/animated-svg-infographics/scripts/asvg.py export output/i
 
 GIF conversion accepts a complete, unmodified generated bundle containing `index.html`, `scene.json` and `manifest.json`. It verifies their identities and regenerates the player before executing code in Chromium. The exported GIF is a sampled preview; inspect the finished result and choose a suitable width/FPS for the publishing destination.
 
+## Export MP4 (optional)
+
+Install Playwright, Chromium and FFmpeg (`ffmpeg` and `ffprobe` on PATH, for example `brew install ffmpeg` on macOS).
+
+```bash
+python -m pip install playwright
+python -m playwright install chromium
+python .claude/skills/animated-svg-infographics/scripts/asvg.py export output/index.html --format mp4 --out infographic.mp4
+```
+
+Defaults: H.264, 30 FPS, up to 1280 pixels wide, yuv420p, fast start, no audio, and a one-second final hold. Full-color frames are sampled from the trusted player directly, without conversion through GIF. The exporter checks the stream with ffprobe. Use `--fps`, `--width`, `--hold` and `--force` to customize. Inspect the result visually before publication.
+
 ## Limits
 
-Infographics are locally rendered and self-contained. Arbitrary SVG code, downloaded fonts/logos, external script injection, narration and MP4 production are not supported. Data validation does not independently confirm the truth of source material. For implementation details, see [how it works](architecture.md).
+Infographics are locally rendered and self-contained. Arbitrary SVG code, downloaded fonts/logos, external script injection, and narration are not supported. Data validation does not independently confirm the truth of source material. For implementation details, see [how it works](architecture.md).
