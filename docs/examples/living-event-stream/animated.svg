@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="bento-root" class="asvg-bento-svg" data-asvg-scene="bento" lang="en" xml:lang="en" role="img" aria-labelledby="bento-title bento-desc" width="1440" height="808" viewBox="0 0 1440 808">
+<title id="bento-title">Event streaming / fan-out</title>
+<desc id="bento-desc">One broker distributes messages to independent consumers. Motion does not represent live rates.</desc>
+<style>#bento-root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+#bento-root text{font-family:inherit}
+#bento-root .scene-link{fill:none;stroke-width:0.7;opacity:0.6}
+@keyframes bento-fade{from{opacity:0}to{opacity:1}}
+@keyframes bento-rise{from{opacity:0;transform:translateY(17px)}to{opacity:1;transform:translateY(0)}}
+@keyframes bento-pulse{0%,100%{opacity:1}50%{opacity:.45}}
+@keyframes bento-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes bento-grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes bento-growx{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes bento-countframe{0%{opacity:0}.1%{opacity:1}99.9%{opacity:1}100%{opacity:0}}
+@keyframes bento-counterfinal{from{opacity:0}to{opacity:1}}
+#bento-root .scene-grow{transform-box:fill-box;transform-origin:center bottom}
+#bento-root .scene-grow-x{transform-box:fill-box;transform-origin:left center}
+@keyframes bento-system-stream{from{stroke-dashoffset:0}to{stroke-dashoffset:-96}}
+@keyframes bento-system-packet{from{stroke-dashoffset:0}to{stroke-dashoffset:-100}}
+@keyframes bento-system-spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes bento-system-pulse{0%,100%{opacity:.85;transform:scale(1)}50%{opacity:.45;transform:scale(1.18)}}
+@keyframes bento-system-blink{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes bento-system-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes bento-system-edgepulse{0%,100%{opacity:.95}50%{opacity:.4}}
+#bento-system-edge-0{animation:bento-system-packet 3.000000000s -0.000000000s infinite linear}
+#bento-system-edge-1{animation:bento-system-packet 2.000000000s -0.400000000s infinite linear}
+#bento-system-edge-2{animation:bento-system-packet 4.000000000s -1.600000000s infinite linear}
+#bento-system-edge-3{animation:bento-system-stream 3.000000000s -1.800000000s infinite linear}
+#bento-system-node-apps-mark{transform-box:fill-box;transform-origin:center;animation:bento-system-pulse 4.000000000s -0.000000000s infinite ease-in-out}
+#bento-system-node-broker-mark{transform-box:fill-box;transform-origin:center;animation:bento-system-spin 3.000000000s -0.750000000s infinite linear}
+#bento-system-node-analytics-mark{transform-box:fill-box;transform-origin:center;animation:bento-system-spin 6.000000000s -3.000000000s infinite linear}
+#bento-system-node-notify-mark{transform-box:fill-box;transform-origin:center;animation:bento-system-float 4.000000000s -3.000000000s infinite ease-in-out}
+#bento-system-node-storage-mark{transform-box:fill-box;transform-origin:center;animation:bento-system-blink 4.000000000s -0.000000000s infinite ease-in-out}
+@media(prefers-reduced-motion:reduce){#bento-root *{animation:none!important} #bento-root .scene-counter-frame{opacity:0!important}}</style>
+<rect width="1440" height="808" fill="#121722"/>
+<text font-size="38" font-weight="800" fill="#f6f1e8"><tspan x="26" y="47">Event streaming / fan-out</tspan></text>
+<text font-size="17" font-weight="400" fill="#bbc4cd"><tspan x="26" y="79">One broker distributes messages to independent consumers. Motion does not represent live rates.</tspan></text>
+<text x="1422" y="25" text-anchor="end" font-size="11" fill="#bbc4cd">ANIMATED INFOGRAPHIC</text>
+<g transform="translate(26 130)"><g id="bento-system" class="scene-panel" data-panel-id="system" data-panel-type="flow">
+<rect x="0.75" y="0.75" width="1386.5" height="606.5" rx="13" fill="#202735" stroke="#d6dde4" stroke-width="1.6"/>
+<rect x="0" y="0" width="1388" height="4" rx="2" fill="#9ec9ad"/>
+<text font-size="15" font-weight="750" fill="#f6f1e8"><tspan x="16" y="29">System overview / live motion</tspan></text>
+<path d="M13 44 H1375" stroke="#445160" stroke-width="1"/>
+<g data-flow-edge="apps:broker"><path d="M358 330 L576 330" fill="none" stroke="#fba47c" stroke-width="2.2" stroke-opacity=".55" stroke-linejoin="round"/><polygon points="576,330 567,326 567,334" fill="#fba47c"/>
+<path id="bento-system-edge-0" data-living-motion="packet" d="M358 330 L576 330" fill="none" stroke="#fba47c" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" pathLength="100" stroke-dasharray="1.8 98.2"/>
+</g>
+<g data-flow-edge="broker:analytics"><path d="M810 285.003 L1028 200.44" fill="none" stroke="#75b4cc" stroke-width="2.2" stroke-opacity=".55" stroke-linejoin="round"/><polygon points="1028,200.44 1018.163,199.965 1021.056,207.424" fill="#75b4cc"/>
+<path id="bento-system-edge-1" data-living-motion="packet" d="M810 285.003 L1028 200.44" fill="none" stroke="#75b4cc" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" pathLength="100" stroke-dasharray="1.8 98.2"/>
+</g>
+<g data-flow-edge="broker:notify"><path d="M810 330 L1028 330" fill="none" stroke="#75b4cc" stroke-width="2.2" stroke-opacity=".55" stroke-linejoin="round"/><polygon points="1028,330 1019,326 1019,334" fill="#75b4cc"/>
+<path id="bento-system-edge-2" data-living-motion="packet" d="M810 330 L1028 330" fill="none" stroke="#75b4cc" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" pathLength="100" stroke-dasharray="1.8 98.2"/>
+</g>
+<g data-flow-edge="broker:storage"><path d="M810 374.997 L1028 459.56" fill="none" stroke="#75b4cc" stroke-width="2.2" stroke-opacity=".55" stroke-linejoin="round"/><polygon points="1028,459.56 1021.056,452.576 1018.163,460.035" fill="#75b4cc"/>
+<path id="bento-system-edge-3" data-living-motion="flow" d="M810 374.997 L1028 459.56" fill="none" stroke="#75b4cc" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 17"/>
+</g>
+<g id="bento-system-node-apps" data-flow-node="apps">
+<rect x="131" y="275" width="222" height="110" rx="12" fill="#202735" stroke="#fba47c" stroke-opacity=".7" stroke-width="1.5"/>
+<circle cx="242" cy="310" r="20.15" fill="#fba47c" fill-opacity=".18" stroke="#fba47c" stroke-width="1.4"/>
+<g transform="translate(242 310) scale(1.55)" fill="none" stroke="#fba47c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M-8 7a5 5 0 0 1-1-10 7 7 0 0 1 13-2 6 6 0 0 1 2 12z"/></g>
+<circle id="bento-system-node-apps-mark" data-living-motion="pulse" cx="242" cy="310" r="27.9" fill="none" stroke="#fba47c" stroke-width="2.79" stroke-dasharray="29.45 13.95 4.65 18.6" opacity=".85"/>
+<g text-anchor="middle"><text font-size="18" font-weight="650" fill="#f6f1e8"><tspan x="242" y="359">Producers</tspan></text></g></g>
+<g id="bento-system-node-broker" data-flow-node="broker">
+<circle cx="694" cy="310" r="20.15" fill="#75b4cc" fill-opacity=".18" stroke="#75b4cc" stroke-width="1.4"/>
+<g transform="translate(694 310) scale(1.55)" fill="none" stroke="#75b4cc" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="-7" y="-7" width="14" height="14" rx="2"/><path d="M-4-10v3M4-10v3M-4 7v3M4 7v3M-10-4h3M-10 4h3M7-4h3M7 4h3"/><rect x="-2.5" y="-2.5" width="5" height="5"/></g>
+<circle id="bento-system-node-broker-mark" data-living-motion="spin" cx="694" cy="310" r="27.9" fill="none" stroke="#75b4cc" stroke-width="2.79" stroke-dasharray="29.45 13.95 4.65 18.6" opacity=".85"/>
+<rect x="583" y="342" width="222" height="42" rx="8" fill="#202735"/>
+<g text-anchor="middle"><text font-size="18" font-weight="650" fill="#f6f1e8"><tspan x="694" y="359">Event broker</tspan></text></g></g>
+<g id="bento-system-node-analytics" data-flow-node="analytics">
+<polygon points="1146,114.517 1166.15,134.667 1146,154.817 1125.85,134.667" fill="#b0c986" fill-opacity=".20" stroke="#b0c986" stroke-width="1.6"/>
+<g transform="translate(1146 134.667) scale(1.55)" fill="none" stroke="#b0c986" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M-9-8v16H9M-5 4v-4M0 4v-8M5 4v-12"/></g>
+<circle id="bento-system-node-analytics-mark" data-living-motion="spin" cx="1146" cy="134.667" r="27.9" fill="none" stroke="#b0c986" stroke-width="2.79" stroke-dasharray="29.45 13.95 4.65 18.6" opacity=".85"/>
+<rect x="1035" y="166.667" width="222" height="42" rx="8" fill="#202735"/>
+<g text-anchor="middle"><text font-size="18" font-weight="650" fill="#f6f1e8"><tspan x="1146" y="183.667">Analytics</tspan></text></g></g>
+<g id="bento-system-node-notify" data-flow-node="notify">
+<circle cx="1146" cy="310" r="20.15" fill="#fbd185" fill-opacity=".18" stroke="#fbd185" stroke-width="1.4"/>
+<g transform="translate(1146 310) scale(1.55)" fill="none" stroke="#fbd185" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2-10-7 2h7l-2 8L8-2H1z"/></g>
+<circle id="bento-system-node-notify-mark" data-living-motion="float" cx="1146" cy="310" r="27.9" fill="none" stroke="#fbd185" stroke-width="2.79" stroke-dasharray="29.45 13.95 4.65 18.6" opacity=".85"/>
+<rect x="1035" y="342" width="222" height="42" rx="8" fill="#202735"/>
+<g text-anchor="middle"><text font-size="18" font-weight="650" fill="#f6f1e8"><tspan x="1146" y="359">Notifications</tspan></text></g></g>
+<g id="bento-system-node-storage" data-flow-node="storage">
+<rect x="1035" y="450.333" width="222" height="110" rx="12" fill="#202735" stroke="#cba5ea" stroke-opacity=".7" stroke-width="1.5"/>
+<circle cx="1146" cy="485.333" r="20.15" fill="#cba5ea" fill-opacity=".18" stroke="#cba5ea" stroke-width="1.4"/>
+<g transform="translate(1146 485.333) scale(1.55)" fill="none" stroke="#cba5ea" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><ellipse cy="-6" rx="8" ry="3"/><path d="M-8-6v12a8 3 0 0 0 16 0V-6M-8 0a8 3 0 0 0 16 0"/></g>
+<circle id="bento-system-node-storage-mark" data-living-motion="blink" cx="1146" cy="485.333" r="27.9" fill="none" stroke="#cba5ea" stroke-width="2.79" stroke-dasharray="29.45 13.95 4.65 18.6" opacity=".85"/>
+<g text-anchor="middle"><text font-size="18" font-weight="650" fill="#f6f1e8"><tspan x="1146" y="534.333">Storage</tspan></text></g></g>
+</g></g>
+<text x="26" y="796" font-size="11" fill="#bbc4cd">ILLUSTRATIVE · VECTOR · NO EXTERNAL ASSETS</text>
+</svg>

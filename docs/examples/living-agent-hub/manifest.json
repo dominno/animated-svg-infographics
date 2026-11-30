@@ -1,0 +1,41 @@
+{
+  "artifacts": [
+    {
+      "bytes": 15552,
+      "path": "animated.svg",
+      "sha256": "976167e1fdc4c146e67512bf96a7945e181bc7c306bbb54a7606e1a764f670fa"
+    },
+    {
+      "bytes": 35755,
+      "path": "index.html",
+      "sha256": "36766483ba8ae684b5644f3d99d7cffa25326210e3484e48e0c7b19db9e6d793"
+    },
+    {
+      "bytes": 3713,
+      "path": "scene.json",
+      "sha256": "b3a5cdaaedec739c2d6557e4b752a26854f6dada66f20a0719e16c51c8476c0a"
+    },
+    {
+      "bytes": 11009,
+      "path": "static.svg",
+      "sha256": "cf792a570e254a2790523cca1bf037963c6e01160d40b1c303a1d590ca838663"
+    },
+    {
+      "bytes": 655,
+      "path": "validation.json",
+      "sha256": "14283e603d9aca7ed4030d652910a7731651530b4dcc2048151561a17e8dc58f"
+    }
+  ],
+  "canvas": {
+    "height": 808,
+    "width": 1440
+  },
+  "duration_seconds": 12.0,
+  "format_version": 1,
+  "generator": "animated-svg-infographics",
+  "layout": "bento",
+  "scene_sha256": "b3a5cdaaedec739c2d6557e4b752a26854f6dada66f20a0719e16c51c8476c0a",
+  "scene_version": 1,
+  "title": "AI agent control plane",
+  "version": "0.8.0"
+}

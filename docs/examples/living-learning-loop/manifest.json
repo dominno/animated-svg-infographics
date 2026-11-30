@@ -1,0 +1,41 @@
+{
+  "artifacts": [
+    {
+      "bytes": 10763,
+      "path": "animated.svg",
+      "sha256": "2f2403aa4b1ecd65bbaf597f0e97a5e6754df35a08b2397b53da01bb28da61c4"
+    },
+    {
+      "bytes": 26427,
+      "path": "index.html",
+      "sha256": "886b5f85bd70201fa67ffeb04c5fced727249b7dd35c3301c0a7ff5471d29929"
+    },
+    {
+      "bytes": 3119,
+      "path": "scene.json",
+      "sha256": "cd941aa08f5b78634aec59c2cb8dab5e4e4a818cb4370461ba73f439e44c0330"
+    },
+    {
+      "bytes": 6993,
+      "path": "static.svg",
+      "sha256": "c4e9d2f1271bf5e0c73964b52f4d388a12e31a23d5ac1e975731a30ea2e3bf8f"
+    },
+    {
+      "bytes": 655,
+      "path": "validation.json",
+      "sha256": "14283e603d9aca7ed4030d652910a7731651530b4dcc2048151561a17e8dc58f"
+    }
+  ],
+  "canvas": {
+    "height": 676,
+    "width": 1440
+  },
+  "duration_seconds": 12.0,
+  "format_version": 1,
+  "generator": "animated-svg-infographics",
+  "layout": "bento",
+  "scene_sha256": "cd941aa08f5b78634aec59c2cb8dab5e4e4a818cb4370461ba73f439e44c0330",
+  "scene_version": 1,
+  "title": "Learning system / feedback loop",
+  "version": "0.8.0"
+}

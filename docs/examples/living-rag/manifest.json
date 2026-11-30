@@ -1,0 +1,41 @@
+{
+  "artifacts": [
+    {
+      "bytes": 12530,
+      "path": "animated.svg",
+      "sha256": "e1a1ca8ebee989456a63509ce09e0cb2cb3e3972685d5ad6dfdf01193acffec1"
+    },
+    {
+      "bytes": 29803,
+      "path": "index.html",
+      "sha256": "b28f06e579db84a2dcb6a341db1fe2db59f23873b854a34a67f5c17b383771e1"
+    },
+    {
+      "bytes": 3579,
+      "path": "scene.json",
+      "sha256": "06410dbfadfa76c80d44a8c405a1552f015b30b7b496d6aaa96b5f499fac04cc"
+    },
+    {
+      "bytes": 8203,
+      "path": "static.svg",
+      "sha256": "357a14a2cc0bbd77deadc9e3d006f657542f3b0c5afaeaab47a3f375ad18532a"
+    },
+    {
+      "bytes": 655,
+      "path": "validation.json",
+      "sha256": "14283e603d9aca7ed4030d652910a7731651530b4dcc2048151561a17e8dc58f"
+    }
+  ],
+  "canvas": {
+    "height": 676,
+    "width": 1440
+  },
+  "duration_seconds": 12.0,
+  "format_version": 1,
+  "generator": "animated-svg-infographics",
+  "layout": "bento",
+  "scene_sha256": "06410dbfadfa76c80d44a8c405a1552f015b30b7b496d6aaa96b5f499fac04cc",
+  "scene_version": 1,
+  "title": "RAG / context retrieval",
+  "version": "0.8.0"
+}

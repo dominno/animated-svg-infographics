@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="bento-root" class="asvg-bento-svg" data-asvg-scene="bento" lang="en" xml:lang="en" role="img" aria-labelledby="bento-title bento-desc" width="1440" height="676" viewBox="0 0 1440 676">
+<title id="bento-title">Continuous delivery / quality gates</title>
+<desc id="bento-desc">Delivery with parallel security checks, approved release and monitoring.</desc>
+<style>#bento-root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+#bento-root text{font-family:inherit}
+#bento-root .scene-link{fill:none;stroke-width:0.7;opacity:0.6}
+@keyframes bento-fade{from{opacity:0}to{opacity:1}}
+@keyframes bento-rise{from{opacity:0;transform:translateY(17px)}to{opacity:1;transform:translateY(0)}}
+@keyframes bento-pulse{0%,100%{opacity:1}50%{opacity:.45}}
+@keyframes bento-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes bento-grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes bento-growx{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes bento-countframe{0%{opacity:0}.1%{opacity:1}99.9%{opacity:1}100%{opacity:0}}
+@keyframes bento-counterfinal{from{opacity:0}to{opacity:1}}
+#bento-root .scene-grow{transform-box:fill-box;transform-origin:center bottom}
+#bento-root .scene-grow-x{transform-box:fill-box;transform-origin:left center}
+@keyframes bento-system-stream{from{stroke-dashoffset:0}to{stroke-dashoffset:-96}}
+@keyframes bento-system-packet{from{stroke-dashoffset:0}to{stroke-dashoffset:-100}}
+@keyframes bento-system-spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes bento-system-pulse{0%,100%{opacity:.85;transform:scale(1)}50%{opacity:.45;transform:scale(1.18)}}
+@keyframes bento-system-blink{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes bento-system-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes bento-system-edgepulse{0%,100%{opacity:.95}50%{opacity:.4}}
+#bento-system-edge-0{animation:bento-system-stream 3.000000000s -0.000000000s infinite linear}
+#bento-system-edge-1{animation:bento-system-packet 2.000000000s -0.400000000s infinite linear}
+#bento-system-edge-2{animation:bento-system-stream 4.000000000s -1.600000000s infinite linear}
+#bento-system-edge-3{animation:bento-system-stream 3.000000000s -1.800000000s infinite linear}
+#bento-system-edge-4{animation:bento-system-edgepulse 2.000000000s -1.600000000s infinite ease-in-out}
+#bento-system-edge-5{animation:bento-system-packet 4.000000000s -0.000000000s infinite linear}
+#bento-system-node-commit-mark{transform-box:fill-box;transform-origin:center;animation:bento-system-pulse 4.000000000s -0.000000000s infinite ease-in-out}
+#bento-system-node-build-mark{transform-box:fill-box;transform-origin:center;animation:bento-system-spin 3.000000000s -0.750000000s infinite linear}
+#bento-system-node-tests-mark{transform-box:fill-box;transform-origin:center;animation:bento-system-spin 6.000000000s -3.000000000s infinite linear}
+#bento-system-node-scan-mark{transform-box:fill-box;transform-origin:center;animation:bento-system-float 4.000000000s -3.000000000s infinite ease-in-out}
+#bento-system-node-deploy-mark{transform-box:fill-box;transform-origin:center;animation:bento-system-blink 4.000000000s -0.000000000s infinite ease-in-out}
+#bento-system-node-monitor-mark{transform-box:fill-box;transform-origin:center;animation:bento-system-pulse 3.000000000s -0.750000000s infinite ease-in-out}
+@media(prefers-reduced-motion:reduce){#bento-root *{animation:none!important} #bento-root .scene-counter-frame{opacity:0!important}}</style>
+<rect width="1440" height="676" fill="#efece6"/>
+<text font-size="38" font-weight="800" fill="#292721"><tspan x="26" y="47">Continuous delivery / quality gates</tspan></text>
+<text font-size="17" font-weight="400" fill="#736d63"><tspan x="26" y="79">Delivery with parallel security checks, approved release and monitoring.</tspan></text>
+<text x="1422" y="25" text-anchor="end" font-size="11" fill="#736d63">ANIMATED INFOGRAPHIC</text>
+<g transform="translate(26 130)"><g id="bento-system" class="scene-panel" data-panel-id="system" data-panel-type="flow">
+<rect x="0.75" y="0.75" width="1386.5" height="474.5" rx="13" fill="#fbfaf6" stroke="#332f2a" stroke-width="1.6"/>
+<rect x="0" y="0" width="1388" height="4" rx="2" fill="#567a69"/>
+<text font-size="15" font-weight="750" fill="#292721"><tspan x="16" y="29">System overview / live motion</tspan></text>
+<path d="M13 44 H1375" stroke="#d8d2c8" stroke-width="1"/>
+<g data-flow-edge="commit:build"><path d="M301.5 165.5 L406.5 165.5" fill="none" stroke="#c87450" stroke-width="2.2" stroke-opacity=".55" stroke-linejoin="round"/><polygon points="406.5,165.5 397.5,161.5 397.5,169.5" fill="#c87450"/>
+<path id="bento-system-edge-0" data-living-motion="flow" d="M301.5 165.5 L406.5 165.5" fill="none" stroke="#c87450" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 17"/>
+</g>
+<g data-flow-edge="build:tests"><path d="M640.5 165.5 L745.5 165.5" fill="none" stroke="#618994" stroke-width="2.2" stroke-opacity=".55" stroke-linejoin="round"/><polygon points="745.5,165.5 736.5,161.5 736.5,169.5" fill="#618994"/>
+<path id="bento-system-edge-1" data-living-motion="packet" d="M640.5 165.5 L745.5 165.5" fill="none" stroke="#618994" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" pathLength="100" stroke-dasharray="1.8 98.2"/>
+</g>
+<g data-flow-edge="build:scan"><path d="M627.749 225.5 L756.81 300.5" fill="none" stroke="#618994" stroke-width="2.2" stroke-opacity=".55" stroke-linejoin="round"/><polygon points="756.81,300.5 751.038,292.52 747.018,299.436" fill="#618994"/>
+<path id="bento-system-edge-2" data-living-motion="flow" d="M627.749 225.5 L756.81 300.5" fill="none" stroke="#618994" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 17"/>
+</g>
+<g data-flow-edge="tests:deploy"><path d="M979.5 165.5 L1084.5 165.5" fill="none" stroke="#9ba66e" stroke-width="2.2" stroke-opacity=".55" stroke-linejoin="round"/><polygon points="1084.5,165.5 1075.5,161.5 1075.5,169.5" fill="#9ba66e"/>
+<path id="bento-system-edge-3" data-living-motion="flow" d="M979.5 165.5 L1084.5 165.5" fill="none" stroke="#9ba66e" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 17"/>
+</g>
+<g data-flow-edge="scan:deploy"><path d="M966.749 302.5 L1095.81 227.5" fill="none" stroke="#d8a53d" stroke-width="2.2" stroke-opacity=".55" stroke-linejoin="round"/><polygon points="1095.81,227.5 1086.018,228.564 1090.038,235.48" fill="#d8a53d"/>
+<path id="bento-system-edge-4" data-living-motion="pulse" d="M966.749 302.5 L1095.81 227.5" fill="none" stroke="#d8a53d" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 17"/>
+</g>
+<g data-flow-edge="deploy:monitor"><path d="M1202.5 225.5 L1202.5 300.5" fill="none" stroke="#9e7fad" stroke-width="2.2" stroke-opacity=".55" stroke-linejoin="round"/><polygon points="1202.5,300.5 1206.5,291.5 1198.5,291.5" fill="#9e7fad"/>
+<path id="bento-system-edge-5" data-living-motion="packet" d="M1202.5 225.5 L1202.5 300.5" fill="none" stroke="#9e7fad" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" pathLength="100" stroke-dasharray="1.8 98.2"/>
+</g>
+<g id="bento-system-node-commit" data-flow-node="commit">
+<rect x="74.5" y="110.5" width="222" height="110" rx="12" fill="#fbfaf6" stroke="#c87450" stroke-opacity=".7" stroke-width="1.5"/>
+<circle cx="185.5" cy="145.5" r="20.15" fill="#c87450" fill-opacity=".18" stroke="#c87450" stroke-width="1.4"/>
+<g transform="translate(185.5 145.5) scale(1.55)" fill="none" stroke="#c87450" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="-7" y="-10" width="14" height="20" rx="2"/><path d="M-4-4h8M-4 0h8M-4 4h5"/></g>
+<circle id="bento-system-node-commit-mark" data-living-motion="pulse" cx="185.5" cy="145.5" r="27.9" fill="none" stroke="#c87450" stroke-width="2.79" stroke-dasharray="29.45 13.95 4.65 18.6" opacity=".85"/>
+<g text-anchor="middle"><text font-size="18" font-weight="650" fill="#292721"><tspan x="185.5" y="194.5">Commit</tspan></text></g></g>
+<g id="bento-system-node-build" data-flow-node="build">
+<circle cx="524.5" cy="145.5" r="20.15" fill="#618994" fill-opacity=".18" stroke="#618994" stroke-width="1.4"/>
+<g transform="translate(524.5 145.5) scale(1.55)" fill="none" stroke="#618994" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle r="5"/><path d="M0-10v4M0 6v4M-10 0h4M6 0h4M-7-7l3 3M7 7l-3-3M-7 7l3-3M7-7l-3 3"/></g>
+<circle id="bento-system-node-build-mark" data-living-motion="spin" cx="524.5" cy="145.5" r="27.9" fill="none" stroke="#618994" stroke-width="2.79" stroke-dasharray="29.45 13.95 4.65 18.6" opacity=".85"/>
+<rect x="413.5" y="177.5" width="222" height="42" rx="8" fill="#fbfaf6"/>
+<g text-anchor="middle"><text font-size="18" font-weight="650" fill="#292721"><tspan x="524.5" y="194.5">Build</tspan></text></g></g>
+<g id="bento-system-node-tests" data-flow-node="tests">
+<polygon points="863.5,125.35 883.65,145.5 863.5,165.65 843.35,145.5" fill="#9ba66e" fill-opacity=".20" stroke="#9ba66e" stroke-width="1.6"/>
+<g transform="translate(863.5 145.5) scale(1.55)" fill="none" stroke="#9ba66e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M-8 0l5 5 11-11"/></g>
+<circle id="bento-system-node-tests-mark" data-living-motion="spin" cx="863.5" cy="145.5" r="27.9" fill="none" stroke="#9ba66e" stroke-width="2.79" stroke-dasharray="29.45 13.95 4.65 18.6" opacity=".85"/>
+<rect x="752.5" y="177.5" width="222" height="42" rx="8" fill="#fbfaf6"/>
+<g text-anchor="middle"><text font-size="18" font-weight="650" fill="#292721"><tspan x="863.5" y="194.5">Tests</tspan></text></g></g>
+<g id="bento-system-node-scan" data-flow-node="scan">
+<circle cx="863.5" cy="342.5" r="20.15" fill="#d8a53d" fill-opacity=".18" stroke="#d8a53d" stroke-width="1.4"/>
+<g transform="translate(863.5 342.5) scale(1.55)" fill="none" stroke="#d8a53d" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="-7" y="-1" width="14" height="11" rx="2"/><path d="M-4-1v-4a4 4 0 0 1 8 0v4M0 3v3"/></g>
+<circle id="bento-system-node-scan-mark" data-living-motion="float" cx="863.5" cy="342.5" r="27.9" fill="none" stroke="#d8a53d" stroke-width="2.79" stroke-dasharray="29.45 13.95 4.65 18.6" opacity=".85"/>
+<rect x="752.5" y="374.5" width="222" height="42" rx="8" fill="#fbfaf6"/>
+<g text-anchor="middle"><text font-size="18" font-weight="650" fill="#292721"><tspan x="863.5" y="391.5">Security scan</tspan></text></g></g>
+<g id="bento-system-node-deploy" data-flow-node="deploy">
+<rect x="1091.5" y="110.5" width="222" height="110" rx="12" fill="#fbfaf6" stroke="#9e7fad" stroke-opacity=".7" stroke-width="1.5"/>
+<circle cx="1202.5" cy="145.5" r="20.15" fill="#9e7fad" fill-opacity=".18" stroke="#9e7fad" stroke-width="1.4"/>
+<g transform="translate(1202.5 145.5) scale(1.55)" fill="none" stroke="#9e7fad" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M-9 0H9M3-6 9 0 3 6"/></g>
+<circle id="bento-system-node-deploy-mark" data-living-motion="blink" cx="1202.5" cy="145.5" r="27.9" fill="none" stroke="#9e7fad" stroke-width="2.79" stroke-dasharray="29.45 13.95 4.65 18.6" opacity=".85"/>
+<g text-anchor="middle"><text font-size="18" font-weight="650" fill="#292721"><tspan x="1202.5" y="194.5">Deploy</tspan></text></g></g>
+<g id="bento-system-node-monitor" data-flow-node="monitor">
+<circle cx="1202.5" cy="342.5" r="20.15" fill="#567a69" fill-opacity=".18" stroke="#567a69" stroke-width="1.4"/>
+<g transform="translate(1202.5 342.5) scale(1.55)" fill="none" stroke="#567a69" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M-10 0Q0-12 10 0 0 12-10 0z"/><circle r="3"/></g>
+<circle id="bento-system-node-monitor-mark" data-living-motion="pulse" cx="1202.5" cy="342.5" r="27.9" fill="none" stroke="#567a69" stroke-width="2.79" stroke-dasharray="29.45 13.95 4.65 18.6" opacity=".85"/>
+<rect x="1091.5" y="374.5" width="222" height="42" rx="8" fill="#fbfaf6"/>
+<g text-anchor="middle"><text font-size="18" font-weight="650" fill="#292721"><tspan x="1202.5" y="391.5">Observe</tspan></text></g></g>
+</g></g>
+<text x="26" y="664" font-size="11" fill="#736d63">ILLUSTRATIVE · VECTOR · NO EXTERNAL ASSETS</text>
+</svg>

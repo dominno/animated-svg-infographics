@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="bento-root" class="asvg-bento-svg" data-asvg-scene="bento" lang="en" xml:lang="en" role="img" aria-labelledby="bento-title bento-desc" width="1440" height="676" viewBox="0 0 1440 676">
+<title id="bento-title">Continuous improvement / PDCA</title>
+<desc id="bento-desc">Conceptual feedback cycle: plan, do, check, act. All stages are visible from the first frame.</desc>
+<style>#bento-root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+#bento-root text{font-family:inherit}
+#bento-root .scene-link{fill:none;stroke-width:0.7;opacity:0.6}
+@keyframes bento-fade{from{opacity:0}to{opacity:1}}
+@keyframes bento-rise{from{opacity:0;transform:translateY(17px)}to{opacity:1;transform:translateY(0)}}
+@keyframes bento-pulse{0%,100%{opacity:1}50%{opacity:.45}}
+@keyframes bento-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes bento-grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes bento-growx{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes bento-countframe{0%{opacity:0}.1%{opacity:1}99.9%{opacity:1}100%{opacity:0}}
+@keyframes bento-counterfinal{from{opacity:0}to{opacity:1}}
+#bento-root .scene-grow{transform-box:fill-box;transform-origin:center bottom}
+#bento-root .scene-grow-x{transform-box:fill-box;transform-origin:left center}
+@keyframes bento-system-stream{from{stroke-dashoffset:0}to{stroke-dashoffset:-96}}
+@keyframes bento-system-packet{from{stroke-dashoffset:0}to{stroke-dashoffset:-100}}
+@keyframes bento-system-spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes bento-system-pulse{0%,100%{opacity:.85;transform:scale(1)}50%{opacity:.45;transform:scale(1.18)}}
+@keyframes bento-system-blink{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes bento-system-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes bento-system-edgepulse{0%,100%{opacity:.95}50%{opacity:.4}}
+#bento-system-edge-0{animation:bento-system-stream 3.000000000s -0.000000000s infinite linear}
+#bento-system-edge-1{animation:bento-system-packet 2.000000000s -0.400000000s infinite linear}
+#bento-system-edge-2{animation:bento-system-stream 4.000000000s -1.600000000s infinite linear}
+#bento-system-edge-3{animation:bento-system-stream 3.000000000s -1.800000000s infinite linear}
+#bento-system-node-plan-mark{transform-box:fill-box;transform-origin:center;animation:bento-system-pulse 4.000000000s -0.000000000s infinite ease-in-out}
+#bento-system-node-do-mark{transform-box:fill-box;transform-origin:center;animation:bento-system-spin 3.000000000s -0.750000000s infinite linear}
+#bento-system-node-check-mark{transform-box:fill-box;transform-origin:center;animation:bento-system-spin 6.000000000s -3.000000000s infinite linear}
+#bento-system-node-act-mark{transform-box:fill-box;transform-origin:center;animation:bento-system-float 4.000000000s -3.000000000s infinite ease-in-out}
+@media(prefers-reduced-motion:reduce){#bento-root *{animation:none!important} #bento-root .scene-counter-frame{opacity:0!important}}</style>
+<rect width="1440" height="676" fill="#efece6"/>
+<text font-size="38" font-weight="800" fill="#292721"><tspan x="26" y="47">Continuous improvement / PDCA</tspan></text>
+<text font-size="17" font-weight="400" fill="#736d63"><tspan x="26" y="79">Conceptual feedback cycle: plan, do, check, act. All stages are visible from the first frame.</tspan></text>
+<text x="1422" y="25" text-anchor="end" font-size="11" fill="#736d63">ANIMATED INFOGRAPHIC</text>
+<g transform="translate(26 130)"><g id="bento-system" class="scene-panel" data-panel-id="system" data-panel-type="flow">
+<rect x="0.75" y="0.75" width="1386.5" height="474.5" rx="13" fill="#fbfaf6" stroke="#332f2a" stroke-width="1.6"/>
+<rect x="0" y="0" width="1388" height="4" rx="2" fill="#567a69"/>
+<text font-size="15" font-weight="750" fill="#292721"><tspan x="16" y="29">System overview / live motion</tspan></text>
+<path d="M13 44 H1375" stroke="#d8d2c8" stroke-width="1"/>
+<g data-flow-edge="plan:do"><path d="M471 165.5 L915 165.5" fill="none" stroke="#c87450" stroke-width="2.2" stroke-opacity=".55" stroke-linejoin="round"/><polygon points="915,165.5 906,161.5 906,169.5" fill="#c87450"/>
+<path id="bento-system-edge-0" data-living-motion="flow" d="M471 165.5 L915 165.5" fill="none" stroke="#c87450" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 17"/>
+</g>
+<g data-flow-edge="do:check"><path d="M1033 225.5 L1033 300.5" fill="none" stroke="#618994" stroke-width="2.2" stroke-opacity=".55" stroke-linejoin="round"/><polygon points="1033,300.5 1037,291.5 1029,291.5" fill="#618994"/>
+<path id="bento-system-edge-1" data-living-motion="packet" d="M1033 225.5 L1033 300.5" fill="none" stroke="#618994" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" pathLength="100" stroke-dasharray="1.8 98.2"/>
+</g>
+<g data-flow-edge="check:act"><path d="M917 362.5 L473 362.5" fill="none" stroke="#9ba66e" stroke-width="2.2" stroke-opacity=".55" stroke-linejoin="round"/><polygon points="473,362.5 482,366.5 482,358.5" fill="#9ba66e"/>
+<path id="bento-system-edge-2" data-living-motion="flow" d="M917 362.5 L473 362.5" fill="none" stroke="#9ba66e" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 17"/>
+</g>
+<g data-flow-edge="act:plan"><path d="M355 302.5 L355 227.5" fill="none" stroke="#d8a53d" stroke-width="2.2" stroke-opacity=".55" stroke-linejoin="round"/><polygon points="355,227.5 351,236.5 359,236.5" fill="#d8a53d"/>
+<path id="bento-system-edge-3" data-living-motion="flow" d="M355 302.5 L355 227.5" fill="none" stroke="#d8a53d" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 17"/>
+</g>
+<g id="bento-system-node-plan" data-flow-node="plan">
+<circle cx="355" cy="145.5" r="20.15" fill="#c87450" fill-opacity=".18" stroke="#c87450" stroke-width="1.4"/>
+<g transform="translate(355 145.5) scale(1.55)" fill="none" stroke="#c87450" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle r="9"/><circle r="5"/><circle r="1"/></g>
+<circle id="bento-system-node-plan-mark" data-living-motion="pulse" cx="355" cy="145.5" r="27.9" fill="none" stroke="#c87450" stroke-width="2.79" stroke-dasharray="29.45 13.95 4.65 18.6" opacity=".85"/>
+<rect x="244" y="177.5" width="222" height="42" rx="8" fill="#fbfaf6"/>
+<g text-anchor="middle"><text font-size="18" font-weight="650" fill="#292721"><tspan x="355" y="194.5">Plan</tspan></text></g></g>
+<g id="bento-system-node-do" data-flow-node="do">
+<circle cx="1033" cy="145.5" r="20.15" fill="#618994" fill-opacity=".18" stroke="#618994" stroke-width="1.4"/>
+<g transform="translate(1033 145.5) scale(1.55)" fill="none" stroke="#618994" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle r="5"/><path d="M0-10v4M0 6v4M-10 0h4M6 0h4M-7-7l3 3M7 7l-3-3M-7 7l3-3M7-7l-3 3"/></g>
+<circle id="bento-system-node-do-mark" data-living-motion="spin" cx="1033" cy="145.5" r="27.9" fill="none" stroke="#618994" stroke-width="2.79" stroke-dasharray="29.45 13.95 4.65 18.6" opacity=".85"/>
+<rect x="922" y="177.5" width="222" height="42" rx="8" fill="#fbfaf6"/>
+<g text-anchor="middle"><text font-size="18" font-weight="650" fill="#292721"><tspan x="1033" y="194.5">Do</tspan></text></g></g>
+<g id="bento-system-node-check" data-flow-node="check">
+<circle cx="1033" cy="342.5" r="20.15" fill="#9ba66e" fill-opacity=".18" stroke="#9ba66e" stroke-width="1.4"/>
+<g transform="translate(1033 342.5) scale(1.55)" fill="none" stroke="#9ba66e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M-8 0l5 5 11-11"/></g>
+<circle id="bento-system-node-check-mark" data-living-motion="spin" cx="1033" cy="342.5" r="27.9" fill="none" stroke="#9ba66e" stroke-width="2.79" stroke-dasharray="29.45 13.95 4.65 18.6" opacity=".85"/>
+<rect x="922" y="374.5" width="222" height="42" rx="8" fill="#fbfaf6"/>
+<g text-anchor="middle"><text font-size="18" font-weight="650" fill="#292721"><tspan x="1033" y="391.5">Check</tspan></text></g></g>
+<g id="bento-system-node-act" data-flow-node="act">
+<circle cx="355" cy="342.5" r="20.15" fill="#d8a53d" fill-opacity=".18" stroke="#d8a53d" stroke-width="1.4"/>
+<g transform="translate(355 342.5) scale(1.55)" fill="none" stroke="#d8a53d" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M-9 0H9M3-6 9 0 3 6"/></g>
+<circle id="bento-system-node-act-mark" data-living-motion="float" cx="355" cy="342.5" r="27.9" fill="none" stroke="#d8a53d" stroke-width="2.79" stroke-dasharray="29.45 13.95 4.65 18.6" opacity=".85"/>
+<rect x="244" y="374.5" width="222" height="42" rx="8" fill="#fbfaf6"/>
+<g text-anchor="middle"><text font-size="18" font-weight="650" fill="#292721"><tspan x="355" y="391.5">Act</tspan></text></g></g>
+</g></g>
+<text x="26" y="664" font-size="11" fill="#736d63">ILLUSTRATIVE · VECTOR · NO EXTERNAL ASSETS</text>
+</svg>

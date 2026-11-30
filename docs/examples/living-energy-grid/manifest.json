@@ -1,0 +1,41 @@
+{
+  "artifacts": [
+    {
+      "bytes": 14938,
+      "path": "animated.svg",
+      "sha256": "16309a94bfabd9db48c149e7beecc4da1193b36d4411950073fed8c1ac22194e"
+    },
+    {
+      "bytes": 34287,
+      "path": "index.html",
+      "sha256": "5bd15f30894c825787da89631910b7dd500560e9e0ad5bcb8938e2e950591450"
+    },
+    {
+      "bytes": 3509,
+      "path": "scene.json",
+      "sha256": "97e810130b437be2f49deceddb0e4607f32a08639f50f3bd7c894d3257c0f93c"
+    },
+    {
+      "bytes": 10690,
+      "path": "static.svg",
+      "sha256": "7d49b9f62eb49ab8970d32d3f89183d456d20dbed264c99e0b6fc0551a93b522"
+    },
+    {
+      "bytes": 655,
+      "path": "validation.json",
+      "sha256": "14283e603d9aca7ed4030d652910a7731651530b4dcc2048151561a17e8dc58f"
+    }
+  ],
+  "canvas": {
+    "height": 808,
+    "width": 1440
+  },
+  "duration_seconds": 12.0,
+  "format_version": 1,
+  "generator": "animated-svg-infographics",
+  "layout": "bento",
+  "scene_sha256": "97e810130b437be2f49deceddb0e4607f32a08639f50f3bd7c894d3257c0f93c",
+  "scene_version": 1,
+  "title": "Renewable energy / microgrid",
+  "version": "0.8.0"
+}

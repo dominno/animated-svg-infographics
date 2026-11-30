@@ -1,0 +1,41 @@
+{
+  "artifacts": [
+    {
+      "bytes": 10304,
+      "path": "animated.svg",
+      "sha256": "71465e3766dbf4c846f0912a64bdaedcd2c20ec0ddf8dcf868eadec1d5e61b51"
+    },
+    {
+      "bytes": 25410,
+      "path": "index.html",
+      "sha256": "bf147221b6797676ad482e3987e64144101b93cf5b36a0b4949b25bc12b35398"
+    },
+    {
+      "bytes": 2968,
+      "path": "scene.json",
+      "sha256": "f3916f7dab3ba81150c6b4ae5035ad447f384d519556e88717579370c79cfd93"
+    },
+    {
+      "bytes": 6803,
+      "path": "static.svg",
+      "sha256": "893b617b32c3670b51a410d56b73110bb9cff9896390e65863ae2654736ee9be"
+    },
+    {
+      "bytes": 655,
+      "path": "validation.json",
+      "sha256": "14283e603d9aca7ed4030d652910a7731651530b4dcc2048151561a17e8dc58f"
+    }
+  ],
+  "canvas": {
+    "height": 808,
+    "width": 1440
+  },
+  "duration_seconds": 12.0,
+  "format_version": 1,
+  "generator": "animated-svg-infographics",
+  "layout": "bento",
+  "scene_sha256": "f3916f7dab3ba81150c6b4ae5035ad447f384d519556e88717579370c79cfd93",
+  "scene_version": 1,
+  "title": "Event streaming / fan-out",
+  "version": "0.8.0"
+}

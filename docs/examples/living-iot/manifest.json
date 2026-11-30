@@ -1,0 +1,41 @@
+{
+  "artifacts": [
+    {
+      "bytes": 13087,
+      "path": "animated.svg",
+      "sha256": "7def6546a02731a3a392dba3b74a1a9a9a9cbdb325e42007885c2e71244ca888"
+    },
+    {
+      "bytes": 30557,
+      "path": "index.html",
+      "sha256": "c40705b0cf879e47873f8e8bb84683c2e7a7ca04ebc022f26d60fa6911d7ebc1"
+    },
+    {
+      "bytes": 2953,
+      "path": "scene.json",
+      "sha256": "f6755c185bf5c9f2f731f9ca89ccc112f7f645fca3013fa9cd356d54ee3ed751"
+    },
+    {
+      "bytes": 9572,
+      "path": "static.svg",
+      "sha256": "cef1e9a1517272c55164c36aad0ddcda9a4cd8d58efe7a91a624f2c8570ded31"
+    },
+    {
+      "bytes": 655,
+      "path": "validation.json",
+      "sha256": "14283e603d9aca7ed4030d652910a7731651530b4dcc2048151561a17e8dc58f"
+    }
+  ],
+  "canvas": {
+    "height": 808,
+    "width": 1440
+  },
+  "duration_seconds": 12.0,
+  "format_version": 1,
+  "generator": "animated-svg-infographics",
+  "layout": "bento",
+  "scene_sha256": "f6755c185bf5c9f2f731f9ca89ccc112f7f645fca3013fa9cd356d54ee3ed751",
+  "scene_version": 1,
+  "title": "IoT telemetry / edge to cloud",
+  "version": "0.8.0"
+}

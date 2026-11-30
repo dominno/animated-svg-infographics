@@ -1,128 +1,128 @@
 {
-  "version": 1,
-  "title": "Event streaming / fan-out",
+  "animations": [],
   "description": "One broker distributes messages to independent consumers. Motion does not represent live rates.",
-  "theme": "dark",
-  "playback": "loop",
   "duration": 12,
-  "width": 1440,
   "layout": {
-    "type": "bento",
     "columns": 12,
     "gap": 16,
     "padding": 26,
-    "row_height": 192
+    "row_height": 192,
+    "type": "bento"
   },
   "panels": [
     {
-      "id": "system",
-      "type": "flow",
-      "title": "System overview / live motion",
-      "grid": {
-        "col": 1,
-        "row": 1,
-        "col_span": 12,
-        "row_span": 3
-      },
       "data": {
         "columns": 3,
-        "rows": 3,
+        "edges": [
+          {
+            "cycles": 4,
+            "from": "apps",
+            "motion": "packet",
+            "to": "broker"
+          },
+          {
+            "cycles": 6,
+            "from": "broker",
+            "motion": "packet",
+            "to": "analytics"
+          },
+          {
+            "cycles": 3,
+            "from": "broker",
+            "motion": "packet",
+            "to": "notify"
+          },
+          {
+            "cycles": 4,
+            "from": "broker",
+            "motion": "flow",
+            "to": "storage"
+          }
+        ],
         "mobile_rows": 3,
         "nodes": [
           {
+            "accent": 0,
+            "col": 1,
+            "cycles": 3,
+            "icon": "cloud",
             "id": "apps",
             "label": "Producers",
-            "col": 1,
-            "row": 2,
             "mobile_col": 1,
             "mobile_row": 2,
-            "shape": "card",
             "motion": "pulse",
-            "cycles": 3,
-            "accent": 0,
-            "icon": "cloud"
+            "row": 2,
+            "shape": "card"
           },
           {
+            "accent": 1,
+            "col": 2,
+            "cycles": 4,
+            "icon": "chip",
             "id": "broker",
             "label": "Event broker",
-            "col": 2,
-            "row": 2,
             "mobile_col": 2,
             "mobile_row": 2,
-            "shape": "circle",
             "motion": "spin",
-            "cycles": 4,
-            "accent": 1,
-            "icon": "chip"
+            "row": 2,
+            "shape": "circle"
           },
           {
+            "accent": 2,
+            "col": 3,
+            "cycles": 2,
+            "icon": "chart",
             "id": "analytics",
             "label": "Analytics",
-            "col": 3,
-            "row": 1,
             "mobile_col": 2,
             "mobile_row": 1,
-            "shape": "diamond",
             "motion": "spin",
-            "cycles": 2,
-            "accent": 2,
-            "icon": "chart"
+            "row": 1,
+            "shape": "diamond"
           },
           {
+            "accent": 3,
+            "col": 3,
+            "cycles": 3,
+            "icon": "bolt",
             "id": "notify",
             "label": "Notifications",
-            "col": 3,
-            "row": 2,
             "mobile_col": 2,
             "mobile_row": 3,
-            "shape": "circle",
             "motion": "float",
-            "cycles": 3,
-            "accent": 3,
-            "icon": "bolt"
+            "row": 2,
+            "shape": "circle"
           },
           {
+            "accent": 4,
+            "col": 3,
+            "cycles": 3,
+            "icon": "database",
             "id": "storage",
             "label": "Storage",
-            "col": 3,
-            "row": 3,
             "mobile_col": 1,
             "mobile_row": 3,
-            "shape": "card",
             "motion": "blink",
-            "cycles": 3,
-            "accent": 4,
-            "icon": "database"
+            "row": 3,
+            "shape": "card"
           }
         ],
-        "edges": [
-          {
-            "from": "apps",
-            "to": "broker",
-            "motion": "packet",
-            "cycles": 4
-          },
-          {
-            "from": "broker",
-            "to": "analytics",
-            "motion": "packet",
-            "cycles": 6
-          },
-          {
-            "from": "broker",
-            "to": "notify",
-            "motion": "packet",
-            "cycles": 3
-          },
-          {
-            "from": "broker",
-            "to": "storage",
-            "motion": "flow",
-            "cycles": 4
-          }
-        ]
-      }
+        "rows": 3
+      },
+      "grid": {
+        "col": 1,
+        "col_span": 12,
+        "row": 1,
+        "row_span": 3
+      },
+      "id": "system",
+      "title": "System overview / live motion",
+      "type": "flow"
     }
   ],
-  "animations": []
+  "playback": "loop",
+  "theme": "dark",
+  "title": "Event streaming / fan-out",
+  "version": 1,
+  "width": 1440
 }

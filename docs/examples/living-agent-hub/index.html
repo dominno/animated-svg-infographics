@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI agent control plane</title><style>
+body{margin:0;color:#f0f7ff;background:#080e1e;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1480px;margin:auto;padding:16px}.asvg-wide svg,.asvg-compact svg{width:100%;height:auto;display:block}
+.asvg-compact{display:none}.controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:18px auto;max-width:760px}
+.controls button{padding:10px 15px;min-height:44px;background:#33476d;color:#fff;border:0;border-radius:8px;font:inherit;cursor:pointer}
+.controls input{flex:1;min-width:100px}.controls button:disabled{opacity:.45}button:focus-visible,input:focus-visible{outline:3px solid #45e0f5;outline-offset:3px}
+.sr-only{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+@media(max-width:780px){.asvg-wide{display:none}.asvg-compact{display:block}main{padding:5px}}
+@media print{.controls{display:none}}
+</style></head><body><main id="bento-player"><h1 class="sr-only">AI agent control plane</h1>
+<div class="asvg-wide"><svg xmlns="http://www.w3.org/2000/svg" id="wide2-root" class="asvg-bento-svg" data-asvg-scene="wide2" lang="en" xml:lang="en" role="img" aria-labelledby="wide2-title wide2-desc" width="1440" height="808" viewBox="0 0 1440 808">
+<title id="wide2-title">AI agent control plane</title>
+<desc id="wide2-desc">Concurrent delegation, execution and feedback. Arrows are conceptual communication routes, not measured traffic.</desc>
+<style>#wide2-root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+#wide2-root text{font-family:inherit}
+#wide2-root .scene-link{fill:none;stroke-width:0.85;opacity:0.42}
+@keyframes wide2-fade{from{opacity:0}to{opacity:1}}
+@keyframes wide2-rise{from{opacity:0;transform:translateY(17px)}to{opacity:1;transform:translateY(0)}}
+@keyframes wide2-pulse{0%,100%{opacity:1}50%{opacity:.45}}
+@keyframes wide2-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes wide2-grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes wide2-growx{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes wide2-countframe{0%{opacity:0}.1%{opacity:1}99.9%{opacity:1}100%{opacity:0}}
+@keyframes wide2-counterfinal{from{opacity:0}to{opacity:1}}
+#wide2-root .scene-grow{transform-box:fill-box;transform-origin:center bottom}
+#wide2-root .scene-grow-x{transform-box:fill-box;transform-origin:left center}
+@keyframes wide2-system-stream{from{stroke-dashoffset:0}to{stroke-dashoffset:-96}}
+@keyframes wide2-system-packet{from{stroke-dashoffset:0}to{stroke-dashoffset:-100}}
+@keyframes wide2-system-spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes wide2-system-pulse{0%,100%{opacity:.85;transform:scale(1)}50%{opacity:.45;transform:scale(1.18)}}
+@keyframes wide2-system-blink{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes wide2-system-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes wide2-system-edgepulse{0%,100%{opacity:.95}50%{opacity:.4}}
+#wide2-system-edge-0{animation:wide2-system-stream 3.000000000s -0.000000000s infinite linear}
+#wide2-system-edge-1{animation:wide2-system-packet 2.000000000s -0.400000000s infinite linear}
+#wide2-system-edge-2{animation:wide2-system-stream 4.000000000s -1.600000000s infinite linear}
+#wide2-system-edge-3{animation:wide2-system-stream 3.000000000s -1.800000000s infinite linear}
+#wide2-system-edge-4{animation:wide2-system-edgepulse 2.000000000s -1.600000000s infinite ease-in-out}
+#wide2-system-edge-5{animation:wide2-system-packet 4.000000000s -0.000000000s infinite linear}
+#wide2-system-edge-6{animation:wide2-system-stream 3.000000000s -0.600000000s infinite linear}
+#wide2-system-node-operator-mark{transform-box:fill-box;transform-origin:center;animation:wide2-system-pulse 4.000000000s -0.000000000s infinite ease-in-out}
+#wide2-system-node-planner-mark{transform-box:fill-box;transform-origin:center;animation:wide2-system-spin 3.000000000s -0.750000000s infinite linear}
+#wide2-system-node-hub-mark{transform-box:fill-box;transform-origin:center;animation:wide2-system-spin 6.000000000s -3.000000000s infinite linear}
+#wide2-system-node-workers-mark{transform-box:fill-box;transform-origin:center;animation:wide2-system-float 4.000000000s -3.000000000s infinite ease-in-out}
+#wide2-system-node-review-mark{transform-box:fill-box;transform-origin:center;animation:wide2-system-blink 4.000000000s -0.000000000s infinite ease-in-out}
+#wide2-system-node-memory-mark{transform-box:fill-box;transform-origin:center;animation:wide2-system-pulse 3.000000000s -0.750000000s infinite ease-in-out}
+@media(prefers-reduced-motion:reduce){#wide2-root *{animation:none!important} #wide2-root .scene-counter-frame{opacity:0!important}}</style>
+<rect width="1440" height="808" fill="#080e1e"/>
+<defs>
+            <linearGradient id="wide2-backdrop" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#0c142b"/><stop offset=".58" stop-color="#080f22"/>
+              <stop offset="1" stop-color="#11122d"/>
+            </linearGradient>
+            <linearGradient id="wide2-card" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#192540"/><stop offset="1" stop-color="#111a2e"/>
+            </linearGradient>
+            <linearGradient id="wide2-card-network" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#151e38"/><stop offset=".6" stop-color="#121d33"/>
+              <stop offset="1" stop-color="#11182c"/>
+            </linearGradient>
+            <linearGradient id="wide2-hero-accent" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#45e0f5"/><stop offset=".52" stop-color="#aa8bff"/>
+              <stop offset="1" stop-color="#fc86b8"/>
+            </linearGradient>
+            <radialGradient id="wide2-hero-halo"><stop stop-color="#6844a7" stop-opacity=".36"/>
+              <stop offset="1" stop-color="#6844a7" stop-opacity="0"/></radialGradient>
+            <radialGradient id="wide2-network-glow-0"><stop stop-color="#7e69ec" stop-opacity=".32"/>
+              <stop offset="1" stop-color="#7e69ec" stop-opacity="0"/></radialGradient>
+            <radialGradient id="wide2-network-glow-1"><stop stop-color="#30dce8" stop-opacity=".22"/>
+              <stop offset="1" stop-color="#30dce8" stop-opacity="0"/></radialGradient>
+            <radialGradient id="wide2-network-glow-2"><stop stop-color="#ffaf5d" stop-opacity=".16"/>
+              <stop offset="1" stop-color="#ffaf5d" stop-opacity="0"/></radialGradient>
+            </defs>
+<rect width="1440" height="808" fill="url(#wide2-backdrop)"/>
+<circle cx="1094.4" cy="20" r="619.2" fill="url(#wide2-hero-halo)" opacity=".7"/>
+<path d="M26 112 H1414" stroke="url(#wide2-hero-accent)" opacity=".30" stroke-width="1"/>
+<text font-size="42" font-weight="800" fill="#f0f7ff"><tspan x="26" y="47">AI agent control plane</tspan></text>
+<text font-size="17" font-weight="400" fill="#a9b9d1"><tspan x="26" y="79">Concurrent delegation, execution and feedback. Arrows are conceptual communication routes, not measured traffic.</tspan></text>
+<rect x="26" y="6" width="21" height="4" rx="2" fill="url(#wide2-hero-accent)"/>
+<rect x="1164" y="13" width="244" height="27" rx="13.5" fill="#1c2743" stroke="#344767" stroke-width=".9"/>
+<circle cx="1183" cy="26" r="4" fill="#65e6bb"/>
+<text x="1197" y="30" font-size="10.5" letter-spacing=".7" font-weight="700" fill="#b9cbeb">6 NODES / CONTINUOUS LOOP</text>
+<rect x="26" y="100" width="116" height="3.5" rx="1.75" fill="url(#wide2-hero-accent)"/>
+<g transform="translate(26 130)"><g id="wide2-system" class="scene-panel" data-panel-id="system" data-panel-type="flow">
+<rect x="2" y="5" width="1385" height="602" rx="19" fill="#020715" opacity=".40"/>
+<rect x=".75" y=".75" width="1386.5" height="606.5" rx="18" fill="url(#wide2-card)" stroke="#364665" stroke-width="1.15"/>
+<rect x="17" y="0" width="106" height="3" rx="1.5" fill="#45e0f5"/>
+<rect x="16" y="15" width="29" height="23" rx="7" fill="#45e0f5" fill-opacity=".14" stroke="#45e0f5" stroke-opacity=".5"/>
+<text x="30.5" y="31" text-anchor="middle" font-size="11" font-weight="800" fill="#45e0f5">•</text>
+<text font-size="14" font-weight="750" fill="#f0f7ff"><tspan x="54" y="31">System overview / live motion</tspan></text>
+<path d="M16 49 H1372" stroke="#304260" opacity=".70" stroke-width=".8"/>
+<g data-flow-edge="operator:hub"><path d="M694 214.667 L694 268" fill="none" stroke="#45e0f5" stroke-width="2.2" stroke-opacity=".55" stroke-linejoin="round"/><polygon points="694,268 698,259 690,259" fill="#45e0f5"/>
+<path id="wide2-system-edge-0" data-living-motion="flow" d="M694 214.667 L694 268" fill="none" stroke="#45e0f5" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 17"/>
+</g>
+<g data-flow-edge="hub:planner"><path d="M578 330 L360 330" fill="none" stroke="#fc86b8" stroke-width="2.2" stroke-opacity=".55" stroke-linejoin="round"/><polygon points="360,330 369,334 369,326" fill="#fc86b8"/>
+<path id="wide2-system-edge-1" data-living-motion="packet" d="M578 330 L360 330" fill="none" stroke="#fc86b8" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" pathLength="100" stroke-dasharray="1.8 98.2"/>
+</g>
+<g data-flow-edge="hub:workers"><path d="M810 330 L1028 330" fill="none" stroke="#fc86b8" stroke-width="2.2" stroke-opacity=".55" stroke-linejoin="round"/><polygon points="1028,330 1019,326 1019,334" fill="#fc86b8"/>
+<path id="wide2-system-edge-2" data-living-motion="flow" d="M810 330 L1028 330" fill="none" stroke="#fc86b8" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 17"/>
+</g>
+<g data-flow-edge="planner:review"><path d="M242 390 L242 443.333" fill="none" stroke="#aa8bff" stroke-width="2.2" stroke-opacity=".55" stroke-linejoin="round"/><polygon points="242,443.333 246,434.333 238,434.333" fill="#aa8bff"/>
+<path id="wide2-system-edge-3" data-living-motion="flow" d="M242 390 L242 443.333" fill="none" stroke="#aa8bff" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 17"/>
+</g>
+<g data-flow-edge="workers:memory"><path d="M1146 390 L1146 443.333" fill="none" stroke="#ffca73" stroke-width="2.2" stroke-opacity=".55" stroke-linejoin="round"/><polygon points="1146,443.333 1150,434.333 1142,434.333" fill="#ffca73"/>
+<path id="wide2-system-edge-4" data-living-motion="pulse" d="M1146 390 L1146 443.333" fill="none" stroke="#ffca73" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 17"/>
+</g>
+<g data-flow-edge="review:memory"><path d="M358 505.333 L1028 505.333" fill="none" stroke="#65e6bb" stroke-width="2.2" stroke-opacity=".55" stroke-linejoin="round"/><polygon points="1028,505.333 1019,501.333 1019,509.333" fill="#65e6bb"/>
+<path id="wide2-system-edge-5" data-living-motion="packet" d="M358 505.333 L1028 505.333" fill="none" stroke="#65e6bb" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" pathLength="100" stroke-dasharray="1.8 98.2"/>
+</g>
+<g data-flow-edge="memory:hub"><path d="M1030 460.336 L812 375.773" fill="none" stroke="#ff9b7a" stroke-width="2.2" stroke-opacity=".55" stroke-linejoin="round"/><polygon points="812,375.773 818.944,382.757 821.837,375.298" fill="#ff9b7a"/>
+<path id="wide2-system-edge-6" data-living-motion="flow" d="M1030 460.336 L812 375.773" fill="none" stroke="#ff9b7a" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 17"/>
+</g>
+<g id="wide2-system-node-operator" data-flow-node="operator">
+<rect x="583" y="99.667" width="222" height="110" rx="12" fill="#131d35" stroke="#45e0f5" stroke-opacity=".7" stroke-width="1.5"/>
+<circle cx="694" cy="134.667" r="20.15" fill="#45e0f5" fill-opacity=".18" stroke="#45e0f5" stroke-width="1.4"/>
+<g transform="translate(694 134.667) scale(1.55)" fill="none" stroke="#45e0f5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="0" cy="-4" r="3"/><path d="M-7 8v-2a7 7 0 0 1 14 0v2"/></g>
+<circle id="wide2-system-node-operator-mark" data-living-motion="pulse" cx="694" cy="134.667" r="27.9" fill="none" stroke="#45e0f5" stroke-width="2.79" stroke-dasharray="29.45 13.95 4.65 18.6" opacity=".85"/>
+<g text-anchor="middle"><text font-size="18" font-weight="650" fill="#f0f7ff"><tspan x="694" y="183.667">Operator</tspan></text></g></g>
+<g id="wide2-system-node-planner" data-flow-node="planner">
+<circle cx="242" cy="310" r="20.15" fill="#aa8bff" fill-opacity=".18" stroke="#aa8bff" stroke-width="1.4"/>
+<g transform="translate(242 310) scale(1.55)" fill="none" stroke="#aa8bff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="-7" y="-10" width="14" height="20" rx="2"/><path d="M-4-4h8M-4 0h8M-4 4h5"/></g>
+<circle id="wide2-system-node-planner-mark" data-living-motion="spin" cx="242" cy="310" r="27.9" fill="none" stroke="#aa8bff" stroke-width="2.79" stroke-dasharray="29.45 13.95 4.65 18.6" opacity=".85"/>
+<rect x="131" y="342" width="222" height="42" rx="8" fill="#131d35"/>
+<g text-anchor="middle"><text font-size="18" font-weight="650" fill="#f0f7ff"><tspan x="242" y="359">Planner</tspan></text></g></g>
+<g id="wide2-system-node-hub" data-flow-node="hub">
+<circle cx="694" cy="310" r="20.15" fill="#fc86b8" fill-opacity=".18" stroke="#fc86b8" stroke-width="1.4"/>
+<g transform="translate(694 310) scale(1.55)" fill="none" stroke="#fc86b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="-7" y="-7" width="14" height="14" rx="2"/><path d="M-4-10v3M4-10v3M-4 7v3M4 7v3M-10-4h3M-10 4h3M7-4h3M7 4h3"/><rect x="-2.5" y="-2.5" width="5" height="5"/></g>
+<circle id="wide2-system-node-hub-mark" data-living-motion="spin" cx="694" cy="310" r="27.9" fill="none" stroke="#fc86b8" stroke-width="2.79" stroke-dasharray="29.45 13.95 4.65 18.6" opacity=".85"/>
+<rect x="583" y="342" width="222" height="42" rx="8" fill="#131d35"/>
+<g text-anchor="middle"><text font-size="18" font-weight="650" fill="#f0f7ff"><tspan x="694" y="359">Orchestrator</tspan></text></g></g>
+<g id="wide2-system-node-workers" data-flow-node="workers">
+<circle cx="1146" cy="310" r="20.15" fill="#ffca73" fill-opacity=".18" stroke="#ffca73" stroke-width="1.4"/>
+<g transform="translate(1146 310) scale(1.55)" fill="none" stroke="#ffca73" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle r="5"/><path d="M0-10v4M0 6v4M-10 0h4M6 0h4M-7-7l3 3M7 7l-3-3M-7 7l3-3M7-7l-3 3"/></g>
+<circle id="wide2-system-node-workers-mark" data-living-motion="float" cx="1146" cy="310" r="27.9" fill="none" stroke="#ffca73" stroke-width="2.79" stroke-dasharray="29.45 13.95 4.65 18.6" opacity=".85"/>
+<rect x="1035" y="342" width="222" height="42" rx="8" fill="#131d35"/>
+<g text-anchor="middle"><text font-size="18" font-weight="650" fill="#f0f7ff"><tspan x="1146" y="359">Workers</tspan></text></g></g>
+<g id="wide2-system-node-review" data-flow-node="review">
+<rect x="131" y="450.333" width="222" height="110" rx="12" fill="#131d35" stroke="#65e6bb" stroke-opacity=".7" stroke-width="1.5"/>
+<circle cx="242" cy="485.333" r="20.15" fill="#65e6bb" fill-opacity=".18" stroke="#65e6bb" stroke-width="1.4"/>
+<g transform="translate(242 485.333) scale(1.55)" fill="none" stroke="#65e6bb" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M-8 0l5 5 11-11"/></g>
+<circle id="wide2-system-node-review-mark" data-living-motion="blink" cx="242" cy="485.333" r="27.9" fill="none" stroke="#65e6bb" stroke-width="2.79" stroke-dasharray="29.45 13.95 4.65 18.6" opacity=".85"/>
+<g text-anchor="middle"><text font-size="18" font-weight="650" fill="#f0f7ff"><tspan x="242" y="534.333">Reviewer</tspan></text></g></g>
+<g id="wide2-system-node-memory" data-flow-node="memory">
+<circle cx="1146" cy="485.333" r="20.15" fill="#ff9b7a" fill-opacity=".18" stroke="#ff9b7a" stroke-width="1.4"/>
+<g transform="translate(1146 485.333) scale(1.55)" fill="none" stroke="#ff9b7a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><ellipse cy="-6" rx="8" ry="3"/><path d="M-8-6v12a8 3 0 0 0 16 0V-6M-8 0a8 3 0 0 0 16 0"/></g>
+<circle id="wide2-system-node-memory-mark" data-living-motion="pulse" cx="1146" cy="485.333" r="27.9" fill="none" stroke="#ff9b7a" stroke-width="2.79" stroke-dasharray="29.45 13.95 4.65 18.6" opacity=".85"/>
+<rect x="1035" y="517.333" width="222" height="42" rx="8" fill="#131d35"/>
+<g text-anchor="middle"><text font-size="18" font-weight="650" fill="#f0f7ff"><tspan x="1146" y="534.333">Shared memory</tspan></text></g></g>
+</g></g>
+<text x="26" y="796" font-size="11" fill="#a9b9d1">ILLUSTRATIVE · VECTOR · NO EXTERNAL ASSETS</text>
+</svg>
+</div><div class="asvg-compact"><svg xmlns="http://www.w3.org/2000/svg" id="compact2-root" class="asvg-bento-svg" data-asvg-scene="compact2" lang="en" xml:lang="en" role="img" aria-labelledby="compact2-title compact2-desc" width="390" height="662" viewBox="0 0 390 662">
+<title id="compact2-title">AI agent control plane</title>
+<desc id="compact2-desc">Concurrent delegation, execution and feedback. Arrows are conceptual communication routes, not measured traffic.</desc>
+<style>#compact2-root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+#compact2-root text{font-family:inherit}
+#compact2-root .scene-link{fill:none;stroke-width:0.85;opacity:0.42}
+@keyframes compact2-fade{from{opacity:0}to{opacity:1}}
+@keyframes compact2-rise{from{opacity:0;transform:translateY(17px)}to{opacity:1;transform:translateY(0)}}
+@keyframes compact2-pulse{0%,100%{opacity:1}50%{opacity:.45}}
+@keyframes compact2-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes compact2-grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes compact2-growx{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes compact2-countframe{0%{opacity:0}.1%{opacity:1}99.9%{opacity:1}100%{opacity:0}}
+@keyframes compact2-counterfinal{from{opacity:0}to{opacity:1}}
+#compact2-root .scene-grow{transform-box:fill-box;transform-origin:center bottom}
+#compact2-root .scene-grow-x{transform-box:fill-box;transform-origin:left center}
+@keyframes compact2-system-stream{from{stroke-dashoffset:0}to{stroke-dashoffset:-96}}
+@keyframes compact2-system-packet{from{stroke-dashoffset:0}to{stroke-dashoffset:-100}}
+@keyframes compact2-system-spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes compact2-system-pulse{0%,100%{opacity:.85;transform:scale(1)}50%{opacity:.45;transform:scale(1.18)}}
+@keyframes compact2-system-blink{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes compact2-system-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes compact2-system-edgepulse{0%,100%{opacity:.95}50%{opacity:.4}}
+#compact2-system-edge-0{animation:compact2-system-stream 3.000000000s -0.000000000s infinite linear}
+#compact2-system-edge-1{animation:compact2-system-packet 2.000000000s -0.400000000s infinite linear}
+#compact2-system-edge-2{animation:compact2-system-stream 4.000000000s -1.600000000s infinite linear}
+#compact2-system-edge-3{animation:compact2-system-stream 3.000000000s -1.800000000s infinite linear}
+#compact2-system-edge-4{animation:compact2-system-edgepulse 2.000000000s -1.600000000s infinite ease-in-out}
+#compact2-system-edge-5{animation:compact2-system-packet 4.000000000s -0.000000000s infinite linear}
+#compact2-system-edge-6{animation:compact2-system-stream 3.000000000s -0.600000000s infinite linear}
+#compact2-system-node-operator-mark{transform-box:fill-box;transform-origin:center;animation:compact2-system-pulse 4.000000000s -0.000000000s infinite ease-in-out}
+#compact2-system-node-planner-mark{transform-box:fill-box;transform-origin:center;animation:compact2-system-spin 3.000000000s -0.750000000s infinite linear}
+#compact2-system-node-hub-mark{transform-box:fill-box;transform-origin:center;animation:compact2-system-spin 6.000000000s -3.000000000s infinite linear}
+#compact2-system-node-workers-mark{transform-box:fill-box;transform-origin:center;animation:compact2-system-float 4.000000000s -3.000000000s infinite ease-in-out}
+#compact2-system-node-review-mark{transform-box:fill-box;transform-origin:center;animation:compact2-system-blink 4.000000000s -0.000000000s infinite ease-in-out}
+#compact2-system-node-memory-mark{transform-box:fill-box;transform-origin:center;animation:compact2-system-pulse 3.000000000s -0.750000000s infinite ease-in-out}
+@media(prefers-reduced-motion:reduce){#compact2-root *{animation:none!important} #compact2-root .scene-counter-frame{opacity:0!important}}</style>
+<rect width="390" height="662" fill="#080e1e"/>
+<defs>
+            <linearGradient id="compact2-backdrop" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#0c142b"/><stop offset=".58" stop-color="#080f22"/>
+              <stop offset="1" stop-color="#11122d"/>
+            </linearGradient>
+            <linearGradient id="compact2-card" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#192540"/><stop offset="1" stop-color="#111a2e"/>
+            </linearGradient>
+            <linearGradient id="compact2-card-network" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#151e38"/><stop offset=".6" stop-color="#121d33"/>
+              <stop offset="1" stop-color="#11182c"/>
+            </linearGradient>
+            <linearGradient id="compact2-hero-accent" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#45e0f5"/><stop offset=".52" stop-color="#aa8bff"/>
+              <stop offset="1" stop-color="#fc86b8"/>
+            </linearGradient>
+            <radialGradient id="compact2-hero-halo"><stop stop-color="#6844a7" stop-opacity=".36"/>
+              <stop offset="1" stop-color="#6844a7" stop-opacity="0"/></radialGradient>
+            <radialGradient id="compact2-network-glow-0"><stop stop-color="#7e69ec" stop-opacity=".32"/>
+              <stop offset="1" stop-color="#7e69ec" stop-opacity="0"/></radialGradient>
+            <radialGradient id="compact2-network-glow-1"><stop stop-color="#30dce8" stop-opacity=".22"/>
+              <stop offset="1" stop-color="#30dce8" stop-opacity="0"/></radialGradient>
+            <radialGradient id="compact2-network-glow-2"><stop stop-color="#ffaf5d" stop-opacity=".16"/>
+              <stop offset="1" stop-color="#ffaf5d" stop-opacity="0"/></radialGradient>
+            </defs>
+<rect width="390" height="662" fill="url(#compact2-backdrop)"/>
+<circle cx="296.4" cy="20" r="167.7" fill="url(#compact2-hero-halo)" opacity=".7"/>
+<text font-size="27" font-weight="800" fill="#f0f7ff"><tspan x="18" y="43">AI agent control</tspan><tspan x="18" y="72">plane</tspan></text>
+<text font-size="13" font-weight="400" fill="#a9b9d1"><tspan x="18" y="107">Concurrent delegation, execution and</tspan><tspan x="18" y="126">feedback. Arrows are conceptual communication</tspan><tspan x="18" y="145">routes, not measured traffic.</tspan></text>
+<rect x="18" y="6" width="21" height="4" rx="2" fill="url(#compact2-hero-accent)"/>
+<rect x="18" y="174" width="75" height="3.5" rx="1.75" fill="url(#compact2-hero-accent)"/>
+<g transform="translate(14 184)"><g id="compact2-system" class="scene-panel" data-panel-id="system" data-panel-type="flow">
+<rect x="2" y="5" width="359" height="428" rx="19" fill="#020715" opacity=".40"/>
+<rect x=".75" y=".75" width="360.5" height="432.5" rx="18" fill="url(#compact2-card)" stroke="#364665" stroke-width="1.15"/>
+<rect x="17" y="0" width="97.74" height="3" rx="1.5" fill="#45e0f5"/>
+<rect x="16" y="15" width="29" height="23" rx="7" fill="#45e0f5" fill-opacity=".14" stroke="#45e0f5" stroke-opacity=".5"/>
+<text x="30.5" y="31" text-anchor="middle" font-size="11" font-weight="800" fill="#45e0f5">•</text>
+<text font-size="12" font-weight="750" fill="#f0f7ff"><tspan x="54" y="31">System overview / live motion</tspan></text>
+<path d="M16 49 H346" stroke="#304260" opacity=".70" stroke-width=".8"/>
+<g data-flow-edge="operator:hub"><path d="M158.969 168.667 L200.219 198" fill="none" stroke="#45e0f5" stroke-width="2.2" stroke-opacity=".55" stroke-linejoin="round"/><polygon points="200.219,198 195.202,189.524 190.566,196.044" fill="#45e0f5"/>
+<path id="compact2-system-edge-0" data-living-motion="flow" d="M158.969 168.667 L200.219 198" fill="none" stroke="#45e0f5" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 17"/>
+</g>
+<g data-flow-edge="hub:planner"><path d="M192 243 L172 243" fill="none" stroke="#fc86b8" stroke-width="2.2" stroke-opacity=".55" stroke-linejoin="round"/><polygon points="172,243 181,247 181,239" fill="#fc86b8"/>
+<path id="compact2-system-edge-1" data-living-motion="packet" d="M192 243 L172 243" fill="none" stroke="#fc86b8" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" pathLength="100" stroke-dasharray="1.8 98.2"/>
+</g>
+<g data-flow-edge="hub:workers"><path d="M263.5 200 L263.5 170.667" fill="none" stroke="#fc86b8" stroke-width="2.2" stroke-opacity=".55" stroke-linejoin="round"/><polygon points="263.5,170.667 259.5,179.667 267.5,179.667" fill="#fc86b8"/>
+<path id="compact2-system-edge-2" data-living-motion="flow" d="M263.5 200 L263.5 170.667" fill="none" stroke="#fc86b8" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 17"/>
+</g>
+<g data-flow-edge="planner:review"><path d="M98.5 286 L98.5 315.333" fill="none" stroke="#aa8bff" stroke-width="2.2" stroke-opacity=".55" stroke-linejoin="round"/><polygon points="98.5,315.333 102.5,306.333 94.5,306.333" fill="#aa8bff"/>
+<path id="compact2-system-edge-3" data-living-motion="flow" d="M98.5 286 L98.5 315.333" fill="none" stroke="#aa8bff" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 17"/>
+</g>
+<g data-flow-edge="workers:memory"><path d="M192 125.667 L181 125.667 L181 360.333 L190 360.333" fill="none" stroke="#ffca73" stroke-width="2.2" stroke-opacity=".55" stroke-linejoin="round"/><polygon points="190,360.333 181,356.333 181,364.333" fill="#ffca73"/>
+<path id="compact2-system-edge-4" data-living-motion="pulse" d="M192 125.667 L181 125.667 L181 360.333 L190 360.333" fill="none" stroke="#ffca73" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 17"/>
+</g>
+<g data-flow-edge="review:memory"><path d="M170 360.333 L190 360.333" fill="none" stroke="#65e6bb" stroke-width="2.2" stroke-opacity=".55" stroke-linejoin="round"/><polygon points="190,360.333 181,356.333 181,364.333" fill="#65e6bb"/>
+<path id="compact2-system-edge-5" data-living-motion="packet" d="M170 360.333 L190 360.333" fill="none" stroke="#65e6bb" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" pathLength="100" stroke-dasharray="1.8 98.2"/>
+</g>
+<g data-flow-edge="memory:hub"><path d="M263.5 317.333 L263.5 288" fill="none" stroke="#ff9b7a" stroke-width="2.2" stroke-opacity=".55" stroke-linejoin="round"/><polygon points="263.5,288 259.5,297 267.5,297" fill="#ff9b7a"/>
+<path id="compact2-system-edge-6" data-living-motion="flow" d="M263.5 317.333 L263.5 288" fill="none" stroke="#ff9b7a" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 17"/>
+</g>
+<g id="compact2-system-node-operator" data-flow-node="operator">
+<rect x="32" y="87.667" width="133" height="76" rx="12" fill="#131d35" stroke="#45e0f5" stroke-opacity=".7" stroke-width="1.5"/>
+<circle cx="98.5" cy="110.667" r="13" fill="#45e0f5" fill-opacity=".18" stroke="#45e0f5" stroke-width="1.4"/>
+<g transform="translate(98.5 110.667) scale(1)" fill="none" stroke="#45e0f5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="0" cy="-4" r="3"/><path d="M-7 8v-2a7 7 0 0 1 14 0v2"/></g>
+<circle id="compact2-system-node-operator-mark" data-living-motion="pulse" cx="98.5" cy="110.667" r="18" fill="none" stroke="#45e0f5" stroke-width="1.8" stroke-dasharray="19 9 3 12" opacity=".85"/>
+<g text-anchor="middle"><text font-size="12" font-weight="650" fill="#f0f7ff"><tspan x="98.5" y="140.667">Operator</tspan></text></g></g>
+<g id="compact2-system-node-planner" data-flow-node="planner">
+<circle cx="98.5" cy="228" r="13" fill="#aa8bff" fill-opacity=".18" stroke="#aa8bff" stroke-width="1.4"/>
+<g transform="translate(98.5 228) scale(1)" fill="none" stroke="#aa8bff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="-7" y="-10" width="14" height="20" rx="2"/><path d="M-4-4h8M-4 0h8M-4 4h5"/></g>
+<circle id="compact2-system-node-planner-mark" data-living-motion="spin" cx="98.5" cy="228" r="18" fill="none" stroke="#aa8bff" stroke-width="1.8" stroke-dasharray="19 9 3 12" opacity=".85"/>
+<rect x="32" y="247" width="133" height="32" rx="8" fill="#131d35"/>
+<g text-anchor="middle"><text font-size="12" font-weight="650" fill="#f0f7ff"><tspan x="98.5" y="258">Planner</tspan></text></g></g>
+<g id="compact2-system-node-hub" data-flow-node="hub">
+<circle cx="263.5" cy="228" r="13" fill="#fc86b8" fill-opacity=".18" stroke="#fc86b8" stroke-width="1.4"/>
+<g transform="translate(263.5 228) scale(1)" fill="none" stroke="#fc86b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="-7" y="-7" width="14" height="14" rx="2"/><path d="M-4-10v3M4-10v3M-4 7v3M4 7v3M-10-4h3M-10 4h3M7-4h3M7 4h3"/><rect x="-2.5" y="-2.5" width="5" height="5"/></g>
+<circle id="compact2-system-node-hub-mark" data-living-motion="spin" cx="263.5" cy="228" r="18" fill="none" stroke="#fc86b8" stroke-width="1.8" stroke-dasharray="19 9 3 12" opacity=".85"/>
+<rect x="197" y="247" width="133" height="32" rx="8" fill="#131d35"/>
+<g text-anchor="middle"><text font-size="12" font-weight="650" fill="#f0f7ff"><tspan x="263.5" y="258">Orchestrator</tspan></text></g></g>
+<g id="compact2-system-node-workers" data-flow-node="workers">
+<circle cx="263.5" cy="110.667" r="13" fill="#ffca73" fill-opacity=".18" stroke="#ffca73" stroke-width="1.4"/>
+<g transform="translate(263.5 110.667) scale(1)" fill="none" stroke="#ffca73" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle r="5"/><path d="M0-10v4M0 6v4M-10 0h4M6 0h4M-7-7l3 3M7 7l-3-3M-7 7l3-3M7-7l-3 3"/></g>
+<circle id="compact2-system-node-workers-mark" data-living-motion="float" cx="263.5" cy="110.667" r="18" fill="none" stroke="#ffca73" stroke-width="1.8" stroke-dasharray="19 9 3 12" opacity=".85"/>
+<rect x="197" y="129.667" width="133" height="32" rx="8" fill="#131d35"/>
+<g text-anchor="middle"><text font-size="12" font-weight="650" fill="#f0f7ff"><tspan x="263.5" y="140.667">Workers</tspan></text></g></g>
+<g id="compact2-system-node-review" data-flow-node="review">
+<rect x="32" y="322.333" width="133" height="76" rx="12" fill="#131d35" stroke="#65e6bb" stroke-opacity=".7" stroke-width="1.5"/>
+<circle cx="98.5" cy="345.333" r="13" fill="#65e6bb" fill-opacity=".18" stroke="#65e6bb" stroke-width="1.4"/>
+<g transform="translate(98.5 345.333) scale(1)" fill="none" stroke="#65e6bb" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M-8 0l5 5 11-11"/></g>
+<circle id="compact2-system-node-review-mark" data-living-motion="blink" cx="98.5" cy="345.333" r="18" fill="none" stroke="#65e6bb" stroke-width="1.8" stroke-dasharray="19 9 3 12" opacity=".85"/>
+<g text-anchor="middle"><text font-size="12" font-weight="650" fill="#f0f7ff"><tspan x="98.5" y="375.333">Reviewer</tspan></text></g></g>
+<g id="compact2-system-node-memory" data-flow-node="memory">
+<circle cx="263.5" cy="345.333" r="13" fill="#ff9b7a" fill-opacity=".18" stroke="#ff9b7a" stroke-width="1.4"/>
+<g transform="translate(263.5 345.333) scale(1)" fill="none" stroke="#ff9b7a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><ellipse cy="-6" rx="8" ry="3"/><path d="M-8-6v12a8 3 0 0 0 16 0V-6M-8 0a8 3 0 0 0 16 0"/></g>
+<circle id="compact2-system-node-memory-mark" data-living-motion="pulse" cx="263.5" cy="345.333" r="18" fill="none" stroke="#ff9b7a" stroke-width="1.8" stroke-dasharray="19 9 3 12" opacity=".85"/>
+<rect x="197" y="364.333" width="133" height="32" rx="8" fill="#131d35"/>
+<g text-anchor="middle"><text font-size="12" font-weight="650" fill="#f0f7ff"><tspan x="263.5" y="375.333">Shared memory</tspan></text></g></g>
+</g></g>
+<text x="16" y="650" font-size="11" fill="#a9b9d1">ILLUSTRATIVE · VECTOR · NO EXTERNAL ASSETS</text>
+</svg>
+</div>
+<div class="controls" aria-label="Animation controls"><button id="bento-play">Play</button>
+<button id="bento-overview">Overview</button><input id="bento-seek" type="range" min="0" max="12" value="12" step="0.01" aria-label="Time in seconds">
+<output id="bento-clock" for="bento-seek">12 s</output></div>
+<p id="bento-status" role="status" aria-live="polite">Complete overview</p>
+<details><summary>Accessible panel descriptions</summary><p>Concurrent delegation, execution and feedback. Arrows are conceptual communication routes, not measured traffic.</p><ul><li><strong>System overview / live motion</strong> — flow: Operator → Orchestrator; Orchestrator → Planner; Orchestrator → Workers; Planner → Reviewer; Workers → Shared memory; Reviewer → Shared memory; Shared memory → Orchestrator</li></ul></details>
+<noscript>The complete overview is available in static.svg. Interactive playback requires JavaScript.</noscript>
+</main><script>(() => {
+"use strict";
+const duration = Number(document.getElementById("bento-seek").max);
+const playButton = document.getElementById("bento-play");
+const seek = document.getElementById("bento-seek");
+const clock = document.getElementById("bento-clock");
+const status = document.getElementById("bento-status");
+const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+const animations = () => document.getAnimations().filter(a =>
+  a.effect && a.effect.target && a.effect.target.closest(".asvg-bento-svg"));
+let time = duration, playing = false, frame = 0, epoch = 0;
+function applyAt(t) {
+  if (!Number.isFinite(t)) throw new TypeError("Time must be finite");
+  time = Math.max(0, Math.min(duration, t));
+  for (const animation of animations()) { animation.pause(); animation.currentTime = time * 1000; }
+  seek.value = String(time);
+  seek.setAttribute("aria-valuetext", `${time.toFixed(1)} of ${duration.toFixed(1)} seconds`);
+  clock.textContent = `${time.toFixed(1)} / ${duration.toFixed(1)} s`;
+}
+function pause() {
+  playing = false; cancelAnimationFrame(frame);
+  playButton.textContent = "Play";
+  status.textContent = time >= duration ? "Complete overview" : "Paused";
+}
+function renderAt(t){applyAt(t);pause();}
+function showStatic(){renderAt(duration);}
+function tick(now){if (!playing) return; applyAt(((now-epoch)/1000) % duration);
+  frame=requestAnimationFrame(tick);}
+function play(){if(motionPreference.matches){showStatic();return;}
+  if(playing){pause();return;}
+  if(time >= duration)applyAt(0);
+  epoch=performance.now()-time*1000;playing=true;playButton.textContent="Pause";
+  status.textContent="Playing";frame=requestAnimationFrame(tick);}
+function preferenceChanged(){if(motionPreference.matches)showStatic();
+  playButton.disabled=motionPreference.matches;}
+playButton.addEventListener("click",play);
+document.getElementById("bento-overview").addEventListener("click",showStatic);
+seek.addEventListener("input",()=>renderAt(Number(seek.value)));
+motionPreference.addEventListener("change",preferenceChanged);
+document.addEventListener("visibilitychange",()=>{if(document.hidden)pause();});
+window.addEventListener("beforeprint",showStatic);
+window.addEventListener("resize", () => requestAnimationFrame(() => { if (!playing) applyAt(time); }));
+window.infographic=Object.freeze({durationSeconds:duration,renderAt,showStatic,play,pause,
+  getTime:()=>time,isPlaying:()=>playing});
+showStatic();preferenceChanged();if(!motionPreference.matches)play();
+})();</script></body></html>

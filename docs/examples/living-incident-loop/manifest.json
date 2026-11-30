@@ -1,0 +1,41 @@
+{
+  "artifacts": [
+    {
+      "bytes": 10625,
+      "path": "animated.svg",
+      "sha256": "5c8980296fa775f73ae18a5a0bd20e138b1f510c7267a9c5680d057c2140dfa0"
+    },
+    {
+      "bytes": 26130,
+      "path": "index.html",
+      "sha256": "99ac22dddee1a6681f9250cf209d9ee4771b91ca5e50cf52fcb46ec292cae00e"
+    },
+    {
+      "bytes": 3081,
+      "path": "scene.json",
+      "sha256": "ade886db00da39c9420198edf1cfa8d8226be9d02e34e50eaf12bf6d370d5493"
+    },
+    {
+      "bytes": 6860,
+      "path": "static.svg",
+      "sha256": "94fdba277f188b56527ce1d9a829b0ec6b9d388ecc5f9d4cd9d3bddc52c10229"
+    },
+    {
+      "bytes": 655,
+      "path": "validation.json",
+      "sha256": "14283e603d9aca7ed4030d652910a7731651530b4dcc2048151561a17e8dc58f"
+    }
+  ],
+  "canvas": {
+    "height": 676,
+    "width": 1440
+  },
+  "duration_seconds": 12.0,
+  "format_version": 1,
+  "generator": "animated-svg-infographics",
+  "layout": "bento",
+  "scene_sha256": "ade886db00da39c9420198edf1cfa8d8226be9d02e34e50eaf12bf6d370d5493",
+  "scene_version": 1,
+  "title": "Incident response / feedback",
+  "version": "0.8.0"
+}

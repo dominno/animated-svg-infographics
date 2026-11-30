@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="bento-root" class="asvg-bento-svg" data-asvg-scene="bento" lang="en" xml:lang="en" role="img" aria-labelledby="bento-title bento-desc" width="1440" height="676" viewBox="0 0 1440 676">
+<title id="bento-title">Order journey / fulfillment</title>
+<desc id="bento-desc">The order flows through payment, fulfillment and delivery, with a separate confirmation path.</desc>
+<style>#bento-root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+#bento-root text{font-family:inherit}
+#bento-root .scene-link{fill:none;stroke-width:0.7;opacity:0.6}</style>
+<rect width="1440" height="676" fill="#efece6"/>
+<text font-size="38" font-weight="800" fill="#292721"><tspan x="26" y="47">Order journey / fulfillment</tspan></text>
+<text font-size="17" font-weight="400" fill="#736d63"><tspan x="26" y="79">The order flows through payment, fulfillment and delivery, with a separate confirmation path.</tspan></text>
+<text x="1422" y="25" text-anchor="end" font-size="11" fill="#736d63">ANIMATED INFOGRAPHIC</text>
+<g transform="translate(26 130)"><g id="bento-system" class="scene-panel" data-panel-id="system" data-panel-type="flow">
+<rect x="0.75" y="0.75" width="1386.5" height="474.5" rx="13" fill="#fbfaf6" stroke="#332f2a" stroke-width="1.6"/>
+<rect x="0" y="0" width="1388" height="4" rx="2" fill="#567a69"/>
+<text font-size="15" font-weight="750" fill="#292721"><tspan x="16" y="29">System overview / live motion</tspan></text>
+<path d="M13 44 H1375" stroke="#d8d2c8" stroke-width="1"/>
+<g data-flow-edge="order:pay"><path d="M301.5 165.5 L406.5 165.5" fill="none" stroke="#c87450" stroke-width="2.2" stroke-opacity=".55" stroke-linejoin="round"/><polygon points="406.5,165.5 397.5,161.5 397.5,169.5" fill="#c87450"/>
+</g>
+<g data-flow-edge="pay:pick"><path d="M640.5 165.5 L745.5 165.5" fill="none" stroke="#618994" stroke-width="2.2" stroke-opacity=".55" stroke-linejoin="round"/><polygon points="745.5,165.5 736.5,161.5 736.5,169.5" fill="#618994"/>
+</g>
+<g data-flow-edge="pay:notice"><path d="M524.5 225.5 L524.5 300.5" fill="none" stroke="#618994" stroke-width="2.2" stroke-opacity=".55" stroke-linejoin="round"/><polygon points="524.5,300.5 528.5,291.5 520.5,291.5" fill="#618994"/>
+</g>
+<g data-flow-edge="pick:ship"><path d="M979.5 165.5 L1084.5 165.5" fill="none" stroke="#9ba66e" stroke-width="2.2" stroke-opacity=".55" stroke-linejoin="round"/><polygon points="1084.5,165.5 1075.5,161.5 1075.5,169.5" fill="#9ba66e"/>
+</g>
+<g data-flow-edge="ship:delivery"><path d="M1202.5 225.5 L1202.5 300.5" fill="none" stroke="#d8a53d" stroke-width="2.2" stroke-opacity=".55" stroke-linejoin="round"/><polygon points="1202.5,300.5 1206.5,291.5 1198.5,291.5" fill="#d8a53d"/>
+</g>
+<g id="bento-system-node-order" data-flow-node="order">
+<rect x="74.5" y="110.5" width="222" height="110" rx="12" fill="#fbfaf6" stroke="#c87450" stroke-opacity=".7" stroke-width="1.5"/>
+<circle cx="185.5" cy="145.5" r="20.15" fill="#c87450" fill-opacity=".18" stroke="#c87450" stroke-width="1.4"/>
+<g transform="translate(185.5 145.5) scale(1.55)" fill="none" stroke="#c87450" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M-9-5 0-10 9-5 9 5 0 10-9 5zM-9-5 0 0 9-5M0 0v10"/></g>
+<circle id="bento-system-node-order-mark" data-living-motion="pulse" cx="185.5" cy="145.5" r="27.9" fill="none" stroke="#c87450" stroke-width="2.79" stroke-dasharray="29.45 13.95 4.65 18.6" opacity=".85"/>
+<g text-anchor="middle"><text font-size="18" font-weight="650" fill="#292721"><tspan x="185.5" y="194.5">Order</tspan></text></g></g>
+<g id="bento-system-node-pay" data-flow-node="pay">
+<circle cx="524.5" cy="145.5" r="20.15" fill="#618994" fill-opacity=".18" stroke="#618994" stroke-width="1.4"/>
+<g transform="translate(524.5 145.5) scale(1.55)" fill="none" stroke="#618994" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="-7" y="-1" width="14" height="11" rx="2"/><path d="M-4-1v-4a4 4 0 0 1 8 0v4M0 3v3"/></g>
+<circle id="bento-system-node-pay-mark" data-living-motion="spin" cx="524.5" cy="145.5" r="27.9" fill="none" stroke="#618994" stroke-width="2.79" stroke-dasharray="29.45 13.95 4.65 18.6" opacity=".85"/>
+<rect x="413.5" y="177.5" width="222" height="42" rx="8" fill="#fbfaf6"/>
+<g text-anchor="middle"><text font-size="18" font-weight="650" fill="#292721"><tspan x="524.5" y="194.5">Payment</tspan></text></g></g>
+<g id="bento-system-node-pick" data-flow-node="pick">
+<polygon points="863.5,125.35 883.65,145.5 863.5,165.65 843.35,145.5" fill="#9ba66e" fill-opacity=".20" stroke="#9ba66e" stroke-width="1.6"/>
+<g transform="translate(863.5 145.5) scale(1.55)" fill="none" stroke="#9ba66e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M-9-5 0-10 9-5 9 5 0 10-9 5zM-9-5 0 0 9-5M0 0v10"/></g>
+<circle id="bento-system-node-pick-mark" data-living-motion="spin" cx="863.5" cy="145.5" r="27.9" fill="none" stroke="#9ba66e" stroke-width="2.79" stroke-dasharray="29.45 13.95 4.65 18.6" opacity=".85"/>
+<rect x="752.5" y="177.5" width="222" height="42" rx="8" fill="#fbfaf6"/>
+<g text-anchor="middle"><text font-size="18" font-weight="650" fill="#292721"><tspan x="863.5" y="194.5">Pick &amp; pack</tspan></text></g></g>
+<g id="bento-system-node-ship" data-flow-node="ship">
+<circle cx="1202.5" cy="145.5" r="20.15" fill="#d8a53d" fill-opacity=".18" stroke="#d8a53d" stroke-width="1.4"/>
+<g transform="translate(1202.5 145.5) scale(1.55)" fill="none" stroke="#d8a53d" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M-9 0H9M3-6 9 0 3 6"/></g>
+<circle id="bento-system-node-ship-mark" data-living-motion="float" cx="1202.5" cy="145.5" r="27.9" fill="none" stroke="#d8a53d" stroke-width="2.79" stroke-dasharray="29.45 13.95 4.65 18.6" opacity=".85"/>
+<rect x="1091.5" y="177.5" width="222" height="42" rx="8" fill="#fbfaf6"/>
+<g text-anchor="middle"><text font-size="18" font-weight="650" fill="#292721"><tspan x="1202.5" y="194.5">Dispatch</tspan></text></g></g>
+<g id="bento-system-node-notice" data-flow-node="notice">
+<rect x="413.5" y="307.5" width="222" height="110" rx="12" fill="#fbfaf6" stroke="#9e7fad" stroke-opacity=".7" stroke-width="1.5"/>
+<circle cx="524.5" cy="342.5" r="20.15" fill="#9e7fad" fill-opacity=".18" stroke="#9e7fad" stroke-width="1.4"/>
+<g transform="translate(524.5 342.5) scale(1.55)" fill="none" stroke="#9e7fad" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="-7" y="-10" width="14" height="20" rx="2"/><path d="M-4-4h8M-4 0h8M-4 4h5"/></g>
+<circle id="bento-system-node-notice-mark" data-living-motion="blink" cx="524.5" cy="342.5" r="27.9" fill="none" stroke="#9e7fad" stroke-width="2.79" stroke-dasharray="29.45 13.95 4.65 18.6" opacity=".85"/>
+<g text-anchor="middle"><text font-size="18" font-weight="650" fill="#292721"><tspan x="524.5" y="391.5">Confirmation</tspan></text></g></g>
+<g id="bento-system-node-delivery" data-flow-node="delivery">
+<circle cx="1202.5" cy="342.5" r="20.15" fill="#567a69" fill-opacity=".18" stroke="#567a69" stroke-width="1.4"/>
+<g transform="translate(1202.5 342.5) scale(1.55)" fill="none" stroke="#567a69" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M-8 0l5 5 11-11"/></g>
+<circle id="bento-system-node-delivery-mark" data-living-motion="pulse" cx="1202.5" cy="342.5" r="27.9" fill="none" stroke="#567a69" stroke-width="2.79" stroke-dasharray="29.45 13.95 4.65 18.6" opacity=".85"/>
+<rect x="1091.5" y="374.5" width="222" height="42" rx="8" fill="#fbfaf6"/>
+<g text-anchor="middle"><text font-size="18" font-weight="650" fill="#292721"><tspan x="1202.5" y="391.5">Delivery</tspan></text></g></g>
+</g></g>
+<text x="26" y="664" font-size="11" fill="#736d63">ILLUSTRATIVE · VECTOR · NO EXTERNAL ASSETS</text>
+</svg>

@@ -1,0 +1,41 @@
+{
+  "artifacts": [
+    {
+      "bytes": 11701,
+      "path": "animated.svg",
+      "sha256": "e36aaeb2be020c8b3a9d5db554f1d75cc4a37690320ae1b8ab29a72d9620ff86"
+    },
+    {
+      "bytes": 28130,
+      "path": "index.html",
+      "sha256": "4c74a2a7229e09005d58c58f4d9f72c598458ab8facef18b2f8aa83cc11a04ce"
+    },
+    {
+      "bytes": 3399,
+      "path": "scene.json",
+      "sha256": "b7f4981b7441868ca0a7bcf4874338a07b6cb63d740d20a79ce08a7fad84fba3"
+    },
+    {
+      "bytes": 7768,
+      "path": "static.svg",
+      "sha256": "e35324f896234098470ca46e8cd2b03bc157b17bf1a9a7093dda00769b1941ba"
+    },
+    {
+      "bytes": 655,
+      "path": "validation.json",
+      "sha256": "14283e603d9aca7ed4030d652910a7731651530b4dcc2048151561a17e8dc58f"
+    }
+  ],
+  "canvas": {
+    "height": 676,
+    "width": 1440
+  },
+  "duration_seconds": 12.0,
+  "format_version": 1,
+  "generator": "animated-svg-infographics",
+  "layout": "bento",
+  "scene_sha256": "b7f4981b7441868ca0a7bcf4874338a07b6cb63d740d20a79ce08a7fad84fba3",
+  "scene_version": 1,
+  "title": "Order journey / fulfillment",
+  "version": "0.8.0"
+}

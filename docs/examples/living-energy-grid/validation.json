@@ -1,0 +1,27 @@
+{
+  "browser": {
+    "reason": "Run asvg.py inspect bundle/index.html --out qa",
+    "status": "not_run"
+  },
+  "factual_support": {
+    "reason": "Scene labels and numeric values are illustrative or user-provided; no automated fact checking",
+    "status": "not_verified"
+  },
+  "format_version": 1,
+  "generator": "animated-svg-infographics",
+  "scene_version": 1,
+  "structural": {
+    "checks": [
+      "scene",
+      "panel bounds",
+      "typed animations",
+      "SVG XML",
+      "unique SVG IDs"
+    ],
+    "status": "passed"
+  },
+  "visual_review": {
+    "reason": "Inspect actual wide, mobile and animated frames",
+    "status": "not_run"
+  }
+}

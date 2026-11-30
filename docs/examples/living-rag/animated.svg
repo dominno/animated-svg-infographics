@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="bento-root" class="asvg-bento-svg" data-asvg-scene="bento" lang="en" xml:lang="en" role="img" aria-labelledby="bento-title bento-desc" width="1440" height="676" viewBox="0 0 1440 676">
+<title id="bento-title">RAG / context retrieval</title>
+<desc id="bento-desc">A question branches into retrieval and prompt composition; selected context joins the answer.</desc>
+<style>#bento-root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+#bento-root text{font-family:inherit}
+#bento-root .scene-link{fill:none;stroke-width:0.7;opacity:0.6}
+@keyframes bento-fade{from{opacity:0}to{opacity:1}}
+@keyframes bento-rise{from{opacity:0;transform:translateY(17px)}to{opacity:1;transform:translateY(0)}}
+@keyframes bento-pulse{0%,100%{opacity:1}50%{opacity:.45}}
+@keyframes bento-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes bento-grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes bento-growx{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes bento-countframe{0%{opacity:0}.1%{opacity:1}99.9%{opacity:1}100%{opacity:0}}
+@keyframes bento-counterfinal{from{opacity:0}to{opacity:1}}
+#bento-root .scene-grow{transform-box:fill-box;transform-origin:center bottom}
+#bento-root .scene-grow-x{transform-box:fill-box;transform-origin:left center}
+@keyframes bento-system-stream{from{stroke-dashoffset:0}to{stroke-dashoffset:-96}}
+@keyframes bento-system-packet{from{stroke-dashoffset:0}to{stroke-dashoffset:-100}}
+@keyframes bento-system-spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes bento-system-pulse{0%,100%{opacity:.85;transform:scale(1)}50%{opacity:.45;transform:scale(1.18)}}
+@keyframes bento-system-blink{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes bento-system-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes bento-system-edgepulse{0%,100%{opacity:.95}50%{opacity:.4}}
+#bento-system-edge-0{animation:bento-system-packet 3.000000000s -0.000000000s infinite linear}
+#bento-system-edge-1{animation:bento-system-packet 2.000000000s -0.400000000s infinite linear}
+#bento-system-edge-2{animation:bento-system-packet 4.000000000s -1.600000000s infinite linear}
+#bento-system-edge-3{animation:bento-system-stream 3.000000000s -1.800000000s infinite linear}
+#bento-system-edge-4{animation:bento-system-packet 2.000000000s -1.600000000s infinite linear}
+#bento-system-edge-5{animation:bento-system-packet 4.000000000s -0.000000000s infinite linear}
+#bento-system-node-question-mark{transform-box:fill-box;transform-origin:center;animation:bento-system-pulse 4.000000000s -0.000000000s infinite ease-in-out}
+#bento-system-node-embed-mark{transform-box:fill-box;transform-origin:center;animation:bento-system-spin 3.000000000s -0.750000000s infinite linear}
+#bento-system-node-index-mark{transform-box:fill-box;transform-origin:center;animation:bento-system-spin 6.000000000s -3.000000000s infinite linear}
+#bento-system-node-rank-mark{transform-box:fill-box;transform-origin:center;animation:bento-system-float 4.000000000s -3.000000000s infinite ease-in-out}
+#bento-system-node-prompt-mark{transform-box:fill-box;transform-origin:center;animation:bento-system-blink 4.000000000s -0.000000000s infinite ease-in-out}
+#bento-system-node-answer-mark{transform-box:fill-box;transform-origin:center;animation:bento-system-pulse 3.000000000s -0.750000000s infinite ease-in-out}
+@media(prefers-reduced-motion:reduce){#bento-root *{animation:none!important} #bento-root .scene-counter-frame{opacity:0!important}}</style>
+<rect width="1440" height="676" fill="#121722"/>
+<text font-size="38" font-weight="800" fill="#f6f1e8"><tspan x="26" y="47">RAG / context retrieval</tspan></text>
+<text font-size="17" font-weight="400" fill="#bbc4cd"><tspan x="26" y="79">A question branches into retrieval and prompt composition; selected context joins the answer.</tspan></text>
+<text x="1422" y="25" text-anchor="end" font-size="11" fill="#bbc4cd">ANIMATED INFOGRAPHIC</text>
+<g transform="translate(26 130)"><g id="bento-system" class="scene-panel" data-panel-id="system" data-panel-type="flow">
+<rect x="0.75" y="0.75" width="1386.5" height="474.5" rx="13" fill="#202735" stroke="#d6dde4" stroke-width="1.6"/>
+<rect x="0" y="0" width="1388" height="4" rx="2" fill="#9ec9ad"/>
+<text font-size="15" font-weight="750" fill="#f6f1e8"><tspan x="16" y="29">System overview / live motion</tspan></text>
+<path d="M13 44 H1375" stroke="#445160" stroke-width="1"/>
+<g data-flow-edge="question:embed"><path d="M301.5 165.5 L406.5 165.5" fill="none" stroke="#fba47c" stroke-width="2.2" stroke-opacity=".55" stroke-linejoin="round"/><polygon points="406.5,165.5 397.5,161.5 397.5,169.5" fill="#fba47c"/>
+<path id="bento-system-edge-0" data-living-motion="packet" d="M301.5 165.5 L406.5 165.5" fill="none" stroke="#fba47c" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" pathLength="100" stroke-dasharray="1.8 98.2"/>
+</g>
+<g data-flow-edge="question:prompt"><path d="M288.749 225.5 L417.81 300.5" fill="none" stroke="#fba47c" stroke-width="2.2" stroke-opacity=".55" stroke-linejoin="round"/><polygon points="417.81,300.5 412.038,292.52 408.018,299.436" fill="#fba47c"/>
+<path id="bento-system-edge-1" data-living-motion="packet" d="M288.749 225.5 L417.81 300.5" fill="none" stroke="#fba47c" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" pathLength="100" stroke-dasharray="1.8 98.2"/>
+</g>
+<g data-flow-edge="embed:index"><path d="M640.5 165.5 L745.5 165.5" fill="none" stroke="#75b4cc" stroke-width="2.2" stroke-opacity=".55" stroke-linejoin="round"/><polygon points="745.5,165.5 736.5,161.5 736.5,169.5" fill="#75b4cc"/>
+<path id="bento-system-edge-2" data-living-motion="packet" d="M640.5 165.5 L745.5 165.5" fill="none" stroke="#75b4cc" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" pathLength="100" stroke-dasharray="1.8 98.2"/>
+</g>
+<g data-flow-edge="index:rank"><path d="M979.5 165.5 L1084.5 165.5" fill="none" stroke="#b0c986" stroke-width="2.2" stroke-opacity=".55" stroke-linejoin="round"/><polygon points="1084.5,165.5 1075.5,161.5 1075.5,169.5" fill="#b0c986"/>
+<path id="bento-system-edge-3" data-living-motion="flow" d="M979.5 165.5 L1084.5 165.5" fill="none" stroke="#b0c986" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 17"/>
+</g>
+<g data-flow-edge="rank:answer"><path d="M1202.5 225.5 L1202.5 300.5" fill="none" stroke="#fbd185" stroke-width="2.2" stroke-opacity=".55" stroke-linejoin="round"/><polygon points="1202.5,300.5 1206.5,291.5 1198.5,291.5" fill="#fbd185"/>
+<path id="bento-system-edge-4" data-living-motion="packet" d="M1202.5 225.5 L1202.5 300.5" fill="none" stroke="#fbd185" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" pathLength="100" stroke-dasharray="1.8 98.2"/>
+</g>
+<g data-flow-edge="prompt:answer"><path d="M640.5 362.5 L1084.5 362.5" fill="none" stroke="#cba5ea" stroke-width="2.2" stroke-opacity=".55" stroke-linejoin="round"/><polygon points="1084.5,362.5 1075.5,358.5 1075.5,366.5" fill="#cba5ea"/>
+<path id="bento-system-edge-5" data-living-motion="packet" d="M640.5 362.5 L1084.5 362.5" fill="none" stroke="#cba5ea" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" pathLength="100" stroke-dasharray="1.8 98.2"/>
+</g>
+<g id="bento-system-node-question" data-flow-node="question">
+<rect x="74.5" y="110.5" width="222" height="110" rx="12" fill="#202735" stroke="#fba47c" stroke-opacity=".7" stroke-width="1.5"/>
+<circle cx="185.5" cy="145.5" r="20.15" fill="#fba47c" fill-opacity=".18" stroke="#fba47c" stroke-width="1.4"/>
+<g transform="translate(185.5 145.5) scale(1.55)" fill="none" stroke="#fba47c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="-7" y="-10" width="14" height="20" rx="2"/><path d="M-4-4h8M-4 0h8M-4 4h5"/></g>
+<circle id="bento-system-node-question-mark" data-living-motion="pulse" cx="185.5" cy="145.5" r="27.9" fill="none" stroke="#fba47c" stroke-width="2.79" stroke-dasharray="29.45 13.95 4.65 18.6" opacity=".85"/>
+<g text-anchor="middle"><text font-size="18" font-weight="650" fill="#f6f1e8"><tspan x="185.5" y="194.5">Question</tspan></text></g></g>
+<g id="bento-system-node-embed" data-flow-node="embed">
+<circle cx="524.5" cy="145.5" r="20.15" fill="#75b4cc" fill-opacity=".18" stroke="#75b4cc" stroke-width="1.4"/>
+<g transform="translate(524.5 145.5) scale(1.55)" fill="none" stroke="#75b4cc" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="-7" y="-7" width="14" height="14" rx="2"/><path d="M-4-10v3M4-10v3M-4 7v3M4 7v3M-10-4h3M-10 4h3M7-4h3M7 4h3"/><rect x="-2.5" y="-2.5" width="5" height="5"/></g>
+<circle id="bento-system-node-embed-mark" data-living-motion="spin" cx="524.5" cy="145.5" r="27.9" fill="none" stroke="#75b4cc" stroke-width="2.79" stroke-dasharray="29.45 13.95 4.65 18.6" opacity=".85"/>
+<rect x="413.5" y="177.5" width="222" height="42" rx="8" fill="#202735"/>
+<g text-anchor="middle"><text font-size="18" font-weight="650" fill="#f6f1e8"><tspan x="524.5" y="194.5">Embed query</tspan></text></g></g>
+<g id="bento-system-node-index" data-flow-node="index">
+<polygon points="863.5,125.35 883.65,145.5 863.5,165.65 843.35,145.5" fill="#b0c986" fill-opacity=".20" stroke="#b0c986" stroke-width="1.6"/>
+<g transform="translate(863.5 145.5) scale(1.55)" fill="none" stroke="#b0c986" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><ellipse cy="-6" rx="8" ry="3"/><path d="M-8-6v12a8 3 0 0 0 16 0V-6M-8 0a8 3 0 0 0 16 0"/></g>
+<circle id="bento-system-node-index-mark" data-living-motion="spin" cx="863.5" cy="145.5" r="27.9" fill="none" stroke="#b0c986" stroke-width="2.79" stroke-dasharray="29.45 13.95 4.65 18.6" opacity=".85"/>
+<rect x="752.5" y="177.5" width="222" height="42" rx="8" fill="#202735"/>
+<g text-anchor="middle"><text font-size="18" font-weight="650" fill="#f6f1e8"><tspan x="863.5" y="194.5">Vector index</tspan></text></g></g>
+<g id="bento-system-node-rank" data-flow-node="rank">
+<circle cx="1202.5" cy="145.5" r="20.15" fill="#fbd185" fill-opacity=".18" stroke="#fbd185" stroke-width="1.4"/>
+<g transform="translate(1202.5 145.5) scale(1.55)" fill="none" stroke="#fbd185" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle r="9"/><circle r="5"/><circle r="1"/></g>
+<circle id="bento-system-node-rank-mark" data-living-motion="float" cx="1202.5" cy="145.5" r="27.9" fill="none" stroke="#fbd185" stroke-width="2.79" stroke-dasharray="29.45 13.95 4.65 18.6" opacity=".85"/>
+<rect x="1091.5" y="177.5" width="222" height="42" rx="8" fill="#202735"/>
+<g text-anchor="middle"><text font-size="18" font-weight="650" fill="#f6f1e8"><tspan x="1202.5" y="194.5">Rank context</tspan></text></g></g>
+<g id="bento-system-node-prompt" data-flow-node="prompt">
+<rect x="413.5" y="307.5" width="222" height="110" rx="12" fill="#202735" stroke="#cba5ea" stroke-opacity=".7" stroke-width="1.5"/>
+<circle cx="524.5" cy="342.5" r="20.15" fill="#cba5ea" fill-opacity=".18" stroke="#cba5ea" stroke-width="1.4"/>
+<g transform="translate(524.5 342.5) scale(1.55)" fill="none" stroke="#cba5ea" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle r="5"/><path d="M0-10v4M0 6v4M-10 0h4M6 0h4M-7-7l3 3M7 7l-3-3M-7 7l3-3M7-7l-3 3"/></g>
+<circle id="bento-system-node-prompt-mark" data-living-motion="blink" cx="524.5" cy="342.5" r="27.9" fill="none" stroke="#cba5ea" stroke-width="2.79" stroke-dasharray="29.45 13.95 4.65 18.6" opacity=".85"/>
+<g text-anchor="middle"><text font-size="18" font-weight="650" fill="#f6f1e8"><tspan x="524.5" y="391.5">Compose prompt</tspan></text></g></g>
+<g id="bento-system-node-answer" data-flow-node="answer">
+<circle cx="1202.5" cy="342.5" r="20.15" fill="#9ec9ad" fill-opacity=".18" stroke="#9ec9ad" stroke-width="1.4"/>
+<g transform="translate(1202.5 342.5) scale(1.55)" fill="none" stroke="#9ec9ad" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M-8 0l5 5 11-11"/></g>
+<circle id="bento-system-node-answer-mark" data-living-motion="pulse" cx="1202.5" cy="342.5" r="27.9" fill="none" stroke="#9ec9ad" stroke-width="2.79" stroke-dasharray="29.45 13.95 4.65 18.6" opacity=".85"/>
+<rect x="1091.5" y="374.5" width="222" height="42" rx="8" fill="#202735"/>
+<g text-anchor="middle"><text font-size="18" font-weight="650" fill="#f6f1e8"><tspan x="1202.5" y="391.5">Answer + sources</tspan></text></g></g>
+</g></g>
+<text x="26" y="664" font-size="11" fill="#bbc4cd">ILLUSTRATIVE · VECTOR · NO EXTERNAL ASSETS</text>
+</svg>
