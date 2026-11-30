@@ -10,7 +10,7 @@ Create polished, **animated vector infographics** with Claude Code, Codex or Cur
 
 ## Living diagrams (new default)
 
-All nodes and arrows are visible immediately. Moving dashes show directional flow; independent spinning, pulsing and floating accents run together in a loop. Labels remain fixed. The responsive HTML player starts the loop, supports pause/seek and respects reduced-motion preferences.
+All nodes and arrows are visible immediately. Moving dashes and packets show directional flow; independent spinning, pulsing and floating accents run together in a loop. Labels remain fixed. The responsive HTML player starts the loop, supports pause/seek and respects reduced-motion preferences.
 
 [Explore ten living diagrams](docs/examples/README.md#living-diagrams) · [Editable agent hub scene](docs/examples/living-agent-hub/scene.json)
 

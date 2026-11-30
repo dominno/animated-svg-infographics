@@ -39,7 +39,8 @@
             "shape": "circle",
             "motion": "pulse",
             "cycles": 3,
-            "accent": 0
+            "accent": 0,
+            "icon": "target"
           },
           {
             "id": "do",
@@ -51,7 +52,8 @@
             "shape": "circle",
             "motion": "spin",
             "cycles": 4,
-            "accent": 1
+            "accent": 1,
+            "icon": "gear"
           },
           {
             "id": "check",
@@ -63,7 +65,8 @@
             "shape": "circle",
             "motion": "spin",
             "cycles": 2,
-            "accent": 2
+            "accent": 2,
+            "icon": "check"
           },
           {
             "id": "act",
@@ -75,7 +78,8 @@
             "shape": "circle",
             "motion": "float",
             "cycles": 3,
-            "accent": 3
+            "accent": 3,
+            "icon": "arrow"
           }
         ],
         "edges": [
@@ -88,7 +92,7 @@
           {
             "from": "do",
             "to": "check",
-            "motion": "flow",
+            "motion": "packet",
             "cycles": 6
           },
           {

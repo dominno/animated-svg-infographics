@@ -8,7 +8,7 @@ Start with the [Aurora showcase](examples/bento-showcase/) for a colorful multi-
 
 ## Living diagrams / continuous motion
 
-Use `init --template living-workflow` (the default) for process and architecture diagrams. Set `playback: "loop"`, panel type `flow`, and `animations: []`. All labels and arrows stay visible. Node shapes: card, circle, diamond. Node motion: spin, pulse, blink (gentle brightness change), float, none. Edge motion: flow, pulse, none. The `cycles` field sets the whole number of cycles per scene duration, with a minimum one-second period. `col` and `row` specify desktop positions; `mobile_col` and `mobile_row` specify a two-column compact diagram. Nodes and edges are typed data, never executable code. Finite reveal tracks remain available in the original templates; they cannot be mixed into a continuous loop.
+Use `init --template living-workflow` (the default) for process and architecture diagrams. Set `playback: "loop"`, panel type `flow`, and `animations: []`. All labels and arrows stay visible. Node shapes: card, circle, diamond. Node motion: spin, pulse, blink (gentle brightness change), float, none. Edge motion: flow (moving dashes), packet (moving impulse), pulse, none. Built-in vector pictograms use the icon enum. The `cycles` field sets the whole number of cycles per scene duration, with a minimum one-second period. `col` and `row` specify desktop positions; `mobile_col` and `mobile_row` specify a two-column compact diagram. Nodes and edges are typed data, never executable code. Finite reveal tracks remain available in the original templates; they cannot be mixed into a continuous loop.
 
 The routing engine tries direct and orthogonal routes around unrelated node bounds; change the layout when no route fits. General edge-crossing elimination and arbitrary SVG imports are not supported. Review both layouts visually.
 
@@ -67,3 +67,5 @@ Defaults: H.264, 30 FPS, up to 1280 pixels wide, yuv420p, fast start, no audio, 
 ## Limits
 
 Infographics are locally rendered and self-contained. Arbitrary SVG code, downloaded fonts/logos, external script injection, and narration are not supported. Data validation does not independently confirm the truth of source material. For implementation details, see [how it works](architecture.md).
+
+For looping MP4 use `--hold 0` with a whole number of frames per cycle (12 seconds at 30 FPS = 360 frames). MP4 repeat playback is controlled by the viewing application.

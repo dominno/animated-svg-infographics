@@ -39,7 +39,8 @@
             "shape": "card",
             "motion": "pulse",
             "cycles": 3,
-            "accent": 0
+            "accent": 0,
+            "icon": "cloud"
           },
           {
             "id": "broker",
@@ -51,7 +52,8 @@
             "shape": "circle",
             "motion": "spin",
             "cycles": 4,
-            "accent": 1
+            "accent": 1,
+            "icon": "chip"
           },
           {
             "id": "analytics",
@@ -63,7 +65,8 @@
             "shape": "diamond",
             "motion": "spin",
             "cycles": 2,
-            "accent": 2
+            "accent": 2,
+            "icon": "chart"
           },
           {
             "id": "notify",
@@ -75,7 +78,8 @@
             "shape": "circle",
             "motion": "float",
             "cycles": 3,
-            "accent": 3
+            "accent": 3,
+            "icon": "bolt"
           },
           {
             "id": "storage",
@@ -87,26 +91,27 @@
             "shape": "card",
             "motion": "blink",
             "cycles": 3,
-            "accent": 4
+            "accent": 4,
+            "icon": "database"
           }
         ],
         "edges": [
           {
             "from": "apps",
             "to": "broker",
-            "motion": "flow",
+            "motion": "packet",
             "cycles": 4
           },
           {
             "from": "broker",
             "to": "analytics",
-            "motion": "flow",
+            "motion": "packet",
             "cycles": 6
           },
           {
             "from": "broker",
             "to": "notify",
-            "motion": "flow",
+            "motion": "packet",
             "cycles": 3
           },
           {
