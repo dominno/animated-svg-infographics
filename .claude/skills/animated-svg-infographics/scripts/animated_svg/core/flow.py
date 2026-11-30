@@ -19,7 +19,7 @@ def validate_flow(data, path):
     for i, node in enumerate(_items(data.get("nodes"), path + ".nodes", 2, 12)):
         p = f"{path}.nodes[{i}]"
         _record(node, ("id", "label", "col", "row", "mobile_col", "mobile_row",
-                       "shape", "motion", "cycles", "accent", "icon"), p)
+                       "shape", "motion", "cycles", "accent", "icon", "motif"), p)
         identifier = _id(node.get("id"), p + ".id")
         _string(node.get("label"), p + ".label", 30)
         desktop = (_number(node.get("col"), p + ".col", 1, cols, True),
@@ -33,6 +33,11 @@ def validate_flow(data, path):
         mobile_used.add(mobile)
         if node.get("shape", "card") not in SHAPES or node.get("motion", "none") not in NODE_MOTIONS:
             raise SceneError(p + ": invalid node shape or motion")
+        if "motif" in node:
+            if "icon" in node:
+                raise SceneError(p + ": use either icon or motif, not both")
+            from .style import validate_motif
+            validate_motif(node["motif"], p + ".motif")
         if node.get("icon", "dot") not in ICONS:
             raise SceneError(p + ": invalid built-in icon")
         _number(node.get("cycles", 2), p + ".cycles", 1, 12, True)

@@ -220,6 +220,74 @@
         "loop"
       ],
       "default": "once"
+    },
+    "style": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "palette": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "background": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            "card": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            "ink": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            "subtle": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            "stroke": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            "soft": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            "colors": {
+              "type": "array",
+              "minItems": 6,
+              "maxItems": 6,
+              "items": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$"
+              }
+            }
+          }
+        },
+        "pattern": {
+          "enum": [
+            "plain",
+            "grid",
+            "dots",
+            "diagonal"
+          ]
+        },
+        "frame": {
+          "enum": [
+            "rounded",
+            "square",
+            "open"
+          ]
+        },
+        "ring": {
+          "enum": [
+            "dashed",
+            "segmented",
+            "orbit"
+          ]
+        }
+      },
+      "description": "Optional custom style for dark/editorial base themes."
     }
   },
   "$defs": {
@@ -313,7 +381,21 @@
             "arrow",
             "target"
           ]
+        },
+        "motif": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/motifPrimitive"
+          },
+          "minItems": 1,
+          "maxItems": 16
         }
+      },
+      "not": {
+        "required": [
+          "icon",
+          "motif"
+        ]
       }
     },
     "flowEdge": {
@@ -388,6 +470,356 @@
           }
         }
       }
+    },
+    "motifPrimitive": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "cx",
+            "cy",
+            "r"
+          ],
+          "properties": {
+            "kind": {
+              "const": "circle"
+            },
+            "fill": {
+              "enum": [
+                "none",
+                "accent"
+              ]
+            },
+            "cx": {
+              "type": "number",
+              "minimum": -10,
+              "maximum": 10
+            },
+            "cy": {
+              "type": "number",
+              "minimum": -10,
+              "maximum": 10
+            },
+            "r": {
+              "type": "number",
+              "minimum": 0.1,
+              "maximum": 10
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "cx",
+            "cy",
+            "rx",
+            "ry"
+          ],
+          "properties": {
+            "kind": {
+              "const": "ellipse"
+            },
+            "fill": {
+              "enum": [
+                "none",
+                "accent"
+              ]
+            },
+            "cx": {
+              "type": "number",
+              "minimum": -10,
+              "maximum": 10
+            },
+            "cy": {
+              "type": "number",
+              "minimum": -10,
+              "maximum": 10
+            },
+            "rx": {
+              "type": "number",
+              "minimum": 0.1,
+              "maximum": 10
+            },
+            "ry": {
+              "type": "number",
+              "minimum": 0.1,
+              "maximum": 10
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "x",
+            "y",
+            "width",
+            "height"
+          ],
+          "properties": {
+            "kind": {
+              "const": "rect"
+            },
+            "fill": {
+              "enum": [
+                "none",
+                "accent"
+              ]
+            },
+            "x": {
+              "type": "number",
+              "minimum": -10,
+              "maximum": 10
+            },
+            "y": {
+              "type": "number",
+              "minimum": -10,
+              "maximum": 10
+            },
+            "width": {
+              "type": "number",
+              "minimum": 0.1,
+              "maximum": 20
+            },
+            "height": {
+              "type": "number",
+              "minimum": 0.1,
+              "maximum": 20
+            },
+            "rx": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 10
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "points"
+          ],
+          "properties": {
+            "kind": {
+              "const": "polyline"
+            },
+            "fill": {
+              "enum": [
+                "none",
+                "accent"
+              ]
+            },
+            "points": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "minimum": -10,
+                  "maximum": 10
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "minItems": 2,
+              "maxItems": 32
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "points"
+          ],
+          "properties": {
+            "kind": {
+              "const": "polygon"
+            },
+            "fill": {
+              "enum": [
+                "none",
+                "accent"
+              ]
+            },
+            "points": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "minimum": -10,
+                  "maximum": 10
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "minItems": 3,
+              "maxItems": 32
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "commands"
+          ],
+          "properties": {
+            "kind": {
+              "const": "path"
+            },
+            "fill": {
+              "enum": [
+                "none",
+                "accent"
+              ]
+            },
+            "commands": {
+              "type": "array",
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "array",
+                    "prefixItems": [
+                      {
+                        "const": "M"
+                      },
+                      {
+                        "type": "number",
+                        "minimum": -10,
+                        "maximum": 10
+                      },
+                      {
+                        "type": "number",
+                        "minimum": -10,
+                        "maximum": 10
+                      }
+                    ],
+                    "minItems": 3,
+                    "maxItems": 3,
+                    "items": false
+                  },
+                  {
+                    "type": "array",
+                    "prefixItems": [
+                      {
+                        "const": "L"
+                      },
+                      {
+                        "type": "number",
+                        "minimum": -10,
+                        "maximum": 10
+                      },
+                      {
+                        "type": "number",
+                        "minimum": -10,
+                        "maximum": 10
+                      }
+                    ],
+                    "minItems": 3,
+                    "maxItems": 3,
+                    "items": false
+                  },
+                  {
+                    "type": "array",
+                    "prefixItems": [
+                      {
+                        "const": "Q"
+                      },
+                      {
+                        "type": "number",
+                        "minimum": -10,
+                        "maximum": 10
+                      },
+                      {
+                        "type": "number",
+                        "minimum": -10,
+                        "maximum": 10
+                      },
+                      {
+                        "type": "number",
+                        "minimum": -10,
+                        "maximum": 10
+                      },
+                      {
+                        "type": "number",
+                        "minimum": -10,
+                        "maximum": 10
+                      }
+                    ],
+                    "minItems": 5,
+                    "maxItems": 5,
+                    "items": false
+                  },
+                  {
+                    "type": "array",
+                    "prefixItems": [
+                      {
+                        "const": "C"
+                      },
+                      {
+                        "type": "number",
+                        "minimum": -10,
+                        "maximum": 10
+                      },
+                      {
+                        "type": "number",
+                        "minimum": -10,
+                        "maximum": 10
+                      },
+                      {
+                        "type": "number",
+                        "minimum": -10,
+                        "maximum": 10
+                      },
+                      {
+                        "type": "number",
+                        "minimum": -10,
+                        "maximum": 10
+                      },
+                      {
+                        "type": "number",
+                        "minimum": -10,
+                        "maximum": 10
+                      },
+                      {
+                        "type": "number",
+                        "minimum": -10,
+                        "maximum": 10
+                      }
+                    ],
+                    "minItems": 7,
+                    "maxItems": 7,
+                    "items": false
+                  },
+                  {
+                    "type": "array",
+                    "prefixItems": [
+                      {
+                        "const": "Z"
+                      }
+                    ],
+                    "minItems": 1,
+                    "maxItems": 1,
+                    "items": false
+                  }
+                ]
+              },
+              "minItems": 2,
+              "maxItems": 32
+            }
+          }
+        }
+      ]
     }
   }
 }

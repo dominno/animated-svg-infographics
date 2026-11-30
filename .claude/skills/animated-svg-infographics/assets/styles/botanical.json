@@ -1,0 +1,134 @@
+{
+  "version": 1,
+  "title": "Botanical / exchange",
+  "description": "Illustrative custom graphic motif with continuous directed motion.",
+  "theme": "editorial",
+  "style": {
+    "palette": {
+      "background": "#eef2df",
+      "card": "#f8faef",
+      "ink": "#233d27",
+      "subtle": "#546a50",
+      "stroke": "#72966a",
+      "soft": "#d4e2c6",
+      "colors": [
+        "#337a55",
+        "#718c35",
+        "#bc793d",
+        "#4a8579",
+        "#a16a55",
+        "#698847"
+      ]
+    },
+    "pattern": "dots",
+    "frame": "open",
+    "ring": "orbit"
+  },
+  "playback": "loop",
+  "duration": 12,
+  "width": 1440,
+  "layout": {
+    "type": "bento",
+    "columns": 12,
+    "row_height": 230
+  },
+  "panels": [
+    {
+      "id": "system",
+      "type": "flow",
+      "title": "Custom vector design",
+      "grid": {
+        "col": 1,
+        "row": 1,
+        "col_span": 12
+      },
+      "data": {
+        "columns": 2,
+        "rows": 1,
+        "mobile_rows": 1,
+        "nodes": [
+          {
+            "id": "source",
+            "label": "Plant",
+            "col": 1,
+            "row": 1,
+            "mobile_col": 1,
+            "mobile_row": 1,
+            "shape": "card",
+            "motion": "spin",
+            "cycles": 3,
+            "accent": 0,
+            "motif": [
+              {
+                "kind": "path",
+                "commands": [
+                  [
+                    "M",
+                    -8,
+                    8
+                  ],
+                  [
+                    "Q",
+                    -9,
+                    -9,
+                    8,
+                    -8
+                  ],
+                  [
+                    "Q",
+                    9,
+                    9,
+                    -8,
+                    8
+                  ],
+                  [
+                    "Z"
+                  ]
+                ]
+              },
+              {
+                "kind": "polyline",
+                "points": [
+                  [
+                    -8,
+                    8
+                  ],
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    6,
+                    -6
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "target",
+            "label": "Soil",
+            "col": 2,
+            "row": 1,
+            "mobile_col": 2,
+            "mobile_row": 1,
+            "shape": "circle",
+            "motion": "pulse",
+            "cycles": 4,
+            "accent": 1,
+            "icon": "target"
+          }
+        ],
+        "edges": [
+          {
+            "from": "source",
+            "to": "target",
+            "motion": "packet",
+            "cycles": 4
+          }
+        ]
+      }
+    }
+  ],
+  "animations": []
+}

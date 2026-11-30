@@ -3,6 +3,7 @@ from html import escape
 import math
 
 from ..core.scene import network_geometry, SceneError, wrap_lines
+from .style_svg import palette_for, background_pattern
 
 
 def xml(value):
@@ -241,7 +242,7 @@ class SvgRenderer:
 
     def render(self, composition, beats=None):
         scene = composition.scene
-        palette = PALETTES[scene.theme]
+        palette = palette_for(scene, PALETTES)
         p = self.prefix
         bg, ink, muted = palette["background"], palette["ink"], palette["subtle"]
         css = [f'#{p}-root{{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}}',
@@ -267,6 +268,10 @@ class SvgRenderer:
                  f'<title id="{p}-title">{xml(scene.title)}</title>',
                  f'<desc id="{p}-desc">{xml(scene.description or "Illustrative rich infographic with multiple animated panels.")}</desc>',
                  f'<rect width="{composition.width}" height="{composition.height}" fill="{bg}"/>']
+        if scene.style is not None:
+            pattern = background_pattern(composition, palette, p, n)
+            if pattern:
+                parts.append(pattern)
         if scene.theme == "aurora":
             # Gradient IDs are scoped to this SVG instance: the wide and
             # compact variants coexist in one HTML document.
@@ -376,8 +381,10 @@ class SvgRenderer:
                 parts.append(f'<path d="M16 49 H{n(w-16)}" stroke="{palette["soft"]}" '
                              f'opacity=".70" stroke-width=".8"/>')
             else:
-                parts.append(f'<rect x="0.75" y="0.75" width="{n(w-1.5)}" height="{n(h-1.5)}" '
-                             f'rx="13" fill="{palette["card"]}" stroke="{palette["stroke"]}" stroke-width="1.6"/>')
+                frame = (scene.style or {}).get("frame", "rounded")
+                if frame != "open":
+                    parts.append(f'<rect x="0.75" y="0.75" width="{n(w-1.5)}" height="{n(h-1.5)}" '
+                                 f'rx="{0 if frame == "square" else 13}" fill="{palette["card"]}" stroke="{palette["stroke"]}" stroke-width="1.6"/>')
                 parts.append(f'<rect x="0" y="0" width="{n(w)}" height="4" rx="2" '
                              f'fill="{palette["colors"][sum(map(ord,panel.id)) % 6]}"/>')
                 parts.append(textblock(panel.title, 16, 29, w-32, 13 if composition.compact else 15, ink, "750", lines=2))
@@ -385,7 +392,7 @@ class SvgRenderer:
             if panel.kind == "flow":
                 from .flow_svg import render_flow
                 graphic, motion_css = render_flow(box, palette, p, self.animated, composition.compact,
-                                                  scene.duration, n, xml, textblock)
+                                                  scene.duration, n, xml, textblock, scene.style)
                 parts.append(graphic)
                 css.extend(motion_css)
             else:
@@ -501,12 +508,13 @@ class HtmlRenderer:
         compact = SvgRenderer(True, "compact2").render(layout_scene(scene, compact=True))
         transcript = '\n'.join(panel_transcript(p) for p in scene.panels)
         player_script = LOOP_PLAYER_SCRIPT if scene.playback == "loop" else PLAYER_SCRIPT
+        palette = palette_for(scene, PALETTES)
         button_bg = "#33476d" if scene.theme == "aurora" else "#292721"
         button_focus = "#45e0f5" if scene.theme == "aurora" else "#618994"
         return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{xml(scene.title)}</title><style>
-body{{margin:0;color:{PALETTES[scene.theme]["ink"]};background:{PALETTES[scene.theme]["background"]};font:16px/1.5 system-ui,sans-serif}}
+body{{margin:0;color:{palette["ink"]};background:{palette["background"]};font:16px/1.5 system-ui,sans-serif}}
 main{{max-width:1480px;margin:auto;padding:16px}}.asvg-wide svg,.asvg-compact svg{{width:100%;height:auto;display:block}}
 .asvg-compact{{display:none}}.controls{{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:18px auto;max-width:760px}}
 .controls button{{padding:10px 15px;min-height:44px;background:{button_bg};color:#fff;border:0;border-radius:8px;font:inherit;cursor:pointer}}

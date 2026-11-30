@@ -153,6 +153,7 @@ class BentoScene:
     panels: Tuple[BentoPanel, ...]
     animations: Tuple[BentoMotion, ...]
     playback: str = "once"
+    style: Any = None
 
 
 @dataclass(frozen=True)
@@ -174,7 +175,7 @@ class BentoComposition:
 
 
 def parse_scene(data):
-    item = _record(data, ("version", "title", "description", "theme", "duration", "width", "layout", "panels", "animations", "playback"), "scene")
+    item = _record(data, ("version", "title", "description", "theme", "duration", "width", "layout", "panels", "animations", "playback", "style"), "scene")
     if type(item.get("version")) is not int or item["version"] != 1:
         raise SceneError("scene version must be integer 1")
     playback = item.get("playback", "once")
@@ -185,6 +186,10 @@ def parse_scene(data):
     theme = item.get("theme", "editorial")
     if theme not in ("editorial", "dark", "aurora"):
         raise SceneError("theme must be editorial, dark or aurora")
+    style = None
+    if "style" in item:
+        from .style import validate_style
+        style = validate_style(item["style"], theme)
     duration = _number(item.get("duration", 7), "duration", 2, 12)
     width = _number(item.get("width", 1440), "width", 960, 2400, True)
     layout = _record(item.get("layout"), ("type", "columns", "gap", "padding", "row_height"), "layout")
@@ -267,7 +272,7 @@ def parse_scene(data):
                     f"{motion.target} has conflicting panel-level opacity effects: "
                     f"{by_target[motion.target]} and {motion.effect}")
             by_target[motion.target] = motion.effect
-    scene = BentoScene(title, description, theme, duration, width, columns, gap, padding, row_height, tuple(panels), tuple(animations), playback)
+    scene = BentoScene(title, description, theme, duration, width, columns, gap, padding, row_height, tuple(panels), tuple(animations), playback, style)
     layout_scene(scene)
     layout_scene(scene, compact=True)
     return scene

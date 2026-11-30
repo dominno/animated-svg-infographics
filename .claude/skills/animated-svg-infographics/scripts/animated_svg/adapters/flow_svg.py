@@ -1,6 +1,7 @@
 """Typed flow primitives rendered with shared SVG/CSS timeline."""
 import math
 from ..core.flow import flow_geometry
+from .style_svg import render_motif
 
 # Fixed semantic vector primitives; input data can select only an enum.
 GLYPHS = {
@@ -24,7 +25,8 @@ GLYPHS = {
 }
 
 
-def render_flow(box, palette, prefix, animated, compact, duration, n, xml, textblock):
+def render_flow(box, palette, prefix, animated, compact, duration, n, xml, textblock, style=None):
+    style = style or {}
     data = box.panel.data
     pid = f"{prefix}-{box.panel.id}"
     nodes, paths = flow_geometry(data, box.width, box.height, compact)
@@ -76,7 +78,7 @@ def render_flow(box, palette, prefix, animated, compact, duration, n, xml, textb
         parts.append(f'<g id="{nid}" data-flow-node="{key}">')
         if shape == "card":
             parts.append(f'<rect x="{n(x-w/2)}" y="{n(y-h/2)}" width="{n(w)}" height="{n(h)}" '
-                         f'rx="12" fill="{palette["card"]}" stroke="{color}" stroke-opacity=".7" stroke-width="1.5"/>')
+                         f'rx="{0 if style.get("frame") == "square" else 12}" fill="{palette["card"]}" stroke="{color}" stroke-opacity=".7" stroke-width="1.5"/>')
         scale = 1 if compact else 1.55
         cy = y - (15 if compact else 20)
         radius = 13 * scale
@@ -85,13 +87,15 @@ def render_flow(box, palette, prefix, animated, compact, duration, n, xml, textb
             parts.append(f'<polygon points="{diamond}" fill="{color}" fill-opacity=".20" stroke="{color}" stroke-width="1.6"/>')
         else:
             parts.append(f'<circle cx="{n(x)}" cy="{n(cy)}" r="{n(radius)}" fill="{color}" fill-opacity=".18" stroke="{color}" stroke-width="1.4"/>')
-        glyph = GLYPHS[item.get("icon", "dot")]
+        glyph = render_motif(item["motif"], color, n) if "motif" in item else GLYPHS[item.get("icon", "dot")]
         parts.append(f'<g transform="translate({n(x)} {n(cy)}) scale({n(scale)})" '
                      f'fill="none" stroke="{color}" stroke-width="1.6" stroke-linecap="round" '
                      f'stroke-linejoin="round">{glyph}</g>')
         mark = f"{nid}-mark"
+        dash = {"dashed": (19, 9, 3, 12), "segmented": (8, 6), "orbit": (88, 25)}[style.get("ring", "dashed")]
+        ring_dashes = " ".join(n(v * scale) for v in dash)
         parts.append(f'<circle id="{mark}" data-living-motion="{motion}" cx="{n(x)}" cy="{n(cy)}" r="{n(18*scale)}" '
-                     f'fill="none" stroke="{color}" stroke-width="{n(1.8*scale)}" stroke-dasharray="{n(19*scale)} {n(9*scale)} {n(3*scale)} {n(12*scale)}" opacity=".85"/>')
+                     f'fill="none" stroke="{color}" stroke-width="{n(1.8*scale)}" stroke-dasharray="{ring_dashes}" opacity=".85"/>')
         if animated and motion != "none":
             period = duration / item.get("cycles", 2)
             css.append(f'#{mark}{{transform-box:fill-box;transform-origin:center;'

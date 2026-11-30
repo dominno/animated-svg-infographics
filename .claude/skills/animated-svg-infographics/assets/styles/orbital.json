@@ -1,0 +1,111 @@
+{
+  "version": 1,
+  "title": "Orbital / communication",
+  "description": "Illustrative custom graphic motif with continuous directed motion.",
+  "theme": "dark",
+  "style": {
+    "palette": {
+      "background": "#131025",
+      "card": "#211a3a",
+      "ink": "#f4efff",
+      "subtle": "#b9aaca",
+      "stroke": "#6f5e98",
+      "soft": "#3a2f55",
+      "colors": [
+        "#bfa3ff",
+        "#ff9fce",
+        "#79e7de",
+        "#e4c47d",
+        "#9cb8ff",
+        "#d6b3ed"
+      ]
+    },
+    "pattern": "diagonal",
+    "frame": "rounded",
+    "ring": "orbit"
+  },
+  "playback": "loop",
+  "duration": 12,
+  "width": 1440,
+  "layout": {
+    "type": "bento",
+    "columns": 12,
+    "row_height": 230
+  },
+  "panels": [
+    {
+      "id": "system",
+      "type": "flow",
+      "title": "Custom vector design",
+      "grid": {
+        "col": 1,
+        "row": 1,
+        "col_span": 12
+      },
+      "data": {
+        "columns": 2,
+        "rows": 1,
+        "mobile_rows": 1,
+        "nodes": [
+          {
+            "id": "source",
+            "label": "Satellite",
+            "col": 1,
+            "row": 1,
+            "mobile_col": 1,
+            "mobile_row": 1,
+            "shape": "card",
+            "motion": "spin",
+            "cycles": 3,
+            "accent": 0,
+            "motif": [
+              {
+                "kind": "ellipse",
+                "cx": 0,
+                "cy": 0,
+                "rx": 9,
+                "ry": 4
+              },
+              {
+                "kind": "circle",
+                "cx": 0,
+                "cy": 0,
+                "r": 3,
+                "fill": "accent"
+              },
+              {
+                "kind": "circle",
+                "cx": 8,
+                "cy": 0,
+                "r": 1.2,
+                "fill": "accent"
+              }
+            ]
+          },
+          {
+            "id": "target",
+            "label": "Receiver",
+            "col": 2,
+            "row": 1,
+            "mobile_col": 2,
+            "mobile_row": 1,
+            "shape": "circle",
+            "motion": "pulse",
+            "cycles": 4,
+            "accent": 1,
+            "icon": "target"
+          }
+        ],
+        "edges": [
+          {
+            "from": "source",
+            "to": "target",
+            "motion": "packet",
+            "cycles": 4
+          }
+        ]
+      }
+    }
+  ],
+  "animations": []
+}
