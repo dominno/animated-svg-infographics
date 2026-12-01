@@ -18,7 +18,7 @@ def value(v, path, low=0):
 
 
 def fmt(v):
-    return f"{v:,.2f}".rstrip("0").rstrip(".") if v % 1 else f"{int(v):,}"
+    return str(v) if v % 1 else f"{int(v):,}"
 
 
 def text(oid, x, y, content, size=22, color="@ink", anchor="start", weight=500):
@@ -338,5 +338,8 @@ def compose(recipe):
             "width":W,"layout":{"type":"canvas","height":H},
             "panels":[{"id":"art","type":"artboard","title":title,"data":{"objects":objects}}],"animations":[]}
     if "style" in recipe:result["style"]=recipe["style"]
+    from .artboard import track_count
+    if not track_count(result["panels"][0]["data"]):
+        result["playback"] = "once"
     parse_scene(result)
     return result

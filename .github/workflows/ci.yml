@@ -79,6 +79,28 @@ jobs:
             python "$skill/scripts/asvg.py" build "$source" --out "qa/style-$name"
             python "$skill/scripts/asvg.py" inspect "qa/style-$name/index.html" --out "qa/style-$name-browser"
           done
+      - name: Inspect composition recipes and reusable style
+        shell: bash
+        run: |
+          skill=.claude/skills/animated-svg-infographics
+          mkdir -p qa/recipes
+          for recipe in "$skill"/assets/compositions/*.json; do
+            name="$(basename "$recipe" .json)"
+            python "$skill/scripts/asvg.py" compose "$recipe" --out "qa/recipes/$name.json"
+            python "$skill/scripts/asvg.py" build "qa/recipes/$name.json" --out "qa/composition-$name"
+            python "$skill/scripts/asvg.py" inspect "qa/composition-$name/index.html" --out "qa/composition-$name-browser"
+          done
+          python "$skill/scripts/asvg.py" apply-style "$skill/assets/pack-example.json" "$skill/assets/packs/blueprint.json" --out qa/styled.json
+          python "$skill/scripts/asvg.py" build qa/styled.json --out qa/styled
+          python "$skill/scripts/asvg.py" inspect qa/styled/index.html --out qa/styled-browser
+      - name: Smoke-test local media formats (small fixed example)
+        shell: bash
+        run: |
+          skill=.claude/skills/animated-svg-infographics
+          python "$skill/scripts/asvg.py" export qa/trend/index.html --format png --out qa/trend-static.png --width 480
+          python "$skill/scripts/asvg.py" export qa/gallery/freeform-energy/index.html --format png --out qa/compact-frame.png --variant compact --time 2 --width 480
+          if ! command -v ffmpeg >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y ffmpeg; fi
+          python "$skill/scripts/asvg.py" export qa/trend/index.html --format webm --out qa/trend-smoke.webm --fps 3 --width 320 --hold 0
       - name: Preserve actual inspection evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4

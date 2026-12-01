@@ -72,13 +72,15 @@ def parser():
     inspect = commands.add_parser("inspect", help="Optional Chromium validation")
     inspect.add_argument("html", type=Path)
     inspect.add_argument("--out", type=Path, required=True)
-    export = commands.add_parser("export", help="Optional trusted HTML-to-GIF or MP4 export")
+    export = commands.add_parser("export", help="Optional trusted local GIF, MP4, WebM or PNG export")
     export.add_argument("html", type=Path)
-    export.add_argument("--format", choices=("gif", "mp4"), default="gif")
+    export.add_argument("--format", choices=("gif", "mp4", "webm", "png"), default="gif")
     export.add_argument("--out", type=Path, required=True)
     export.add_argument("--fps", type=int, help="Defaults: GIF 12, MP4 30")
     export.add_argument("--width", type=int, help="Defaults: GIF 960, MP4 1280")
     export.add_argument("--hold", type=float, help="Final hold (GIF .8, MP4 1)")
+    export.add_argument("--variant", choices=("wide","compact"), default="wide")
+    export.add_argument("--time", type=float, help="PNG only: animation time; omitted exports static artwork")
     export.add_argument("--force", action="store_true")
     doctor = commands.add_parser("doctor", help="Report environment without installing dependencies")
     doctor.add_argument("--json", action="store_true")
@@ -160,17 +162,31 @@ def main(argv=None):
             print(_json(report))
             return {"passed": 0, "failed": 2, "not_run": 3}[report["status"]]
         elif args.command == "export":
-            if args.format == "mp4":
-                from ..adapters.mp4_export import export_mp4 as export_media
-                defaults = (30, 1280, 1.0)
+            if args.format == "png":
+                from ..adapters.png_export import export_png
+                if args.fps is not None or args.hold is not None:
+                    raise SceneError("PNG does not use FPS or final hold")
+                print(_json(export_png(args.html,args.out,max_width=args.width,time=args.time,
+                                       variant=args.variant,overwrite=args.force)))
             else:
-                from ..adapters.gif_export import export_gif as export_media
-                defaults = (12, 960, .8)
-            fps = defaults[0] if args.fps is None else args.fps
-            width = defaults[1] if args.width is None else args.width
-            hold = defaults[2] if args.hold is None else args.hold
-            print(_json(export_media(args.html, args.out, fps=fps, hold_seconds=hold,
-                                     overwrite=args.force, max_width=width)))
+                if args.time is not None:
+                    raise SceneError("--time is only supported for PNG")
+                if args.format in ("mp4","webm"):
+                    from ..adapters.mp4_export import export_mp4, export_webm
+                    export_media = export_mp4 if args.format=="mp4" else export_webm
+                    defaults = (30,1280,1.0)
+                    extra = {"variant":args.variant}
+                else:
+                    from ..adapters.gif_export import export_gif as export_media
+                    if args.variant!="wide":
+                        raise SceneError("GIF currently exports only the wide layout")
+                    defaults = (12,960,.8)
+                    extra = {}
+                fps = defaults[0] if args.fps is None else args.fps
+                width = defaults[1] if args.width is None else args.width
+                hold = defaults[2] if args.hold is None else args.hold
+                print(_json(export_media(args.html,args.out,fps=fps,hold_seconds=hold,
+                                         overwrite=args.force,max_width=width,**extra)))
         elif args.command == "doctor":
             report = {"version": __version__, "python": sys.version.split()[0],
                       "core": "available", "runtime_dependencies": "Python standard library only",

@@ -15,7 +15,8 @@ def inspect_document(html: Path, destination: Path):
     destination = Path(destination)
     if destination.exists():
         raise SceneError("Inspector destination already exists; choose an empty path")
-    raw = html.read_bytes()
+    from .gif_export import _trusted_html
+    raw = _trusted_html(html)
     scene_raw = (html.parent / "scene.json").read_bytes()
     scene = parse_scene(json.loads(scene_raw))
     report = {"format_version": 3, "scene_version": 1, "status": "not_run",
@@ -29,6 +30,7 @@ def inspect_document(html: Path, destination: Path):
         (destination / "browser-report.json").write_text(json.dumps(report, indent=2) + "\n")
         return report
     issues = []
+    warnings = []
     try:
         with sync_playwright() as pw:
             launch = {"headless": True}
@@ -84,6 +86,26 @@ def inspect_document(html: Path, destination: Path):
                             }""")
                             if outside:
                                 issues.append(f"{width}px: text outside the artboard: {outside}")
+                            quality = root.evaluate("""svg => {
+                              const rows=[...svg.querySelectorAll("text")].map(el=>{
+                                const r=el.getBoundingClientRect();
+                                return {text:el.textContent,x:r.x,y:r.y,w:r.width,h:r.height};
+                              }).filter(r=>r.w>0 && r.h>0);
+                              const overlap=[];
+                              for(let i=0;i<rows.length;i++)for(let j=i+1;j<rows.length;j++){
+                                const a=rows[i],b=rows[j];
+                                const w=Math.min(a.x+a.w,b.x+b.w)-Math.max(a.x,b.x);
+                                const h=Math.min(a.y+a.h,b.y+b.h)-Math.max(a.y,b.y);
+                                if(w>2 && h>2 && w*h>.12*Math.min(a.w*a.h,b.w*b.h))
+                                  overlap.push([a.text,b.text]);
+                              }
+                              return {overlap:overlap.slice(0,20),small:rows.filter(r=>r.h<12).map(r=>r.text).slice(0,20)};
+                            }""")
+                            if step == 0:
+                                if quality["overlap"]:
+                                    warnings.append({"width":width,"kind":"text-overlap","items":quality["overlap"]})
+                                if quality["small"]:
+                                    warnings.append({"width":width,"kind":"small-rendered-text","items":quality["small"]})
                         if sample["activeAnimations"] < expected_motion:
                             issues.append(f"{width}px: not all animations have active DOM targets")
                         file = f"{width}-{step}.png"
@@ -94,6 +116,19 @@ def inspect_document(html: Path, destination: Path):
                     local = report["frames"][-3:]
                     if len({x["sha256"] for x in local}) < 2 and (expected_motion > 0):
                         issues.append(f"{width}px: sampled images show no visible change")
+                    if scene.playback == "loop" and local[0]["sha256"] != local[-1]["sha256"]:
+                        # Pixel difference can be affected by subpixel rendering; report, don't
+                        # equate a different hash with a visibly discontinuous loop.
+                        try:
+                            from PIL import Image, ImageChops, ImageStat
+                            with Image.open(destination/local[0]["file"]) as first, Image.open(destination/local[-1]["file"]) as last:
+                                delta=ImageChops.difference(first.convert("RGB"),last.convert("RGB"))
+                                mean=sum(ImageStat.Stat(delta).mean)/(3*255)
+                                report.setdefault("loop_seams",[]).append({"width":width,"mean_pixel_difference":round(mean,6)})
+                                if mean>.015:
+                                    warnings.append({"width":width,"kind":"loop-seam-difference","mean":mean})
+                        except ImportError:
+                            warnings.append({"width":width,"kind":"loop-seam-pixel-comparison-not-run"})
                 if scene.playback == "loop":
                     page.evaluate("window.infographic.renderAt(window.infographic.durationSeconds - 0.1); window.infographic.play()")
                     page.wait_for_timeout(350)
@@ -115,6 +150,7 @@ def inspect_document(html: Path, destination: Path):
                     issues.append("Input files changed while inspection was running")
                 report["checks"].append({"name": "panel-inventory-and-motion", "status": "failed" if issues else "passed",
                                          "issues": issues})
+                report["warnings"] = warnings
                 report["status"] = "failed" if issues else "passed"
             finally:
                 browser.close()

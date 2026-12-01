@@ -53,6 +53,18 @@ class Mp4Tests(unittest.TestCase):
             with self.assertRaises(SceneError):
                 verify_video("ffprobe", Path("test.mp4"), 30, 391, 1280)
 
+    def test_webm_encoder_and_probe(self):
+        command=encoding_command("ffmpeg",Path("frames"),Path("out.webm"),30,1280,0,"webm")
+        self.assertIn("libvpx-vp9",command)
+        self.assertNotIn("+faststart",command)
+        video={"codec_type":"video","codec_name":"vp9","pix_fmt":"yuv420p","width":1280,
+               "height":800,"avg_frame_rate":"30/1","nb_read_frames":"360"}
+        with patch("animated_svg.adapters.mp4_export.subprocess.run") as run:
+            run.return_value.stdout=json.dumps({"streams":[video],"format":{"duration":"12.0"}})
+            self.assertEqual(verify_video("ffprobe",Path("out.webm"),30,360,1280,"webm")["codec_name"],"vp9")
+            with self.assertRaises(SceneError):
+                verify_video("ffprobe",Path("out.webm"),30,361,1280,"webm")
+
     def test_untrusted_player_rejected(self):
         with tempfile.TemporaryDirectory() as temp:
             path = Path(temp) / "index.html"
