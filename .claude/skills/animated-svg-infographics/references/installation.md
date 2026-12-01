@@ -6,7 +6,7 @@ From a project where you use a coding agent, with **Node.js 22.20+**:
 npx skills@1.9.0 add dominno/animated-svg-infographics --skill animated-svg-infographics -a claude-code -a codex -a cursor --copy
 ```
 
-The installed directory contains SKILL.md, scripts/asvg.py, reference docs, three starting templates and three custom-style scene examples. Use **Python 3.10+** for generation; the SVG/HTML path needs only its standard library. Set ASVG_SKILL_DIR to the actual installed skill directory when running the CLI directly. You may instead clone the repository.
+The installed directory contains SKILL.md, scripts/asvg.py, reference docs, four starting templates and three custom-style scene examples. Use **Python 3.10+** for generation; the SVG/HTML path needs only its standard library. Set ASVG_SKILL_DIR to the actual installed skill directory when running the CLI directly. You may instead clone the repository.
 
 Open your coding agent in the project and ask it to use the skill with a description of the infographic. See [prompt examples](prompts.md) and [custom SVG design](custom-svg.md).
 

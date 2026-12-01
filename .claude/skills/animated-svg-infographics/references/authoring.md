@@ -1,6 +1,10 @@
 # Scene authoring reference
 
-The installed skill has three complete editable templates in `assets/examples/`: [living-workflow](../assets/examples/living-workflow.json), [bento-showcase](../assets/examples/bento-showcase.json) and [trend](../assets/examples/trend.json). Use `asvg.py init --template NAME --output scene.json` to copy one. The [JSON schema](../assets/scene.schema.json) assists editing; the Python CLI validator is authoritative. There is one scene format (`version: 1`), not separate engines.
+The installed skill has four complete editable templates in `assets/examples/`: [living-workflow](../assets/examples/living-workflow.json), [bento-showcase](../assets/examples/bento-showcase.json) , [trend](../assets/examples/trend.json) and [freeform](../assets/examples/freeform.json). Use `asvg.py init --template NAME --output scene.json` to copy one. The [JSON schema](../assets/scene.schema.json) assists editing; the Python CLI validator is authoritative. There is one scene format (`version: 1`), not separate engines.
+
+## Freeform canvas layout
+
+The same scene format additionally supports a single `artboard` panel on `layout.type: "canvas"`, without grid placement. Read [artboards.md](artboards.md) for the full object, geometry, animation and mobile-layout contract. The tables below describe Bento scenes unless stated otherwise.
 
 ## Scene-level fields
 

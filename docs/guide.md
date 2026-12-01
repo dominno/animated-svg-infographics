@@ -15,6 +15,12 @@ You do not need to know JSON or write SVG by hand. The agent should select the t
 
 [Copy more prompts for different compositions and formats](../.claude/skills/animated-svg-infographics/references/prompts.md).
 
+## Freeform illustrations and custom object motion
+
+Choose `freeform` for original illustrated scenes that should not look like a dashboard. The canvas layout supports explicit width/height, nested groups, ordered layers, custom geometry and independent property tracks. A compact layout can be separately authored using per-object mobile transforms. The original source is rendered with the same SVG and HTML player as other scenes.
+
+[Freeform artboard authoring and animation reference](../.claude/skills/animated-svg-infographics/references/artboards.md) · [Living energy landscape](examples/freeform-energy/).
+
 ## Types and animation modes
 
 A **template** is a starting scene, a **playback mode** determines how time behaves, a **panel type** determines the visual content, and a **style** determines the visual identity. These are separate choices.
@@ -25,9 +31,9 @@ A **template** is a starting scene, a **playback mode** determines how time beha
 | `bento-showcase` | `once` | Multiple related visuals; dashboards and staged explanations |
 | `trend` | `once` | A compact data-driven chart explanation |
 
-In a living diagram, all arrows, icons and labels are already present when playback starts. Flow and decorative accents move independently. In finite playback, authored tracks run through a 2–12-second timeline and finish with the complete overview. A loop scene uses at least one moving `flow` panel and no finite tracks. Other panel types may be added as static supporting information. For a completely static deliverable, use `static.svg` from any scene.
+In a living diagram, all arrows, icons and labels are already present when playback starts. Flow and decorative accents move independently. In finite playback, authored tracks run through a 2–12-second timeline and finish with the complete overview. A Bento loop scene uses at least one moving `flow` panel and no finite tracks. A freeform canvas loop instead uses local object tracks. Other panel types may be added as static supporting information. For a completely static deliverable, use `static.svg` from any scene.
 
-### All ten panel types
+### Grid panel types
 
 | Panel type | What it shows | Example use |
 | --- | --- | --- |

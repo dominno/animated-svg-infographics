@@ -17,6 +17,7 @@ Create a coherent visual explanation from editable scene data using the bundled 
 
 | User intent | Template | Playback |
 | --- | --- | --- |
+| Original illustration, machinery, isometric or freeform artwork, custom animated objects | `freeform` | `loop` or `once` |
 | Process, architecture, relationships, feedback loop, data or energy flow | `living-workflow` | `loop` |
 | Several KPIs or charts; a staged quantitative story | `bento-showcase` | `once` |
 | Focused comparison or numerical trend | `trend` | `once` |
@@ -24,7 +25,9 @@ Create a coherent visual explanation from editable scene data using the bundled 
 
 Templates are starting scenes, not fixed compositions. Choose the panel types, layout, iconography, motion and style to fit the explanation.
 
-Available panel types: `flow`, `network`, `bars`, `donut`, `sparkline`, `counter`, `progress`, `tiles`, `list`, `text`.
+For freeform artwork use the **[artboard reference](references/artboards.md)**. The agent chooses explicit canvas dimensions and authors a hierarchy of SVG objects with original geometry, labels and local tracks. Use the same source format, validator, renderer and player. Do not force arbitrary artwork into a flow grid.
+
+Available panel types: `flow`, `network`, `bars`, `donut`, `sparkline`, `counter`, `progress`, `tiles`, `list`, `text`, and `artboard` (canvas layout only).
 
 ## 2. Design a visual identity
 
@@ -40,7 +43,8 @@ Understand the audience, visual objective, factual content, destination and desi
 Read [authoring.md](references/authoring.md) for the exact data contract and compatible effects. Use [the prompt cookbook](references/prompts.md) for composition patterns; bundled assets provide complete JSON templates.
 
 - Use explicit `flow` nodes and edges for exact relationships; use `network` only for illustrative particle clusters. Do not infer measured connections from generated links.
-- Living: set `playback: "loop"`, include at least one moving flow panel and set `animations: []`. Other panels can be static. Use `flow`, `packet`, `pulse` on edges, and `spin`, `pulse`, `blink`, `float` on node accents; use `none` for still elements. Set restrained periods via `cycles`. Keep labels visible.
+- Freeform: choose `layout.type: "canvas"`, a single `artboard` without grid and local object `tracks`. Use group transforms, property keyframes and numeric motion paths; keep essential labels static. Author explicit mobile positions where needed. Read the artboard reference before authoring.
+- Living flow: set `playback: "loop"`, include at least one moving flow panel and set `animations: []`. Other panels can be static. Use `flow`, `packet`, `pulse` on edges, and `spin`, `pulse`, `blink`, `float` on node accents; use `none` for still elements. Set restrained periods via `cycles`. Keep labels visible.
 - Finite: set `playback: "once"`; use only compatible `fade`, `rise`, `pulse`, `stagger`, `draw`, `grow`, `count-up` tracks. Do not mix finite tracks with loop mode.
 - Keep claims and labels accurate. Mark illustrative data; never invent metrics or sources. Preserve all important qualifications and provide a readable mobile grid.
 - Do not bypass the renderer by writing separate animations or executable scene content.

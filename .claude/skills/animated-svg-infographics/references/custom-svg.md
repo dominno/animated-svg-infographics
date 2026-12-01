@@ -151,7 +151,7 @@ Open `my-infographic/index.html`. Change colors, pattern, geometry or topology i
 
 ## 5. Advanced: extend the trusted SVG renderer
 
-A custom node pictogram is not an unlimited SVG canvas. Entirely new panel geometries, free placement, new motion paths, custom filters, gradients, patterns, fills or independently animated custom glyphs require additional renderer support. Do not bypass validation by importing arbitrary SVG, embedding scripts or modifying generated HTML; those changes break reproducibility and trusted export.
+For a full illustrated composition, use the [freeform artboard](artboards.md) rather than a custom node pictogram. It supports free positions, nested groups and animated vector geometry. A custom node pictogram is not itself an unlimited SVG canvas. Entirely new panel geometries, free placement, new motion paths, custom filters, gradients, patterns, fills or independently animated custom glyphs require additional renderer support. Do not bypass validation by importing arbitrary SVG, embedding scripts or modifying generated HTML; those changes break reproducibility and trusted export.
 
 For maintainers working in a reviewed local fork:
 

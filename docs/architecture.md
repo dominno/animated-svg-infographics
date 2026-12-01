@@ -16,9 +16,11 @@ The generator uses a small hexagonal architecture: the domain is independent of 
 | --- | --- |
 | Scene, finite timing, grid and data validation | `core/scene.py` |
 | Directed flow topology and bounded route selection | `core/flow.py` |
+| Freeform hierarchy, property tracks and path sampling | `core/artboard.py` |
 | Custom palette/style and numeric vector validation | `core/style.py` |
 | Shared SVG/HTML rendering and timeline | `adapters/svg.py` |
 | Flow geometry drawing and continuous CSS accents | `adapters/flow_svg.py` |
+| Freeform artwork rendering and CSS property animation | `adapters/artboard_svg.py` |
 | Custom SVG patterns and primitives | `adapters/style_svg.py` |
 | Build, structural checks and artifact identities | `application/build.py` |
 | Optional browser, GIF and MP4 adapters | `adapters/browser.py`, `gif_export.py`, `mp4_export.py` |

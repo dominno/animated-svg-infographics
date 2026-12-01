@@ -10,6 +10,7 @@ Create **living infographics, animated diagrams and data dashboards** with Claud
 
 | Composition | Best for | Motion |
 | --- | --- | --- |
+| **Freeform illustration** | Original artwork, layered systems, machinery, custom visual metaphors | Animate any authored vector object or group with keyframes and motion paths. |
 | **Living diagram** (default) | Architecture, workflows, data flows, feedback loops | Everything stays visible; arrows, packets and node accents move continuously. |
 | **Animated dashboard** | KPIs, comparisons, several related charts | Charts and panels animate on a finite timeline. |
 | **Animated trend** | A focused data-driven explanation | Lines draw, bars grow and numbers count up. |
@@ -21,6 +22,12 @@ Living diagrams use `loop` playback; dashboards and trends use `once`. Living di
 **Living motion:** `flow` (moving dashes), `packet` (travelling impulses), `pulse`, `spin`, `blink`, `float`. Choose semantic vector icons, shapes and motion independently.
 
 [Complete catalog of types and effects](docs/guide.md#types-and-animation-modes)
+
+## Freeform SVG artboards
+
+The `freeform` template is not constrained by a Bento grid. Use `layout.type: "canvas"` and an `artboard` panel for original illustrated scenes, nested vector groups, independently moving shapes, Bézier paths and authored portrait/mobile layouts. Artwork remains editable JSON and uses the same SVG/HTML pipeline.
+
+[Energy landscape example](docs/examples/freeform-energy/) · [Freeform artboard reference](.claude/skills/animated-svg-infographics/references/artboards.md)
 
 ## Design your own graphic style
 
@@ -67,7 +74,7 @@ python3 "$ASVG" validate scene.json --json
 python3 "$ASVG" build scene.json --out infographic
 ```
 
-Open `infographic/index.html`. Edit the source and rebuild to change the scene. Other starting templates: `bento-showcase`, `trend`.
+Open `infographic/index.html`. Edit the source and rebuild to change the scene. Other starting templates: `freeform`, `bento-showcase`, `trend`.
 
 | Output | Purpose |
 | --- | --- |
@@ -80,7 +87,7 @@ Open `infographic/index.html`. Edit the source and rebuild to change the scene. 
 
 ## Explore examples
 
-There are **22 example scenes with ready-to-download MP4 videos**. No workflow run is needed to download them.
+There are **22 example scenes with ready-to-download MP4 videos**, plus a new [freeform energy landscape](docs/examples/freeform-energy/) source example. No workflow run is needed to download them.
 
 | Example | Preview |
 | --- | --- |

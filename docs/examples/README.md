@@ -2,6 +2,10 @@
 
 Twenty-two reproducible gallery examples with downloadable MP4s: ten living flow diagrams and twelve finite chart/reveal scenes. All numerical values are fictional; network clusters are conceptual rather than measured topology.
 
+## Freeform illustrations
+
+[Living energy landscape](freeform-energy/): original SVG artwork with independent group rotation, pulsing battery cells, animated dashes and an object following a Bézier route. The source is editable; generate the SVG/HTML or optional media locally.
+
 ## Living diagrams
 
 All elements are present from the first frame, with continuous directional streams and animated node accents.
