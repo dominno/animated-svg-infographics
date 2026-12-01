@@ -305,12 +305,13 @@ def validate_artboard(data, path):
                 "circle": ("r",), "ellipse": ("rx", "ry"),
                 "line": ("x2", "y2", "arrow"), "polyline": ("points", "arrow"),
                 "polygon": ("points",), "path": ("commands", "arrow"),
-                "text": ("text", "font_size", "weight", "anchor"),
+                "text": ("text", "font_size", "weight", "anchor", "font_family"),
             }
             if not isinstance(kind, str) or kind not in fields:
                 raise SceneError(p + ": unsupported object kind")
             _record(obj, ("id", "kind", "label", "mobile", "tracks", "opacity", "clip") + TRANSFORM
-                    + (() if kind == "group" else ("fill", "stroke", "stroke_width", "dash", "fill_gradient", "stroke_gradient")) + fields[kind], p)
+                    + (() if kind == "group" else ("fill", "stroke", "stroke_width", "dash", "fill_gradient", "stroke_gradient",
+                         "fill_opacity", "stroke_opacity", "linecap", "linejoin", "fill_rule")) + fields[kind], p)
             identifier = _id(obj.get("id"), p + ".id")
             if identifier in ids:
                 raise SceneError(p + ": duplicate object id")
@@ -336,6 +337,13 @@ def validate_artboard(data, path):
                 paint(obj.get("fill", "none"), p + ".fill")
                 paint(obj.get("stroke", "none"), p + ".stroke")
                 number(obj.get("stroke_width", 2), p + ".stroke_width", .1, 100)
+                for key in ("fill_opacity", "stroke_opacity"):
+                    number(obj.get(key, 1), p + "." + key, 0, 1)
+                for key, options in (("linecap", ("butt","round","square")),
+                                     ("linejoin", ("miter","round","bevel")),
+                                     ("fill_rule", ("nonzero","evenodd"))):
+                    if key in obj and obj[key] not in options:
+                        raise SceneError(p + ": invalid " + key)
                 if "dash" in obj:
                     for v in _items(obj["dash"], p + ".dash", 1, 12):
                         number(v, p + ".dash", .1, 1000)
@@ -366,6 +374,8 @@ def validate_artboard(data, path):
                 if obj.get("anchor", "start") not in ("start", "middle", "end"):
                     raise SceneError(p + ": invalid text anchor")
                 _number(obj.get("weight", 400), p + ".weight", 100, 900, True)
+                if obj.get("font_family", "system-ui") not in ("system-ui","sans-serif","serif","monospace"):
+                    raise SceneError(p + ": font_family must be a generic local font")
             local_tracks = _items(obj.get("tracks", []), p + ".tracks", 0, 8)
             tracks += len(local_tracks)
             if tracks > 128:

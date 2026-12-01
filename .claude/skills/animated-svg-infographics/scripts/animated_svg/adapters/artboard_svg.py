@@ -126,7 +126,10 @@ def render_artboard(composition, palette, prefix, animated, xml, n, background_p
                 return f"url(#{prefix}-gradient-{ref})" if ref else obj.get(channel, fallback)
             attrs = [f'id="{sid}"', f'fill="{paint_value("fill", palette["ink"] if kind == "text" else "none")}"',
                      f'stroke="{paint_value("stroke","none")}"', f'stroke-width="{n(obj.get("stroke_width",2))}"',
-                     'stroke-linecap="round"', 'stroke-linejoin="round"']
+                     f'stroke-linecap="{obj.get("linecap","round")}"', f'stroke-linejoin="{obj.get("linejoin","round")}"']
+            for key, attr in (("fill_opacity","fill-opacity"),("stroke_opacity","stroke-opacity"),("fill_rule","fill-rule")):
+                if key in obj:
+                    attrs.append(f'{attr}="{n(obj[key])}"')
             if "dash" in obj:
                 attrs.append('stroke-dasharray="' + " ".join(n(v) for v in obj["dash"]) + '"')
             if paint_tracks:
@@ -147,6 +150,8 @@ def render_artboard(composition, palette, prefix, animated, xml, n, background_p
                 attrs.append(f'd="{path_string(obj["commands"], n)}"')
             elif kind == "text":
                 attrs += [f'font-size="{n(obj.get("font_size",24))}"', f'font-weight="{obj.get("weight",400)}"', f'text-anchor="{obj.get("anchor","start")}"']
+                if "font_family" in obj:
+                    attrs.append(f'font-family="{obj["font_family"]}"')
             start = f'<{kind} {" ".join(attrs)}'
             out.append(start + f'>{xml(obj["text"])}</text>' if kind == "text" else start + '/>')
         out.extend("</g>" for _ in range(wrappers + 1))

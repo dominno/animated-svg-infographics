@@ -49,6 +49,9 @@ def parser():
     init = commands.add_parser("init", help="Copy an editable example scene")
     init.add_argument("--template", choices=TEMPLATES, default="living-workflow")
     init.add_argument("--output", type=Path, required=True)
+    importer = commands.add_parser("import-svg", help="Convert supported local static SVG to an editable artboard")
+    importer.add_argument("svg", type=Path)
+    importer.add_argument("--out", type=Path, required=True)
     validate = commands.add_parser("validate", help="Validate a scene and responsive composition")
     validate.add_argument("scene", type=Path)
     validate.add_argument("--json", action="store_true")
@@ -93,6 +96,16 @@ def main(argv=None):
             with args.output.open("x", encoding="utf-8", newline="\n") as stream:
                 stream.write(content)
             print(str(args.output.resolve()))
+        elif args.command == "import-svg":
+            from ..adapters.svg_import import import_file
+            source = import_file(args.svg)
+            if args.out.suffix.lower() != ".json":
+                raise SceneError("Import output must be a new .json file")
+            args.out.parent.mkdir(parents=True, exist_ok=True)
+            with args.out.open("x", encoding="utf-8", newline="\n") as stream:
+                stream.write(_json(source) + "\n")
+            print(_json({"status":"imported","file":str(args.out.resolve()),"playback":"once",
+                         "notes":"Static subset imported; edit object tracks to animate. Visual review required."}))
         elif args.command == "validate":
             scene = parse_scene(load_json(args.scene))
             composition = layout_scene(scene)

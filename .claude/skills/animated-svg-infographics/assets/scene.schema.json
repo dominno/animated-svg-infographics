@@ -1533,6 +1533,36 @@
             },
             "stroke_gradient": {
               "$ref": "#/$defs/identifier"
+            },
+            "fill_opacity": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "stroke_opacity": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "linecap": {
+              "enum": [
+                "butt",
+                "round",
+                "square"
+              ]
+            },
+            "linejoin": {
+              "enum": [
+                "miter",
+                "round",
+                "bevel"
+              ]
+            },
+            "fill_rule": {
+              "enum": [
+                "nonzero",
+                "evenodd"
+              ]
             }
           }
         },
@@ -1666,6 +1696,36 @@
             },
             "stroke_gradient": {
               "$ref": "#/$defs/identifier"
+            },
+            "fill_opacity": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "stroke_opacity": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "linecap": {
+              "enum": [
+                "butt",
+                "round",
+                "square"
+              ]
+            },
+            "linejoin": {
+              "enum": [
+                "miter",
+                "round",
+                "bevel"
+              ]
+            },
+            "fill_rule": {
+              "enum": [
+                "nonzero",
+                "evenodd"
+              ]
             }
           }
         },
@@ -1805,6 +1865,36 @@
             },
             "stroke_gradient": {
               "$ref": "#/$defs/identifier"
+            },
+            "fill_opacity": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "stroke_opacity": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "linecap": {
+              "enum": [
+                "butt",
+                "round",
+                "square"
+              ]
+            },
+            "linejoin": {
+              "enum": [
+                "miter",
+                "round",
+                "bevel"
+              ]
+            },
+            "fill_rule": {
+              "enum": [
+                "nonzero",
+                "evenodd"
+              ]
             }
           }
         },
@@ -1947,6 +2037,36 @@
             },
             "stroke_gradient": {
               "$ref": "#/$defs/identifier"
+            },
+            "fill_opacity": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "stroke_opacity": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "linecap": {
+              "enum": [
+                "butt",
+                "round",
+                "square"
+              ]
+            },
+            "linejoin": {
+              "enum": [
+                "miter",
+                "round",
+                "bevel"
+              ]
+            },
+            "fill_rule": {
+              "enum": [
+                "nonzero",
+                "evenodd"
+              ]
             }
           }
         },
@@ -2093,6 +2213,36 @@
             },
             "stroke_gradient": {
               "$ref": "#/$defs/identifier"
+            },
+            "fill_opacity": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "stroke_opacity": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "linecap": {
+              "enum": [
+                "butt",
+                "round",
+                "square"
+              ]
+            },
+            "linejoin": {
+              "enum": [
+                "miter",
+                "round",
+                "bevel"
+              ]
+            },
+            "fill_rule": {
+              "enum": [
+                "nonzero",
+                "evenodd"
+              ]
             }
           }
         },
@@ -2236,6 +2386,36 @@
             },
             "stroke_gradient": {
               "$ref": "#/$defs/identifier"
+            },
+            "fill_opacity": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "stroke_opacity": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "linecap": {
+              "enum": [
+                "butt",
+                "round",
+                "square"
+              ]
+            },
+            "linejoin": {
+              "enum": [
+                "miter",
+                "round",
+                "bevel"
+              ]
+            },
+            "fill_rule": {
+              "enum": [
+                "nonzero",
+                "evenodd"
+              ]
             }
           }
         },
@@ -2501,6 +2681,36 @@
             },
             "stroke_gradient": {
               "$ref": "#/$defs/identifier"
+            },
+            "fill_opacity": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "stroke_opacity": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "linecap": {
+              "enum": [
+                "butt",
+                "round",
+                "square"
+              ]
+            },
+            "linejoin": {
+              "enum": [
+                "miter",
+                "round",
+                "bevel"
+              ]
+            },
+            "fill_rule": {
+              "enum": [
+                "nonzero",
+                "evenodd"
+              ]
             }
           }
         },
@@ -2650,6 +2860,44 @@
             },
             "stroke_gradient": {
               "$ref": "#/$defs/identifier"
+            },
+            "fill_opacity": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "stroke_opacity": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "linecap": {
+              "enum": [
+                "butt",
+                "round",
+                "square"
+              ]
+            },
+            "linejoin": {
+              "enum": [
+                "miter",
+                "round",
+                "bevel"
+              ]
+            },
+            "fill_rule": {
+              "enum": [
+                "nonzero",
+                "evenodd"
+              ]
+            },
+            "font_family": {
+              "enum": [
+                "system-ui",
+                "sans-serif",
+                "serif",
+                "monospace"
+              ]
             }
           }
         }
