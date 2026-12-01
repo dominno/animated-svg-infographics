@@ -1,0 +1,27 @@
+{
+  "id": "cyberpunk",
+  "name": "Cyberpunk HUD",
+  "theme": "dark",
+  "style": {
+    "palette": {
+      "background": "#150C27",
+      "card": "#25173C",
+      "ink": "#FAEFFF",
+      "subtle": "#D1B4E6",
+      "stroke": "#8053A5",
+      "soft": "#3C2558",
+      "colors": [
+        "#F472E8",
+        "#5DE9FF",
+        "#A6FFAD",
+        "#FFC872",
+        "#AD91FF",
+        "#FF8DAC"
+      ]
+    },
+    "pattern": "diagonal",
+    "frame": "open",
+    "ring": "segmented",
+    "font_family": "system-ui"
+  }
+}

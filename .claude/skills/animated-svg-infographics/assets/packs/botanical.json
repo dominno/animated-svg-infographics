@@ -1,0 +1,27 @@
+{
+  "id": "botanical",
+  "name": "Botanical editorial",
+  "theme": "editorial",
+  "style": {
+    "palette": {
+      "background": "#EEF2DF",
+      "card": "#F8FAEF",
+      "ink": "#233D27",
+      "subtle": "#546A50",
+      "stroke": "#72966A",
+      "soft": "#D4E2C6",
+      "colors": [
+        "#337A55",
+        "#718C35",
+        "#BC793D",
+        "#4A8579",
+        "#A16A55",
+        "#698847"
+      ]
+    },
+    "pattern": "dots",
+    "frame": "open",
+    "ring": "orbit",
+    "font_family": "serif"
+  }
+}

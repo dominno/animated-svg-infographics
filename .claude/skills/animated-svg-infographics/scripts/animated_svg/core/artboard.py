@@ -8,6 +8,7 @@ PROPERTIES = ("translate", "rotate", "scale", "opacity", "fill", "stroke", "stro
 EASINGS = ("linear", "ease", "ease-in", "ease-out", "ease-in-out")
 PATH_COMMANDS = {"M": 2, "L": 2, "Q": 4, "C": 6, "Z": 0}
 COLOR = re.compile(r"#[0-9a-fA-F]{6}\Z")
+PAINT_TOKENS = ("@background", "@card", "@ink", "@subtle", "@stroke", "@soft") + tuple(f"@accent-{i}" for i in range(6))
 TRANSFORM = ("x", "y", "rotation", "scale", "visible")
 
 
@@ -20,8 +21,8 @@ def pair(value, path, low=-10000, high=10000):
 
 
 def paint(value, path):
-    if not isinstance(value, str) or (value != "none" and not COLOR.fullmatch(value)):
-        raise SceneError(path + ": use #RRGGBB or none")
+    if not isinstance(value, str) or (value != "none" and value not in PAINT_TOKENS and not COLOR.fullmatch(value)):
+        raise SceneError(path + ": use #RRGGBB, a supported palette token, or none")
     return value
 
 

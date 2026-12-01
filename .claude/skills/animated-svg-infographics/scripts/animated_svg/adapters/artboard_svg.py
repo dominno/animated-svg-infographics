@@ -10,7 +10,17 @@ def _number(value):
     return f"{float(value):.9f}".rstrip("0").rstrip(".")
 
 
-def _declaration(prop, val, n):
+def resolve_paint(value, palette):
+    if value.startswith("@accent-"):
+        return palette["colors"][int(value[-1])]
+    if value.startswith("@"):
+        return palette[value[1:]]
+    return value
+
+
+def _declaration(prop, val, n, palette):
+    if prop in ("fill", "stroke"):
+        return prop + ":" + resolve_paint(val, palette)
     if prop == "morph":
         return 'd:path("' + path_string(val, n) + '")'
     if prop == "translate":
@@ -22,7 +32,7 @@ def _declaration(prop, val, n):
     return ("stroke-dashoffset" if prop == "dash-offset" else prop) + ":" + str(val)
 
 
-def _css_track(track, name, scene, n):
+def _css_track(track, name, scene, n, palette):
     prop = track["property"]
     if prop == "motion-path":
         frames = []
@@ -32,7 +42,7 @@ def _css_track(track, name, scene, n):
                 declaration += f" rotate({n(angle)}deg)"
             frames.append(f"{_number(at*100)}%{{{declaration}}}")
     else:
-        frames = [f'{_number(frame["at"]*100)}%{{{_declaration(prop, frame["value"], n)}}}'
+        frames = [f'{_number(frame["at"]*100)}%{{{_declaration(prop, frame["value"], n, palette)}}}'
                   for frame in track["keyframes"]]
     if scene.playback == "loop":
         period = scene.duration / track.get("cycles", 1)
@@ -51,7 +61,8 @@ def _css_track(track, name, scene, n):
 def render_artboard(composition, palette, prefix, animated, xml, n, background_pattern):
     scene = composition.scene
     panel = scene.panels[0]
-    css = [f'#{prefix}-root{{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}}']
+    family = (scene.style or {}).get("font_family", 'system-ui,-apple-system,"Segoe UI",sans-serif')
+    css = [f'#{prefix}-root{{font-family:{family}}}']
     defs, body = [], []
     w, h = composition.width, composition.height
     for gradient in panel.data.get("gradients", []):
@@ -65,7 +76,7 @@ def render_artboard(composition, palette, prefix, animated, xml, n, background_p
             cx,cy = gradient["center"]
             tag = "radialGradient"
             attrs = f'cx="{n(cx)}" cy="{n(cy)}" r="{n(gradient["radius"])}"'
-        stops = "".join(f'<stop offset="{n(stop["at"])}" stop-color="{stop["color"]}" stop-opacity="{n(stop.get("opacity",1))}"/>' for stop in gradient["stops"])
+        stops = "".join(f'<stop offset="{n(stop["at"])}" stop-color="{resolve_paint(stop["color"], palette)}" stop-opacity="{n(stop.get("opacity",1))}"/>' for stop in gradient["stops"])
         defs.append(f'<{tag} id="{gid}" {attrs}>{stops}</{tag}>')
 
     def clip_geometry(clip):
@@ -107,13 +118,13 @@ def render_artboard(composition, palette, prefix, animated, xml, n, background_p
                 if prop not in tracks:
                     continue
                 tid = f"{oid}_{prop}"
-                key, timing = _css_track(tracks[prop], tid + "_key", scene, n)
+                key, timing = _css_track(tracks[prop], tid + "_key", scene, n, palette)
                 css.extend([key, f'#{tid}{{transform-origin:0 0;animation:{timing}}}'])
                 out.append(f'<g id="{tid}" data-art-track="{prop}">')
                 wrappers += 1
             for prop in ("fill", "stroke", "stroke-width", "dash-offset", "morph"):
                 if prop in tracks:
-                    key, timing = _css_track(tracks[prop], f"{oid}_{prop}_key", scene, n)
+                    key, timing = _css_track(tracks[prop], f"{oid}_{prop}_key", scene, n, palette)
                     css.append(key)
                     paint_tracks.append(timing)
         if kind == "group":
@@ -123,7 +134,7 @@ def render_artboard(composition, palette, prefix, animated, xml, n, background_p
             sid = oid + "_shape"
             def paint_value(channel, fallback):
                 ref = obj.get(channel + "_gradient")
-                return f"url(#{prefix}-gradient-{ref})" if ref else obj.get(channel, fallback)
+                return f"url(#{prefix}-gradient-{ref})" if ref else resolve_paint(obj.get(channel, fallback), palette)
             attrs = [f'id="{sid}"', f'fill="{paint_value("fill", palette["ink"] if kind == "text" else "none")}"',
                      f'stroke="{paint_value("stroke","none")}"', f'stroke-width="{n(obj.get("stroke_width",2))}"',
                      f'stroke-linecap="{obj.get("linecap","round")}"', f'stroke-linejoin="{obj.get("linejoin","round")}"']
@@ -136,7 +147,7 @@ def render_artboard(composition, palette, prefix, animated, xml, n, background_p
                 css.append(f'#{sid}{{animation:{",".join(paint_tracks)}}}')
             if obj.get("arrow"):
                 marker = oid + "_arrow"
-                defs.append(f'<marker id="{marker}" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0L6 3L0 6Z" fill="{obj["stroke"]}"/></marker>')
+                defs.append(f'<marker id="{marker}" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0L6 3L0 6Z" fill="{resolve_paint(obj["stroke"], palette)}"/></marker>')
                 attrs.append(f'marker-end="url(#{marker})"')
             if kind == "rect":
                 attrs += [f'x="0"', 'y="0"', f'width="{n(obj["width"])}"', f'height="{n(obj["height"])}"', f'rx="{n(obj.get("rx",0))}"']

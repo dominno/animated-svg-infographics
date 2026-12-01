@@ -1,0 +1,27 @@
+{
+  "id": "industrial",
+  "name": "Industrial schematic",
+  "theme": "dark",
+  "style": {
+    "palette": {
+      "background": "#202428",
+      "card": "#2B333A",
+      "ink": "#F1F4F5",
+      "subtle": "#B9C2C7",
+      "stroke": "#697880",
+      "soft": "#3B4750",
+      "colors": [
+        "#FFCA62",
+        "#72D4E5",
+        "#9BD499",
+        "#E3A67C",
+        "#C6A7E6",
+        "#F5E4BC"
+      ]
+    },
+    "pattern": "grid",
+    "frame": "square",
+    "ring": "segmented",
+    "font_family": "monospace"
+  }
+}

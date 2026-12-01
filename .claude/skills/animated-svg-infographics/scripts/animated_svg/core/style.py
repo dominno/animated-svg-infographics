@@ -1,6 +1,7 @@
 """Bounded custom visual style and SVG geometry, never executable markup."""
 import re
-from .scene import SceneError, _record, _number, _items
+from copy import deepcopy
+from .scene import SceneError, _record, _number, _items, _id, _string
 
 HEX = re.compile(r"#[0-9a-fA-F]{6}\Z")
 PALETTE_KEYS = ("background", "card", "ink", "subtle", "stroke", "soft", "colors")
@@ -17,7 +18,7 @@ def _color(value, path):
 
 
 def validate_style(value, theme):
-    _record(value, ("palette", "pattern", "frame", "ring"), "style")
+    _record(value, ("palette", "pattern", "frame", "ring", "font_family"), "style")
     if theme not in ("dark", "editorial"):
         raise SceneError("Custom style requires dark or editorial base theme")
     palette = _record(value.get("palette", {}), PALETTE_KEYS, "style.palette")
@@ -32,7 +33,25 @@ def validate_style(value, theme):
                                   ("ring", RINGS, "dashed")):
         if value.get(key, default) not in values:
             raise SceneError("style." + key + ": unsupported option")
+    if value.get("font_family", "system-ui") not in ("system-ui","sans-serif","serif","monospace"):
+        raise SceneError("style.font_family must be a generic local font")
     return value
+
+
+def apply_style_pack(scene_data, pack):
+    """Embed a reusable visual identity into a self-contained scene."""
+    from .scene import parse_scene
+    _record(pack, ("id","name","theme","style"), "style pack")
+    _id(pack.get("id"), "style pack.id")
+    _string(pack.get("name"), "style pack.name", 80)
+    theme = pack.get("theme")
+    validate_style(pack.get("style"), theme)
+    parse_scene(scene_data)
+    result = deepcopy(scene_data)
+    result["theme"] = theme
+    result["style"] = deepcopy(pack["style"])
+    parse_scene(result)
+    return result
 
 
 def _coord(value, path):

@@ -118,6 +118,6 @@ The [reservoir example](../../../../docs/examples/freeform-reservoir/scene.json)
 
 ## Quality, output and limitations
 
-Run structural validation, build, and inspect both layouts in Chromium when available. Review all labels, movement and clipped content; intentional graphic overlaps are not automatically errors. A reduced-motion preference and HTML Overview restore static artwork. The renderer does not yet support imported SVG, soft-alpha masks, arbitrary SVG filter graphs or a general physics engine. Additional capabilities must extend the typed contract and the shared renderer.
+Run structural validation, build, and inspect both layouts in Chromium when available. Review all labels, movement and clipped content; intentional graphic overlaps are not automatically errors. A reduced-motion preference and HTML Overview restore static artwork. Use the [restricted SVG importer](svg-import.md) for existing vector artwork and [style packs](style-packs.md) to reuse palettes. The renderer does not yet support soft-alpha masks, arbitrary SVG filter graphs or a general physics engine. Additional capabilities must extend the typed contract and the shared renderer.
 
 Use the existing local GIF/MP4 export on an intact bundle; for a living MP4 choose `--hold 0`. Do not publish a hosted render workflow.

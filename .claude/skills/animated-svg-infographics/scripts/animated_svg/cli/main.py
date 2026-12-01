@@ -49,6 +49,10 @@ def parser():
     init = commands.add_parser("init", help="Copy an editable example scene")
     init.add_argument("--template", choices=TEMPLATES, default="living-workflow")
     init.add_argument("--output", type=Path, required=True)
+    style_pack = commands.add_parser("apply-style", help="Embed a reusable local style pack in a new scene")
+    style_pack.add_argument("scene", type=Path)
+    style_pack.add_argument("pack", type=Path)
+    style_pack.add_argument("--out", type=Path, required=True)
     importer = commands.add_parser("import-svg", help="Convert supported local static SVG to an editable artboard")
     importer.add_argument("svg", type=Path)
     importer.add_argument("--out", type=Path, required=True)
@@ -96,6 +100,15 @@ def main(argv=None):
             with args.output.open("x", encoding="utf-8", newline="\n") as stream:
                 stream.write(content)
             print(str(args.output.resolve()))
+        elif args.command == "apply-style":
+            from ..core.style import apply_style_pack
+            source = apply_style_pack(load_json(args.scene), load_json(args.pack))
+            if args.out.suffix.lower() != ".json":
+                raise SceneError("Styled output must be a new .json file")
+            args.out.parent.mkdir(parents=True, exist_ok=True)
+            with args.out.open("x", encoding="utf-8", newline="\n") as stream:
+                stream.write(_json(source) + "\n")
+            print(_json({"status":"styled","file":str(args.out.resolve())}))
         elif args.command == "import-svg":
             from ..adapters.svg_import import import_file
             source = import_file(args.svg)

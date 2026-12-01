@@ -1,0 +1,27 @@
+{
+  "id": "minimal",
+  "name": "Minimal editorial",
+  "theme": "editorial",
+  "style": {
+    "palette": {
+      "background": "#F8F5EF",
+      "card": "#FFFFFF",
+      "ink": "#292721",
+      "subtle": "#625E56",
+      "stroke": "#9A9489",
+      "soft": "#DDD7CD",
+      "colors": [
+        "#286A70",
+        "#93684C",
+        "#526C49",
+        "#735F99",
+        "#A84D51",
+        "#A27B2E"
+      ]
+    },
+    "pattern": "plain",
+    "frame": "open",
+    "ring": "dashed",
+    "font_family": "sans-serif"
+  }
+}

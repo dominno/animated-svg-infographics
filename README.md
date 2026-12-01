@@ -37,6 +37,12 @@ The scene supports custom hex palettes, SVG background patterns, panel frames, d
 
 [Create custom SVG motifs step by step](.claude/skills/animated-svg-infographics/references/custom-svg.md) · [Blueprint source](.claude/skills/animated-svg-infographics/assets/styles/blueprint.json) · [Botanical source](.claude/skills/animated-svg-infographics/assets/styles/botanical.json) · [Orbital source](.claude/skills/animated-svg-infographics/assets/styles/orbital.json)
 
+## Reuse a visual identity or import existing artwork
+
+Use the local `apply-style` command with a reusable palette pack and semantic paint tokens. Five packs ship with the skill. Convert a supported static SVG into editable objects with `import-svg`, then assign motion tracks.
+
+[Style packs](.claude/skills/animated-svg-infographics/references/style-packs.md) · [Safe SVG import](.claude/skills/animated-svg-infographics/references/svg-import.md)
+
 ## Install
 
 In the project where you use your coding agent:

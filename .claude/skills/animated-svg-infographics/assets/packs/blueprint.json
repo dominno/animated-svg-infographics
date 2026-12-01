@@ -1,0 +1,27 @@
+{
+  "id": "blueprint",
+  "name": "Technical blueprint",
+  "theme": "dark",
+  "style": {
+    "palette": {
+      "background": "#0B2038",
+      "card": "#102D49",
+      "ink": "#E1F3FF",
+      "subtle": "#9BB9D0",
+      "stroke": "#315E82",
+      "soft": "#1D4668",
+      "colors": [
+        "#51CAFF",
+        "#8BE0FF",
+        "#C1EAFF",
+        "#7BC4DA",
+        "#6B9CFF",
+        "#D0F0FF"
+      ]
+    },
+    "pattern": "grid",
+    "frame": "square",
+    "ring": "segmented",
+    "font_family": "monospace"
+  }
+}

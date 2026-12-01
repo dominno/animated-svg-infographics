@@ -374,6 +374,14 @@
             "segmented",
             "orbit"
           ]
+        },
+        "font_family": {
+          "enum": [
+            "system-ui",
+            "sans-serif",
+            "serif",
+            "monospace"
+          ]
         }
       },
       "description": "Optional custom style for dark/editorial base themes."
@@ -965,7 +973,7 @@
                   },
                   {
                     "type": "string",
-                    "pattern": "^(none|#[0-9a-fA-F]{6})$"
+                    "pattern": "^(#[0-9a-fA-F]{6}|@(background|card|ink|subtle|stroke|soft|accent-[0-5]))$"
                   },
                   {
                     "type": "array",
@@ -1486,11 +1494,11 @@
             },
             "fill": {
               "type": "string",
-              "pattern": "^(none|#[0-9a-fA-F]{6})$"
+              "pattern": "^(none|#[0-9a-fA-F]{6}|@(background|card|ink|subtle|stroke|soft|accent-[0-5]))$"
             },
             "stroke": {
               "type": "string",
-              "pattern": "^(none|#[0-9a-fA-F]{6})$"
+              "pattern": "^(none|#[0-9a-fA-F]{6}|@(background|card|ink|subtle|stroke|soft|accent-[0-5]))$"
             },
             "stroke_width": {
               "type": "number",
@@ -1659,11 +1667,11 @@
             },
             "fill": {
               "type": "string",
-              "pattern": "^(none|#[0-9a-fA-F]{6})$"
+              "pattern": "^(none|#[0-9a-fA-F]{6}|@(background|card|ink|subtle|stroke|soft|accent-[0-5]))$"
             },
             "stroke": {
               "type": "string",
-              "pattern": "^(none|#[0-9a-fA-F]{6})$"
+              "pattern": "^(none|#[0-9a-fA-F]{6}|@(background|card|ink|subtle|stroke|soft|accent-[0-5]))$"
             },
             "stroke_width": {
               "type": "number",
@@ -1823,11 +1831,11 @@
             },
             "fill": {
               "type": "string",
-              "pattern": "^(none|#[0-9a-fA-F]{6})$"
+              "pattern": "^(none|#[0-9a-fA-F]{6}|@(background|card|ink|subtle|stroke|soft|accent-[0-5]))$"
             },
             "stroke": {
               "type": "string",
-              "pattern": "^(none|#[0-9a-fA-F]{6})$"
+              "pattern": "^(none|#[0-9a-fA-F]{6}|@(background|card|ink|subtle|stroke|soft|accent-[0-5]))$"
             },
             "stroke_width": {
               "type": "number",
@@ -1992,11 +2000,11 @@
             },
             "fill": {
               "type": "string",
-              "pattern": "^(none|#[0-9a-fA-F]{6})$"
+              "pattern": "^(none|#[0-9a-fA-F]{6}|@(background|card|ink|subtle|stroke|soft|accent-[0-5]))$"
             },
             "stroke": {
               "type": "string",
-              "pattern": "^(none|#[0-9a-fA-F]{6})$"
+              "pattern": "^(none|#[0-9a-fA-F]{6}|@(background|card|ink|subtle|stroke|soft|accent-[0-5]))$"
             },
             "stroke_width": {
               "type": "number",
@@ -2163,11 +2171,11 @@
             },
             "fill": {
               "type": "string",
-              "pattern": "^(none|#[0-9a-fA-F]{6})$"
+              "pattern": "^(none|#[0-9a-fA-F]{6}|@(background|card|ink|subtle|stroke|soft|accent-[0-5]))$"
             },
             "stroke": {
               "type": "string",
-              "pattern": "^(none|#[0-9a-fA-F]{6})$"
+              "pattern": "^(none|#[0-9a-fA-F]{6}|@(background|card|ink|subtle|stroke|soft|accent-[0-5]))$"
             },
             "stroke_width": {
               "type": "number",
@@ -2339,11 +2347,11 @@
             },
             "fill": {
               "type": "string",
-              "pattern": "^(none|#[0-9a-fA-F]{6})$"
+              "pattern": "^(none|#[0-9a-fA-F]{6}|@(background|card|ink|subtle|stroke|soft|accent-[0-5]))$"
             },
             "stroke": {
               "type": "string",
-              "pattern": "^(none|#[0-9a-fA-F]{6})$"
+              "pattern": "^(none|#[0-9a-fA-F]{6}|@(background|card|ink|subtle|stroke|soft|accent-[0-5]))$"
             },
             "stroke_width": {
               "type": "number",
@@ -2512,11 +2520,11 @@
             },
             "fill": {
               "type": "string",
-              "pattern": "^(none|#[0-9a-fA-F]{6})$"
+              "pattern": "^(none|#[0-9a-fA-F]{6}|@(background|card|ink|subtle|stroke|soft|accent-[0-5]))$"
             },
             "stroke": {
               "type": "string",
-              "pattern": "^(none|#[0-9a-fA-F]{6})$"
+              "pattern": "^(none|#[0-9a-fA-F]{6}|@(background|card|ink|subtle|stroke|soft|accent-[0-5]))$"
             },
             "stroke_width": {
               "type": "number",
@@ -2807,11 +2815,11 @@
             },
             "fill": {
               "type": "string",
-              "pattern": "^(none|#[0-9a-fA-F]{6})$"
+              "pattern": "^(none|#[0-9a-fA-F]{6}|@(background|card|ink|subtle|stroke|soft|accent-[0-5]))$"
             },
             "stroke": {
               "type": "string",
-              "pattern": "^(none|#[0-9a-fA-F]{6})$"
+              "pattern": "^(none|#[0-9a-fA-F]{6}|@(background|card|ink|subtle|stroke|soft|accent-[0-5]))$"
             },
             "stroke_width": {
               "type": "number",
@@ -2961,7 +2969,7 @@
                   },
                   "color": {
                     "type": "string",
-                    "pattern": "^#[0-9a-fA-F]{6}$"
+                    "pattern": "^(#[0-9a-fA-F]{6}|@(background|card|ink|subtle|stroke|soft|accent-[0-5]))$"
                   },
                   "opacity": {
                     "type": "number",
@@ -3029,7 +3037,7 @@
                   },
                   "color": {
                     "type": "string",
-                    "pattern": "^#[0-9a-fA-F]{6}$"
+                    "pattern": "^(#[0-9a-fA-F]{6}|@(background|card|ink|subtle|stroke|soft|accent-[0-5]))$"
                   },
                   "opacity": {
                     "type": "number",

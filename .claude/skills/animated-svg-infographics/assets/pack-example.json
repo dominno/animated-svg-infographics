@@ -1,0 +1,221 @@
+{
+  "version": 1,
+  "title": "Visual identity test",
+  "description": "The same artwork can be restyled with a local pack.",
+  "theme": "dark",
+  "playback": "loop",
+  "duration": 12,
+  "width": 1000,
+  "layout": {
+    "type": "canvas",
+    "height": 600
+  },
+  "panels": [
+    {
+      "id": "art",
+      "type": "artboard",
+      "title": "Reusable artwork",
+      "data": {
+        "gradients": [
+          {
+            "id": "shine",
+            "kind": "linear",
+            "from": [
+              0,
+              0
+            ],
+            "to": [
+              1,
+              1
+            ],
+            "stops": [
+              {
+                "at": 0,
+                "color": "@accent-0"
+              },
+              {
+                "at": 1,
+                "color": "@accent-1"
+              }
+            ]
+          }
+        ],
+        "objects": [
+          {
+            "id": "title",
+            "kind": "text",
+            "x": 50,
+            "y": 68,
+            "text": "REUSABLE VECTOR DESIGN",
+            "font_size": 32,
+            "weight": 700,
+            "fill": "@ink"
+          },
+          {
+            "id": "device",
+            "kind": "group",
+            "x": 180,
+            "y": 290,
+            "children": [
+              {
+                "id": "device-body",
+                "kind": "rect",
+                "x": -90,
+                "y": -70,
+                "width": 180,
+                "height": 140,
+                "rx": 14,
+                "fill": "@card",
+                "stroke": "@accent-0",
+                "stroke_width": 3
+              },
+              {
+                "id": "device-light",
+                "kind": "circle",
+                "r": 32,
+                "fill_gradient": "shine",
+                "tracks": [
+                  {
+                    "property": "scale",
+                    "cycles": 3,
+                    "keyframes": [
+                      {
+                        "at": 0,
+                        "value": [
+                          1,
+                          1
+                        ]
+                      },
+                      {
+                        "at": 0.5,
+                        "value": [
+                          1.2,
+                          1.2
+                        ]
+                      },
+                      {
+                        "at": 1,
+                        "value": [
+                          1,
+                          1
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "device-label",
+                "kind": "text",
+                "x": 0,
+                "y": 110,
+                "text": "SENSOR",
+                "font_size": 24,
+                "anchor": "middle",
+                "fill": "@ink"
+              }
+            ]
+          },
+          {
+            "id": "connection",
+            "kind": "line",
+            "x": 275,
+            "y": 290,
+            "x2": 450,
+            "y2": 0,
+            "stroke": "@accent-1",
+            "stroke_width": 4,
+            "arrow": true,
+            "dash": [
+              12,
+              12
+            ],
+            "tracks": [
+              {
+                "property": "dash-offset",
+                "cycles": 3,
+                "keyframes": [
+                  {
+                    "at": 0,
+                    "value": 0
+                  },
+                  {
+                    "at": 1,
+                    "value": -96
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "receiver",
+            "kind": "group",
+            "x": 820,
+            "y": 290,
+            "children": [
+              {
+                "id": "receiver-body",
+                "kind": "rect",
+                "x": -90,
+                "y": -70,
+                "width": 180,
+                "height": 140,
+                "rx": 14,
+                "fill": "@card",
+                "stroke": "@accent-1",
+                "stroke_width": 3
+              },
+              {
+                "id": "receiver-ring",
+                "kind": "circle",
+                "r": 40,
+                "stroke": "@accent-2",
+                "stroke_width": 6,
+                "dash": [
+                  20,
+                  12
+                ],
+                "tracks": [
+                  {
+                    "property": "rotate",
+                    "cycles": 3,
+                    "keyframes": [
+                      {
+                        "at": 0,
+                        "value": 0
+                      },
+                      {
+                        "at": 1,
+                        "value": 360
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "receiver-label",
+                "kind": "text",
+                "x": 0,
+                "y": 110,
+                "text": "RECEIVER",
+                "font_size": 24,
+                "anchor": "middle",
+                "fill": "@ink"
+              }
+            ]
+          },
+          {
+            "id": "caption",
+            "kind": "text",
+            "x": 50,
+            "y": 540,
+            "text": "Geometry and timing stay the same when applying a pack.",
+            "font_size": 20,
+            "fill": "@subtle"
+          }
+        ]
+      }
+    }
+  ],
+  "animations": []
+}
