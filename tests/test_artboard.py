@@ -5,7 +5,7 @@ import unittest
 import xml.etree.ElementTree as ET
 from tests.support import SKILL
 from animated_svg.core.scene import parse_scene, layout_scene, SceneError
-from animated_svg.core.artboard import flatten, motion_samples, track_count
+from animated_svg.core.artboard import flatten, motion_samples, track_count, visible_objects
 from animated_svg.adapters.svg import SvgRenderer, HtmlRenderer
 from animated_svg.application.build import validate_svg
 
@@ -27,7 +27,7 @@ class ArtboardTests(unittest.TestCase):
             validate_svg(static)
             validate_svg(animated)
             root = ET.fromstring(animated)
-            self.assertEqual(len(root.findall(".//*[@data-art-object]")), len(list(flatten(scene.panels[0].data["objects"]))))
+            self.assertEqual(len(root.findall(".//*[@data-art-object]")), len(list(visible_objects(scene.panels[0].data["objects"], compact))))
             self.assertNotIn("@keyframes", static)
             self.assertIn("infinite", animated)
             self.assertIn("prefers-reduced-motion", animated)
@@ -35,6 +35,19 @@ class ArtboardTests(unittest.TestCase):
         html = HtmlRenderer().render(layout_scene(scene))
         self.assertIn("asvg-overview", html)
         self.assertIn("renderAt", html)
+
+    def test_explicit_variant_visibility_and_generated_ids(self):
+        data = self.source()
+        data["panels"][0]["data"]["objects"].extend([
+            {"id":"a", "kind":"circle", "r":5, "fill":"#ffffff"},
+            {"id":"a-shape", "kind":"circle", "r":5, "fill":"#ffffff"}
+        ])
+        scene = parse_scene(data)
+        for compact in (False, True):
+            svg = SvgRenderer(True).render(layout_scene(scene, compact=compact))
+            validate_svg(svg)
+            self.assertEqual('data-art-object="mobile-circuit"' in svg, compact)
+            self.assertEqual('data-art-object="wide-circuit"' in svg, not compact)
 
     def test_motion_path_samples_endpoints_and_distance(self):
         points = motion_samples([["M",0,0],["L",10,0],["L",10,10]], count=4)

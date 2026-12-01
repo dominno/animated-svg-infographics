@@ -8,7 +8,7 @@ PROPERTIES = ("translate", "rotate", "scale", "opacity", "fill", "stroke", "dash
 EASINGS = ("linear", "ease", "ease-in", "ease-out", "ease-in-out")
 PATH_COMMANDS = {"M": 2, "L": 2, "Q": 4, "C": 6, "Z": 0}
 COLOR = re.compile(r"#[0-9a-fA-F]{6}\Z")
-TRANSFORM = ("x", "y", "rotation", "scale")
+TRANSFORM = ("x", "y", "rotation", "scale", "visible")
 
 
 def number(value, path, low=-10000, high=10000):
@@ -26,6 +26,8 @@ def paint(value, path):
 
 
 def transform(value, path):
+    if "visible" in value and type(value["visible"]) is not bool:
+        raise SceneError(path + ".visible must be boolean")
     for key in ("x", "y"):
         if key in value:
             number(value[key], path + "." + key)
@@ -67,6 +69,17 @@ def flatten(objects):
         yield obj
         if obj["kind"] == "group":
             yield from flatten(obj["children"])
+
+
+def visible_objects(objects, mobile=False):
+    """Visible hierarchy in a specific authored layout."""
+    for obj in objects:
+        placement = {**obj, **obj.get("mobile", {})} if mobile else obj
+        if not placement.get("visible", True):
+            continue
+        yield obj
+        if obj["kind"] == "group":
+            yield from visible_objects(obj["children"], mobile)
 
 
 def _track_value(prop, value, path):
@@ -299,5 +312,6 @@ def validate_artboard_timing(data, playback, duration):
     return count
 
 
-def track_count(data):
-    return sum(len(obj.get("tracks", [])) for obj in flatten(data["objects"]))
+def track_count(data, mobile=None):
+    objects = flatten(data["objects"]) if mobile is None else visible_objects(data["objects"], mobile)
+    return sum(len(obj.get("tracks", [])) for obj in objects)

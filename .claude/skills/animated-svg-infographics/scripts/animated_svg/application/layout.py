@@ -17,16 +17,16 @@ def _point(point):
     return [_num(point[0]), _num(point[1])]
 
 
-def _panel(placed, compact):
+def _panel(placed, compact, mobile=False):
     box = {"id": placed.panel.id, "kind": placed.panel.kind, "title": placed.panel.title,
            "x": _num(placed.x), "y": _num(placed.y),
            "width": _num(placed.width), "height": _num(placed.height)}
     if placed.panel.kind == "artboard":
-        from ..core.artboard import flatten
+        from ..core.artboard import visible_objects
         box["objects"] = [{"id": o["id"], "kind": o["kind"],
-                           "transform": {k: (o.get("mobile", {}).get(k, o.get(k)) if compact else o.get(k))
-                                         for k in ("x", "y", "rotation", "scale") if k in o or (compact and k in o.get("mobile", {}))}}
-                          for o in flatten(placed.panel.data["objects"])]
+                           "transform": {k: (o.get("mobile", {}).get(k, o.get(k)) if mobile else o.get(k))
+                                         for k in ("x", "y", "rotation", "scale") if k in o or (mobile and k in o.get("mobile", {}))}}
+                          for o in visible_objects(placed.panel.data["objects"], mobile)]
         return box
     if placed.panel.kind != "flow":
         return box
@@ -59,6 +59,6 @@ def export_layout(data: dict) -> dict:
     for name, compact in (("wide", False), ("compact", True)):
         composition = layout_scene(scene, compact=compact)
         layouts[name] = {"canvas": {"width": composition.width, "height": composition.height},
-                         "panels": [_panel(p, compact) for p in composition.panels]}
+                         "panels": [_panel(p, compact, compact and bool(scene.mobile_size)) for p in composition.panels]}
     return {"title": scene.title, "layouts": layouts, "units": "svg user units",
             "coordinates": "panel boxes: canvas; flow nodes and edges: panel-local; artboard object transforms: parent-local"}

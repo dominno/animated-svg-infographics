@@ -57,6 +57,8 @@ def render_artboard(composition, palette, prefix, animated, xml, n, background_p
         oid = f"{prefix}-object-{obj['id']}"
         kind = obj["kind"]
         placement = {**obj, **obj.get("mobile", {})} if composition.compact and scene.mobile_size else obj
+        if not placement.get("visible", True):
+            return ""
         sx, sy = placement.get("scale", [1, 1])
         transform = (f'translate({n(placement.get("x",0))} {n(placement.get("y",0))}) '
                      f'rotate({n(placement.get("rotation",0))}) scale({n(sx)} {n(sy)})')
@@ -71,21 +73,21 @@ def render_artboard(composition, palette, prefix, animated, xml, n, background_p
             for prop in transform_order:
                 if prop not in tracks:
                     continue
-                tid = f"{oid}-{prop}"
-                key, timing = _css_track(tracks[prop], tid + "-key", scene, n)
+                tid = f"{oid}_{prop}"
+                key, timing = _css_track(tracks[prop], tid + "_key", scene, n)
                 css.extend([key, f'#{tid}{{transform-origin:0 0;animation:{timing}}}'])
                 out.append(f'<g id="{tid}" data-art-track="{prop}">')
                 wrappers += 1
             for prop in ("fill", "stroke", "dash-offset"):
                 if prop in tracks:
-                    key, timing = _css_track(tracks[prop], f"{oid}-{prop}-key", scene, n)
+                    key, timing = _css_track(tracks[prop], f"{oid}_{prop}_key", scene, n)
                     css.append(key)
                     paint_tracks.append(timing)
         if kind == "group":
             for child in obj["children"]:
                 out.append(draw(child))
         else:
-            sid = oid + "-shape"
+            sid = oid + "_shape"
             attrs = [f'id="{sid}"', f'fill="{obj.get("fill", palette["ink"] if kind == "text" else "none")}"',
                      f'stroke="{obj.get("stroke","none")}"', f'stroke-width="{n(obj.get("stroke_width",2))}"',
                      'stroke-linecap="round"', 'stroke-linejoin="round"']
@@ -94,7 +96,7 @@ def render_artboard(composition, palette, prefix, animated, xml, n, background_p
             if paint_tracks:
                 css.append(f'#{sid}{{animation:{",".join(paint_tracks)}}}')
             if obj.get("arrow"):
-                marker = oid + "-arrow"
+                marker = oid + "_arrow"
                 defs.append(f'<marker id="{marker}" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0L6 3L0 6Z" fill="{obj["stroke"]}"/></marker>')
                 attrs.append(f'marker-end="url(#{marker})"')
             if kind == "rect":

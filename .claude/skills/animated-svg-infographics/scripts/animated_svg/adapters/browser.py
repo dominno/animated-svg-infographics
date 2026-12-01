@@ -68,11 +68,22 @@ def inspect_document(html: Path, destination: Path):
                                                        for item in p.data["nodes"] + p.data["edges"])
                                                    for p in scene.panels if p.kind == "flow")
                         if scene.layout_kind == "canvas":
-                            from ..core.artboard import track_count, flatten
-                            expected_motion += track_count(scene.panels[0].data)
+                            from ..core.artboard import track_count, visible_objects
+                            mobile = width == 390 and bool(scene.mobile_size)
+                            expected_motion += track_count(scene.panels[0].data, mobile)
                             actual = root.locator("[data-art-object]").count()
-                            if actual != len(list(flatten(scene.panels[0].data["objects"]))):
+                            if actual != len(list(visible_objects(scene.panels[0].data["objects"], mobile))):
                                 issues.append(f"{width}px: object inventory differs")
+                            outside = root.evaluate("""svg => {
+                              const bounds = svg.getBoundingClientRect();
+                              return [...svg.querySelectorAll('text')].filter(el => {
+                                const r = el.getBoundingClientRect();
+                                return r.left < bounds.left - 2 || r.right > bounds.right + 2 ||
+                                       r.top < bounds.top - 2 || r.bottom > bounds.bottom + 2;
+                              }).map(el => el.textContent);
+                            }""")
+                            if outside:
+                                issues.append(f"{width}px: text outside the artboard: {outside}")
                         if sample["activeAnimations"] < expected_motion:
                             issues.append(f"{width}px: not all animations have active DOM targets")
                         file = f"{width}-{step}.png"
@@ -94,6 +105,8 @@ def inspect_document(html: Path, destination: Path):
                   .every(e => getComputedStyle(e).opacity === '0')""")
                 if not reduced:
                     issues.append("Reduced motion did not retain a static counter overview")
+                if scene.layout_kind == "canvas" and page.evaluate("document.getAnimations().length"):
+                    issues.append("Reduced motion left active artboard animations")
                 if js_errors:
                     issues.extend("JavaScript error: " + err for err in js_errors)
                 if requests:

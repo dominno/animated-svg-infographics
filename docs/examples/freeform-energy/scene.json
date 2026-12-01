@@ -30,6 +30,472 @@
       "data": {
         "objects": [
           {
+            "id": "wide-circuit",
+            "kind": "group",
+            "x": 270,
+            "y": 282,
+            "mobile": {
+              "visible": false
+            },
+            "label": "Solar and wind supply storage",
+            "children": [
+              {
+                "id": "generation-route",
+                "kind": "path",
+                "commands": [
+                  [
+                    "M",
+                    0,
+                    0
+                  ],
+                  [
+                    "L",
+                    292,
+                    0
+                  ],
+                  [
+                    "Q",
+                    330,
+                    0,
+                    330,
+                    38
+                  ],
+                  [
+                    "L",
+                    330,
+                    70
+                  ],
+                  [
+                    "Q",
+                    330,
+                    96,
+                    356,
+                    96
+                  ],
+                  [
+                    "L",
+                    447,
+                    96
+                  ]
+                ],
+                "stroke": "#264966",
+                "stroke_width": 4,
+                "fill": "none",
+                "arrow": true
+              },
+              {
+                "id": "wind-route",
+                "kind": "path",
+                "x": 200,
+                "y": 78,
+                "commands": [
+                  [
+                    "M",
+                    0,
+                    0
+                  ],
+                  [
+                    "L",
+                    104,
+                    0
+                  ],
+                  [
+                    "Q",
+                    130,
+                    0,
+                    130,
+                    18
+                  ]
+                ],
+                "fill": "none",
+                "stroke": "#52d7f0",
+                "stroke_width": 3,
+                "dash": [
+                  8,
+                  12
+                ],
+                "tracks": [
+                  {
+                    "property": "dash-offset",
+                    "cycles": 3,
+                    "keyframes": [
+                      {
+                        "at": 0,
+                        "value": 0
+                      },
+                      {
+                        "at": 1,
+                        "value": -80
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "generation-dashes",
+                "kind": "path",
+                "commands": [
+                  [
+                    "M",
+                    0,
+                    0
+                  ],
+                  [
+                    "L",
+                    292,
+                    0
+                  ],
+                  [
+                    "Q",
+                    330,
+                    0,
+                    330,
+                    38
+                  ],
+                  [
+                    "L",
+                    330,
+                    70
+                  ],
+                  [
+                    "Q",
+                    330,
+                    96,
+                    356,
+                    96
+                  ],
+                  [
+                    "L",
+                    447,
+                    96
+                  ]
+                ],
+                "stroke": "#52d7f0",
+                "stroke_width": 3,
+                "fill": "none",
+                "dash": [
+                  10,
+                  18
+                ],
+                "tracks": [
+                  {
+                    "property": "dash-offset",
+                    "cycles": 3,
+                    "keyframes": [
+                      {
+                        "at": 0,
+                        "value": 0
+                      },
+                      {
+                        "at": 1,
+                        "value": -112
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "packet",
+                "kind": "circle",
+                "x": 0,
+                "y": 0,
+                "r": 5,
+                "fill": "#52d7f0",
+                "tracks": [
+                  {
+                    "property": "motion-path",
+                    "path": [
+                      [
+                        "M",
+                        0,
+                        0
+                      ],
+                      [
+                        "L",
+                        292,
+                        0
+                      ],
+                      [
+                        "Q",
+                        330,
+                        0,
+                        330,
+                        38
+                      ],
+                      [
+                        "L",
+                        330,
+                        70
+                      ],
+                      [
+                        "Q",
+                        330,
+                        96,
+                        356,
+                        96
+                      ],
+                      [
+                        "L",
+                        447,
+                        96
+                      ]
+                    ],
+                    "cycles": 4,
+                    "direction": "alternate",
+                    "phase": 0.1
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "wide-distribution",
+            "kind": "group",
+            "x": 900,
+            "y": 378,
+            "mobile": {
+              "visible": false
+            },
+            "children": [
+              {
+                "id": "demand-route",
+                "kind": "line",
+                "x": 0,
+                "y": 0,
+                "x2": 95,
+                "y2": 0,
+                "stroke": "#264966",
+                "stroke_width": 3,
+                "arrow": true
+              },
+              {
+                "id": "demand-dashes",
+                "kind": "line",
+                "x": 0,
+                "y": 0,
+                "x2": 95,
+                "y2": 0,
+                "stroke": "#8be0ad",
+                "stroke_width": 3,
+                "dash": [
+                  8,
+                  12
+                ],
+                "tracks": [
+                  {
+                    "property": "dash-offset",
+                    "cycles": 3,
+                    "keyframes": [
+                      {
+                        "at": 0,
+                        "value": 0
+                      },
+                      {
+                        "at": 1,
+                        "value": -80
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "mobile-circuit",
+            "kind": "group",
+            "x": 0,
+            "y": 0,
+            "mobile": {
+              "x": 125,
+              "y": 385,
+              "visible": true
+            },
+            "label": "Compact generation route",
+            "children": [
+              {
+                "id": "mobile-route",
+                "kind": "path",
+                "commands": [
+                  [
+                    "M",
+                    0,
+                    0
+                  ],
+                  [
+                    "L",
+                    0,
+                    130
+                  ],
+                  [
+                    "Q",
+                    0,
+                    145,
+                    15,
+                    145
+                  ],
+                  [
+                    "L",
+                    75,
+                    145
+                  ],
+                  [
+                    "L",
+                    75,
+                    175
+                  ]
+                ],
+                "stroke": "#52d7f0",
+                "stroke_width": 4,
+                "fill": "none",
+                "arrow": true,
+                "dash": [
+                  8,
+                  12
+                ],
+                "tracks": [
+                  {
+                    "property": "dash-offset",
+                    "cycles": 3,
+                    "keyframes": [
+                      {
+                        "at": 0,
+                        "value": 0
+                      },
+                      {
+                        "at": 1,
+                        "value": -80
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "mobile-wind-route",
+                "kind": "path",
+                "commands": [
+                  [
+                    "M",
+                    285,
+                    30
+                  ],
+                  [
+                    "L",
+                    285,
+                    135
+                  ],
+                  [
+                    "Q",
+                    285,
+                    155,
+                    265,
+                    155
+                  ],
+                  [
+                    "L",
+                    145,
+                    155
+                  ],
+                  [
+                    "L",
+                    145,
+                    175
+                  ]
+                ],
+                "stroke": "#52d7f0",
+                "stroke_width": 4,
+                "fill": "none",
+                "arrow": true,
+                "dash": [
+                  8,
+                  12
+                ],
+                "tracks": [
+                  {
+                    "property": "dash-offset",
+                    "cycles": 3,
+                    "keyframes": [
+                      {
+                        "at": 0,
+                        "value": 0
+                      },
+                      {
+                        "at": 1,
+                        "value": -80
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "visible": false
+          },
+          {
+            "id": "mobile-demand",
+            "kind": "group",
+            "x": 0,
+            "y": 0,
+            "mobile": {
+              "x": 325,
+              "y": 620,
+              "visible": true
+            },
+            "children": [
+              {
+                "id": "mobile-demand-route",
+                "kind": "path",
+                "commands": [
+                  [
+                    "M",
+                    0,
+                    0
+                  ],
+                  [
+                    "L",
+                    100,
+                    0
+                  ],
+                  [
+                    "Q",
+                    120,
+                    0,
+                    120,
+                    20
+                  ],
+                  [
+                    "L",
+                    120,
+                    90
+                  ]
+                ],
+                "stroke": "#8be0ad",
+                "stroke_width": 4,
+                "fill": "none",
+                "arrow": true,
+                "dash": [
+                  8,
+                  12
+                ],
+                "tracks": [
+                  {
+                    "property": "dash-offset",
+                    "cycles": 3,
+                    "keyframes": [
+                      {
+                        "at": 0,
+                        "value": 0
+                      },
+                      {
+                        "at": 1,
+                        "value": -80
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "visible": false
+          },
+          {
             "id": "title",
             "kind": "text",
             "text": "ENERGY IN MOTION",
@@ -701,405 +1167,6 @@
                 "fill": "#e6f4ff",
                 "weight": 600,
                 "anchor": "middle"
-              }
-            ]
-          },
-          {
-            "id": "wide-circuit",
-            "kind": "group",
-            "x": 265,
-            "y": 410,
-            "mobile": {
-              "x": -8500,
-              "y": -8500
-            },
-            "label": "Illustrative generation route",
-            "children": [
-              {
-                "id": "generation-route",
-                "kind": "path",
-                "commands": [
-                  [
-                    "M",
-                    0,
-                    0
-                  ],
-                  [
-                    "L",
-                    150,
-                    0
-                  ],
-                  [
-                    "Q",
-                    190,
-                    0,
-                    190,
-                    40
-                  ],
-                  [
-                    "L",
-                    190,
-                    90
-                  ],
-                  [
-                    "Q",
-                    190,
-                    120,
-                    220,
-                    120
-                  ],
-                  [
-                    "L",
-                    305,
-                    120
-                  ]
-                ],
-                "stroke": "#264966",
-                "stroke_width": 4,
-                "fill": "none",
-                "arrow": true
-              },
-              {
-                "id": "generation-dashes",
-                "kind": "path",
-                "commands": [
-                  [
-                    "M",
-                    0,
-                    0
-                  ],
-                  [
-                    "L",
-                    150,
-                    0
-                  ],
-                  [
-                    "Q",
-                    190,
-                    0,
-                    190,
-                    40
-                  ],
-                  [
-                    "L",
-                    190,
-                    90
-                  ],
-                  [
-                    "Q",
-                    190,
-                    120,
-                    220,
-                    120
-                  ],
-                  [
-                    "L",
-                    305,
-                    120
-                  ]
-                ],
-                "stroke": "#52d7f0",
-                "stroke_width": 3,
-                "fill": "none",
-                "dash": [
-                  10,
-                  18
-                ],
-                "tracks": [
-                  {
-                    "property": "dash-offset",
-                    "cycles": 3,
-                    "keyframes": [
-                      {
-                        "at": 0,
-                        "value": 0
-                      },
-                      {
-                        "at": 1,
-                        "value": -112
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "id": "packet",
-                "kind": "circle",
-                "x": 0,
-                "y": 0,
-                "r": 5,
-                "fill": "#52d7f0",
-                "tracks": [
-                  {
-                    "property": "motion-path",
-                    "path": [
-                      [
-                        "M",
-                        0,
-                        0
-                      ],
-                      [
-                        "L",
-                        150,
-                        0
-                      ],
-                      [
-                        "Q",
-                        190,
-                        0,
-                        190,
-                        40
-                      ],
-                      [
-                        "L",
-                        190,
-                        90
-                      ],
-                      [
-                        "Q",
-                        190,
-                        120,
-                        220,
-                        120
-                      ],
-                      [
-                        "L",
-                        305,
-                        120
-                      ]
-                    ],
-                    "cycles": 4,
-                    "direction": "alternate",
-                    "phase": 0.1
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "id": "wide-distribution",
-            "kind": "group",
-            "x": 900,
-            "y": 378,
-            "mobile": {
-              "x": -8500,
-              "y": -8500
-            },
-            "children": [
-              {
-                "id": "demand-route",
-                "kind": "line",
-                "x": 0,
-                "y": 0,
-                "x2": 95,
-                "y2": 0,
-                "stroke": "#264966",
-                "stroke_width": 3,
-                "arrow": true
-              },
-              {
-                "id": "demand-dashes",
-                "kind": "line",
-                "x": 0,
-                "y": 0,
-                "x2": 95,
-                "y2": 0,
-                "stroke": "#8be0ad",
-                "stroke_width": 3,
-                "dash": [
-                  8,
-                  12
-                ],
-                "tracks": [
-                  {
-                    "property": "dash-offset",
-                    "cycles": 3,
-                    "keyframes": [
-                      {
-                        "at": 0,
-                        "value": 0
-                      },
-                      {
-                        "at": 1,
-                        "value": -80
-                      }
-                    ]
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "id": "mobile-circuit",
-            "kind": "group",
-            "x": -8500,
-            "y": -8500,
-            "mobile": {
-              "x": 140,
-              "y": 375
-            },
-            "label": "Compact generation route",
-            "children": [
-              {
-                "id": "mobile-route",
-                "kind": "path",
-                "commands": [
-                  [
-                    "M",
-                    0,
-                    0
-                  ],
-                  [
-                    "L",
-                    0,
-                    120
-                  ],
-                  [
-                    "Q",
-                    0,
-                    150,
-                    30,
-                    150
-                  ],
-                  [
-                    "L",
-                    80,
-                    150
-                  ]
-                ],
-                "stroke": "#52d7f0",
-                "stroke_width": 4,
-                "fill": "none",
-                "arrow": true,
-                "dash": [
-                  8,
-                  12
-                ],
-                "tracks": [
-                  {
-                    "property": "dash-offset",
-                    "cycles": 3,
-                    "keyframes": [
-                      {
-                        "at": 0,
-                        "value": 0
-                      },
-                      {
-                        "at": 1,
-                        "value": -80
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "id": "mobile-wind-route",
-                "kind": "path",
-                "commands": [
-                  [
-                    "M",
-                    280,
-                    0
-                  ],
-                  [
-                    "L",
-                    280,
-                    100
-                  ],
-                  [
-                    "L",
-                    140,
-                    150
-                  ]
-                ],
-                "stroke": "#52d7f0",
-                "stroke_width": 4,
-                "fill": "none",
-                "arrow": true,
-                "dash": [
-                  8,
-                  12
-                ],
-                "tracks": [
-                  {
-                    "property": "dash-offset",
-                    "cycles": 3,
-                    "keyframes": [
-                      {
-                        "at": 0,
-                        "value": 0
-                      },
-                      {
-                        "at": 1,
-                        "value": -80
-                      }
-                    ]
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "id": "mobile-demand",
-            "kind": "group",
-            "x": -8500,
-            "y": -8500,
-            "mobile": {
-              "x": 230,
-              "y": 725
-            },
-            "children": [
-              {
-                "id": "mobile-demand-route",
-                "kind": "path",
-                "commands": [
-                  [
-                    "M",
-                    0,
-                    0
-                  ],
-                  [
-                    "L",
-                    0,
-                    40
-                  ],
-                  [
-                    "Q",
-                    0,
-                    60,
-                    30,
-                    60
-                  ],
-                  [
-                    "L",
-                    110,
-                    60
-                  ]
-                ],
-                "stroke": "#8be0ad",
-                "stroke_width": 4,
-                "fill": "none",
-                "arrow": true,
-                "dash": [
-                  8,
-                  12
-                ],
-                "tracks": [
-                  {
-                    "property": "dash-offset",
-                    "cycles": 3,
-                    "keyframes": [
-                      {
-                        "at": 0,
-                        "value": 0
-                      },
-                      {
-                        "at": 1,
-                        "value": -80
-                      }
-                    ]
-                  }
-                ]
               }
             ]
           },
