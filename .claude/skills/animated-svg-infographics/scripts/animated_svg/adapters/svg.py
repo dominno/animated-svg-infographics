@@ -243,6 +243,9 @@ class SvgRenderer:
     def render(self, composition, beats=None):
         scene = composition.scene
         palette = palette_for(scene, PALETTES)
+        if scene.layout_kind == "canvas":
+            from .artboard_svg import render_artboard
+            return render_artboard(composition, palette, self.prefix, self.animated, xml, n, background_pattern)
         p = self.prefix
         bg, ink, muted = palette["background"], palette["ink"], palette["subtle"]
         css = [f'#{p}-root{{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}}',
@@ -474,7 +477,11 @@ def panel_transcript(panel):
     """
     data = panel.data
     kind = panel.kind
-    if kind == "network":
+    if kind == "artboard":
+        from ..core.artboard import flatten
+        details = "; ".join(dict.fromkeys(obj.get("label") or obj.get("text") for obj in flatten(data["objects"])
+                                         if obj.get("label") or obj.get("text")))
+    elif kind == "network":
         clusters = "; ".join(f"{item['label']}: {item['count']} points"
                              for item in data["clusters"])
         details = f"Clusters: {clusters}; links: {data.get('links', 'automatic')}"
@@ -509,6 +516,8 @@ class HtmlRenderer:
         compact = SvgRenderer(True, "compact2").render(layout_scene(scene, compact=True))
         transcript = '\n'.join(panel_transcript(p) for p in scene.panels)
         player_script = LOOP_PLAYER_SCRIPT if scene.playback == "loop" else PLAYER_SCRIPT
+        if scene.layout_kind == "canvas":
+            player_script = artboard_player(player_script)
         palette = palette_for(scene, PALETTES)
         button_bg = "#33476d" if scene.theme == "aurora" else "#292721"
         button_focus = "#45e0f5" if scene.theme == "aurora" else "#618994"
@@ -589,3 +598,16 @@ LOOP_PLAYER_SCRIPT = PLAYER_SCRIPT.replace(
     'showStatic();preferenceChanged();',
     'showStatic();preferenceChanged();if(!motionPreference.matches)play();'
 )
+
+def artboard_player(script):
+    # Overview restores the original artwork, not a phase-shifted loop frame.
+    return script.replace(
+        'function applyAt(t) {',
+        'function applyAt(t) { document.getElementById("bento-player").classList.remove("asvg-overview");'
+    ).replace(
+        'function showStatic(){renderAt(duration);}',
+        'function showStatic(){renderAt(duration);document.getElementById("bento-player").classList.add("asvg-overview");}'
+    ).replace(
+        'if(time >= duration)applyAt(0);',
+        'document.getElementById("bento-player").classList.remove("asvg-overview");if(time >= duration)applyAt(0);'
+    )

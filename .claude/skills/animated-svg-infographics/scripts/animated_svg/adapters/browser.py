@@ -67,6 +67,12 @@ def inspect_document(html: Path, destination: Path):
                             expected_motion += sum(sum(item.get("motion", "flow" if "from" in item else "none") != "none"
                                                        for item in p.data["nodes"] + p.data["edges"])
                                                    for p in scene.panels if p.kind == "flow")
+                        if scene.layout_kind == "canvas":
+                            from ..core.artboard import track_count, flatten
+                            expected_motion += track_count(scene.panels[0].data)
+                            actual = root.locator("[data-art-object]").count()
+                            if actual != len(list(flatten(scene.panels[0].data["objects"]))):
+                                issues.append(f"{width}px: object inventory differs")
                         if sample["activeAnimations"] < expected_motion:
                             issues.append(f"{width}px: not all animations have active DOM targets")
                         file = f"{width}-{step}.png"
@@ -75,7 +81,7 @@ def inspect_document(html: Path, destination: Path):
                                                  "time": round(t, 3), "width": width})
                     # Confirm the captured initial, middle and final frames differ.
                     local = report["frames"][-3:]
-                    if len({x["sha256"] for x in local}) < 2 and (scene.animations or scene.playback == "loop"):
+                    if len({x["sha256"] for x in local}) < 2 and (expected_motion > 0):
                         issues.append(f"{width}px: sampled images show no visible change")
                 if scene.playback == "loop":
                     page.evaluate("window.infographic.renderAt(window.infographic.durationSeconds - 0.1); window.infographic.play()")

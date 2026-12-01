@@ -14,7 +14,7 @@ from ..application.layout import export_layout
 
 SKILL_DIR = Path(__file__).resolve().parents[3]
 MAX_INPUT_BYTES = 1_000_000
-TEMPLATES = ("living-workflow", "bento-showcase", "trend")
+TEMPLATES = ("living-workflow", "bento-showcase", "trend", "freeform")
 
 
 def _unique_object(pairs):
@@ -94,7 +94,9 @@ def main(argv=None):
             scene = parse_scene(load_json(args.scene))
             composition = layout_scene(scene)
             layout_scene(scene, compact=True)
-            report = {"status": "passed", "panels": len(scene.panels),
+            from ..core.artboard import track_count
+            object_tracks = sum(track_count(p.data) for p in scene.panels if p.kind == "artboard")
+            report = {"status": "passed", "panels": len(scene.panels), "object_tracks": object_tracks,
                       "animations": len(scene.animations),
                       "canvas": {"width": composition.width, "height": composition.height},
                       "browser": "not_run", "visual_review": "not_run", "factual_support": "not_verified"}

@@ -72,7 +72,7 @@ def build_bundle(data: dict, destination: Path, renderers: Mapping, store, overw
     artifacts["validation.json"] = as_json(validation)
     manifest = {
         "format_version": FORMAT_VERSION, "generator": GENERATOR, "version": __version__,
-        "scene_version": 1, "title": scene.title, "layout": "bento",
+        "scene_version": 1, "title": scene.title, "layout": scene.layout_kind,
         "scene_sha256": digest(artifacts["scene.json"]),
         "canvas": {"width": composition.width, "height": composition.height},
         "duration_seconds": scene.duration,

@@ -1,0 +1,131 @@
+"""Freeform SVG graph adapter; uses the same scene, player and export pipeline."""
+from ..core.artboard import motion_samples
+
+
+def path_string(commands, n):
+    return " ".join(row[0] + (" " + " ".join(n(v) for v in row[1:]) if len(row) > 1 else "") for row in commands)
+
+
+def _number(value):
+    return f"{float(value):.9f}".rstrip("0").rstrip(".")
+
+
+def _declaration(prop, val, n):
+    if prop == "translate":
+        return f"transform:translate({n(val[0])}px,{n(val[1])}px)"
+    if prop == "rotate":
+        return f"transform:rotate({n(val)}deg)"
+    if prop == "scale":
+        return f"transform:scale({n(val[0])},{n(val[1])})"
+    return ("stroke-dashoffset" if prop == "dash-offset" else prop) + ":" + str(val)
+
+
+def _css_track(track, name, scene, n):
+    prop = track["property"]
+    if prop == "motion-path":
+        frames = []
+        for at, x, y, angle in motion_samples(track["path"], track.get("orient", False)):
+            declaration = f"transform:translate({n(x)}px,{n(y)}px)"
+            if angle is not None:
+                declaration += f" rotate({n(angle)}deg)"
+            frames.append(f"{_number(at*100)}%{{{declaration}}}")
+    else:
+        frames = [f'{_number(frame["at"]*100)}%{{{_declaration(prop, frame["value"], n)}}}'
+                  for frame in track["keyframes"]]
+    if scene.playback == "loop":
+        period = scene.duration / track.get("cycles", 1)
+        delay = -period * track.get("phase", 0)
+        repeat = "infinite"
+        fill = "both"
+    else:
+        delay = track.get("start", 0)
+        period = track.get("duration", scene.duration - delay)
+        repeat = "1"
+        fill = "forwards"
+    timing = f'{name} {_number(period)}s {_number(delay)}s {track.get("easing","linear")} {repeat} {track.get("direction","normal")} {fill}'
+    return f'@keyframes {name}{{{"".join(frames)}}}', timing
+
+
+def render_artboard(composition, palette, prefix, animated, xml, n, background_pattern):
+    scene = composition.scene
+    panel = scene.panels[0]
+    css = [f'#{prefix}-root{{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}}']
+    defs, body = [], []
+    w, h = composition.width, composition.height
+
+    def draw(obj):
+        oid = f"{prefix}-object-{obj['id']}"
+        kind = obj["kind"]
+        placement = {**obj, **obj.get("mobile", {})} if composition.compact and scene.mobile_size else obj
+        sx, sy = placement.get("scale", [1, 1])
+        transform = (f'translate({n(placement.get("x",0))} {n(placement.get("y",0))}) '
+                     f'rotate({n(placement.get("rotation",0))}) scale({n(sx)} {n(sy)})')
+        label = f' aria-label="{xml(obj["label"])}"' if "label" in obj else ""
+        out = [f'<g id="{oid}" data-art-object="{xml(obj["id"])}" transform="{transform}" opacity="{n(obj.get("opacity",1))}"{label}>']
+        wrappers, paint_tracks = 0, []
+        # Translation, rotation and scaling live on separate nested groups.
+        # Their order is canonical, not dependent on authoring order.
+        transform_order = ("motion-path", "translate", "rotate", "scale", "opacity")
+        tracks = {t["property"]: t for t in obj.get("tracks", [])}
+        if animated:
+            for prop in transform_order:
+                if prop not in tracks:
+                    continue
+                tid = f"{oid}-{prop}"
+                key, timing = _css_track(tracks[prop], tid + "-key", scene, n)
+                css.extend([key, f'#{tid}{{transform-origin:0 0;animation:{timing}}}'])
+                out.append(f'<g id="{tid}" data-art-track="{prop}">')
+                wrappers += 1
+            for prop in ("fill", "stroke", "dash-offset"):
+                if prop in tracks:
+                    key, timing = _css_track(tracks[prop], f"{oid}-{prop}-key", scene, n)
+                    css.append(key)
+                    paint_tracks.append(timing)
+        if kind == "group":
+            for child in obj["children"]:
+                out.append(draw(child))
+        else:
+            sid = oid + "-shape"
+            attrs = [f'id="{sid}"', f'fill="{obj.get("fill", palette["ink"] if kind == "text" else "none")}"',
+                     f'stroke="{obj.get("stroke","none")}"', f'stroke-width="{n(obj.get("stroke_width",2))}"',
+                     'stroke-linecap="round"', 'stroke-linejoin="round"']
+            if "dash" in obj:
+                attrs.append('stroke-dasharray="' + " ".join(n(v) for v in obj["dash"]) + '"')
+            if paint_tracks:
+                css.append(f'#{sid}{{animation:{",".join(paint_tracks)}}}')
+            if obj.get("arrow"):
+                marker = oid + "-arrow"
+                defs.append(f'<marker id="{marker}" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0L6 3L0 6Z" fill="{obj["stroke"]}"/></marker>')
+                attrs.append(f'marker-end="url(#{marker})"')
+            if kind == "rect":
+                attrs += [f'x="0"', 'y="0"', f'width="{n(obj["width"])}"', f'height="{n(obj["height"])}"', f'rx="{n(obj.get("rx",0))}"']
+            elif kind in ("circle", "ellipse"):
+                attrs += ['cx="0"', 'cy="0"'] + [f'{key}="{n(obj[key])}"' for key in (("r",) if kind == "circle" else ("rx","ry"))]
+            elif kind == "line":
+                attrs += ['x1="0"', 'y1="0"', f'x2="{n(obj["x2"])}"', f'y2="{n(obj["y2"])}"']
+            elif kind in ("polygon","polyline"):
+                attrs.append('points="' + " ".join(",".join(n(v) for v in point) for point in obj["points"]) + '"')
+            elif kind == "path":
+                attrs.append(f'd="{path_string(obj["commands"], n)}"')
+            elif kind == "text":
+                attrs += [f'font-size="{n(obj.get("font_size",24))}"', f'font-weight="{obj.get("weight",400)}"', f'text-anchor="{obj.get("anchor","start")}"']
+            start = f'<{kind} {" ".join(attrs)}'
+            out.append(start + f'>{xml(obj["text"])}</text>' if kind == "text" else start + '/>')
+        out.extend("</g>" for _ in range(wrappers + 1))
+        return "\n".join(out)
+
+    body = [draw(obj) for obj in panel.data["objects"]]
+    if animated:
+        css.append(f'@media(prefers-reduced-motion:reduce){{#{prefix}-root *{{animation:none!important}}}}')
+        css.append(f'.asvg-overview #{prefix}-root *{{animation:none!important}}')
+    lang = xml(scene.labels.lang)
+    root = [f'<svg xmlns="http://www.w3.org/2000/svg" id="{prefix}-root" class="asvg-bento-svg" data-asvg-scene="{prefix}" '
+            f'lang="{lang}" xml:lang="{lang}" role="img" aria-labelledby="{prefix}-title {prefix}-desc" width="{w}" height="{h}" viewBox="0 0 {w} {h}">',
+            f'<title id="{prefix}-title">{xml(scene.title)}</title>',
+            f'<desc id="{prefix}-desc">{xml(scene.description or scene.title)}</desc>',
+            '<style>' + "\n".join(css) + '</style>',
+            '<defs>' + "".join(defs) + '</defs>',
+            f'<rect width="{w}" height="{h}" fill="{palette["background"]}"/>',
+            background_pattern(composition, palette, prefix, n),
+            f'<g data-panel-id="{panel.id}" data-panel-type="artboard">', *body, '</g></svg>']
+    return "\n".join(root) + "\n"

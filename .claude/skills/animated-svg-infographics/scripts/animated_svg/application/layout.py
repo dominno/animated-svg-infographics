@@ -21,6 +21,13 @@ def _panel(placed, compact):
     box = {"id": placed.panel.id, "kind": placed.panel.kind, "title": placed.panel.title,
            "x": _num(placed.x), "y": _num(placed.y),
            "width": _num(placed.width), "height": _num(placed.height)}
+    if placed.panel.kind == "artboard":
+        from ..core.artboard import flatten
+        box["objects"] = [{"id": o["id"], "kind": o["kind"],
+                           "transform": {k: (o.get("mobile", {}).get(k, o.get(k)) if compact else o.get(k))
+                                         for k in ("x", "y", "rotation", "scale") if k in o or (compact and k in o.get("mobile", {}))}}
+                          for o in flatten(placed.panel.data["objects"])]
+        return box
     if placed.panel.kind != "flow":
         return box
     data = placed.panel.data
@@ -54,4 +61,4 @@ def export_layout(data: dict) -> dict:
         layouts[name] = {"canvas": {"width": composition.width, "height": composition.height},
                          "panels": [_panel(p, compact) for p in composition.panels]}
     return {"title": scene.title, "layouts": layouts, "units": "svg user units",
-            "coordinates": "panel boxes: canvas; flow nodes and edges: panel-local"}
+            "coordinates": "panel boxes: canvas; flow nodes and edges: panel-local; artboard object transforms: parent-local"}

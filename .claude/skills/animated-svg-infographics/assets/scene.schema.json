@@ -42,7 +42,7 @@
         "footer": {
           "type": "string",
           "maxLength": 80,
-          "default": "ILLUSTRATIVE \u00b7 VECTOR \u00b7 NO EXTERNAL ASSETS"
+          "default": "ILLUSTRATIVE · VECTOR · NO EXTERNAL ASSETS"
         }
       }
     },
@@ -62,45 +62,87 @@
     },
     "width": {
       "type": "integer",
-      "minimum": 960,
+      "minimum": 320,
       "maximum": 2400,
       "default": 1440
     },
     "layout": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "type"
-      ],
-      "properties": {
-        "type": {
-          "const": "bento"
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "const": "bento"
+            },
+            "columns": {
+              "type": "integer",
+              "minimum": 4,
+              "maximum": 12,
+              "default": 12
+            },
+            "gap": {
+              "type": "integer",
+              "minimum": 8,
+              "maximum": 36,
+              "default": 16
+            },
+            "padding": {
+              "type": "integer",
+              "minimum": 12,
+              "maximum": 72,
+              "default": 26
+            },
+            "row_height": {
+              "type": "integer",
+              "minimum": 150,
+              "maximum": 360,
+              "default": 215
+            }
+          }
         },
-        "columns": {
-          "type": "integer",
-          "minimum": 4,
-          "maximum": 12,
-          "default": 12
-        },
-        "gap": {
-          "type": "integer",
-          "minimum": 8,
-          "maximum": 36,
-          "default": 16
-        },
-        "padding": {
-          "type": "integer",
-          "minimum": 12,
-          "maximum": 72,
-          "default": 26
-        },
-        "row_height": {
-          "type": "integer",
-          "minimum": 150,
-          "maximum": 360,
-          "default": 215
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "height"
+          ],
+          "properties": {
+            "type": {
+              "const": "canvas"
+            },
+            "height": {
+              "type": "integer",
+              "minimum": 240,
+              "maximum": 3840
+            },
+            "mobile": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "width",
+                "height"
+              ],
+              "properties": {
+                "width": {
+                  "type": "integer",
+                  "minimum": 320,
+                  "maximum": 1200
+                },
+                "height": {
+                  "type": "integer",
+                  "minimum": 240,
+                  "maximum": 3840
+                }
+              }
+            }
+          }
         }
-      }
+      ]
     },
     "panels": {
       "type": "array",
@@ -113,7 +155,6 @@
           "id",
           "type",
           "title",
-          "grid",
           "data"
         ],
         "properties": {
@@ -131,7 +172,8 @@
               "list",
               "text",
               "sparkline",
-              "flow"
+              "flow",
+              "artboard"
             ]
           },
           "title": {
@@ -191,6 +233,32 @@
                   "$ref": "#/$defs/flowData"
                 }
               }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "artboard"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "data": {
+                  "$ref": "#/$defs/artboardData"
+                }
+              },
+              "not": {
+                "required": [
+                  "grid"
+                ]
+              }
+            },
+            "else": {
+              "required": [
+                "grid"
+              ]
             }
           }
         ]
@@ -841,6 +909,1503 @@
           }
         }
       ]
+    },
+    "artTrack": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "property"
+      ],
+      "properties": {
+        "property": {
+          "enum": [
+            "translate",
+            "rotate",
+            "scale",
+            "opacity",
+            "fill",
+            "stroke",
+            "dash-offset",
+            "motion-path"
+          ]
+        },
+        "keyframes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "at",
+              "value"
+            ],
+            "properties": {
+              "at": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "value": {
+                "oneOf": [
+                  {
+                    "type": "number",
+                    "minimum": -36000,
+                    "maximum": 36000
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "number",
+                      "minimum": -10000,
+                      "maximum": 10000
+                    },
+                    "minItems": 2,
+                    "maxItems": 2
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^(none|#[0-9a-fA-F]{6})$"
+                  }
+                ]
+              }
+            }
+          },
+          "minItems": 2,
+          "maxItems": 16
+        },
+        "path": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "const": "M"
+                  },
+                  {
+                    "type": "number",
+                    "minimum": -10000,
+                    "maximum": 10000
+                  },
+                  {
+                    "type": "number",
+                    "minimum": -10000,
+                    "maximum": 10000
+                  }
+                ],
+                "minItems": 3,
+                "maxItems": 3,
+                "items": false
+              },
+              {
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "const": "L"
+                  },
+                  {
+                    "type": "number",
+                    "minimum": -10000,
+                    "maximum": 10000
+                  },
+                  {
+                    "type": "number",
+                    "minimum": -10000,
+                    "maximum": 10000
+                  }
+                ],
+                "minItems": 3,
+                "maxItems": 3,
+                "items": false
+              },
+              {
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "const": "Q"
+                  },
+                  {
+                    "type": "number",
+                    "minimum": -10000,
+                    "maximum": 10000
+                  },
+                  {
+                    "type": "number",
+                    "minimum": -10000,
+                    "maximum": 10000
+                  },
+                  {
+                    "type": "number",
+                    "minimum": -10000,
+                    "maximum": 10000
+                  },
+                  {
+                    "type": "number",
+                    "minimum": -10000,
+                    "maximum": 10000
+                  }
+                ],
+                "minItems": 5,
+                "maxItems": 5,
+                "items": false
+              },
+              {
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "const": "C"
+                  },
+                  {
+                    "type": "number",
+                    "minimum": -10000,
+                    "maximum": 10000
+                  },
+                  {
+                    "type": "number",
+                    "minimum": -10000,
+                    "maximum": 10000
+                  },
+                  {
+                    "type": "number",
+                    "minimum": -10000,
+                    "maximum": 10000
+                  },
+                  {
+                    "type": "number",
+                    "minimum": -10000,
+                    "maximum": 10000
+                  },
+                  {
+                    "type": "number",
+                    "minimum": -10000,
+                    "maximum": 10000
+                  },
+                  {
+                    "type": "number",
+                    "minimum": -10000,
+                    "maximum": 10000
+                  }
+                ],
+                "minItems": 7,
+                "maxItems": 7,
+                "items": false
+              },
+              {
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "const": "Z"
+                  }
+                ],
+                "minItems": 1,
+                "maxItems": 1,
+                "items": false
+              }
+            ]
+          },
+          "minItems": 2,
+          "maxItems": 128
+        },
+        "orient": {
+          "type": "boolean"
+        },
+        "cycles": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 12
+        },
+        "phase": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "start": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 12
+        },
+        "duration": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 12
+        },
+        "easing": {
+          "enum": [
+            "linear",
+            "ease",
+            "ease-in",
+            "ease-out",
+            "ease-in-out"
+          ]
+        },
+        "direction": {
+          "enum": [
+            "normal",
+            "reverse",
+            "alternate"
+          ]
+        }
+      }
+    },
+    "artObject": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "kind",
+            "children"
+          ],
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/identifier"
+            },
+            "label": {
+              "type": "string",
+              "maxLength": 120
+            },
+            "x": {
+              "type": "number",
+              "minimum": -10000,
+              "maximum": 10000
+            },
+            "y": {
+              "type": "number",
+              "minimum": -10000,
+              "maximum": 10000
+            },
+            "rotation": {
+              "type": "number",
+              "minimum": -36000,
+              "maximum": 36000
+            },
+            "scale": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": 0.01,
+                "maximum": 20
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "mobile": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "x": {
+                  "type": "number",
+                  "minimum": -10000,
+                  "maximum": 10000
+                },
+                "y": {
+                  "type": "number",
+                  "minimum": -10000,
+                  "maximum": 10000
+                },
+                "rotation": {
+                  "type": "number",
+                  "minimum": -36000,
+                  "maximum": 36000
+                },
+                "scale": {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": 0.01,
+                    "maximum": 20
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                }
+              }
+            },
+            "opacity": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "tracks": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/artTrack"
+              },
+              "minItems": 0,
+              "maxItems": 8
+            },
+            "kind": {
+              "const": "group"
+            },
+            "children": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/artObject"
+              },
+              "minItems": 1,
+              "maxItems": 256
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "kind",
+            "width",
+            "height"
+          ],
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/identifier"
+            },
+            "label": {
+              "type": "string",
+              "maxLength": 120
+            },
+            "x": {
+              "type": "number",
+              "minimum": -10000,
+              "maximum": 10000
+            },
+            "y": {
+              "type": "number",
+              "minimum": -10000,
+              "maximum": 10000
+            },
+            "rotation": {
+              "type": "number",
+              "minimum": -36000,
+              "maximum": 36000
+            },
+            "scale": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": 0.01,
+                "maximum": 20
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "mobile": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "x": {
+                  "type": "number",
+                  "minimum": -10000,
+                  "maximum": 10000
+                },
+                "y": {
+                  "type": "number",
+                  "minimum": -10000,
+                  "maximum": 10000
+                },
+                "rotation": {
+                  "type": "number",
+                  "minimum": -36000,
+                  "maximum": 36000
+                },
+                "scale": {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": 0.01,
+                    "maximum": 20
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                }
+              }
+            },
+            "opacity": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "tracks": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/artTrack"
+              },
+              "minItems": 0,
+              "maxItems": 8
+            },
+            "kind": {
+              "const": "rect"
+            },
+            "fill": {
+              "type": "string",
+              "pattern": "^(none|#[0-9a-fA-F]{6})$"
+            },
+            "stroke": {
+              "type": "string",
+              "pattern": "^(none|#[0-9a-fA-F]{6})$"
+            },
+            "stroke_width": {
+              "type": "number",
+              "minimum": 0.1,
+              "maximum": 100
+            },
+            "dash": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": 0.1,
+                "maximum": 1000
+              },
+              "minItems": 1,
+              "maxItems": 12
+            },
+            "width": {
+              "type": "number",
+              "minimum": 0.1,
+              "maximum": 5000
+            },
+            "height": {
+              "type": "number",
+              "minimum": 0.1,
+              "maximum": 5000
+            },
+            "rx": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 2500
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "kind",
+            "r"
+          ],
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/identifier"
+            },
+            "label": {
+              "type": "string",
+              "maxLength": 120
+            },
+            "x": {
+              "type": "number",
+              "minimum": -10000,
+              "maximum": 10000
+            },
+            "y": {
+              "type": "number",
+              "minimum": -10000,
+              "maximum": 10000
+            },
+            "rotation": {
+              "type": "number",
+              "minimum": -36000,
+              "maximum": 36000
+            },
+            "scale": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": 0.01,
+                "maximum": 20
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "mobile": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "x": {
+                  "type": "number",
+                  "minimum": -10000,
+                  "maximum": 10000
+                },
+                "y": {
+                  "type": "number",
+                  "minimum": -10000,
+                  "maximum": 10000
+                },
+                "rotation": {
+                  "type": "number",
+                  "minimum": -36000,
+                  "maximum": 36000
+                },
+                "scale": {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": 0.01,
+                    "maximum": 20
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                }
+              }
+            },
+            "opacity": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "tracks": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/artTrack"
+              },
+              "minItems": 0,
+              "maxItems": 8
+            },
+            "kind": {
+              "const": "circle"
+            },
+            "fill": {
+              "type": "string",
+              "pattern": "^(none|#[0-9a-fA-F]{6})$"
+            },
+            "stroke": {
+              "type": "string",
+              "pattern": "^(none|#[0-9a-fA-F]{6})$"
+            },
+            "stroke_width": {
+              "type": "number",
+              "minimum": 0.1,
+              "maximum": 100
+            },
+            "dash": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": 0.1,
+                "maximum": 1000
+              },
+              "minItems": 1,
+              "maxItems": 12
+            },
+            "r": {
+              "type": "number",
+              "minimum": 0.1,
+              "maximum": 5000
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "kind",
+            "rx",
+            "ry"
+          ],
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/identifier"
+            },
+            "label": {
+              "type": "string",
+              "maxLength": 120
+            },
+            "x": {
+              "type": "number",
+              "minimum": -10000,
+              "maximum": 10000
+            },
+            "y": {
+              "type": "number",
+              "minimum": -10000,
+              "maximum": 10000
+            },
+            "rotation": {
+              "type": "number",
+              "minimum": -36000,
+              "maximum": 36000
+            },
+            "scale": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": 0.01,
+                "maximum": 20
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "mobile": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "x": {
+                  "type": "number",
+                  "minimum": -10000,
+                  "maximum": 10000
+                },
+                "y": {
+                  "type": "number",
+                  "minimum": -10000,
+                  "maximum": 10000
+                },
+                "rotation": {
+                  "type": "number",
+                  "minimum": -36000,
+                  "maximum": 36000
+                },
+                "scale": {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": 0.01,
+                    "maximum": 20
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                }
+              }
+            },
+            "opacity": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "tracks": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/artTrack"
+              },
+              "minItems": 0,
+              "maxItems": 8
+            },
+            "kind": {
+              "const": "ellipse"
+            },
+            "fill": {
+              "type": "string",
+              "pattern": "^(none|#[0-9a-fA-F]{6})$"
+            },
+            "stroke": {
+              "type": "string",
+              "pattern": "^(none|#[0-9a-fA-F]{6})$"
+            },
+            "stroke_width": {
+              "type": "number",
+              "minimum": 0.1,
+              "maximum": 100
+            },
+            "dash": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": 0.1,
+                "maximum": 1000
+              },
+              "minItems": 1,
+              "maxItems": 12
+            },
+            "rx": {
+              "type": "number",
+              "minimum": 0.1,
+              "maximum": 5000
+            },
+            "ry": {
+              "type": "number",
+              "minimum": 0.1,
+              "maximum": 5000
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "kind",
+            "x2",
+            "y2"
+          ],
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/identifier"
+            },
+            "label": {
+              "type": "string",
+              "maxLength": 120
+            },
+            "x": {
+              "type": "number",
+              "minimum": -10000,
+              "maximum": 10000
+            },
+            "y": {
+              "type": "number",
+              "minimum": -10000,
+              "maximum": 10000
+            },
+            "rotation": {
+              "type": "number",
+              "minimum": -36000,
+              "maximum": 36000
+            },
+            "scale": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": 0.01,
+                "maximum": 20
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "mobile": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "x": {
+                  "type": "number",
+                  "minimum": -10000,
+                  "maximum": 10000
+                },
+                "y": {
+                  "type": "number",
+                  "minimum": -10000,
+                  "maximum": 10000
+                },
+                "rotation": {
+                  "type": "number",
+                  "minimum": -36000,
+                  "maximum": 36000
+                },
+                "scale": {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": 0.01,
+                    "maximum": 20
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                }
+              }
+            },
+            "opacity": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "tracks": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/artTrack"
+              },
+              "minItems": 0,
+              "maxItems": 8
+            },
+            "kind": {
+              "const": "line"
+            },
+            "fill": {
+              "type": "string",
+              "pattern": "^(none|#[0-9a-fA-F]{6})$"
+            },
+            "stroke": {
+              "type": "string",
+              "pattern": "^(none|#[0-9a-fA-F]{6})$"
+            },
+            "stroke_width": {
+              "type": "number",
+              "minimum": 0.1,
+              "maximum": 100
+            },
+            "dash": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": 0.1,
+                "maximum": 1000
+              },
+              "minItems": 1,
+              "maxItems": 12
+            },
+            "x2": {
+              "type": "number",
+              "minimum": -10000,
+              "maximum": 10000
+            },
+            "y2": {
+              "type": "number",
+              "minimum": -10000,
+              "maximum": 10000
+            },
+            "arrow": {
+              "type": "boolean"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "kind",
+            "points"
+          ],
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/identifier"
+            },
+            "label": {
+              "type": "string",
+              "maxLength": 120
+            },
+            "x": {
+              "type": "number",
+              "minimum": -10000,
+              "maximum": 10000
+            },
+            "y": {
+              "type": "number",
+              "minimum": -10000,
+              "maximum": 10000
+            },
+            "rotation": {
+              "type": "number",
+              "minimum": -36000,
+              "maximum": 36000
+            },
+            "scale": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": 0.01,
+                "maximum": 20
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "mobile": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "x": {
+                  "type": "number",
+                  "minimum": -10000,
+                  "maximum": 10000
+                },
+                "y": {
+                  "type": "number",
+                  "minimum": -10000,
+                  "maximum": 10000
+                },
+                "rotation": {
+                  "type": "number",
+                  "minimum": -36000,
+                  "maximum": 36000
+                },
+                "scale": {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": 0.01,
+                    "maximum": 20
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                }
+              }
+            },
+            "opacity": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "tracks": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/artTrack"
+              },
+              "minItems": 0,
+              "maxItems": 8
+            },
+            "kind": {
+              "const": "polyline"
+            },
+            "fill": {
+              "type": "string",
+              "pattern": "^(none|#[0-9a-fA-F]{6})$"
+            },
+            "stroke": {
+              "type": "string",
+              "pattern": "^(none|#[0-9a-fA-F]{6})$"
+            },
+            "stroke_width": {
+              "type": "number",
+              "minimum": 0.1,
+              "maximum": 100
+            },
+            "dash": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": 0.1,
+                "maximum": 1000
+              },
+              "minItems": 1,
+              "maxItems": 12
+            },
+            "points": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "minimum": -10000,
+                  "maximum": 10000
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "minItems": 2,
+              "maxItems": 128
+            },
+            "arrow": {
+              "type": "boolean"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "kind",
+            "points"
+          ],
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/identifier"
+            },
+            "label": {
+              "type": "string",
+              "maxLength": 120
+            },
+            "x": {
+              "type": "number",
+              "minimum": -10000,
+              "maximum": 10000
+            },
+            "y": {
+              "type": "number",
+              "minimum": -10000,
+              "maximum": 10000
+            },
+            "rotation": {
+              "type": "number",
+              "minimum": -36000,
+              "maximum": 36000
+            },
+            "scale": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": 0.01,
+                "maximum": 20
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "mobile": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "x": {
+                  "type": "number",
+                  "minimum": -10000,
+                  "maximum": 10000
+                },
+                "y": {
+                  "type": "number",
+                  "minimum": -10000,
+                  "maximum": 10000
+                },
+                "rotation": {
+                  "type": "number",
+                  "minimum": -36000,
+                  "maximum": 36000
+                },
+                "scale": {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": 0.01,
+                    "maximum": 20
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                }
+              }
+            },
+            "opacity": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "tracks": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/artTrack"
+              },
+              "minItems": 0,
+              "maxItems": 8
+            },
+            "kind": {
+              "const": "polygon"
+            },
+            "fill": {
+              "type": "string",
+              "pattern": "^(none|#[0-9a-fA-F]{6})$"
+            },
+            "stroke": {
+              "type": "string",
+              "pattern": "^(none|#[0-9a-fA-F]{6})$"
+            },
+            "stroke_width": {
+              "type": "number",
+              "minimum": 0.1,
+              "maximum": 100
+            },
+            "dash": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": 0.1,
+                "maximum": 1000
+              },
+              "minItems": 1,
+              "maxItems": 12
+            },
+            "points": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "minimum": -10000,
+                  "maximum": 10000
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "minItems": 3,
+              "maxItems": 128
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "kind",
+            "commands"
+          ],
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/identifier"
+            },
+            "label": {
+              "type": "string",
+              "maxLength": 120
+            },
+            "x": {
+              "type": "number",
+              "minimum": -10000,
+              "maximum": 10000
+            },
+            "y": {
+              "type": "number",
+              "minimum": -10000,
+              "maximum": 10000
+            },
+            "rotation": {
+              "type": "number",
+              "minimum": -36000,
+              "maximum": 36000
+            },
+            "scale": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": 0.01,
+                "maximum": 20
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "mobile": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "x": {
+                  "type": "number",
+                  "minimum": -10000,
+                  "maximum": 10000
+                },
+                "y": {
+                  "type": "number",
+                  "minimum": -10000,
+                  "maximum": 10000
+                },
+                "rotation": {
+                  "type": "number",
+                  "minimum": -36000,
+                  "maximum": 36000
+                },
+                "scale": {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": 0.01,
+                    "maximum": 20
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                }
+              }
+            },
+            "opacity": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "tracks": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/artTrack"
+              },
+              "minItems": 0,
+              "maxItems": 8
+            },
+            "kind": {
+              "const": "path"
+            },
+            "fill": {
+              "type": "string",
+              "pattern": "^(none|#[0-9a-fA-F]{6})$"
+            },
+            "stroke": {
+              "type": "string",
+              "pattern": "^(none|#[0-9a-fA-F]{6})$"
+            },
+            "stroke_width": {
+              "type": "number",
+              "minimum": 0.1,
+              "maximum": 100
+            },
+            "dash": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": 0.1,
+                "maximum": 1000
+              },
+              "minItems": 1,
+              "maxItems": 12
+            },
+            "commands": {
+              "type": "array",
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "array",
+                    "prefixItems": [
+                      {
+                        "const": "M"
+                      },
+                      {
+                        "type": "number",
+                        "minimum": -10000,
+                        "maximum": 10000
+                      },
+                      {
+                        "type": "number",
+                        "minimum": -10000,
+                        "maximum": 10000
+                      }
+                    ],
+                    "minItems": 3,
+                    "maxItems": 3,
+                    "items": false
+                  },
+                  {
+                    "type": "array",
+                    "prefixItems": [
+                      {
+                        "const": "L"
+                      },
+                      {
+                        "type": "number",
+                        "minimum": -10000,
+                        "maximum": 10000
+                      },
+                      {
+                        "type": "number",
+                        "minimum": -10000,
+                        "maximum": 10000
+                      }
+                    ],
+                    "minItems": 3,
+                    "maxItems": 3,
+                    "items": false
+                  },
+                  {
+                    "type": "array",
+                    "prefixItems": [
+                      {
+                        "const": "Q"
+                      },
+                      {
+                        "type": "number",
+                        "minimum": -10000,
+                        "maximum": 10000
+                      },
+                      {
+                        "type": "number",
+                        "minimum": -10000,
+                        "maximum": 10000
+                      },
+                      {
+                        "type": "number",
+                        "minimum": -10000,
+                        "maximum": 10000
+                      },
+                      {
+                        "type": "number",
+                        "minimum": -10000,
+                        "maximum": 10000
+                      }
+                    ],
+                    "minItems": 5,
+                    "maxItems": 5,
+                    "items": false
+                  },
+                  {
+                    "type": "array",
+                    "prefixItems": [
+                      {
+                        "const": "C"
+                      },
+                      {
+                        "type": "number",
+                        "minimum": -10000,
+                        "maximum": 10000
+                      },
+                      {
+                        "type": "number",
+                        "minimum": -10000,
+                        "maximum": 10000
+                      },
+                      {
+                        "type": "number",
+                        "minimum": -10000,
+                        "maximum": 10000
+                      },
+                      {
+                        "type": "number",
+                        "minimum": -10000,
+                        "maximum": 10000
+                      },
+                      {
+                        "type": "number",
+                        "minimum": -10000,
+                        "maximum": 10000
+                      },
+                      {
+                        "type": "number",
+                        "minimum": -10000,
+                        "maximum": 10000
+                      }
+                    ],
+                    "minItems": 7,
+                    "maxItems": 7,
+                    "items": false
+                  },
+                  {
+                    "type": "array",
+                    "prefixItems": [
+                      {
+                        "const": "Z"
+                      }
+                    ],
+                    "minItems": 1,
+                    "maxItems": 1,
+                    "items": false
+                  }
+                ]
+              },
+              "minItems": 2,
+              "maxItems": 128
+            },
+            "arrow": {
+              "type": "boolean"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "kind",
+            "text"
+          ],
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/identifier"
+            },
+            "label": {
+              "type": "string",
+              "maxLength": 120
+            },
+            "x": {
+              "type": "number",
+              "minimum": -10000,
+              "maximum": 10000
+            },
+            "y": {
+              "type": "number",
+              "minimum": -10000,
+              "maximum": 10000
+            },
+            "rotation": {
+              "type": "number",
+              "minimum": -36000,
+              "maximum": 36000
+            },
+            "scale": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": 0.01,
+                "maximum": 20
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "mobile": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "x": {
+                  "type": "number",
+                  "minimum": -10000,
+                  "maximum": 10000
+                },
+                "y": {
+                  "type": "number",
+                  "minimum": -10000,
+                  "maximum": 10000
+                },
+                "rotation": {
+                  "type": "number",
+                  "minimum": -36000,
+                  "maximum": 36000
+                },
+                "scale": {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": 0.01,
+                    "maximum": 20
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                }
+              }
+            },
+            "opacity": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "tracks": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/artTrack"
+              },
+              "minItems": 0,
+              "maxItems": 8
+            },
+            "kind": {
+              "const": "text"
+            },
+            "fill": {
+              "type": "string",
+              "pattern": "^(none|#[0-9a-fA-F]{6})$"
+            },
+            "stroke": {
+              "type": "string",
+              "pattern": "^(none|#[0-9a-fA-F]{6})$"
+            },
+            "stroke_width": {
+              "type": "number",
+              "minimum": 0.1,
+              "maximum": 100
+            },
+            "dash": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": 0.1,
+                "maximum": 1000
+              },
+              "minItems": 1,
+              "maxItems": 12
+            },
+            "text": {
+              "type": "string",
+              "maxLength": 300
+            },
+            "font_size": {
+              "type": "number",
+              "minimum": 8,
+              "maximum": 160
+            },
+            "weight": {
+              "type": "integer",
+              "minimum": 100,
+              "maximum": 900
+            },
+            "anchor": {
+              "enum": [
+                "start",
+                "middle",
+                "end"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "artboardData": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "objects"
+      ],
+      "properties": {
+        "objects": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/artObject"
+          },
+          "minItems": 1,
+          "maxItems": 256
+        }
+      }
     }
   }
 }

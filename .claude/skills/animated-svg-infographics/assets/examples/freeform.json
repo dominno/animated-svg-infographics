@@ -1,0 +1,1125 @@
+{
+  "version": 1,
+  "title": "A living energy landscape",
+  "description": "Conceptual solar and wind generation feeding storage and demand. Motion is illustrative, not a measured energy flow.",
+  "theme": "dark",
+  "style": {
+    "palette": {
+      "background": "#081727",
+      "ink": "#e6f4ff",
+      "soft": "#112c43"
+    },
+    "pattern": "grid"
+  },
+  "playback": "loop",
+  "duration": 12,
+  "width": 1280,
+  "layout": {
+    "type": "canvas",
+    "height": 720,
+    "mobile": {
+      "width": 640,
+      "height": 1020
+    }
+  },
+  "panels": [
+    {
+      "id": "landscape",
+      "type": "artboard",
+      "title": "Energy landscape",
+      "data": {
+        "objects": [
+          {
+            "id": "title",
+            "kind": "text",
+            "text": "ENERGY IN MOTION",
+            "x": 52,
+            "y": 65,
+            "font_size": 38,
+            "fill": "#e6f4ff",
+            "weight": 600,
+            "mobile": {
+              "x": 30,
+              "y": 55,
+              "scale": [
+                0.85,
+                0.85
+              ]
+            }
+          },
+          {
+            "id": "subtitle",
+            "kind": "text",
+            "text": "Generation / storage / demand",
+            "x": 54,
+            "y": 102,
+            "font_size": 22,
+            "fill": "#9ab6c9",
+            "weight": 600,
+            "mobile": {
+              "x": 32,
+              "y": 85
+            }
+          },
+          {
+            "id": "solar",
+            "kind": "group",
+            "x": 90,
+            "y": 175,
+            "mobile": {
+              "x": 45,
+              "y": 150,
+              "scale": [
+                0.85,
+                0.85
+              ]
+            },
+            "label": "Solar generation",
+            "children": [
+              {
+                "id": "sun",
+                "kind": "circle",
+                "x": 82,
+                "y": 12,
+                "r": 24,
+                "fill": "#ffd17e",
+                "tracks": [
+                  {
+                    "property": "scale",
+                    "cycles": 3,
+                    "keyframes": [
+                      {
+                        "at": 0,
+                        "value": [
+                          1,
+                          1
+                        ]
+                      },
+                      {
+                        "at": 0.5,
+                        "value": [
+                          1.15,
+                          1.15
+                        ]
+                      },
+                      {
+                        "at": 1,
+                        "value": [
+                          1,
+                          1
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "solar-array",
+                "kind": "group",
+                "x": 0,
+                "y": 58,
+                "children": [
+                  {
+                    "id": "solar-face",
+                    "kind": "polygon",
+                    "points": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        180,
+                        0
+                      ],
+                      [
+                        155,
+                        100
+                      ],
+                      [
+                        -25,
+                        100
+                      ]
+                    ],
+                    "fill": "#173d61",
+                    "stroke": "#52d7f0",
+                    "stroke_width": 2
+                  },
+                  {
+                    "id": "solar-v0",
+                    "kind": "line",
+                    "x": 45,
+                    "y": 0,
+                    "x2": -25,
+                    "y2": 100,
+                    "stroke": "#52d7f0",
+                    "stroke_width": 1.2
+                  },
+                  {
+                    "id": "solar-v1",
+                    "kind": "line",
+                    "x": 90,
+                    "y": 0,
+                    "x2": -25,
+                    "y2": 100,
+                    "stroke": "#52d7f0",
+                    "stroke_width": 1.2
+                  },
+                  {
+                    "id": "solar-v2",
+                    "kind": "line",
+                    "x": 135,
+                    "y": 0,
+                    "x2": -25,
+                    "y2": 100,
+                    "stroke": "#52d7f0",
+                    "stroke_width": 1.2
+                  },
+                  {
+                    "id": "solar-mid",
+                    "kind": "line",
+                    "x": -12,
+                    "y": 50,
+                    "x2": 180,
+                    "y2": 0,
+                    "stroke": "#52d7f0",
+                    "stroke_width": 1.2
+                  },
+                  {
+                    "id": "solar-post",
+                    "kind": "line",
+                    "x": 80,
+                    "y": 100,
+                    "x2": 0,
+                    "y2": 54,
+                    "stroke": "#9ab6c9",
+                    "stroke_width": 3
+                  },
+                  {
+                    "id": "solar-base",
+                    "kind": "line",
+                    "x": 44,
+                    "y": 154,
+                    "x2": 72,
+                    "y2": 0,
+                    "stroke": "#9ab6c9",
+                    "stroke_width": 3
+                  }
+                ]
+              },
+              {
+                "id": "solar-label",
+                "kind": "text",
+                "text": "SOLAR",
+                "x": 80,
+                "y": 240,
+                "font_size": 22,
+                "fill": "#e6f4ff",
+                "weight": 600,
+                "anchor": "middle"
+              }
+            ]
+          },
+          {
+            "id": "wind",
+            "kind": "group",
+            "x": 450,
+            "y": 200,
+            "mobile": {
+              "x": 410,
+              "y": 225,
+              "scale": [
+                0.8,
+                0.8
+              ]
+            },
+            "label": "Wind turbine",
+            "children": [
+              {
+                "id": "tower",
+                "kind": "path",
+                "commands": [
+                  [
+                    "M",
+                    -10,
+                    0
+                  ],
+                  [
+                    "L",
+                    -20,
+                    180
+                  ],
+                  [
+                    "L",
+                    20,
+                    180
+                  ],
+                  [
+                    "L",
+                    10,
+                    0
+                  ],
+                  [
+                    "Z"
+                  ]
+                ],
+                "stroke": "#9ab6c9",
+                "stroke_width": 2,
+                "fill": "#223f56"
+              },
+              {
+                "id": "rotor",
+                "kind": "group",
+                "tracks": [
+                  {
+                    "property": "rotate",
+                    "cycles": 3,
+                    "keyframes": [
+                      {
+                        "at": 0,
+                        "value": 0
+                      },
+                      {
+                        "at": 1,
+                        "value": 360
+                      }
+                    ]
+                  }
+                ],
+                "children": [
+                  {
+                    "id": "blade-0",
+                    "kind": "path",
+                    "rotation": 0,
+                    "commands": [
+                      [
+                        "M",
+                        0,
+                        0
+                      ],
+                      [
+                        "Q",
+                        -13,
+                        -25,
+                        -7,
+                        -82
+                      ],
+                      [
+                        "Q",
+                        14,
+                        -89,
+                        12,
+                        -49
+                      ],
+                      [
+                        "L",
+                        0,
+                        0
+                      ],
+                      [
+                        "Z"
+                      ]
+                    ],
+                    "fill": "#e6f4ff",
+                    "stroke": "#52d7f0",
+                    "stroke_width": 1
+                  },
+                  {
+                    "id": "blade-1",
+                    "kind": "path",
+                    "rotation": 120,
+                    "commands": [
+                      [
+                        "M",
+                        0,
+                        0
+                      ],
+                      [
+                        "Q",
+                        -13,
+                        -25,
+                        -7,
+                        -82
+                      ],
+                      [
+                        "Q",
+                        14,
+                        -89,
+                        12,
+                        -49
+                      ],
+                      [
+                        "L",
+                        0,
+                        0
+                      ],
+                      [
+                        "Z"
+                      ]
+                    ],
+                    "fill": "#e6f4ff",
+                    "stroke": "#52d7f0",
+                    "stroke_width": 1
+                  },
+                  {
+                    "id": "blade-2",
+                    "kind": "path",
+                    "rotation": 240,
+                    "commands": [
+                      [
+                        "M",
+                        0,
+                        0
+                      ],
+                      [
+                        "Q",
+                        -13,
+                        -25,
+                        -7,
+                        -82
+                      ],
+                      [
+                        "Q",
+                        14,
+                        -89,
+                        12,
+                        -49
+                      ],
+                      [
+                        "L",
+                        0,
+                        0
+                      ],
+                      [
+                        "Z"
+                      ]
+                    ],
+                    "fill": "#e6f4ff",
+                    "stroke": "#52d7f0",
+                    "stroke_width": 1
+                  }
+                ]
+              },
+              {
+                "id": "hub",
+                "kind": "circle",
+                "x": 0,
+                "y": 0,
+                "r": 10,
+                "fill": "#52d7f0"
+              },
+              {
+                "id": "wind-label",
+                "kind": "text",
+                "text": "WIND",
+                "x": 0,
+                "y": 220,
+                "font_size": 22,
+                "fill": "#e6f4ff",
+                "weight": 600,
+                "anchor": "middle"
+              }
+            ]
+          },
+          {
+            "id": "battery",
+            "kind": "group",
+            "x": 720,
+            "y": 320,
+            "mobile": {
+              "x": 145,
+              "y": 565
+            },
+            "label": "Energy storage",
+            "children": [
+              {
+                "id": "battery-case",
+                "kind": "rect",
+                "x": 0,
+                "y": 0,
+                "width": 170,
+                "height": 116,
+                "fill": "#1b3850",
+                "stroke": "#8be0ad",
+                "stroke_width": 3,
+                "rx": 13
+              },
+              {
+                "id": "battery-cap",
+                "kind": "rect",
+                "x": 170,
+                "y": 40,
+                "width": 12,
+                "height": 36,
+                "fill": "#8be0ad",
+                "rx": 3
+              },
+              {
+                "id": "cell-0",
+                "kind": "rect",
+                "x": 17,
+                "y": 18,
+                "width": 24,
+                "height": 80,
+                "fill": "#8be0ad",
+                "rx": 3,
+                "opacity": 0.85,
+                "tracks": [
+                  {
+                    "property": "opacity",
+                    "cycles": 3,
+                    "keyframes": [
+                      {
+                        "at": 0,
+                        "value": 0.55
+                      },
+                      {
+                        "at": 0.5,
+                        "value": 1
+                      },
+                      {
+                        "at": 1,
+                        "value": 0.55
+                      }
+                    ],
+                    "phase": 0
+                  }
+                ]
+              },
+              {
+                "id": "cell-1",
+                "kind": "rect",
+                "x": 53,
+                "y": 18,
+                "width": 24,
+                "height": 80,
+                "fill": "#8be0ad",
+                "rx": 3,
+                "opacity": 0.85,
+                "tracks": [
+                  {
+                    "property": "opacity",
+                    "cycles": 3,
+                    "keyframes": [
+                      {
+                        "at": 0,
+                        "value": 0.55
+                      },
+                      {
+                        "at": 0.5,
+                        "value": 1
+                      },
+                      {
+                        "at": 1,
+                        "value": 0.55
+                      }
+                    ],
+                    "phase": 0.25
+                  }
+                ]
+              },
+              {
+                "id": "cell-2",
+                "kind": "rect",
+                "x": 89,
+                "y": 18,
+                "width": 24,
+                "height": 80,
+                "fill": "#8be0ad",
+                "rx": 3,
+                "opacity": 0.85,
+                "tracks": [
+                  {
+                    "property": "opacity",
+                    "cycles": 3,
+                    "keyframes": [
+                      {
+                        "at": 0,
+                        "value": 0.55
+                      },
+                      {
+                        "at": 0.5,
+                        "value": 1
+                      },
+                      {
+                        "at": 1,
+                        "value": 0.55
+                      }
+                    ],
+                    "phase": 0.5
+                  }
+                ]
+              },
+              {
+                "id": "cell-3",
+                "kind": "rect",
+                "x": 125,
+                "y": 18,
+                "width": 24,
+                "height": 80,
+                "fill": "#8be0ad",
+                "rx": 3,
+                "opacity": 0.85,
+                "tracks": [
+                  {
+                    "property": "opacity",
+                    "cycles": 3,
+                    "keyframes": [
+                      {
+                        "at": 0,
+                        "value": 0.55
+                      },
+                      {
+                        "at": 0.5,
+                        "value": 1
+                      },
+                      {
+                        "at": 1,
+                        "value": 0.55
+                      }
+                    ],
+                    "phase": 0.75
+                  }
+                ]
+              },
+              {
+                "id": "battery-label",
+                "kind": "text",
+                "text": "STORAGE",
+                "x": 85,
+                "y": 151,
+                "font_size": 22,
+                "fill": "#e6f4ff",
+                "weight": 600,
+                "anchor": "middle"
+              }
+            ]
+          },
+          {
+            "id": "homes",
+            "kind": "group",
+            "x": 1005,
+            "y": 320,
+            "mobile": {
+              "x": 370,
+              "y": 785,
+              "scale": [
+                0.85,
+                0.85
+              ]
+            },
+            "label": "Homes consuming energy",
+            "children": [
+              {
+                "id": "roof",
+                "kind": "polygon",
+                "points": [
+                  [
+                    -12,
+                    0
+                  ],
+                  [
+                    74,
+                    -75
+                  ],
+                  [
+                    160,
+                    0
+                  ]
+                ],
+                "fill": "#3a6076",
+                "stroke": "#52d7f0",
+                "stroke_width": 2
+              },
+              {
+                "id": "house",
+                "kind": "rect",
+                "x": 0,
+                "y": 0,
+                "width": 148,
+                "height": 116,
+                "fill": "#254861",
+                "stroke": "#52d7f0",
+                "stroke_width": 2,
+                "rx": 5
+              },
+              {
+                "id": "window-a",
+                "kind": "rect",
+                "x": 22,
+                "y": 20,
+                "width": 36,
+                "height": 32,
+                "fill": "#ffd17e",
+                "rx": 3,
+                "tracks": [
+                  {
+                    "property": "opacity",
+                    "cycles": 2,
+                    "keyframes": [
+                      {
+                        "at": 0,
+                        "value": 0.65
+                      },
+                      {
+                        "at": 0.5,
+                        "value": 1
+                      },
+                      {
+                        "at": 1,
+                        "value": 0.65
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "window-b",
+                "kind": "rect",
+                "x": 90,
+                "y": 20,
+                "width": 36,
+                "height": 32,
+                "fill": "#ffd17e",
+                "rx": 3
+              },
+              {
+                "id": "door",
+                "kind": "rect",
+                "x": 59,
+                "y": 65,
+                "width": 30,
+                "height": 51,
+                "fill": "#102d44"
+              },
+              {
+                "id": "homes-label",
+                "kind": "text",
+                "text": "DEMAND",
+                "x": 74,
+                "y": 151,
+                "font_size": 22,
+                "fill": "#e6f4ff",
+                "weight": 600,
+                "anchor": "middle"
+              }
+            ]
+          },
+          {
+            "id": "wide-circuit",
+            "kind": "group",
+            "x": 265,
+            "y": 410,
+            "mobile": {
+              "x": -8500,
+              "y": -8500
+            },
+            "label": "Illustrative generation route",
+            "children": [
+              {
+                "id": "generation-route",
+                "kind": "path",
+                "commands": [
+                  [
+                    "M",
+                    0,
+                    0
+                  ],
+                  [
+                    "L",
+                    150,
+                    0
+                  ],
+                  [
+                    "Q",
+                    190,
+                    0,
+                    190,
+                    40
+                  ],
+                  [
+                    "L",
+                    190,
+                    90
+                  ],
+                  [
+                    "Q",
+                    190,
+                    120,
+                    220,
+                    120
+                  ],
+                  [
+                    "L",
+                    305,
+                    120
+                  ]
+                ],
+                "stroke": "#264966",
+                "stroke_width": 4,
+                "fill": "none",
+                "arrow": true
+              },
+              {
+                "id": "generation-dashes",
+                "kind": "path",
+                "commands": [
+                  [
+                    "M",
+                    0,
+                    0
+                  ],
+                  [
+                    "L",
+                    150,
+                    0
+                  ],
+                  [
+                    "Q",
+                    190,
+                    0,
+                    190,
+                    40
+                  ],
+                  [
+                    "L",
+                    190,
+                    90
+                  ],
+                  [
+                    "Q",
+                    190,
+                    120,
+                    220,
+                    120
+                  ],
+                  [
+                    "L",
+                    305,
+                    120
+                  ]
+                ],
+                "stroke": "#52d7f0",
+                "stroke_width": 3,
+                "fill": "none",
+                "dash": [
+                  10,
+                  18
+                ],
+                "tracks": [
+                  {
+                    "property": "dash-offset",
+                    "cycles": 3,
+                    "keyframes": [
+                      {
+                        "at": 0,
+                        "value": 0
+                      },
+                      {
+                        "at": 1,
+                        "value": -112
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "packet",
+                "kind": "circle",
+                "x": 0,
+                "y": 0,
+                "r": 5,
+                "fill": "#52d7f0",
+                "tracks": [
+                  {
+                    "property": "motion-path",
+                    "path": [
+                      [
+                        "M",
+                        0,
+                        0
+                      ],
+                      [
+                        "L",
+                        150,
+                        0
+                      ],
+                      [
+                        "Q",
+                        190,
+                        0,
+                        190,
+                        40
+                      ],
+                      [
+                        "L",
+                        190,
+                        90
+                      ],
+                      [
+                        "Q",
+                        190,
+                        120,
+                        220,
+                        120
+                      ],
+                      [
+                        "L",
+                        305,
+                        120
+                      ]
+                    ],
+                    "cycles": 4,
+                    "direction": "alternate",
+                    "phase": 0.1
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "wide-distribution",
+            "kind": "group",
+            "x": 900,
+            "y": 378,
+            "mobile": {
+              "x": -8500,
+              "y": -8500
+            },
+            "children": [
+              {
+                "id": "demand-route",
+                "kind": "line",
+                "x": 0,
+                "y": 0,
+                "x2": 95,
+                "y2": 0,
+                "stroke": "#264966",
+                "stroke_width": 3,
+                "arrow": true
+              },
+              {
+                "id": "demand-dashes",
+                "kind": "line",
+                "x": 0,
+                "y": 0,
+                "x2": 95,
+                "y2": 0,
+                "stroke": "#8be0ad",
+                "stroke_width": 3,
+                "dash": [
+                  8,
+                  12
+                ],
+                "tracks": [
+                  {
+                    "property": "dash-offset",
+                    "cycles": 3,
+                    "keyframes": [
+                      {
+                        "at": 0,
+                        "value": 0
+                      },
+                      {
+                        "at": 1,
+                        "value": -80
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "mobile-circuit",
+            "kind": "group",
+            "x": -8500,
+            "y": -8500,
+            "mobile": {
+              "x": 140,
+              "y": 375
+            },
+            "label": "Compact generation route",
+            "children": [
+              {
+                "id": "mobile-route",
+                "kind": "path",
+                "commands": [
+                  [
+                    "M",
+                    0,
+                    0
+                  ],
+                  [
+                    "L",
+                    0,
+                    120
+                  ],
+                  [
+                    "Q",
+                    0,
+                    150,
+                    30,
+                    150
+                  ],
+                  [
+                    "L",
+                    80,
+                    150
+                  ]
+                ],
+                "stroke": "#52d7f0",
+                "stroke_width": 4,
+                "fill": "none",
+                "arrow": true,
+                "dash": [
+                  8,
+                  12
+                ],
+                "tracks": [
+                  {
+                    "property": "dash-offset",
+                    "cycles": 3,
+                    "keyframes": [
+                      {
+                        "at": 0,
+                        "value": 0
+                      },
+                      {
+                        "at": 1,
+                        "value": -80
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "mobile-wind-route",
+                "kind": "path",
+                "commands": [
+                  [
+                    "M",
+                    280,
+                    0
+                  ],
+                  [
+                    "L",
+                    280,
+                    100
+                  ],
+                  [
+                    "L",
+                    140,
+                    150
+                  ]
+                ],
+                "stroke": "#52d7f0",
+                "stroke_width": 4,
+                "fill": "none",
+                "arrow": true,
+                "dash": [
+                  8,
+                  12
+                ],
+                "tracks": [
+                  {
+                    "property": "dash-offset",
+                    "cycles": 3,
+                    "keyframes": [
+                      {
+                        "at": 0,
+                        "value": 0
+                      },
+                      {
+                        "at": 1,
+                        "value": -80
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "mobile-demand",
+            "kind": "group",
+            "x": -8500,
+            "y": -8500,
+            "mobile": {
+              "x": 230,
+              "y": 725
+            },
+            "children": [
+              {
+                "id": "mobile-demand-route",
+                "kind": "path",
+                "commands": [
+                  [
+                    "M",
+                    0,
+                    0
+                  ],
+                  [
+                    "L",
+                    0,
+                    40
+                  ],
+                  [
+                    "Q",
+                    0,
+                    60,
+                    30,
+                    60
+                  ],
+                  [
+                    "L",
+                    110,
+                    60
+                  ]
+                ],
+                "stroke": "#8be0ad",
+                "stroke_width": 4,
+                "fill": "none",
+                "arrow": true,
+                "dash": [
+                  8,
+                  12
+                ],
+                "tracks": [
+                  {
+                    "property": "dash-offset",
+                    "cycles": 3,
+                    "keyframes": [
+                      {
+                        "at": 0,
+                        "value": 0
+                      },
+                      {
+                        "at": 1,
+                        "value": -80
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "footer",
+            "kind": "text",
+            "text": "CONCEPTUAL ILLUSTRATION  /  NOT LIVE DATA",
+            "x": 55,
+            "y": 675,
+            "font_size": 16,
+            "fill": "#9ab6c9",
+            "weight": 600,
+            "mobile": {
+              "x": 30,
+              "y": 990
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "animations": []
+}

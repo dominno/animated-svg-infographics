@@ -14,7 +14,7 @@ class SceneError(ValueError):
 
 
 ID = re.compile(r"[a-z][a-z0-9-]{0,39}\Z")
-TYPES = frozenset(("network", "bars", "donut", "counter", "progress", "tiles", "list", "text", "sparkline", "flow"))
+TYPES = frozenset(("network", "bars", "donut", "counter", "progress", "tiles", "list", "text", "sparkline", "flow", "artboard"))
 EFFECTS = frozenset(("fade", "rise", "pulse", "stagger", "draw", "grow", "count-up"))
 SUPPORTED = {
     "stagger": ("network", "tiles"), "draw": ("network", "sparkline"),
@@ -64,6 +64,9 @@ def _items(value, path, low, high):
 def _data(kind, value, path):
     if not isinstance(value, dict):
         raise SceneError(f"{path} must be an object")
+    if kind == "artboard":
+        from .artboard import validate_artboard
+        return validate_artboard(value, path)
     if kind == "flow":
         from .flow import validate_flow
         validate_flow(value, path)
@@ -163,6 +166,9 @@ class BentoScene:
     playback: str = "once"
     style: Any = None
     labels: SceneLabels = SceneLabels()
+    layout_kind: str = "bento"
+    canvas_height: int = 0
+    mobile_size: Any = None
 
 
 @dataclass(frozen=True)
@@ -216,10 +222,21 @@ def parse_scene(data):
         from .style import validate_style
         style = validate_style(item["style"], theme)
     duration = _number(item.get("duration", 7), "duration", 2, 12)
-    width = _number(item.get("width", 1440), "width", 960, 2400, True)
-    layout = _record(item.get("layout"), ("type", "columns", "gap", "padding", "row_height"), "layout")
-    if layout.get("type") != "bento":
-        raise SceneError("layout.type must be bento")
+    layout = item.get("layout")
+    if not isinstance(layout, dict) or layout.get("type") not in ("bento", "canvas"):
+        raise SceneError("layout.type must be bento or canvas")
+    layout_kind = layout["type"]
+    width = _number(item.get("width", 1440), "width", 320 if layout_kind == "canvas" else 960, 2400, True)
+    canvas_height, mobile_size = 0, None
+    if layout_kind == "canvas":
+        _record(layout, ("type", "height", "mobile"), "layout")
+        canvas_height = _number(layout.get("height"), "layout.height", 240, 3840, True)
+        if "mobile" in layout:
+            mobile = _record(layout["mobile"], ("width", "height"), "layout.mobile")
+            mobile_size = (_number(mobile.get("width"), "layout.mobile.width", 320, 1200, True),
+                           _number(mobile.get("height"), "layout.mobile.height", 240, 3840, True))
+    else:
+        _record(layout, ("type", "columns", "gap", "padding", "row_height"), "layout")
     columns = _number(layout.get("columns", 12), "layout.columns", 4, 12, True)
     gap = _number(layout.get("gap", 16), "layout.gap", 8, 36, True)
     padding = _number(layout.get("padding", 26), "layout.padding", 12, 72, True)
@@ -238,6 +255,13 @@ def parse_scene(data):
         if kind not in TYPES:
             raise SceneError(f"{pth}.type must be one of {', '.join(sorted(TYPES))}")
         panel_title = _string(p.get("title"), pth + ".title", 56)
+        if layout_kind == "canvas":
+            if kind != "artboard" or panels or "grid" in p:
+                raise SceneError("Canvas layout requires exactly one artboard panel without grid")
+            panels.append(BentoPanel(pid, kind, panel_title, 1, 1, 1, 1, _data(kind, p.get("data"), pth + ".data")))
+            continue
+        if kind == "artboard":
+            raise SceneError("Artboard requires canvas layout")
         g = _record(p.get("grid"), ("col", "row", "col_span", "row_span"), pth + ".grid")
         col = _number(g.get("col"), pth + ".grid.col", 1, columns, True)
         row = _number(g.get("row"), pth + ".grid.row", 1, 8, True)
@@ -273,17 +297,23 @@ def parse_scene(data):
         pairs.add((target, effect))
         animations.append(BentoMotion(target, effect, start, length))
     flows = [p for p in panels if p.kind == "flow"]
+    art_tracks = 0
+    if layout_kind == "canvas":
+        if animations:
+            raise SceneError("Canvas uses object tracks, not panel animation tracks")
+        from .artboard import validate_artboard_timing
+        art_tracks = validate_artboard_timing(panels[0].data, playback, duration)
     if flows and playback != "loop":
         raise SceneError("Flow diagrams require playback: loop")
     if playback == "loop":
         if animations:
             raise SceneError("Loop scenes cannot contain finite reveal tracks; use node/edge motion instead")
-        if not flows:
-            raise SceneError("Loop scenes require a flow diagram")
+        if not flows and not art_tracks:
+            raise SceneError("Loop scenes require moving flow or artboard objects")
         moving = [item for p in flows for item in p.data["nodes"] + p.data["edges"]
                   if item.get("motion", "flow" if "from" in item else "none") != "none"]
-        if not moving:
-            raise SceneError("Loop scene must contain at least one moving node or edge")
+        if not moving and not art_tracks:
+            raise SceneError("Loop scene must contain at least one moving element")
         if any(duration / item.get("cycles", 2) < 1 for item in moving):
             raise SceneError("Continuous motion periods must be at least one second")
     # Parent-level opacity animations all own the same CSS properties. The
@@ -298,7 +328,7 @@ def parse_scene(data):
                     f"{by_target[motion.target]} and {motion.effect}")
             by_target[motion.target] = motion.effect
     scene = BentoScene(title, description, theme, duration, width, columns, gap, padding, row_height, tuple(panels), tuple(animations), playback, style,
-                       _labels(item.get("labels")))
+                       _labels(item.get("labels")), layout_kind, canvas_height, mobile_size)
     layout_scene(scene)
     layout_scene(scene, compact=True)
     return scene
@@ -356,6 +386,9 @@ def _check_text_fit(composition):
 
 
 def layout_scene(scene, compact=False):
+    if scene.layout_kind == "canvas":
+        width, height = scene.mobile_size if compact and scene.mobile_size else (scene.width, scene.canvas_height)
+        return BentoComposition(scene, (PlacedPanel(scene.panels[0], 0, 0, width, height),), width, height, compact)
     if compact:
         width = 390
         x = 14

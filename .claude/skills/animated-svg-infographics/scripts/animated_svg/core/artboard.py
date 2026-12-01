@@ -1,0 +1,303 @@
+"""Bounded freeform SVG scene graph and property tracks. Pure data, no I/O."""
+import math
+import re
+from .scene import SceneError, _record, _number, _items, _id, _string
+
+KINDS = ("group", "rect", "circle", "ellipse", "line", "polyline", "polygon", "path", "text")
+PROPERTIES = ("translate", "rotate", "scale", "opacity", "fill", "stroke", "dash-offset", "motion-path")
+EASINGS = ("linear", "ease", "ease-in", "ease-out", "ease-in-out")
+PATH_COMMANDS = {"M": 2, "L": 2, "Q": 4, "C": 6, "Z": 0}
+COLOR = re.compile(r"#[0-9a-fA-F]{6}\Z")
+TRANSFORM = ("x", "y", "rotation", "scale")
+
+
+def number(value, path, low=-10000, high=10000):
+    return _number(value, path, low, high)
+
+
+def pair(value, path, low=-10000, high=10000):
+    return tuple(number(v, path, low, high) for v in _items(value, path, 2, 2))
+
+
+def paint(value, path):
+    if not isinstance(value, str) or (value != "none" and not COLOR.fullmatch(value)):
+        raise SceneError(path + ": use #RRGGBB or none")
+    return value
+
+
+def transform(value, path):
+    for key in ("x", "y"):
+        if key in value:
+            number(value[key], path + "." + key)
+    if "rotation" in value:
+        number(value["rotation"], path + ".rotation", -36000, 36000)
+    if "scale" in value:
+        pair(value["scale"], path + ".scale", .01, 20)
+
+
+def path_commands(commands, path, single=False):
+    """Absolute numeric commands only. No raw SVG path strings."""
+    opened, starts, drawn = False, 0, False
+    for i, row in enumerate(_items(commands, path, 2, 128)):
+        p = f"{path}[{i}]"
+        _items(row, p, 1, 7)
+        op = row[0]
+        if not isinstance(op, str) or op not in PATH_COMMANDS or len(row) != PATH_COMMANDS[op] + 1:
+            raise SceneError(p + ": invalid path command/arity; use M L Q C Z")
+        if op == "M":
+            if single and starts:
+                raise SceneError(path + ": motion path must be one continuous subpath")
+            starts += 1
+            opened = True
+        elif not opened:
+            raise SceneError(p + ": path must begin with M")
+        elif op == "Z":
+            opened = False
+        else:
+            drawn = True
+        for v in row[1:]:
+            number(v, p)
+    if not drawn:
+        raise SceneError(path + ": path must include a drawn segment")
+    return commands
+
+
+def flatten(objects):
+    for obj in objects:
+        yield obj
+        if obj["kind"] == "group":
+            yield from flatten(obj["children"])
+
+
+def _track_value(prop, value, path):
+    if prop == "translate":
+        return pair(value, path)
+    if prop == "scale":
+        return pair(value, path, .01, 20)
+    if prop in ("fill", "stroke"):
+        color = paint(value, path)
+        if color == "none":
+            raise SceneError(path + ": animated colors must be hex colors")
+        return color.lower()
+    if prop == "opacity":
+        return number(value, path, 0, 1)
+    if prop == "rotate":
+        return number(value, path, -36000, 36000)
+    return number(value, path)
+
+
+def motion_samples(commands, orient=False, count=96):
+    """Approximate Bézier curves then sample uniform arc length, deterministically."""
+    points = []
+    current = start = None
+    for row in commands:
+        op, *v = row
+        if op == "M":
+            current = start = tuple(v)
+            points.append(current)
+            continue
+        end = start if op == "Z" else tuple(v[-2:])
+        if op in ("L", "Z"):
+            points.append(end)
+        else:
+            control = list(zip(v[::2], v[1::2]))
+            for i in range(1, 33):
+                t = i / 32
+                u = 1 - t
+                if op == "Q":
+                    points.append(tuple(u*u*current[k] + 2*u*t*control[0][k] + t*t*end[k] for k in (0, 1)))
+                else:
+                    points.append(tuple(u**3*current[k] + 3*u*u*t*control[0][k] + 3*u*t*t*control[1][k] + t**3*end[k] for k in (0, 1)))
+        current = end
+    segments, total = [], 0.0
+    for a, b in zip(points, points[1:]):
+        length = math.dist(a, b)
+        if length > 1e-8:
+            segments.append((total, length, a, b))
+            total += length
+    if not segments:
+        raise SceneError("Motion path has zero length")
+    result, index, angle = [], 0, None
+    for i in range(count + 1):
+        dist = total * i / count
+        while index < len(segments) - 1 and dist > segments[index][0] + segments[index][1]:
+            index += 1
+        offset, length, a, b = segments[index]
+        f = min(1.0, max(0.0, (dist - offset) / length))
+        x, y = (a[k] + f * (b[k] - a[k]) for k in (0, 1))
+        if orient:
+            next_angle = math.degrees(math.atan2(b[1] - a[1], b[0] - a[0]))
+            if angle is not None:
+                next_angle = angle + ((next_angle - angle + 180) % 360 - 180)
+            angle = next_angle
+        result.append((i / count, x, y, angle if orient else None))
+    return result
+
+
+def _validate_track(track, path, obj, playback, duration):
+    _record(track, ("property", "keyframes", "path", "orient", "cycles", "phase",
+                    "start", "duration", "easing", "direction"), path)
+    prop = track.get("property")
+    if prop not in PROPERTIES:
+        raise SceneError(path + ": unknown animation property")
+    direction = track.get("direction", "normal")
+    if direction not in ("normal", "reverse", "alternate"):
+        raise SceneError(path + ": unsupported direction")
+    if track.get("easing", "linear") not in EASINGS:
+        raise SceneError(path + ": unsupported easing")
+    if playback == "loop":
+        if "start" in track or "duration" in track:
+            raise SceneError(path + ": loop tracks use cycles and phase, not start/duration")
+        cycles = _number(track.get("cycles", 1), path + ".cycles", 1, 12, True)
+        if duration / cycles < 1:
+            raise SceneError(path + ": minimum loop period is one second")
+        number(track.get("phase", 0), path + ".phase", 0, 1)
+        if direction == "alternate" and cycles % 2:
+            raise SceneError(path + ": alternate needs an even cycle count for a seamless loop")
+    else:
+        if "cycles" in track or "phase" in track:
+            raise SceneError(path + ": finite tracks use start/duration, not cycles/phase")
+        start = number(track.get("start", 0), path + ".start", 0, duration)
+        length = number(track.get("duration", duration - start), path + ".duration", .1, duration)
+        if start + length > duration + 1e-8:
+            raise SceneError(path + ": track extends beyond scene")
+        if direction == "alternate":
+            raise SceneError(path + ": use explicit finite keyframes instead of alternate")
+    if prop == "motion-path":
+        if "keyframes" in track or type(track.get("orient", False)) is not bool:
+            raise SceneError(path + ": motion-path uses path and optional boolean orient")
+        commands = path_commands(track.get("path"), path + ".path", single=True)
+        samples = motion_samples(commands, track.get("orient", False))
+        if playback == "loop" and direction != "alternate":
+            if math.dist(samples[0][1:3], samples[-1][1:3]) > 1e-6:
+                raise SceneError(path + ": close the motion path or use even alternate cycles")
+            if track.get("orient", False) and abs((samples[-1][3] - samples[0][3] + 180) % 360 - 180) > 2:
+                raise SceneError(path + ": auto-oriented loop must have matching endpoint tangents")
+        return
+    if "path" in track or "orient" in track:
+        raise SceneError(path + ": path/orient require motion-path")
+    if prop in ("fill", "stroke", "dash-offset") and obj["kind"] == "group":
+        raise SceneError(path + ": animate paint on a shape, not a group")
+    if prop == "dash-offset" and not obj.get("dash"):
+        raise SceneError(path + ": dash-offset requires a dash pattern on the object")
+    frames = _items(track.get("keyframes"), path + ".keyframes", 2, 16)
+    prev, values = -1, []
+    for i, frame in enumerate(frames):
+        fp = f"{path}.keyframes[{i}]"
+        _record(frame, ("at", "value"), fp)
+        at = number(frame.get("at"), fp + ".at", 0, 1)
+        if at <= prev or (i == 0 and at != 0) or (i == len(frames) - 1 and at != 1):
+            raise SceneError(fp + ": keyframes must increase strictly from 0 to 1")
+        prev = at
+        values.append(_track_value(prop, frame.get("value"), fp + ".value"))
+    if playback == "loop" and direction != "alternate":
+        a, b = values[0], values[-1]
+        if prop == "rotate":
+            closed = abs((b-a+180) % 360 - 180) < 1e-7
+        elif prop == "dash-offset":
+            pattern = sum(obj["dash"]) * (2 if len(obj["dash"]) % 2 else 1)
+            closed = abs((b-a+pattern/2) % pattern - pattern/2) < 1e-7
+        else:
+            closed = a == b
+        if not closed:
+            raise SceneError(path + ": loop endpoints must match (or use even alternate cycles)")
+
+
+def validate_artboard(data, path):
+    _record(data, ("objects",), path)
+    ids, count, tracks = set(), 0, 0
+
+    def visit(items, where, depth):
+        nonlocal count, tracks
+        if depth > 8:
+            raise SceneError(where + ": group nesting exceeds eight levels")
+        for i, obj in enumerate(_items(items, where, 1, 256)):
+            p = f"{where}[{i}]"
+            if not isinstance(obj, dict):
+                raise SceneError(p + ": expected an object")
+            kind = obj.get("kind")
+            fields = {
+                "group": ("children",), "rect": ("width", "height", "rx"),
+                "circle": ("r",), "ellipse": ("rx", "ry"),
+                "line": ("x2", "y2", "arrow"), "polyline": ("points", "arrow"),
+                "polygon": ("points",), "path": ("commands", "arrow"),
+                "text": ("text", "font_size", "weight", "anchor"),
+            }
+            if not isinstance(kind, str) or kind not in fields:
+                raise SceneError(p + ": unsupported object kind")
+            _record(obj, ("id", "kind", "label", "mobile", "tracks", "opacity") + TRANSFORM
+                    + (() if kind == "group" else ("fill", "stroke", "stroke_width", "dash")) + fields[kind], p)
+            identifier = _id(obj.get("id"), p + ".id")
+            if identifier in ids:
+                raise SceneError(p + ": duplicate object id")
+            ids.add(identifier)
+            count += 1
+            if count > 256:
+                raise SceneError(path + ": maximum 256 objects")
+            transform(obj, p)
+            if "mobile" in obj:
+                transform(_record(obj["mobile"], TRANSFORM, p + ".mobile"), p + ".mobile")
+            if "label" in obj:
+                _string(obj["label"], p + ".label", 120)
+            number(obj.get("opacity", 1), p + ".opacity", 0, 1)
+            if kind != "group":
+                paint(obj.get("fill", "none"), p + ".fill")
+                paint(obj.get("stroke", "none"), p + ".stroke")
+                number(obj.get("stroke_width", 2), p + ".stroke_width", .1, 100)
+                if "dash" in obj:
+                    for v in _items(obj["dash"], p + ".dash", 1, 12):
+                        number(v, p + ".dash", .1, 1000)
+            if "arrow" in obj and type(obj["arrow"]) is not bool:
+                raise SceneError(p + ".arrow must be boolean")
+            if obj.get("arrow") and obj.get("stroke", "none") == "none":
+                raise SceneError(p + ": arrows require a visible stroke")
+            if kind == "group":
+                visit(obj.get("children"), p + ".children", depth + 1)
+            elif kind == "rect":
+                w = number(obj.get("width"), p + ".width", .1, 5000)
+                h = number(obj.get("height"), p + ".height", .1, 5000)
+                number(obj.get("rx", 0), p + ".rx", 0, min(w,h)/2)
+            elif kind in ("circle", "ellipse"):
+                for key in (("r",) if kind == "circle" else ("rx", "ry")):
+                    number(obj.get(key), p + "." + key, .1, 5000)
+            elif kind == "line":
+                number(obj.get("x2"), p + ".x2")
+                number(obj.get("y2"), p + ".y2")
+            elif kind in ("polygon", "polyline"):
+                for point in _items(obj.get("points"), p + ".points", 3 if kind == "polygon" else 2, 128):
+                    pair(point, p + ".point")
+            elif kind == "path":
+                path_commands(obj.get("commands"), p + ".commands")
+            elif kind == "text":
+                _string(obj.get("text"), p + ".text", 300)
+                number(obj.get("font_size", 24), p + ".font_size", 8, 160)
+                if obj.get("anchor", "start") not in ("start", "middle", "end"):
+                    raise SceneError(p + ": invalid text anchor")
+                _number(obj.get("weight", 400), p + ".weight", 100, 900, True)
+            local_tracks = _items(obj.get("tracks", []), p + ".tracks", 0, 8)
+            tracks += len(local_tracks)
+            if tracks > 128:
+                raise SceneError(path + ": maximum 128 animation tracks")
+            # Full timing validation happens with scene playback and duration.
+            props = []
+            for track in local_tracks:
+                if not isinstance(track, dict) or track.get("property") not in PROPERTIES:
+                    raise SceneError(p + ": invalid property track")
+                props.append(track["property"])
+            if len(set(props)) != len(props):
+                raise SceneError(p + ": one track per property")
+    visit(data.get("objects"), path + ".objects", 1)
+    return data
+
+
+def validate_artboard_timing(data, playback, duration):
+    count = 0
+    for obj in flatten(data["objects"]):
+        for i, track in enumerate(obj.get("tracks", [])):
+            _validate_track(track, f"{obj['id']}.tracks[{i}]", obj, playback, duration)
+            count += 1
+    return count
+
+
+def track_count(data):
+    return sum(len(obj.get("tracks", [])) for obj in flatten(data["objects"]))
