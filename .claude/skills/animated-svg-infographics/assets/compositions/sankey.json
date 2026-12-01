@@ -1,0 +1,81 @@
+{
+  "type": "sankey",
+  "title": "Energy distribution",
+  "description": "Illustrative balanced flow of energy through a small grid.",
+  "data": {
+    "unit": "MWh",
+    "stages": [
+      {
+        "label": "Generation",
+        "nodes": [
+          {
+            "id": "solar",
+            "label": "Solar"
+          },
+          {
+            "id": "wind",
+            "label": "Wind"
+          }
+        ]
+      },
+      {
+        "label": "Distribution",
+        "nodes": [
+          {
+            "id": "grid",
+            "label": "Grid"
+          },
+          {
+            "id": "store",
+            "label": "Storage"
+          }
+        ]
+      },
+      {
+        "label": "Demand",
+        "nodes": [
+          {
+            "id": "homes",
+            "label": "Homes"
+          },
+          {
+            "id": "industry",
+            "label": "Industry"
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "from": "solar",
+        "to": "grid",
+        "value": 40
+      },
+      {
+        "from": "solar",
+        "to": "store",
+        "value": 20
+      },
+      {
+        "from": "wind",
+        "to": "grid",
+        "value": 40
+      },
+      {
+        "from": "grid",
+        "to": "homes",
+        "value": 50
+      },
+      {
+        "from": "grid",
+        "to": "industry",
+        "value": 30
+      },
+      {
+        "from": "store",
+        "to": "homes",
+        "value": 20
+      }
+    ]
+  }
+}

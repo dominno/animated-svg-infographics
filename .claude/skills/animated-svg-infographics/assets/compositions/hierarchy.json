@@ -1,0 +1,44 @@
+{
+  "type": "hierarchy",
+  "title": "Agent organization",
+  "description": "Conceptual authority tree for an AI-assisted engineering team.",
+  "data": {
+    "nodes": [
+      {
+        "id": "root",
+        "label": "Orchestrator",
+        "parent": null
+      },
+      {
+        "id": "plan",
+        "label": "Planning",
+        "parent": "root"
+      },
+      {
+        "id": "build",
+        "label": "Engineering",
+        "parent": "root"
+      },
+      {
+        "id": "review",
+        "label": "Review",
+        "parent": "root"
+      },
+      {
+        "id": "api",
+        "label": "API",
+        "parent": "build"
+      },
+      {
+        "id": "web",
+        "label": "Frontend",
+        "parent": "build"
+      },
+      {
+        "id": "qa",
+        "label": "Quality",
+        "parent": "review"
+      }
+    ]
+  }
+}

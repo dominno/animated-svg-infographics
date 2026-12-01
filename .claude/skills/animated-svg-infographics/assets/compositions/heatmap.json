@@ -1,0 +1,51 @@
+{
+  "type": "heatmap",
+  "title": "Capacity by team",
+  "description": "Fictional workload values; opacity encodes the same unit.",
+  "data": {
+    "unit": "hours",
+    "rows": [
+      "API",
+      "Frontend",
+      "QA",
+      "Ops"
+    ],
+    "columns": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri"
+    ],
+    "values": [
+      [
+        3,
+        5,
+        6,
+        7,
+        4
+      ],
+      [
+        5,
+        4,
+        8,
+        7,
+        6
+      ],
+      [
+        1,
+        3,
+        6,
+        8,
+        7
+      ],
+      [
+        3,
+        3,
+        4,
+        5,
+        3
+      ]
+    ]
+  }
+}

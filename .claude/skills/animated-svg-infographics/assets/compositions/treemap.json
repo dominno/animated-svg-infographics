@@ -1,0 +1,26 @@
+{
+  "type": "treemap",
+  "title": "Illustrative budget mix",
+  "description": "Areas are proportional to the fictional allocation.",
+  "data": {
+    "unit": "units",
+    "items": [
+      {
+        "label": "Engineering",
+        "value": 45
+      },
+      {
+        "label": "Operations",
+        "value": 25
+      },
+      {
+        "label": "Design",
+        "value": 15
+      },
+      {
+        "label": "Research",
+        "value": 15
+      }
+    ]
+  }
+}

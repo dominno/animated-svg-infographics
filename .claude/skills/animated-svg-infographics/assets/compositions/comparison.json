@@ -1,0 +1,29 @@
+{
+  "type": "comparison",
+  "title": "Two deployment options",
+  "description": "Fictional values for each metric; not measured performance.",
+  "data": {
+    "left": "Option A",
+    "right": "Option B",
+    "metrics": [
+      {
+        "label": "Latency",
+        "left": 180,
+        "right": 110,
+        "unit": "ms"
+      },
+      {
+        "label": "Monthly cost",
+        "left": 300,
+        "right": 420,
+        "unit": "USD"
+      },
+      {
+        "label": "Build time",
+        "left": 12,
+        "right": 8,
+        "unit": "min"
+      }
+    ]
+  }
+}

@@ -8,6 +8,8 @@ Twenty-two reproducible gallery examples with downloadable MP4s: ten living flow
 
 [Water in motion](freeform-reservoir/): compatible path morphing, gradient paint, clipped scanner, rotating impeller and ripples. Build from the editable source locally.
 
+Eight data-driven source recipes are also available: [Sankey, hierarchy, timeline, radial, funnel, heatmap, treemap and comparison](../../.claude/skills/animated-svg-infographics/references/compositions.md). Compile them locally to editable artboards.
+
 ## Living diagrams
 
 All elements are present from the first frame, with continuous directional streams and animated node accents.

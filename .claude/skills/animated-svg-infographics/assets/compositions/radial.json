@@ -1,0 +1,14 @@
+{
+  "type": "radial",
+  "title": "Continuous learning",
+  "description": "Conceptual feedback cycle with all steps visible.",
+  "data": {
+    "steps": [
+      "Observe",
+      "Plan",
+      "Experiment",
+      "Measure",
+      "Adapt"
+    ]
+  }
+}

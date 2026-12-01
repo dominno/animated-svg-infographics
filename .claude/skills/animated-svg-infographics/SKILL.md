@@ -25,7 +25,7 @@ Create a coherent visual explanation from editable scene data using the bundled 
 
 Templates are starting scenes, not fixed compositions. Choose the panel types, layout, iconography, motion and style to fit the explanation.
 
-For freeform artwork use the **[artboard reference](references/artboards.md)**. For existing vector files use [safe SVG import](references/svg-import.md). For reusable visual identities use [style packs](references/style-packs.md) and semantic palette tokens. The agent chooses explicit canvas dimensions and authors a hierarchy of SVG objects with original geometry, labels and local tracks. Use the same source format, validator, renderer and player. Do not force arbitrary artwork into a flow grid.
+For freeform artwork use the **[artboard reference](references/artboards.md)**. For standard data-driven layouts (Sankey, hierarchy, timeline, radial, funnel, heatmap, treemap, comparison) use [composition recipes](references/compositions.md) instead of manually approximating data geometry. For existing vector files use [safe SVG import](references/svg-import.md). For reusable visual identities use [style packs](references/style-packs.md) and semantic palette tokens. The agent chooses explicit canvas dimensions and authors a hierarchy of SVG objects with original geometry, labels and local tracks. Use the same source format, validator, renderer and player. Do not force arbitrary artwork into a flow grid.
 
 Available panel types: `flow`, `network`, `bars`, `donut`, `sparkline`, `counter`, `progress`, `tiles`, `list`, `text`, and `artboard` (canvas layout only).
 

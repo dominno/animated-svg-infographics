@@ -1,0 +1,26 @@
+{
+  "type": "funnel",
+  "title": "Customer journey",
+  "description": "Fictional cohort counts used to illustrate proportional stages.",
+  "data": {
+    "unit": "people",
+    "items": [
+      {
+        "label": "Visitors",
+        "value": 10000
+      },
+      {
+        "label": "Interested",
+        "value": 5000
+      },
+      {
+        "label": "Trial",
+        "value": 2500
+      },
+      {
+        "label": "Customers",
+        "value": 1000
+      }
+    ]
+  }
+}

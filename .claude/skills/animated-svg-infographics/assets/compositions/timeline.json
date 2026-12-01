@@ -1,0 +1,29 @@
+{
+  "type": "timeline",
+  "title": "Delivery milestones",
+  "description": "Illustrative ordered project milestones, not a calendar forecast.",
+  "data": {
+    "milestones": [
+      {
+        "date": "Week 1",
+        "label": "Discovery"
+      },
+      {
+        "date": "Week 2",
+        "label": "Prototype"
+      },
+      {
+        "date": "Week 4",
+        "label": "Build"
+      },
+      {
+        "date": "Week 6",
+        "label": "Test"
+      },
+      {
+        "date": "Week 8",
+        "label": "Launch"
+      }
+    ]
+  }
+}

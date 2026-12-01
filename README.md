@@ -43,6 +43,10 @@ Use the local `apply-style` command with a reusable palette pack and semantic pa
 
 [Style packs](.claude/skills/animated-svg-infographics/references/style-packs.md) · [Safe SVG import](.claude/skills/animated-svg-infographics/references/svg-import.md)
 
+## Data-driven compositions
+
+Compile a local JSON recipe into a freeform artboard with `compose`: Sankey (balanced proportional flows), hierarchy, timeline, radial cycle, funnel, heatmap, treemap and comparison. Data geometry is generated deterministically and remains editable. [Composition recipes and examples](.claude/skills/animated-svg-infographics/references/compositions.md).
+
 ## Install
 
 In the project where you use your coding agent:
