@@ -4,7 +4,7 @@ import re
 from .scene import SceneError, _record, _number, _items, _id, _string
 
 KINDS = ("group", "rect", "circle", "ellipse", "line", "polyline", "polygon", "path", "text")
-PROPERTIES = ("translate", "rotate", "scale", "opacity", "fill", "stroke", "dash-offset", "motion-path")
+PROPERTIES = ("translate", "rotate", "scale", "opacity", "fill", "stroke", "stroke-width", "dash-offset", "motion-path", "morph")
 EASINGS = ("linear", "ease", "ease-in", "ease-out", "ease-in-out")
 PATH_COMMANDS = {"M": 2, "L": 2, "Q": 4, "C": 6, "Z": 0}
 COLOR = re.compile(r"#[0-9a-fA-F]{6}\Z")
@@ -83,6 +83,10 @@ def visible_objects(objects, mobile=False):
 
 
 def _track_value(prop, value, path):
+    if prop == "morph":
+        return tuple(tuple(row) for row in path_commands(value, path))
+    if prop == "stroke-width":
+        return number(value, path, .1, 100)
     if prop == "translate":
         return pair(value, path)
     if prop == "scale":
@@ -189,8 +193,12 @@ def _validate_track(track, path, obj, playback, duration):
         return
     if "path" in track or "orient" in track:
         raise SceneError(path + ": path/orient require motion-path")
-    if prop in ("fill", "stroke", "dash-offset") and obj["kind"] == "group":
+    if prop in ("fill", "stroke", "stroke-width", "dash-offset", "morph") and obj["kind"] == "group":
         raise SceneError(path + ": animate paint on a shape, not a group")
+    if prop == "morph" and obj["kind"] != "path":
+        raise SceneError(path + ": morph requires a path")
+    if prop in ("fill", "stroke") and prop + "_gradient" in obj:
+        raise SceneError(path + ": animate a solid paint, not a gradient reference")
     if prop == "dash-offset" and not obj.get("dash"):
         raise SceneError(path + ": dash-offset requires a dash pattern on the object")
     frames = _items(track.get("keyframes"), path + ".keyframes", 2, 16)
@@ -202,7 +210,10 @@ def _validate_track(track, path, obj, playback, duration):
         if at <= prev or (i == 0 and at != 0) or (i == len(frames) - 1 and at != 1):
             raise SceneError(fp + ": keyframes must increase strictly from 0 to 1")
         prev = at
-        values.append(_track_value(prop, frame.get("value"), fp + ".value"))
+        value = _track_value(prop, frame.get("value"), fp + ".value")
+        if prop == "morph" and tuple(row[0] for row in value) != tuple(row[0] for row in obj["commands"]):
+            raise SceneError(fp + ": morph paths must have identical command sequences")
+        values.append(value)
     if playback == "loop" and direction != "alternate":
         a, b = values[0], values[-1]
         if prop == "rotate":
@@ -216,8 +227,68 @@ def _validate_track(track, path, obj, playback, duration):
             raise SceneError(path + ": loop endpoints must match (or use even alternate cycles)")
 
 
+def validate_gradients(gradients, path):
+    identifiers = set()
+    for i, g in enumerate(_items(gradients, path, 0, 24)):
+        p = f"{path}[{i}]"
+        _record(g, ("id", "kind", "from", "to", "center", "radius", "stops"), p)
+        identifier = _id(g.get("id"), p + ".id")
+        if identifier in identifiers:
+            raise SceneError(p + ": duplicate gradient id")
+        identifiers.add(identifier)
+        if g.get("kind") == "linear":
+            pair(g.get("from"), p + ".from", 0, 1)
+            pair(g.get("to"), p + ".to", 0, 1)
+            if g["from"] == g["to"] or "center" in g or "radius" in g:
+                raise SceneError(p + ": invalid linear gradient geometry")
+        elif g.get("kind") == "radial":
+            pair(g.get("center"), p + ".center", 0, 1)
+            number(g.get("radius"), p + ".radius", .01, 2)
+            if "from" in g or "to" in g:
+                raise SceneError(p + ": invalid radial gradient geometry")
+        else:
+            raise SceneError(p + ": gradient must be linear or radial")
+        prev = -1
+        for stop in _items(g.get("stops"), p + ".stops", 2, 12):
+            _record(stop, ("at", "color", "opacity"), p + ".stop")
+            at = number(stop.get("at"), p + ".stop.at", 0, 1)
+            if at < prev or paint(stop.get("color"), p + ".stop.color") == "none":
+                raise SceneError(p + ": ordered gradient stops require solid colors")
+            prev = at
+            number(stop.get("opacity", 1), p + ".stop.opacity", 0, 1)
+    return identifiers
+
+
+def validate_clip(clip, path):
+    if not isinstance(clip, dict):
+        raise SceneError(path + ": expected clip geometry")
+    kind = clip.get("kind")
+    if kind == "rect":
+        _record(clip, ("kind", "x", "y", "width", "height", "rx"), path)
+        w = number(clip.get("width"), path + ".width", .1, 5000)
+        h = number(clip.get("height"), path + ".height", .1, 5000)
+        number(clip.get("rx", 0), path + ".rx", 0, min(w,h)/2)
+    elif kind in ("circle", "ellipse"):
+        keys = ("r",) if kind == "circle" else ("rx", "ry")
+        _record(clip, ("kind", "x", "y") + keys, path)
+        for key in keys:
+            number(clip.get(key), path + "." + key, .1, 5000)
+    elif kind == "polygon":
+        _record(clip, ("kind", "x", "y", "points"), path)
+        for point in _items(clip.get("points"), path + ".points", 3, 128):
+            pair(point, path + ".point")
+    elif kind == "path":
+        _record(clip, ("kind", "x", "y", "commands"), path)
+        path_commands(clip.get("commands"), path + ".commands")
+    else:
+        raise SceneError(path + ": unsupported clip geometry")
+    for key in ("x", "y"):
+        number(clip.get(key, 0), path + "." + key)
+
+
 def validate_artboard(data, path):
-    _record(data, ("objects",), path)
+    _record(data, ("objects", "gradients"), path)
+    gradients = validate_gradients(data.get("gradients", []), path + ".gradients")
     ids, count, tracks = set(), 0, 0
 
     def visit(items, where, depth):
@@ -238,8 +309,8 @@ def validate_artboard(data, path):
             }
             if not isinstance(kind, str) or kind not in fields:
                 raise SceneError(p + ": unsupported object kind")
-            _record(obj, ("id", "kind", "label", "mobile", "tracks", "opacity") + TRANSFORM
-                    + (() if kind == "group" else ("fill", "stroke", "stroke_width", "dash")) + fields[kind], p)
+            _record(obj, ("id", "kind", "label", "mobile", "tracks", "opacity", "clip") + TRANSFORM
+                    + (() if kind == "group" else ("fill", "stroke", "stroke_width", "dash", "fill_gradient", "stroke_gradient")) + fields[kind], p)
             identifier = _id(obj.get("id"), p + ".id")
             if identifier in ids:
                 raise SceneError(p + ": duplicate object id")
@@ -253,7 +324,15 @@ def validate_artboard(data, path):
             if "label" in obj:
                 _string(obj["label"], p + ".label", 120)
             number(obj.get("opacity", 1), p + ".opacity", 0, 1)
+            if "clip" in obj:
+                validate_clip(obj["clip"], p + ".clip")
             if kind != "group":
+                for channel in ("fill", "stroke"):
+                    key = channel + "_gradient"
+                    if key in obj:
+                        reference = _id(obj[key], p + "." + key)
+                        if channel in obj or reference not in gradients:
+                            raise SceneError(p + ": gradient reference must exist and not compete with solid paint")
                 paint(obj.get("fill", "none"), p + ".fill")
                 paint(obj.get("stroke", "none"), p + ".stroke")
                 number(obj.get("stroke_width", 2), p + ".stroke_width", .1, 100)

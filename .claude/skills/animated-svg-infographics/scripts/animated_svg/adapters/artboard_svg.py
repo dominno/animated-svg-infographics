@@ -11,6 +11,8 @@ def _number(value):
 
 
 def _declaration(prop, val, n):
+    if prop == "morph":
+        return 'd:path("' + path_string(val, n) + '")'
     if prop == "translate":
         return f"transform:translate({n(val[0])}px,{n(val[1])}px)"
     if prop == "rotate":
@@ -52,6 +54,32 @@ def render_artboard(composition, palette, prefix, animated, xml, n, background_p
     css = [f'#{prefix}-root{{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}}']
     defs, body = [], []
     w, h = composition.width, composition.height
+    for gradient in panel.data.get("gradients", []):
+        gid = f"{prefix}-gradient-{gradient['id']}"
+        if gradient["kind"] == "linear":
+            x1,y1 = gradient["from"]
+            x2,y2 = gradient["to"]
+            tag = "linearGradient"
+            attrs = f'x1="{n(x1)}" y1="{n(y1)}" x2="{n(x2)}" y2="{n(y2)}"'
+        else:
+            cx,cy = gradient["center"]
+            tag = "radialGradient"
+            attrs = f'cx="{n(cx)}" cy="{n(cy)}" r="{n(gradient["radius"])}"'
+        stops = "".join(f'<stop offset="{n(stop["at"])}" stop-color="{stop["color"]}" stop-opacity="{n(stop.get("opacity",1))}"/>' for stop in gradient["stops"])
+        defs.append(f'<{tag} id="{gid}" {attrs}>{stops}</{tag}>')
+
+    def clip_geometry(clip):
+        kind = clip["kind"]
+        transform = f'translate({n(clip.get("x",0))} {n(clip.get("y",0))})'
+        if kind == "rect":
+            attrs = f'width="{n(clip["width"])}" height="{n(clip["height"])}" rx="{n(clip.get("rx",0))}"'
+        elif kind in ("circle","ellipse"):
+            attrs = " ".join(f'{key}="{n(clip[key])}"' for key in (("r",) if kind == "circle" else ("rx","ry")))
+        elif kind == "polygon":
+            attrs = 'points="' + " ".join(",".join(n(v) for v in point) for point in clip["points"]) + '"'
+        else:
+            attrs = f'd="{path_string(clip["commands"], n)}"'
+        return f'<{kind} transform="{transform}" {attrs}/>'
 
     def draw(obj):
         oid = f"{prefix}-object-{obj['id']}"
@@ -63,7 +91,12 @@ def render_artboard(composition, palette, prefix, animated, xml, n, background_p
         transform = (f'translate({n(placement.get("x",0))} {n(placement.get("y",0))}) '
                      f'rotate({n(placement.get("rotation",0))}) scale({n(sx)} {n(sy)})')
         label = f' aria-label="{xml(obj["label"])}"' if "label" in obj else ""
-        out = [f'<g id="{oid}" data-art-object="{xml(obj["id"])}" transform="{transform}" opacity="{n(obj.get("opacity",1))}"{label}>']
+        clip_attr = ""
+        if "clip" in obj:
+            cid = oid + "_clip"
+            defs.append(f'<clipPath id="{cid}" clipPathUnits="userSpaceOnUse">{clip_geometry(obj["clip"])}</clipPath>')
+            clip_attr = f' clip-path="url(#{cid})"'
+        out = [f'<g id="{oid}" data-art-object="{xml(obj["id"])}" transform="{transform}" opacity="{n(obj.get("opacity",1))}"{label}{clip_attr}>']
         wrappers, paint_tracks = 0, []
         # Translation, rotation and scaling live on separate nested groups.
         # Their order is canonical, not dependent on authoring order.
@@ -78,7 +111,7 @@ def render_artboard(composition, palette, prefix, animated, xml, n, background_p
                 css.extend([key, f'#{tid}{{transform-origin:0 0;animation:{timing}}}'])
                 out.append(f'<g id="{tid}" data-art-track="{prop}">')
                 wrappers += 1
-            for prop in ("fill", "stroke", "dash-offset"):
+            for prop in ("fill", "stroke", "stroke-width", "dash-offset", "morph"):
                 if prop in tracks:
                     key, timing = _css_track(tracks[prop], f"{oid}_{prop}_key", scene, n)
                     css.append(key)
@@ -88,8 +121,11 @@ def render_artboard(composition, palette, prefix, animated, xml, n, background_p
                 out.append(draw(child))
         else:
             sid = oid + "_shape"
-            attrs = [f'id="{sid}"', f'fill="{obj.get("fill", palette["ink"] if kind == "text" else "none")}"',
-                     f'stroke="{obj.get("stroke","none")}"', f'stroke-width="{n(obj.get("stroke_width",2))}"',
+            def paint_value(channel, fallback):
+                ref = obj.get(channel + "_gradient")
+                return f"url(#{prefix}-gradient-{ref})" if ref else obj.get(channel, fallback)
+            attrs = [f'id="{sid}"', f'fill="{paint_value("fill", palette["ink"] if kind == "text" else "none")}"',
+                     f'stroke="{paint_value("stroke","none")}"', f'stroke-width="{n(obj.get("stroke_width",2))}"',
                      'stroke-linecap="round"', 'stroke-linejoin="round"']
             if "dash" in obj:
                 attrs.append('stroke-dasharray="' + " ".join(n(v) for v in obj["dash"]) + '"')

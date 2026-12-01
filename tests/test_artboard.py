@@ -3,7 +3,7 @@ import copy
 import json
 import unittest
 import xml.etree.ElementTree as ET
-from tests.support import SKILL
+from tests.support import SKILL, ROOT
 from animated_svg.core.scene import parse_scene, layout_scene, SceneError
 from animated_svg.core.artboard import flatten, motion_samples, track_count, visible_objects
 from animated_svg.adapters.svg import SvgRenderer, HtmlRenderer
@@ -48,6 +48,30 @@ class ArtboardTests(unittest.TestCase):
             validate_svg(svg)
             self.assertEqual('data-art-object="mobile-circuit"' in svg, compact)
             self.assertEqual('data-art-object="wide-circuit"' in svg, not compact)
+
+    def test_gradients_clips_and_compatible_morph(self):
+        data = json.loads((ROOT / "docs/examples/freeform-reservoir/scene.json").read_text(encoding="utf-8"))
+        scene = parse_scene(data)
+        for compact in (False, True):
+            comp = layout_scene(scene, compact=compact)
+            animated = SvgRenderer(True).render(comp)
+            validate_svg(animated)
+            self.assertIn("<linearGradient", animated)
+            self.assertIn("<clipPath", animated)
+            self.assertIn('d:path("', animated)
+            self.assertNotIn('d:path("', SvgRenderer(False).render(comp))
+        for case in ("unknown-gradient", "clip-script", "incompatible-morph"):
+            bad = copy.deepcopy(data)
+            objects = list(flatten(bad["panels"][0]["data"]["objects"]))
+            water = next(o for o in objects if o["id"] == "water")
+            if case == "unknown-gradient":
+                water["fill_gradient"] = "missing"
+            elif case == "clip-script":
+                water["clip"] = {"kind": "rect", "width": 20, "height": 20, "onload": "alert(1)"}
+            else:
+                water["tracks"][0]["keyframes"][1]["value"] = [["M",0,0],["L",1,1]]
+            with self.subTest(case=case), self.assertRaises(SceneError):
+                parse_scene(bad)
 
     def test_motion_path_samples_endpoints_and_distance(self):
         points = motion_samples([["M",0,0],["L",10,0],["L",10,10]], count=4)

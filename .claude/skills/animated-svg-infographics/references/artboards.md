@@ -82,6 +82,8 @@ Each object may animate a property once. Transform properties use separate neste
 | opacity | 0–1 (multiplied by base object opacity) |
 | fill, stroke | hex color (not none; shape only) |
 | dash-offset | numerical offset; requires shape dash pattern |
+| stroke-width | positive stroke width |
+| morph | compatible path command arrays; path objects only |
 | motion-path | no keyframes; numeric path commands and optional orient |
 
 Use ordered keyframes with `at` from 0 to 1 (strictly increasing, both endpoints required). Easing: linear, ease, ease-in, ease-out, ease-in-out. Direction: normal, reverse, alternate (loop only).
@@ -104,8 +106,18 @@ Example movement along a curved path, returning along it:
 
 Paths are sampled at approximately equal arc-length intervals (96 steps). This is an approximation, not an exact analytic animation or physics simulation. Use simple smooth curves and linear easing for constant-looking speed. All motion is CSS-based and script-free in standalone SVG; HTML uses the shared seek API.
 
+## Gradients, clipping and morphing
+
+Declare local gradients in the artboard's `data.gradients` array. Use unique IDs, `kind: "linear"` with normalized `from` and `to` pairs, or `kind: "radial"` with normalized `center` and positive `radius`. Each has 2–12 ordered `stops` containing `at` (0–1), hex `color` and optional opacity. Refer to a definition using `fill_gradient` or `stroke_gradient` instead of solid paint. IDs are scoped to each output SVG.
+
+An object or group can have a local `clip` with kind rect, circle, ellipse, polygon or path and the corresponding numeric geometry. The clip stays fixed in the object's local coordinate system while child content moves. Use this for liquid levels, scanning beams and masked reveals. A hard clip is not a soft-alpha SVG mask.
+
+For morphing, animate `property: "morph"` on a path. Each keyframe's value is a complete array of path commands; all command sequences must match the base path exactly. A living morph must return to the same geometry or alternate an even number of times. Interpolation uses the CSS SVG `d` property; verify support in your target browser. Use transforms/opacity for simpler and more portable effects.
+
+The [reservoir example](../../../../docs/examples/freeform-reservoir/scene.json) demonstrates these capabilities. For orbit use a closed Bézier motion path. For ripple use scale and opacity tracks on decorative circles; stagger phases for multiple waves. For particles, create a bounded number of individually animated dots or groups. No unbounded simulation is needed.
+
 ## Quality, output and limitations
 
-Run structural validation, build, and inspect both layouts in Chromium when available. Review all labels, movement and clipped content; intentional graphic overlaps are not automatically errors. A reduced-motion preference and HTML Overview restore static artwork. The renderer does not yet support imported SVG, masks, gradients per object, morphing or a general physics engine. Additional capabilities must extend the typed contract and the shared renderer.
+Run structural validation, build, and inspect both layouts in Chromium when available. Review all labels, movement and clipped content; intentional graphic overlaps are not automatically errors. A reduced-motion preference and HTML Overview restore static artwork. The renderer does not yet support imported SVG, soft-alpha masks, arbitrary SVG filter graphs or a general physics engine. Additional capabilities must extend the typed contract and the shared renderer.
 
 Use the existing local GIF/MP4 export on an intact bundle; for a living MP4 choose `--hold 0`. Do not publish a hosted render workflow.
