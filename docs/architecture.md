@@ -7,7 +7,7 @@ One scene model carries the semantic content, playback, layout and visual design
 ```text
 Brief → Editable scene (content + style + motion) → Validation
       → Layout / routed edges → SVG + HTML → Inspection
-      → Optional GIF / MP4
+      → Optional PNG / GIF / MP4 / WebM
 ```
 
 The generator uses a small hexagonal architecture: the domain is independent of files and browsers; a build use case receives renderer and storage ports; output adapters implement those ports. The CLI composes them.
@@ -23,7 +23,9 @@ The generator uses a small hexagonal architecture: the domain is independent of 
 | Freeform artwork rendering and CSS property animation | `adapters/artboard_svg.py` |
 | Custom SVG patterns and primitives | `adapters/style_svg.py` |
 | Build, structural checks and artifact identities | `application/build.py` |
-| Optional browser, GIF and MP4 adapters | `adapters/browser.py`, `gif_export.py`, `mp4_export.py` |
+| Composition recipes | `core/compositions.py` |
+| Static SVG import | `adapters/svg_import.py` |
+| Optional browser and media adapters | `adapters/browser.py`, `gif_export.py`, `mp4_export.py`, `png_export.py` |
 
 Paths are relative to the installed skill's `scripts/animated_svg/` directory. Custom visual designs use validated geometry, not raw SVG injection. See [the custom SVG design tutorial](../.claude/skills/animated-svg-infographics/references/custom-svg.md) for authoring and maintainers' extension instructions.
 

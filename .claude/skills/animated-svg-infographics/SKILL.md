@@ -6,7 +6,7 @@ description: >-
   Use when asked to explain a process visually, animate arrows or data packets,
   make elements pulse or rotate continuously, or create a staged data story.
   Design custom palettes, SVG motifs and vector pictograms. Render editable
-  scene JSON to animated/static SVG and responsive HTML; optionally export GIF or MP4.
+  scene JSON to animated/static SVG and responsive HTML; optionally export PNG, GIF, MP4 or WebM.
 ---
 
 # Animated SVG Infographics
@@ -87,6 +87,16 @@ Living MP4 (requires Playwright, Chromium and FFmpeg/ffprobe):
 ```bash
 python3 "$ASVG_SKILL_DIR/scripts/asvg.py" export infographic/index.html --format mp4 --out preview.mp4 --fps 30 --width 1280 --hold 0
 ```
+
+Static PNG or a chosen frame; WebM for local VP9 video:
+
+```bash
+python3 "$ASVG_SKILL_DIR/scripts/asvg.py" export infographic/index.html --format png --out overview.png
+python3 "$ASVG_SKILL_DIR/scripts/asvg.py" export infographic/index.html --format png --out frame.png --time 2 --variant compact
+python3 "$ASVG_SKILL_DIR/scripts/asvg.py" export infographic/index.html --format webm --out preview.webm --fps 30 --width 1280 --hold 0
+```
+
+Read [quality review](references/quality-review.md) and inspect real frames. Treat overlap, small-text and loop seam diagnostics as prompts to improve the composition, not a certificate of visual quality. Use the actual target aspect ratio, with authored compact placement if needed.
 
 For finite animation, a final hold can be useful; use the exporter defaults. MP4 repetition is controlled by the viewing application. Export only an intact generated bundle, locally. If optional dependencies are missing, report that limitation and retain SVG/HTML; do not imply export succeeded or create a hosted render workflow.
 

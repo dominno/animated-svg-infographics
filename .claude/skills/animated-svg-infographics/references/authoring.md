@@ -121,7 +121,7 @@ The renderer tries direct and orthogonal routes around unrelated node bounds. It
 
 ## Custom graphics and style
 
-For original visual designs see [custom-svg.md](custom-svg.md). A scene-wide `style` controls custom palette, background pattern, frame and ring; individual flow nodes can define their own pictogram using typed SVG primitives in `motif`. The skill has three complete illustrative design sources in [assets/styles](../assets/styles/). Custom colors and motifs are validated before rendering. Do not embed raw SVG markup in the scene.
+For original visual designs see [custom-svg.md](custom-svg.md). A scene-wide `style` controls custom palette, background pattern, frame and ring; individual flow nodes can define their own pictogram using typed SVG primitives in `motif`. The skill has three complete illustrative design sources in [assets/styles](../assets/styles/). Custom colors and motifs are validated before rendering. Do not embed raw SVG markup in the scene. The [restricted importer](svg-import.md) converts supported static SVG to canonical artboard objects. [Style packs](style-packs.md) and [composition recipes](compositions.md) are local authoring inputs.
 
 ## Finite tracks
 

@@ -117,6 +117,17 @@ python3 "$ASVG" build scene.json --out output --force
 
 Use a new output directory by default. Keep the source JSON outside the generated bundle. Do not hand-edit generated SVG or HTML if you need to rebuild or export it.
 
+## Import, compose and restyle locally
+
+```bash
+python3 "$ASVG" import-svg drawing.svg --out drawing.json
+python3 "$ASVG" compose .claude/skills/animated-svg-infographics/assets/compositions/sankey.json --out flow.json
+python3 "$ASVG" apply-style flow.json .claude/skills/animated-svg-infographics/assets/packs/blueprint.json --out styled.json
+python3 "$ASVG" build styled.json --out output
+```
+
+These are independent authoring options; choose the appropriate starting point. The importer accepts a restricted static SVG subset, the composer validates data semantics, and style packs replace visual tokens without modifying geometry. See [SVG import](../.claude/skills/animated-svg-infographics/references/svg-import.md), [composition recipes](../.claude/skills/animated-svg-infographics/references/compositions.md) and [style packs](../.claude/skills/animated-svg-infographics/references/style-packs.md).
+
 ## Preview and verify
 
 - Open `output/index.html`: living scenes start looping unless reduced motion is enabled; finite scenes have play controls. Both support pause, seeking and the complete overview.
@@ -131,7 +142,7 @@ python3 -m playwright install chromium
 python3 "$ASVG" inspect output/index.html --out qa
 ```
 
-The inspector samples desktop/mobile states, checks element inventories and motion, and captures frames. It does not replace factual or human visual review. Build reports mark browser and visual review `not_run`; inspect the separate browser report and images for actual results.
+The inspector verifies the generated player before opening Chromium, samples desktop/mobile states, checks inventories and motion, and captures frames. For freeform artwork it checks off-canvas text and reports possible text overlap and small labels. If Pillow is installed, loop endpoint image differences are reported. These diagnostics are not a full accessibility or visual review. It does not replace factual or human visual review. Build reports mark browser and visual review `not_run`; inspect the separate browser report and images for actual results.
 
 ## Export GIF (optional)
 
@@ -155,12 +166,27 @@ python3 "$ASVG" export output/index.html --format mp4 --out infographic.mp4 --fp
 
 This records a living loop with no final hold. A 12-second scene at 30 FPS produces 360 frames; the viewer or social platform controls whether MP4 repeats. For finite scenes, omit `--hold 0` to use the default one-second final hold. MP4 defaults: H.264, 30 FPS, width up to 1280 pixels, yuv420p, fast start, no audio. The exporter checks encoded stream metadata using ffprobe.
 
-Both exporters accept an intact generated bundle only. They verify the HTML, scene and manifest and reproduce the expected player before running Chromium. They are local, optional operations. Do not deploy a public rendering endpoint to use the skill.
+## Export PNG and WebM (optional)
+
+PNG needs Playwright and Chromium. WebM also needs FFmpeg/ffprobe with VP9 support.
+
+```bash
+# Static base artwork
+python3 "$ASVG" export output/index.html --format png --out overview.png
+# Specific animation time and compact layout
+python3 "$ASVG" export output/index.html --format png --out frame.png --variant compact --time 2 --width 640
+# VP9 video loop
+python3 "$ASVG" export output/index.html --format webm --out infographic.webm --fps 30 --width 1280 --hold 0
+```
+
+PNG omits `--time` for static artwork. Width is capped at the authored variant width. PNG and both video formats support wide/compact variants; GIF currently supports wide only. The video exporters verify encoded metadata and frame counts. WebM is an alternative for web use, not a guarantee of compatibility with any social platform.
+
+All exporters accept an intact generated bundle only. They verify the HTML, scene and manifest and reproduce the expected player before running Chromium. They are local, optional operations. Do not deploy a public rendering endpoint to use the skill.
 
 ## Examples and limits
 
 Browse the [22 examples and downloadable MP4s](examples/README.md). From a clone, build the complete local gallery with `python3 tools/build_examples.py` and open `out/examples/index.html`. The three additional custom-style sources are in the installed skill's assets.
 
-The renderer supports bounded grids, a maximum of 12 panels, 2–12 nodes and 1–24 edges per flow panel, and a 2–12-second scene duration. Grid and text-fit constraints can reduce practical capacity. Routing avoids unrelated node bounds but does not guarantee no edge crossings. It is not a general graph editor or an arbitrary SVG import/animation tool. External images, raw SVG/CSS/JavaScript inputs, narration and live-data fetching are not supported. Motion illustrates the supplied meaning; it is not a simulation of real traffic.
+The grid renderer supports up to 12 panels, 2–12 nodes and 1–24 edges per flow panel. Freeform artboards support explicit dimensions, up to 256 objects and 128 tracks. Both use a 2–12-second scene duration. Grid and text-fit constraints can reduce practical capacity. Routing avoids unrelated node bounds but does not guarantee no edge crossings. It is not a general graph editor or an arbitrary SVG import/animation tool. External images, executable SVG/CSS/JavaScript inputs, narration and live-data fetching are not supported. The restricted static SVG importer converts supported geometry to typed JSON instead of executing markup. Motion illustrates the supplied meaning; it is not a simulation of real traffic.
 
 [Scene reference](../.claude/skills/animated-svg-infographics/references/authoring.md) · [How it works](architecture.md) · [Visual guide](diagrams/README.md)

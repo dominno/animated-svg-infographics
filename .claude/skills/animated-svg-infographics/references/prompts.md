@@ -76,3 +76,14 @@ See [custom-svg.md](custom-svg.md) for the exact primitive geometry and style co
 > Check desktop and compact layouts, the static overview, arrow directions and the loop's visible motion. Respect reduced motion. Report actual structural, browser, visual and factual checks separately.
 
 A useful brief includes the subject, actual relationships or numerical values, desired composition, playback, visual identity and outputs. The agent should choose sensible defaults for the rest. Explain desired designs that exceed the bounded scene contract rather than inventing unsupported fields or arbitrary code.
+
+## Freeform, import and data compositions
+
+> Create a freeform artboard of a wind turbine, battery and house. Draw the components with original vector geometry; rotate the actual turbine blades, animate directional dashes and keep labels static. Author a compact arrangement. Export SVG, HTML, and a 30 FPS loop MP4 locally.
+
+> Import my static SVG through the restricted importer. Preserve its supported hierarchy and geometry, then assign motion tracks to selected objects. If the file contains unsupported constructs, report them instead of silently removing them.
+
+> Compile a Sankey recipe from these actual stage flows. Check conservation at each intermediate node, keep the ribbon width proportional to the quantity, and apply a reusable blueprint style. Do not invent missing flows.
+
+> Export the complete static artwork as PNG and a separate frame at 2 seconds. For a web preview, export WebM without a final hold. Use the authored compact variant if appropriate.
+

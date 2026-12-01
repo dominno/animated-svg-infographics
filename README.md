@@ -2,7 +2,7 @@
 
 # Animated SVG Infographics
 
-Create **living infographics, animated diagrams and data dashboards** with Claude Code, Codex or Cursor. Describe your subject and the desired visual identity in natural language. The skill creates editable scene data and renders SVG and HTML locally, with optional GIF and MP4 export.
+Create **living infographics, animated diagrams and data dashboards** with Claude Code, Codex or Cursor. Describe your subject and the desired visual identity in natural language. The skill creates editable scene data and renders SVG and HTML locally, with optional PNG, GIF, MP4 and WebM export.
 
 [Animated SVG](docs/examples/living-agent-hub/animated.svg) · [HTML player](docs/examples/living-agent-hub/index.html) · [Static SVG](docs/examples/living-agent-hub/static.svg) · [MP4 video](docs/examples/living-agent-hub/animation.mp4)
 
@@ -17,7 +17,7 @@ Create **living infographics, animated diagrams and data dashboards** with Claud
 
 Living diagrams use `loop` playback; dashboards and trends use `once`. Living diagrams can include static supporting panels. Every scene has a motion-free SVG.
 
-**Ten building blocks:** `flow`, `network`, `bars`, `donut`, `sparkline`, `counter`, `progress`, `tiles`, `list`, `text`.
+**Ten grid building blocks:** `flow`, `network`, `bars`, `donut`, `sparkline`, `counter`, `progress`, `tiles`, `list`, `text`.
 
 **Living motion:** `flow` (moving dashes), `packet` (travelling impulses), `pulse`, `spin`, `blink`, `float`. Choose semantic vector icons, shapes and motion independently.
 
@@ -93,11 +93,20 @@ Open `infographic/index.html`. Edit the source and rebuild to change the scene. 
 | `index.html` | Responsive HTML player with pause, seeking and reduced-motion support |
 | `scene.json` | Editable scene |
 | `manifest.json`, `validation.json` | Artifact hashes and separate verification statuses |
-| GIF / MP4 | Optional local export, with additional dependencies |
+| PNG / GIF / MP4 / WebM | Optional local static/frame raster and video export, with additional dependencies |
+
+## Local publishing
+
+```bash
+python3 "$ASVG" export infographic/index.html --format png --out overview.png
+python3 "$ASVG" export infographic/index.html --format webm --out preview.webm --fps 30 --hold 0
+```
+
+PNG supports a static overview or `--time` for an exact animation frame. PNG, MP4 and WebM support `--variant wide|compact`. Choose explicit canvas dimensions for square, portrait and landscape artwork; a scaled compact layout is not automatic content reflow. See the [publishing guide](docs/guide.md#export-png-and-webm-optional) for dependencies and limitations.
 
 ## Explore examples
 
-There are **22 example scenes with ready-to-download MP4 videos**, plus a new [freeform energy landscape](docs/examples/freeform-energy/) source example. No workflow run is needed to download them.
+There are **22 example scenes with ready-to-download MP4 videos**, plus two editable source illustrations: [energy landscape](docs/examples/freeform-energy/) and [water in motion](docs/examples/freeform-reservoir/). No workflow run is needed to download them.
 
 | Example | Preview |
 | --- | --- |

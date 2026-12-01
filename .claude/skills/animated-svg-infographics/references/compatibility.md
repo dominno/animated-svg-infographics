@@ -10,8 +10,10 @@
 | `validation.json` | Verification | Structural outcome and independent browser, visual, factual statuses |
 | GIF | Animated preview in image-oriented destinations | Requires Playwright, Chromium and Pillow; limited palette |
 | MP4 | Video platforms and presentations | Requires Playwright, Chromium and FFmpeg/ffprobe; H.264, no audio |
+| WebM | Web video | Same optional tools; VP9, no audio |
+| PNG | Static image or sampled animation frame | Playwright and Chromium; wide/compact variant, optional --time |
 
-The generated bundle contains the first six files. GIF and MP4 are optional separate exports. The export path requires the original, unmodified player, scene and manifest; arbitrary HTML is rejected before Chromium starts. Keep the editable source and generated bundle together.
+The generated bundle contains the first six files. PNG, GIF, MP4 and WebM are optional separate exports. PNG and video exports support wide/compact; GIF supports wide. The export path requires the original, unmodified player, scene and manifest; arbitrary HTML is rejected before Chromium starts. Keep the editable source and generated bundle together.
 
 For loop MP4 use `--hold 0` and a frame count that covers a whole cycle (12 seconds at 30 FPS = 360 frames). MP4 does not itself enforce repeat playback. For a GIF or finite video, choose a suitable final hold. Check support on your publication destination; do not promise autoplay or looping on a third-party platform.
 
