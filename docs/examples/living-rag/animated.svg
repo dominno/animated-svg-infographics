@@ -4,7 +4,10 @@
 <style>#bento-root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
 #bento-root text{font-family:inherit}
 #bento-root .scene-link{fill:none;stroke-width:0.7;opacity:0.6}
-@keyframes bento-fade{from{opacity:0}to{opacity:1}}
+#bento-root .scene-grow{transform-box:fill-box;transform-origin:center bottom}
+#bento-root .scene-grow-x{transform-box:fill-box;transform-origin:left center}
+.pkt{display:none}
+@media(prefers-reduced-motion:no-preference){@keyframes bento-fade{from{opacity:0}to{opacity:1}}
 @keyframes bento-rise{from{opacity:0;transform:translateY(17px)}to{opacity:1;transform:translateY(0)}}
 @keyframes bento-pulse{0%,100%{opacity:1}50%{opacity:.45}}
 @keyframes bento-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
@@ -12,8 +15,6 @@
 @keyframes bento-growx{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes bento-countframe{0%{opacity:0}.1%{opacity:1}99.9%{opacity:1}100%{opacity:0}}
 @keyframes bento-counterfinal{from{opacity:0}to{opacity:1}}
-#bento-root .scene-grow{transform-box:fill-box;transform-origin:center bottom}
-#bento-root .scene-grow-x{transform-box:fill-box;transform-origin:left center}
 @keyframes bento-system-stream{from{stroke-dashoffset:0}to{stroke-dashoffset:-96}}
 @keyframes bento-system-packet{from{stroke-dashoffset:0}to{stroke-dashoffset:-100}}
 @keyframes bento-system-spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
@@ -33,7 +34,7 @@
 #bento-system-node-rank-mark{transform-box:fill-box;transform-origin:center;animation:bento-system-float 4.000000000s -3.000000000s infinite ease-in-out}
 #bento-system-node-prompt-mark{transform-box:fill-box;transform-origin:center;animation:bento-system-blink 4.000000000s -0.000000000s infinite ease-in-out}
 #bento-system-node-answer-mark{transform-box:fill-box;transform-origin:center;animation:bento-system-pulse 3.000000000s -0.750000000s infinite ease-in-out}
-@media(prefers-reduced-motion:reduce){#bento-root *{animation:none!important} #bento-root .scene-counter-frame{opacity:0!important}}</style>
+#bento-root .pkt{display:inline}}</style>
 <rect width="1440" height="676" fill="#121722"/>
 <text font-size="38" font-weight="800" fill="#f6f1e8"><tspan x="26" y="47">RAG / context retrieval</tspan></text>
 <text font-size="17" font-weight="400" fill="#bbc4cd"><tspan x="26" y="79">A question branches into retrieval and prompt composition; selected context joins the answer.</tspan></text>
@@ -44,22 +45,22 @@
 <text font-size="15" font-weight="750" fill="#f6f1e8"><tspan x="16" y="29">System overview / live motion</tspan></text>
 <path d="M13 44 H1375" stroke="#445160" stroke-width="1"/>
 <g data-flow-edge="question:embed"><path d="M301.5 165.5 L406.5 165.5" fill="none" stroke="#fba47c" stroke-width="2.2" stroke-opacity=".55" stroke-linejoin="round"/><polygon points="406.5,165.5 397.5,161.5 397.5,169.5" fill="#fba47c"/>
-<path id="bento-system-edge-0" data-living-motion="packet" d="M301.5 165.5 L406.5 165.5" fill="none" stroke="#fba47c" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" pathLength="100" stroke-dasharray="1.8 98.2"/>
+<path id="bento-system-edge-0" class="pkt" data-living-motion="packet" d="M301.5 165.5 L406.5 165.5" fill="none" stroke="#fba47c" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" pathLength="100" stroke-dasharray="1.8 98.2"/>
 </g>
 <g data-flow-edge="question:prompt"><path d="M288.749 225.5 L417.81 300.5" fill="none" stroke="#fba47c" stroke-width="2.2" stroke-opacity=".55" stroke-linejoin="round"/><polygon points="417.81,300.5 412.038,292.52 408.018,299.436" fill="#fba47c"/>
-<path id="bento-system-edge-1" data-living-motion="packet" d="M288.749 225.5 L417.81 300.5" fill="none" stroke="#fba47c" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" pathLength="100" stroke-dasharray="1.8 98.2"/>
+<path id="bento-system-edge-1" class="pkt" data-living-motion="packet" d="M288.749 225.5 L417.81 300.5" fill="none" stroke="#fba47c" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" pathLength="100" stroke-dasharray="1.8 98.2"/>
 </g>
 <g data-flow-edge="embed:index"><path d="M640.5 165.5 L745.5 165.5" fill="none" stroke="#75b4cc" stroke-width="2.2" stroke-opacity=".55" stroke-linejoin="round"/><polygon points="745.5,165.5 736.5,161.5 736.5,169.5" fill="#75b4cc"/>
-<path id="bento-system-edge-2" data-living-motion="packet" d="M640.5 165.5 L745.5 165.5" fill="none" stroke="#75b4cc" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" pathLength="100" stroke-dasharray="1.8 98.2"/>
+<path id="bento-system-edge-2" class="pkt" data-living-motion="packet" d="M640.5 165.5 L745.5 165.5" fill="none" stroke="#75b4cc" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" pathLength="100" stroke-dasharray="1.8 98.2"/>
 </g>
 <g data-flow-edge="index:rank"><path d="M979.5 165.5 L1084.5 165.5" fill="none" stroke="#b0c986" stroke-width="2.2" stroke-opacity=".55" stroke-linejoin="round"/><polygon points="1084.5,165.5 1075.5,161.5 1075.5,169.5" fill="#b0c986"/>
 <path id="bento-system-edge-3" data-living-motion="flow" d="M979.5 165.5 L1084.5 165.5" fill="none" stroke="#b0c986" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 17"/>
 </g>
 <g data-flow-edge="rank:answer"><path d="M1202.5 225.5 L1202.5 300.5" fill="none" stroke="#fbd185" stroke-width="2.2" stroke-opacity=".55" stroke-linejoin="round"/><polygon points="1202.5,300.5 1206.5,291.5 1198.5,291.5" fill="#fbd185"/>
-<path id="bento-system-edge-4" data-living-motion="packet" d="M1202.5 225.5 L1202.5 300.5" fill="none" stroke="#fbd185" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" pathLength="100" stroke-dasharray="1.8 98.2"/>
+<path id="bento-system-edge-4" class="pkt" data-living-motion="packet" d="M1202.5 225.5 L1202.5 300.5" fill="none" stroke="#fbd185" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" pathLength="100" stroke-dasharray="1.8 98.2"/>
 </g>
 <g data-flow-edge="prompt:answer"><path d="M640.5 362.5 L1084.5 362.5" fill="none" stroke="#cba5ea" stroke-width="2.2" stroke-opacity=".55" stroke-linejoin="round"/><polygon points="1084.5,362.5 1075.5,358.5 1075.5,366.5" fill="#cba5ea"/>
-<path id="bento-system-edge-5" data-living-motion="packet" d="M640.5 362.5 L1084.5 362.5" fill="none" stroke="#cba5ea" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" pathLength="100" stroke-dasharray="1.8 98.2"/>
+<path id="bento-system-edge-5" class="pkt" data-living-motion="packet" d="M640.5 362.5 L1084.5 362.5" fill="none" stroke="#cba5ea" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" pathLength="100" stroke-dasharray="1.8 98.2"/>
 </g>
 <g id="bento-system-node-question" data-flow-node="question">
 <rect x="74.5" y="110.5" width="222" height="110" rx="12" fill="#202735" stroke="#fba47c" stroke-opacity=".7" stroke-width="1.5"/>

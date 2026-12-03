@@ -1,14 +1,14 @@
 {
   "artifacts": [
     {
-      "bytes": 11701,
+      "bytes": 11678,
       "path": "animated.svg",
-      "sha256": "e36aaeb2be020c8b3a9d5db554f1d75cc4a37690320ae1b8ab29a72d9620ff86"
+      "sha256": "3a214d602252c221a78b100e258939d1794948abd5ac9722e5d65dc872f25e47"
     },
     {
-      "bytes": 28130,
+      "bytes": 28081,
       "path": "index.html",
-      "sha256": "4c74a2a7229e09005d58c58f4d9f72c598458ab8facef18b2f8aa83cc11a04ce"
+      "sha256": "a32dbd931d64d705d8083ce3a05ff16b3511396f642027fa0e185b6152c38dd5"
     },
     {
       "bytes": 3399,

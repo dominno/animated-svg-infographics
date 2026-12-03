@@ -16,7 +16,10 @@ main{max-width:1480px;margin:auto;padding:16px}.asvg-wide svg,.asvg-compact svg{
 <style>#wide2-root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
 #wide2-root text{font-family:inherit}
 #wide2-root .scene-link{fill:none;stroke-width:0.85;opacity:0.42}
-@keyframes wide2-fade{from{opacity:0}to{opacity:1}}
+#wide2-root .scene-grow{transform-box:fill-box;transform-origin:center bottom}
+#wide2-root .scene-grow-x{transform-box:fill-box;transform-origin:left center}
+.pkt{display:none}
+@media(prefers-reduced-motion:no-preference){@keyframes wide2-fade{from{opacity:0}to{opacity:1}}
 @keyframes wide2-rise{from{opacity:0;transform:translateY(17px)}to{opacity:1;transform:translateY(0)}}
 @keyframes wide2-pulse{0%,100%{opacity:1}50%{opacity:.45}}
 @keyframes wide2-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
@@ -24,8 +27,6 @@ main{max-width:1480px;margin:auto;padding:16px}.asvg-wide svg,.asvg-compact svg{
 @keyframes wide2-growx{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes wide2-countframe{0%{opacity:0}.1%{opacity:1}99.9%{opacity:1}100%{opacity:0}}
 @keyframes wide2-counterfinal{from{opacity:0}to{opacity:1}}
-#wide2-root .scene-grow{transform-box:fill-box;transform-origin:center bottom}
-#wide2-root .scene-grow-x{transform-box:fill-box;transform-origin:left center}
 @keyframes wide2-system-stream{from{stroke-dashoffset:0}to{stroke-dashoffset:-96}}
 @keyframes wide2-system-packet{from{stroke-dashoffset:0}to{stroke-dashoffset:-100}}
 @keyframes wide2-system-spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
@@ -42,7 +43,7 @@ main{max-width:1480px;margin:auto;padding:16px}.asvg-wide svg,.asvg-compact svg{
 #wide2-system-node-gateway-mark{transform-box:fill-box;transform-origin:center;animation:wide2-system-spin 6.000000000s -3.000000000s infinite linear}
 #wide2-system-node-cloud-mark{transform-box:fill-box;transform-origin:center;animation:wide2-system-float 4.000000000s -3.000000000s infinite ease-in-out}
 #wide2-system-node-alerts-mark{transform-box:fill-box;transform-origin:center;animation:wide2-system-blink 4.000000000s -0.000000000s infinite ease-in-out}
-@media(prefers-reduced-motion:reduce){#wide2-root *{animation:none!important} #wide2-root .scene-counter-frame{opacity:0!important}}</style>
+#wide2-root .pkt{display:inline}}</style>
 <rect width="1440" height="808" fill="#080e1e"/>
 <defs>
             <linearGradient id="wide2-backdrop" x1="0" y1="0" x2="1" y2="1">
@@ -88,13 +89,13 @@ main{max-width:1480px;margin:auto;padding:16px}.asvg-wide svg,.asvg-compact svg{
 <text font-size="14" font-weight="750" fill="#f0f7ff"><tspan x="54" y="31">System overview / live motion</tspan></text>
 <path d="M16 49 H1372" stroke="#304260" opacity=".70" stroke-width=".8"/>
 <g data-flow-edge="sensor:gateway"><path d="M358 199.664 L576 284.227" fill="none" stroke="#45e0f5" stroke-width="2.2" stroke-opacity=".55" stroke-linejoin="round"/><polygon points="576,284.227 569.056,277.243 566.163,284.702" fill="#45e0f5"/>
-<path id="wide2-system-edge-0" data-living-motion="packet" d="M358 199.664 L576 284.227" fill="none" stroke="#45e0f5" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" pathLength="100" stroke-dasharray="1.8 98.2"/>
+<path id="wide2-system-edge-0" class="pkt" data-living-motion="packet" d="M358 199.664 L576 284.227" fill="none" stroke="#45e0f5" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" pathLength="100" stroke-dasharray="1.8 98.2"/>
 </g>
 <g data-flow-edge="devices:gateway"><path d="M358 460.336 L576 375.773" fill="none" stroke="#aa8bff" stroke-width="2.2" stroke-opacity=".55" stroke-linejoin="round"/><polygon points="576,375.773 566.163,375.298 569.056,382.757" fill="#aa8bff"/>
-<path id="wide2-system-edge-1" data-living-motion="packet" d="M358 460.336 L576 375.773" fill="none" stroke="#aa8bff" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" pathLength="100" stroke-dasharray="1.8 98.2"/>
+<path id="wide2-system-edge-1" class="pkt" data-living-motion="packet" d="M358 460.336 L576 375.773" fill="none" stroke="#aa8bff" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" pathLength="100" stroke-dasharray="1.8 98.2"/>
 </g>
 <g data-flow-edge="gateway:cloud"><path d="M810 285.003 L1028 200.44" fill="none" stroke="#fc86b8" stroke-width="2.2" stroke-opacity=".55" stroke-linejoin="round"/><polygon points="1028,200.44 1018.163,199.965 1021.056,207.424" fill="#fc86b8"/>
-<path id="wide2-system-edge-2" data-living-motion="packet" d="M810 285.003 L1028 200.44" fill="none" stroke="#fc86b8" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" pathLength="100" stroke-dasharray="1.8 98.2"/>
+<path id="wide2-system-edge-2" class="pkt" data-living-motion="packet" d="M810 285.003 L1028 200.44" fill="none" stroke="#fc86b8" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" pathLength="100" stroke-dasharray="1.8 98.2"/>
 </g>
 <g data-flow-edge="gateway:alerts"><path d="M810 374.997 L1028 459.56" fill="none" stroke="#fc86b8" stroke-width="2.2" stroke-opacity=".55" stroke-linejoin="round"/><polygon points="1028,459.56 1021.056,452.576 1018.163,460.035" fill="#fc86b8"/>
 <path id="wide2-system-edge-3" data-living-motion="flow" d="M810 374.997 L1028 459.56" fill="none" stroke="#fc86b8" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 17"/>
@@ -138,7 +139,10 @@ main{max-width:1480px;margin:auto;padding:16px}.asvg-wide svg,.asvg-compact svg{
 <style>#compact2-root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
 #compact2-root text{font-family:inherit}
 #compact2-root .scene-link{fill:none;stroke-width:0.85;opacity:0.42}
-@keyframes compact2-fade{from{opacity:0}to{opacity:1}}
+#compact2-root .scene-grow{transform-box:fill-box;transform-origin:center bottom}
+#compact2-root .scene-grow-x{transform-box:fill-box;transform-origin:left center}
+.pkt{display:none}
+@media(prefers-reduced-motion:no-preference){@keyframes compact2-fade{from{opacity:0}to{opacity:1}}
 @keyframes compact2-rise{from{opacity:0;transform:translateY(17px)}to{opacity:1;transform:translateY(0)}}
 @keyframes compact2-pulse{0%,100%{opacity:1}50%{opacity:.45}}
 @keyframes compact2-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
@@ -146,8 +150,6 @@ main{max-width:1480px;margin:auto;padding:16px}.asvg-wide svg,.asvg-compact svg{
 @keyframes compact2-growx{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes compact2-countframe{0%{opacity:0}.1%{opacity:1}99.9%{opacity:1}100%{opacity:0}}
 @keyframes compact2-counterfinal{from{opacity:0}to{opacity:1}}
-#compact2-root .scene-grow{transform-box:fill-box;transform-origin:center bottom}
-#compact2-root .scene-grow-x{transform-box:fill-box;transform-origin:left center}
 @keyframes compact2-system-stream{from{stroke-dashoffset:0}to{stroke-dashoffset:-96}}
 @keyframes compact2-system-packet{from{stroke-dashoffset:0}to{stroke-dashoffset:-100}}
 @keyframes compact2-system-spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
@@ -164,7 +166,7 @@ main{max-width:1480px;margin:auto;padding:16px}.asvg-wide svg,.asvg-compact svg{
 #compact2-system-node-gateway-mark{transform-box:fill-box;transform-origin:center;animation:compact2-system-spin 6.000000000s -3.000000000s infinite linear}
 #compact2-system-node-cloud-mark{transform-box:fill-box;transform-origin:center;animation:compact2-system-float 4.000000000s -3.000000000s infinite ease-in-out}
 #compact2-system-node-alerts-mark{transform-box:fill-box;transform-origin:center;animation:compact2-system-blink 4.000000000s -0.000000000s infinite ease-in-out}
-@media(prefers-reduced-motion:reduce){#compact2-root *{animation:none!important} #compact2-root .scene-counter-frame{opacity:0!important}}</style>
+#compact2-root .pkt{display:inline}}</style>
 <rect width="390" height="643" fill="#080e1e"/>
 <defs>
             <linearGradient id="compact2-backdrop" x1="0" y1="0" x2="1" y2="1">
@@ -206,13 +208,13 @@ main{max-width:1480px;margin:auto;padding:16px}.asvg-wide svg,.asvg-compact svg{
 <text font-size="12" font-weight="750" fill="#f0f7ff"><tspan x="54" y="31">System overview / live motion</tspan></text>
 <path d="M16 49 H346" stroke="#304260" opacity=".70" stroke-width=".8"/>
 <g data-flow-edge="sensor:gateway"><path d="M158.969 168.667 L200.219 198" fill="none" stroke="#45e0f5" stroke-width="2.2" stroke-opacity=".55" stroke-linejoin="round"/><polygon points="200.219,198 195.202,189.524 190.566,196.044" fill="#45e0f5"/>
-<path id="compact2-system-edge-0" data-living-motion="packet" d="M158.969 168.667 L200.219 198" fill="none" stroke="#45e0f5" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" pathLength="100" stroke-dasharray="1.8 98.2"/>
+<path id="compact2-system-edge-0" class="pkt" data-living-motion="packet" d="M158.969 168.667 L200.219 198" fill="none" stroke="#45e0f5" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" pathLength="100" stroke-dasharray="1.8 98.2"/>
 </g>
 <g data-flow-edge="devices:gateway"><path d="M158.969 317.333 L200.219 288" fill="none" stroke="#aa8bff" stroke-width="2.2" stroke-opacity=".55" stroke-linejoin="round"/><polygon points="200.219,288 190.566,289.956 195.202,296.476" fill="#aa8bff"/>
-<path id="compact2-system-edge-1" data-living-motion="packet" d="M158.969 317.333 L200.219 288" fill="none" stroke="#aa8bff" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" pathLength="100" stroke-dasharray="1.8 98.2"/>
+<path id="compact2-system-edge-1" class="pkt" data-living-motion="packet" d="M158.969 317.333 L200.219 288" fill="none" stroke="#aa8bff" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" pathLength="100" stroke-dasharray="1.8 98.2"/>
 </g>
 <g data-flow-edge="gateway:cloud"><path d="M263.5 200 L263.5 170.667" fill="none" stroke="#fc86b8" stroke-width="2.2" stroke-opacity=".55" stroke-linejoin="round"/><polygon points="263.5,170.667 259.5,179.667 267.5,179.667" fill="#fc86b8"/>
-<path id="compact2-system-edge-2" data-living-motion="packet" d="M263.5 200 L263.5 170.667" fill="none" stroke="#fc86b8" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" pathLength="100" stroke-dasharray="1.8 98.2"/>
+<path id="compact2-system-edge-2" class="pkt" data-living-motion="packet" d="M263.5 200 L263.5 170.667" fill="none" stroke="#fc86b8" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" pathLength="100" stroke-dasharray="1.8 98.2"/>
 </g>
 <g data-flow-edge="gateway:alerts"><path d="M263.5 286 L263.5 315.333" fill="none" stroke="#fc86b8" stroke-width="2.2" stroke-opacity=".55" stroke-linejoin="round"/><polygon points="263.5,315.333 267.5,306.333 259.5,306.333" fill="#fc86b8"/>
 <path id="compact2-system-edge-3" data-living-motion="flow" d="M263.5 286 L263.5 315.333" fill="none" stroke="#fc86b8" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 17"/>
