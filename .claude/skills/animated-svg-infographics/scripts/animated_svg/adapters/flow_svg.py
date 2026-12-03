@@ -60,7 +60,8 @@ def render_flow(box, palette, prefix, animated, compact, duration, n, xml, textb
         motion = edge.get("motion", "flow")
         if animated and motion != "none":
             dash = 'pathLength="100" stroke-dasharray="1.8 98.2"' if motion == "packet" else 'stroke-dasharray="7 17"'
-            parts.append(f'<path id="{eid}" data-living-motion="{motion}" d="{path}" fill="none" '
+            cls = ' class="pkt"' if motion == "packet" else ""
+            parts.append(f'<path id="{eid}"{cls} data-living-motion="{motion}" d="{path}" fill="none" '
                          f'stroke="{color}" stroke-width="3.3" stroke-linecap="round" '
                          f'stroke-linejoin="round" {dash}/>')
             period = duration / edge.get("cycles", 2)

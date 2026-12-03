@@ -462,8 +462,18 @@ class SvgRenderer:
                                    f'{n(a.duration/36)}s {n(delay)}s 1 both linear}}')
                     css.append(f'#{p}-{a.target}-counter-final{{animation:{p}-counterfinal .08s '
                                f'{n(a.start+a.duration-.08)}s 1 both linear}}')
-            css.append(f'@media(prefers-reduced-motion:reduce){{#{p}-root *{{animation:none!important}} '
-                       f'#{p}-root .scene-counter-frame{{opacity:0!important}}}}')
+            if scene.playback == "loop":
+                # Opt-in motion: every keyframe and animation declaration lives
+                # inside no-preference; packets stay hidden unless it matches.
+                motion = [c for c in css if c.startswith('@keyframes') or 'animation:' in c]
+                css = [c for c in css if c not in motion]
+                css.append('.pkt{display:none}')
+                css.append('@media(prefers-reduced-motion:no-preference){'
+                           + "\n".join(motion + [f'#{p}-root .pkt{{display:inline}}'])
+                           + '}')
+            else:
+                css.append(f'@media(prefers-reduced-motion:reduce){{#{p}-root *{{animation:none!important}} '
+                           f'#{p}-root .scene-counter-frame{{opacity:0!important}}}}')
         parts.insert(3, '<style>'+"\n".join(css)+'</style>')
         parts.append('</svg>')
         return '\n'.join(parts)+'\n'
